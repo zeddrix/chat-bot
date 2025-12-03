@@ -1,0 +1,33 @@
+<script lang="ts">
+	import type { ChatMessage } from '../types/index.js';
+	import { parseMarkdown } from '../utils/markdown.js';
+
+	export let message: ChatMessage;
+	let className: string = '';
+	export { className as class };
+
+	$: isUser = message.role === 'user';
+	$: contentSegments = isUser ? [] : parseMarkdown(message.content);
+</script>
+
+<!--
+	Headless ChatMessage Component
+	Renders chat messages with markdown support (links and bold)
+	Consumer provides all styling via class prop and CSS
+-->
+<div class="chat-message {className}" data-role="{message.role}">
+	<div class="chat-message-bubble" data-user="{isUser}">
+		{#if isUser}
+			<p class="chat-message-content">{message.content}</p>
+		{:else}
+			<p class="chat-message-content">
+				{#each contentSegments as segment}{#if segment.type === 'link'}<a
+							href="{segment.url}"
+							class="chat-message-link">{segment.text}</a
+						>{:else if segment.type === 'bold'}<strong class="chat-message-bold"
+							>{segment.text}</strong
+						>{:else}{segment.text}{/if}{/each}
+			</p>
+		{/if}
+	</div>
+</div>
