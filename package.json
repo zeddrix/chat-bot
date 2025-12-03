@@ -28,9 +28,16 @@
 		"format": "prettier --write ."
 	},
 	"peerDependencies": {
+		"@supabase/supabase-js": "^2.0.0",
 		"svelte": "^4.0.0"
 	},
+	"peerDependenciesMeta": {
+		"@supabase/supabase-js": {
+			"optional": true
+		}
+	},
 	"devDependencies": {
+		"@supabase/supabase-js": "^2.86.0",
 		"@sveltejs/adapter-auto": "^3.0.0",
 		"@sveltejs/kit": "^2.0.0",
 		"@sveltejs/package": "^2.0.0",

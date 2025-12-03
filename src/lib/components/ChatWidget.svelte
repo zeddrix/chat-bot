@@ -86,7 +86,7 @@
 		<slot
 			name="toggle"
 			{isOpen}
-			{toggle}
+			toggle="{handleToggle}"
 			open="{store.open}"
 			close="{store.close}"
 		>

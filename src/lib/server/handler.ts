@@ -9,7 +9,8 @@ import type {
 	ChatHandlerConfig,
 	ChatApiRequest,
 	ChatApiResponse,
-	ChatMessageRole
+	ChatMessageRole,
+	RequestLocals
 } from '../types/index.js';
 import { detectPromptInjection, sanitizeMessage } from './security.js';
 import { buildSystemPrompt } from './prompt-builder.js';
@@ -40,31 +41,34 @@ export function createChatHandler(config: ChatHandlerConfig): RequestHandler {
 	const systemPrompt = buildSystemPrompt(knowledgeBase);
 
 	return async ({ request, locals }) => {
+		// Cast locals to our RequestLocals type
+		const typedLocals = locals as unknown as RequestLocals;
+
 		// Validate API key
 		if (!apiKey) {
 			console.error('Groq API key is not configured');
-			return json<ChatApiResponse>(
+			return json(
 				{
 					success: false,
 					error: 'Support chat is not available at the moment. Please try again later.'
-				},
+				} satisfies ChatApiResponse,
 				{ status: 503 }
 			);
 		}
 
 		// Get user ID from session
-		const session = locals.session as { user?: { id: string } } | undefined;
+		const session = typedLocals.session;
 		const userId = session?.user?.id ?? null;
 
 		// Check access if callback provided
 		if (checkAccess) {
-			const hasAccess = await checkAccess(userId, locals);
+			const hasAccess = await checkAccess(userId, typedLocals);
 			if (!hasAccess) {
-				return json<ChatApiResponse>(
+				return json(
 					{
 						success: false,
 						error: 'You do not have access to support chat.'
-					},
+					} satisfies ChatApiResponse,
 					{ status: 403 }
 				);
 			}
@@ -73,18 +77,18 @@ export function createChatHandler(config: ChatHandlerConfig): RequestHandler {
 		// Rate limiting
 		let remaining: number | undefined;
 		if (getSupabase && rateLimitConfig && userId) {
-			const supabase = getSupabase(locals);
+			const supabase = getSupabase(typedLocals);
 			if (supabase) {
 				const rateLimiter = createSupabaseRateLimiter(supabase, rateLimitConfig);
 				const rateLimitResult = await rateLimiter.checkRateLimit(userId);
 
 				if (!rateLimitResult.allowed) {
-					return json<ChatApiResponse>(
+					return json(
 						{
 							success: false,
 							error: rateLimitResult.error ?? 'Rate limit exceeded.',
 							remaining: 0
-						},
+						} satisfies ChatApiResponse,
 						{ status: 429 }
 					);
 				}
@@ -98,11 +102,11 @@ export function createChatHandler(config: ChatHandlerConfig): RequestHandler {
 		try {
 			body = await request.json();
 		} catch {
-			return json<ChatApiResponse>(
+			return json(
 				{
 					success: false,
 					error: 'Invalid request body.'
-				},
+				} satisfies ChatApiResponse,
 				{ status: 400 }
 			);
 		}
@@ -111,11 +115,11 @@ export function createChatHandler(config: ChatHandlerConfig): RequestHandler {
 
 		// Validate message
 		if (!userMessage || typeof userMessage !== 'string') {
-			return json<ChatApiResponse>(
+			return json(
 				{
 					success: false,
 					error: 'Please enter a message.'
-				},
+				} satisfies ChatApiResponse,
 				{ status: 400 }
 			);
 		}
@@ -123,11 +127,11 @@ export function createChatHandler(config: ChatHandlerConfig): RequestHandler {
 		// Sanitize message
 		const sanitizedMessage = sanitizeMessage(userMessage);
 		if (!sanitizedMessage) {
-			return json<ChatApiResponse>(
+			return json(
 				{
 					success: false,
 					error: 'Please enter a message.'
-				},
+				} satisfies ChatApiResponse,
 				{ status: 400 }
 			);
 		}
@@ -136,11 +140,11 @@ export function createChatHandler(config: ChatHandlerConfig): RequestHandler {
 		const injection = detectPromptInjection(sanitizedMessage);
 		if (injection.isInjection) {
 			console.warn('Prompt injection detected:', injection.pattern);
-			return json<ChatApiResponse>({
+			return json({
 				success: false,
 				error: `I can only help with questions about ${knowledgeBase.name}. How can I assist you today?`,
 				flagged: true
-			});
+			} satisfies ChatApiResponse);
 		}
 
 		if (injection.isSuspicious) {
@@ -164,16 +168,16 @@ export function createChatHandler(config: ChatHandlerConfig): RequestHandler {
 		});
 
 		if (!result.success) {
-			return json<ChatApiResponse>({
+			return json({
 				success: false,
 				error: result.error ?? 'Something went wrong.',
 				remaining
-			});
+			} satisfies ChatApiResponse);
 		}
 
 		// Increment rate limit counter on success
 		if (getSupabase && rateLimitConfig && userId) {
-			const supabase = getSupabase(locals);
+			const supabase = getSupabase(typedLocals);
 			if (supabase) {
 				const rateLimiter = createSupabaseRateLimiter(supabase, rateLimitConfig);
 				await rateLimiter.incrementRateLimit(userId);
@@ -188,10 +192,10 @@ export function createChatHandler(config: ChatHandlerConfig): RequestHandler {
 			onMessageSent(sanitizedMessage, userId);
 		}
 
-		return json<ChatApiResponse>({
+		return json({
 			success: true,
 			message: result.message,
 			remaining
-		});
+		} satisfies ChatApiResponse);
 	};
 }
