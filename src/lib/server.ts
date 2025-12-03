@@ -6,16 +6,16 @@
  */
 
 // Handler factory
-export { createChatHandler } from './lib/server/handler.js';
+export { createChatHandler } from './server/handler.js';
 
 // Rate limiting
-export { createSupabaseRateLimiter } from './lib/server/rate-limit.js';
+export { createSupabaseRateLimiter } from './server/rate-limit.js';
 
 // Security utilities
-export { detectPromptInjection, sanitizeMessage } from './lib/server/security.js';
+export { detectPromptInjection, sanitizeMessage } from './server/security.js';
 
 // Prompt builder
-export { buildSystemPrompt } from './lib/server/prompt-builder.js';
+export { buildSystemPrompt } from './server/prompt-builder.js';
 
 // Types
 export type {
@@ -31,4 +31,4 @@ export type {
 	KnowledgeBase,
 	KnowledgeBaseLink,
 	KnowledgeFaqItem
-} from './lib/types/index.js';
+} from './types/index.js';

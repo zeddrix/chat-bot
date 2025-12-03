@@ -6,12 +6,12 @@
  */
 
 // Components
-export { default as ChatWidget } from './lib/components/ChatWidget.svelte';
-export { default as ChatMessage } from './lib/components/ChatMessage.svelte';
-export { default as ChatInput } from './lib/components/ChatInput.svelte';
+export { default as ChatWidget } from './components/ChatWidget.svelte';
+export { default as ChatMessage } from './components/ChatMessage.svelte';
+export { default as ChatInput } from './components/ChatInput.svelte';
 
 // Store
-export { createChatStore, type ChatStoreInstance } from './lib/stores/chatStore.js';
+export { createChatStore, type ChatStoreInstance } from './stores/chatStore.js';
 
 // Types
 export type {
@@ -33,7 +33,7 @@ export type {
 	ChatMessageProps,
 	ChatInputProps,
 	ChatWidgetProps
-} from './lib/types/index.js';
+} from './types/index.js';
 
 // Utilities
-export { parseMarkdown, type ContentSegment } from './lib/utils/markdown.js';
+export { parseMarkdown, type ContentSegment } from './utils/markdown.js';

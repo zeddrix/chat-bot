@@ -19,7 +19,7 @@ declare const __propDef: {
             close: () => void;
         };
         messages: {
-            messages: import("../types/index.js").ChatMessage[];
+            messages: import("../index.js").ChatMessageType[];
             isLoading: boolean;
         };
         welcome: {};
