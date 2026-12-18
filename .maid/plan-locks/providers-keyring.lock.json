@@ -1,0 +1,1980 @@
+{
+  "manifest_path": "manifests/providers-keyring.manifest.yaml",
+  "manifest_hash": "sha256-contract:ac7ca606d6430ed19429a7eba39202e68ff7ece9357aa38c47721e9d1010dae8",
+  "test_hashes": {
+    "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+    "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+    "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+    "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:4e1b7fa417b9bff7875eb5a5f51383a04a151eb704f84da22c22f3b647e0c398",
+    "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+    "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+    "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+    "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+    "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+    "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+    "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+    "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+    "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+    "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+    "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+    "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+    "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+  },
+  "created_at": "2026-12-18T22:24:28.508726+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:5675ba0e3d11b61a3575ecb4a9dc4888cd72add98a3e0ada4177f8cd513f2d16",
+      "prior_test_hashes": {
+        "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:65135ec5f7901b593e2d7308a40ab8c5b2407f15aaf0c23292cf61409cc32c45",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:4e1b7fa417b9bff7875eb5a5f51383a04a151eb704f84da22c22f3b647e0c398",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-18T22:25:46.360879+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/providers-keyring.manifest.yaml -> manifests/providers-keyring.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:92e0b28770c24d87c06ad58d8d4a8bd8c5ebd2ffd32ca137666e422c2cdc2b22",
+      "prior_test_hashes": {
+        "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:65135ec5f7901b593e2d7308a40ab8c5b2407f15aaf0c23292cf61409cc32c45",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:4e1b7fa417b9bff7875eb5a5f51383a04a151eb704f84da22c22f3b647e0c398",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-18T22:35:17.345175+00:00",
+      "reason": "Review-time mutation check found cooldown-extension untested: add keyring test that a later shorter 429 retry-after keeps the longer cooldown",
+      "agent": {
+        "model": "claude-sonnet-5-5",
+        "client": "claude-code",
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [
+          "src/__tests__/unit/providers/keyring.unit.test.ts:given a key already cooling for a long time, when a later 429 with a shorter retry-after is recorded, then the longer cooldown stays",
+          "src/__tests__/unit/providers/keyring.unit.test.ts:given a key already cooling for a long time, when a later 429 with a shorter retry-after is recorded, then the longer cooldown stays:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-18T22:36:11.491092+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization",
+        "exit_code": 1,
+        "output_tail": "    122|   expect(atCap.reply).toBe(EMOJI.repeat(10));\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[11/12]\u23af\n\n FAIL  src/__tests__/unit/core/history-caps.unit.test.ts > assistant replies within the signed-history cap > given an output filter, when a reply is finalized with a session, then the cap applies to the filtered text and the signed turn matches it\nAssertionError: expected 'xxxxyyyyyyyyyyyyyyyyyyyy' to be 'xxxxyyyyyy' // Object.is equality\n\nExpected: \u001b[32m\"xxxxyyyyyy\"\u001b[39m\nReceived: \u001b[31m\"xxxxyyyyyy\u001b[7myyyyyyyyyyyyyy\u001b[27m\"\u001b[39m\n\n \u276f src/__tests__/unit/core/history-caps.unit.test.ts:136:22\n    134|   const short = ok(await shrunk.pipeline.handle({ body: { message: 'q'\u2026\n    135| \n    136|   expect(long.reply).toBe('xxxxyyyyyy');\n       |                      ^\n    137|   expect(long.turns?.[1].content).toBe('xxxxyyyyyy');\n    138|   expect(short.reply).toBe('short');\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[12/12]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatMessage.svelte\n  24:5  warning  Each block should have a key  svelte/require-each-key\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatWidget.svelte\n  27:4   warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n  27:34  warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n\n\u2716 3 problems (0 errors, 3 warnings)\n",
+        "classification": "not_red"
+      },
+      {
+        "command": "pnpm check",
+        "exit_code": 1,
+        "output_tail": "1797633355753 ERROR \"src/__tests__/unit/providers/openai-compatible.unit.test.ts\" 2:31 \"Cannot find module '../../../lib/providers/errors.js' or its corresponding type declarations.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/openai-compatible.unit.test.ts\" 3:43 \"Cannot find module '../../../lib/providers/keyring.js' or its corresponding type declarations.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/openai-compatible.unit.test.ts\" 8:8 \"Cannot find module '../../../lib/providers/openai-compatible.js' or its corresponding type declarations.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/openai-compatible.unit.test.ts\" 15:8 \"Cannot find module '../../../lib/providers/types.js' or its corresponding type declarations.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/openai-compatible.unit.test.ts\" 496:14 \"Parameter 'key' implicitly has an 'any' type.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/openai-compatible.unit.test.ts\" 503:10 \"Parameter 'key' implicitly has an 'any' type.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/openai-compatible.unit.test.ts\" 503:15 \"Parameter 'state' implicitly has an 'any' type.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/openai-compatible.unit.test.ts\" 503:22 \"Parameter 'ttl' implicitly has an 'any' type.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/openai-compatible.unit.test.ts\" 574:10 \"'outer' is of type 'unknown'.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/openai-compatible.unit.test.ts\" 641:14 \"Parameter 'event' implicitly has an 'any' type.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/provider-pipeline.unit.test.ts\" 5:28 \"Cannot find module '../../../lib/providers/index.js' or its corresponding type declarations.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/provider-pipeline.unit.test.ts\" 6:31 \"Cannot find module '../../../lib/providers/errors.js' or its corresponding type declarations.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/provider-pipeline.unit.test.ts\" 7:38 \"Cannot find module '../../../lib/providers/generate.js' or its corresponding type declarations.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/provider-pipeline.unit.test.ts\" 8:34 \"Cannot find module '../../../lib/providers/openai-compatible.js' or its corresponding type declarations.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/provider-pipeline.unit.test.ts\" 9:43 \"Cannot find module '../../../lib/providers/keyring.js' or its corresponding type declarations.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/provider-pipeline.unit.test.ts\" 28:8 \"Cannot find module '../../../lib/providers/types.js' or its corresponding type declarations.\"\n1797633355753 ERROR \"src/__tests__/unit/providers/provider-pipeline.unit.test.ts\" 282:40 \"This expression is not callable.\\n  Type 'ExpectString<ChatProvider>' has no call signatures.\"\n1797633355754 ERROR \"src/__tests__/unit/providers/provider-pipeline.unit.test.ts\" 287:80 \"Argument of type '\\\"text\\\"' is not assignable to parameter of type 'never'.\"\n1797633355754 COMPLETED 410 FILES 35 ERRORS 0 WARNINGS 5 FILES_WITH_PROBLEMS\n\u2009ELIFECYCLE\u2009 Command failed with exit code 1.",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm package",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 package /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-package\n\nsrc/lib -> dist",
+        "classification": "not_red"
+      },
+      {
+        "command": "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": {
+    "model": "claude-sonnet-5-5",
+    "client": "claude-code",
+    "source": "flags"
+  },
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given a cap that falls inside an emoji in UTF-16 units, when validated, then no half emoji is left and the code-point count decides",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given a cap that falls inside an emoji in UTF-16 units, when validated, then no half emoji is left and the code-point count decides:kind=test_function",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given a custom maxAssistantChars, when a longer reply is finalized, then it is capped there and a reply at the cap is unchanged",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given a custom maxAssistantChars, when a longer reply is finalized, then it is capped there and a reply at the cap is unchanged:kind=test_function",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given a session and a reply longer than 4000 code points, when finalized, then the returned reply and the signed assistant turn are the same first 4000 code points",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given a session and a reply longer than 4000 code points, when finalized, then the returned reply and the signed assistant turn are the same first 4000 code points:kind=test_function",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given a turn of 1000 emoji, when validated with the default cap, then all 1000 are kept",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given a turn of 1000 emoji, when validated with the default cap, then all 1000 are kept:kind=test_function",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given a turn of 1001 emoji or 1001 letters, when validated, then each is capped to 1000 code points",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given a turn of 1001 emoji or 1001 letters, when validated, then each is capped to 1000 code points:kind=test_function",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given an output filter, when a reply is finalized with a session, then the cap applies to the filtered text and the signed turn matches it",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given an output filter, when a reply is finalized with a session, then the cap applies to the filtered text and the signed turn matches it:kind=test_function",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given an over-long reply was capped, when its signed turns come back, then both turns verify and the chain continues",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given an over-long reply was capped, when its signed turns come back, then both turns verify and the chain continues:kind=test_function",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given control characters inside a capped turn, when validated, then they are removed after capping by code points",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given control characters inside a capped turn, when validated, then they are removed after capping by code points:kind=test_function",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given no session, when a long reply is finalized, then it is returned unchanged because nothing is signed",
+      "src/__tests__/unit/core/history-caps.unit.test.ts:given no session, when a long reply is finalized, then it is returned unchanged because nothing is signed:kind=test_function",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given SDK errors, when generating, then rate limits, rejected keys, bad requests, timeouts, aborts and outages map to typed codes",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given SDK errors, when generating, then rate limits, rejected keys, bad requests, timeouts, aborts and outages map to typed codes:kind=test_function",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given a custom model, effort, max tokens, timeout, no fallbacks, no caching and no system prompt, when generating, then the request follows them",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given a custom model, effort, max tokens, timeout, no fallbacks, no caching and no system prompt, when generating, then the request follows them:kind=test_function",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given a refusal, when generating, then it fails REFUSED with the category and a content-free event",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given a refusal, when generating, then it fails REFUSED with the category and a content-free event:kind=test_function",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given a response served by a fallback model, when generating, then only text blocks form the reply and the serving model is reported",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given a response served by a fallback model, when generating, then only text blocks form the reply and the serving model is reported:kind=test_function",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given an empty reply, when generating, then it fails UNAVAILABLE",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given an empty reply, when generating, then it fails UNAVAILABLE:kind=test_function",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given bad options, when created, then it throws",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given bad options, when created, then it throws:kind=test_function",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given defaults, when generating, then it calls Opus 5.5 with low effort, default fallbacks, a cached system prompt and no temperature or tools",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given defaults, when generating, then it calls Opus 5.5 with low effort, default fallbacks, a cached system prompt and no temperature or tools:kind=test_function",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given no client, when created, then the SDK is not loaded until the first generate and concurrent calls share one client built with the api key",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given no client, when created, then the SDK is not loaded until the first generate and concurrent calls share one client built with the api key:kind=test_function",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given the SDK is missing or malformed, when generating, then it fails SDK_MISSING and a later call tries to load it again",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given the SDK is missing or malformed, when generating, then it fails SDK_MISSING and a later call tries to load it again:kind=test_function",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given tools, when generating, then they are sent with tool_choice auto and never a forced choice",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts:given tools, when generating, then they are sent with tool_choice auto and never a forced choice:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given Groq remaining and reset headers, when parsed, then counts and reset durations in milliseconds are read",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given Groq remaining and reset headers, when parsed, then counts and reset durations in milliseconds are read:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a 429 with retry-after, when recorded, then the key cools for that long, is skipped meanwhile and returns when the cooldown expires",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a 429 with retry-after, when recorded, then the key cools for that long, is skipped meanwhile and returns when the cooldown expires:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a 429 without retry-after, when recorded, then the default cooldown applies; a 401 cools the key for the invalid-key cooldown",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a 429 without retry-after, when recorded, then the default cooldown applies; a 401 cools the key for the invalid-key cooldown:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a key already cooling for a long time, when a later 429 with a shorter retry-after is recorded, then the longer cooldown stays",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a key already cooling for a long time, when a later 429 with a shorter retry-after is recorded, then the longer cooldown stays:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a key below the request or token threshold, when acquired, then it is skipped until its reset time passes",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a key below the request or token threshold, when acquired, then it is skipped until its reset time passes:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a lease recorded or released twice, when acquired again, then the in-flight reservation is freed only once",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a lease recorded or released twice, when acquired again, then the in-flight reservation is freed only once:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a memory store, when an entry outlives its time to live, then it is forgotten",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a memory store, when an entry outlives its time to live, then it is forgotten:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a model is rate limited on a key, when another model is acquired, then that model still uses the key",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a model is rate limited on a key, when another model is acquired, then that model still uses the key:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a recorded response, when headroom is returned, then it carries counts and relative resets and never the key",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a recorded response, when headroom is returned, then it carries counts and relative resets and never the key:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a store that throws, when keys are acquired and recorded, then rotation still works from local state",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a store that throws, when keys are acquired and recorded, then rotation still works from local state:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a store whose get re-enters acquire, when keys with one request left are acquired, then nothing deadlocks, no key is leased twice and no reservation is lost",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a store whose get re-enters acquire, when keys with one request left are acquired, then nothing deadlocks, no key is leased twice and no reservation is lost:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a store whose set re-enters record, when two leased keys are recorded, then nothing deadlocks, both reservations are freed once and no key can be leased twice",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given a store whose set re-enters record, when two leased keys are recorded, then nothing deadlocks, both reservations are freed once and no key can be leased twice:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given concurrent acquires and keys with one request left each, when leased before any response, then each lease takes a different key and the third finds none",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given concurrent acquires and keys with one request left each, when leased before any response, then each lease takes a different key and the third finds none:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given every key cooling, when acquired, then no lease is given and the wait is the earliest cooldown end",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given every key cooling, when acquired, then no lease is given and the wait is the earliest cooldown end:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given keys in one organization group, when one is rate limited, then the whole group cools and a key in another group is used",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given keys in one organization group, when one is rate limited, then the whole group cools and a key in another group is used:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given keys with no learned state, when acquired one after another, then they rotate round robin",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given keys with no learned state, when acquired one after another, then they rotate round robin:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given learned remaining counts, when a key is acquired, then the key with the most headroom wins and its key and send time are leased",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given learned remaining counts, when a key is acquired, then the key with the most headroom wins and its key and send time are leased:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given missing, negative or malformed headers, when parsed, then they are ignored",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given missing, negative or malformed headers, when parsed, then they are ignored:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given no keys, an empty key or a bad threshold, when created, then it throws",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given no keys, an empty key or a bad threshold, when created, then it throws:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given responses that arrive out of order, when recorded, then an older observation never overwrites newer counts but its cooldown still applies",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given responses that arrive out of order, when recorded, then an older observation never overwrites newer counts but its cooldown still applies:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given retry-after in seconds or as an HTTP date, when parsed, then the wait is read in milliseconds",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given retry-after in seconds or as an HTTP date, when parsed, then the wait is read in milliseconds:kind=test_function",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given two keyrings sharing a state store, when one learns a key is cooling, then the other skips it",
+      "src/__tests__/unit/providers/keyring.unit.test.ts:given two keyrings sharing a state store, when one learns a key is cooling, then the other skips it:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given Groq defaults, when generating, then it posts the system prompt and turns to Groq with temperature 0.2, max tokens and no streaming and returns the text and usage",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given Groq defaults, when generating, then it posts the system prompt and turns to Groq with temperature 0.2, max tokens and no streaming and returns the text and usage:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a 400 bad request, when generating, then it fails BAD_REQUEST without trying other keys or models",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a 400 bad request, when generating, then it fails BAD_REQUEST without trying other keys or models:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a 429 with retry-after on the first key, when generating, then the same body is retried on the next key and the first key is skipped until its cooldown ends",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a 429 with retry-after on the first key, when generating, then the same body is retried on the next key and the first key is skipped until its cooldown ends:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a custom endpoint without keys, when generating, then it posts to that endpoint without authorization, with the extra headers, model, temperature and request max tokens",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a custom endpoint without keys, when generating, then it posts to that endpoint without authorization, with the extra headers, model, temperature and request max tokens:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a key with one request left, when an attempt times out, is aborted by the caller, throws a network error or returns a malformed body, then the lease is freed and the next request still gets the key",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a key with one request left, when an attempt times out, is aborted by the caller, throws a network error or returns a malformed body, then the lease is freed and the next request still gets the key:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a model that hangs past the timeout, when generating, then the attempt is aborted and the fallback model answers; when all hang, then it fails TIMEOUT",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a model that hangs past the timeout, when generating, then the attempt is aborted and the fallback model answers; when all hang, then it fails TIMEOUT:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a rejected key, when generating, then the next key is used and the rejected key rests",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a rejected key, when generating, then the next key is used and the rejected key rests:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a response without text or with a malformed body, when generating, then it is treated as unavailable",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a response without text or with a malformed body, when generating, then it is treated as unavailable:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a server error or an unreachable endpoint on the primary model, when generating, then the fallback model answers; when every model fails, then it fails UNAVAILABLE",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given a server error or an unreachable endpoint on the primary model, when generating, then the fallback model answers; when every model fails, then it fails UNAVAILABLE:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given any outcome, when events are emitted, then they never contain the key or message text, and a throwing onEvent changes nothing",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given any outcome, when events are emitted, then they never contain the key or message text, and a throwing onEvent changes nothing:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given bad options, when created, then it throws",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given bad options, when created, then it throws:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given concurrent requests and two keys with one request left each, when generating together, then each request uses a different key",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given concurrent requests and two keys with one request left each, when generating together, then each request uses a different key:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given every key cooling for every model, when generating, then it fails RATE_LIMITED with the earliest wait and sends nothing",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given every key cooling for every model, when generating, then it fails RATE_LIMITED with the earliest wait and sends nothing:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given headroom headers, when a request succeeds, then an attempt event reports the remaining requests and tokens, resets, status and duration",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given headroom headers, when a request succeeds, then an attempt event reports the remaining requests and tokens, resets, status and duration:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given maxAttempts, when every attempt is rate limited, then no more than that many requests are sent",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given maxAttempts, when every attempt is rate limited, then no more than that many requests are sent:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given onEvent re-enters generate synchronously, when two keys have one request left, then the nested requests lease different keys, finish, and nothing stays reserved",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given onEvent re-enters generate synchronously, when two keys have one request left, then the nested requests lease different keys, finish, and nothing stays reserved:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given the caller aborts while an attempt waits on the keyring, when the keyring answers late, then it fails ABORTED, sends nothing and leaves the key free",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given the caller aborts while an attempt waits on the keyring, when the keyring answers late, then it fails ABORTED, sends nothing and leaves the key free:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given the caller aborts, when generating, then it fails ABORTED and makes no further attempts",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given the caller aborts, when generating, then it fails ABORTED and makes no further attempts:kind=test_function",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given the only key is rate limited on the primary model, when generating, then the fallback model is tried with that key",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts:given the only key is rate limited on the primary model, when generating, then the fallback model is tried with that key:kind=test_function",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given a provider and a fixed system prompt, when the generate step runs, then the provider gets the system prompt and all turns and its text and token counts come back",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given a provider and a fixed system prompt, when the generate step runs, then the provider gets the system prompt and all turns and its text and token counts come back:kind=test_function",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given a system prompt builder and no options, when the generate step runs, then the builder sees the documents and an absent prompt is left out",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given a system prompt builder and no options, when the generate step runs, then the builder sees the documents and an absent prompt is left out:kind=test_function",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given an OpenAI-compatible provider and a session secret, when a conversation runs, then the provider receives system, history and message and the signed turns keep chaining",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given an OpenAI-compatible provider and a session secret, when a conversation runs, then the provider receives system, history and message and the signed turns keep chaining:kind=test_function",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given package.json, when read, then a providers entry points at the packaged files and the Anthropic SDK is an optional peer dependency",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given package.json, when read, then a providers entry points at the packaged files and the Anthropic SDK is an optional peer dependency:kind=test_function",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given the option, key-state and event types, when composed into configs and stored, then they carry the documented fields",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given the option, key-state and event types, when composed into configs and stored, then they carry the documented fields:kind=test_function",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given the provider fails, when a message is handled, then the pipeline fails CHAT_UNAVAILABLE at generate with the provider error as cause",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given the provider fails, when a message is handled, then the pipeline fails CHAT_UNAVAILABLE at generate with the provider error as cause:kind=test_function",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given the provider types, when composed, then a provider is a named object with a generate method taking turns and returning text",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given the provider types, when composed, then a provider is a named object with a generate method taking turns and returning text:kind=test_function",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given the providers entry, when its runtime exports are listed, then the providers, keyring, adapter, error and defaults exist and the server entry re-exports them",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts:given the providers entry, when its runtime exports are listed, then the providers, keyring, adapter, error and defaults exist and the server entry re-exports them:kind=test_function",
+      "src/lib/core/client-history.ts:function:validateClientHistory",
+      "src/lib/core/client-history.ts:function:validateClientHistory:arg=options:type=ClientHistoryOptions:default={}",
+      "src/lib/core/client-history.ts:function:validateClientHistory:arg=raw:type=unknown:default=None",
+      "src/lib/core/client-history.ts:function:validateClientHistory:kind=function",
+      "src/lib/core/client-history.ts:function:validateClientHistory:returns=ClientHistoryResult",
+      "src/lib/core/pipeline.ts:function:createChatPipeline",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:arg=config:type=ChatPipelineConfig:default=None",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:kind=function",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:returns=ChatPipeline",
+      "src/lib/core/signed-history.ts:attribute:DEFAULT_MAX_ASSISTANT_CHARS",
+      "src/lib/core/signed-history.ts:attribute:DEFAULT_MAX_ASSISTANT_CHARS:kind=attribute",
+      "src/lib/core/signed-history.ts:attribute:DEFAULT_MAX_ASSISTANT_CHARS:type=number",
+      "src/lib/providers/anthropic.ts:attribute:DEFAULT_ANTHROPIC_MODEL",
+      "src/lib/providers/anthropic.ts:attribute:DEFAULT_ANTHROPIC_MODEL:kind=attribute",
+      "src/lib/providers/anthropic.ts:attribute:DEFAULT_ANTHROPIC_MODEL:type=string",
+      "src/lib/providers/anthropic.ts:function:anthropic",
+      "src/lib/providers/anthropic.ts:function:anthropic:arg=options:type=AnthropicOptions:default={}",
+      "src/lib/providers/anthropic.ts:function:anthropic:kind=function",
+      "src/lib/providers/anthropic.ts:function:anthropic:returns=ChatProvider",
+      "src/lib/providers/errors.ts:attribute:ProviderError.category",
+      "src/lib/providers/errors.ts:attribute:ProviderError.category:kind=attribute",
+      "src/lib/providers/errors.ts:attribute:ProviderError.category:of=ProviderError",
+      "src/lib/providers/errors.ts:attribute:ProviderError.code",
+      "src/lib/providers/errors.ts:attribute:ProviderError.code:kind=attribute",
+      "src/lib/providers/errors.ts:attribute:ProviderError.code:of=ProviderError",
+      "src/lib/providers/errors.ts:attribute:ProviderError.provider",
+      "src/lib/providers/errors.ts:attribute:ProviderError.provider:kind=attribute",
+      "src/lib/providers/errors.ts:attribute:ProviderError.provider:of=ProviderError",
+      "src/lib/providers/errors.ts:attribute:ProviderError.retryAfterMs",
+      "src/lib/providers/errors.ts:attribute:ProviderError.retryAfterMs:kind=attribute",
+      "src/lib/providers/errors.ts:attribute:ProviderError.retryAfterMs:of=ProviderError",
+      "src/lib/providers/errors.ts:attribute:ProviderError.status",
+      "src/lib/providers/errors.ts:attribute:ProviderError.status:kind=attribute",
+      "src/lib/providers/errors.ts:attribute:ProviderError.status:of=ProviderError",
+      "src/lib/providers/errors.ts:class:ProviderError",
+      "src/lib/providers/errors.ts:class:ProviderError:kind=class",
+      "src/lib/providers/generate.ts:function:generateWithProvider",
+      "src/lib/providers/generate.ts:function:generateWithProvider:arg=options:type=ProviderGenerateOptions:default={}",
+      "src/lib/providers/generate.ts:function:generateWithProvider:arg=provider:type=ChatProvider:default=None",
+      "src/lib/providers/generate.ts:function:generateWithProvider:kind=function",
+      "src/lib/providers/generate.ts:function:generateWithProvider:returns=(input: GenerateInput) => Promise<GenerateResult>",
+      "src/lib/providers/keyring.ts:function:createKeyring",
+      "src/lib/providers/keyring.ts:function:createKeyring:arg=keys:type=ReadonlyArray<string | ProviderKey>:default=None",
+      "src/lib/providers/keyring.ts:function:createKeyring:arg=options:type=KeyringOptions:default={}",
+      "src/lib/providers/keyring.ts:function:createKeyring:kind=function",
+      "src/lib/providers/keyring.ts:function:createKeyring:returns=Keyring",
+      "src/lib/providers/keyring.ts:function:createMemoryKeyStateStore",
+      "src/lib/providers/keyring.ts:function:createMemoryKeyStateStore:arg=now:type=() => number:default=Date.now",
+      "src/lib/providers/keyring.ts:function:createMemoryKeyStateStore:kind=function",
+      "src/lib/providers/keyring.ts:function:createMemoryKeyStateStore:returns=KeyStateStore",
+      "src/lib/providers/keyring.ts:function:parseRateLimitHeaders",
+      "src/lib/providers/keyring.ts:function:parseRateLimitHeaders:arg=headers:type=HeadersLike:default=None",
+      "src/lib/providers/keyring.ts:function:parseRateLimitHeaders:arg=nowMs:type=number:default=Date.now()",
+      "src/lib/providers/keyring.ts:function:parseRateLimitHeaders:kind=function",
+      "src/lib/providers/keyring.ts:function:parseRateLimitHeaders:returns=RateLimitObservation",
+      "src/lib/providers/openai-compatible.ts:attribute:DEFAULT_OPENAI_COMPATIBLE_TEMPERATURE",
+      "src/lib/providers/openai-compatible.ts:attribute:DEFAULT_OPENAI_COMPATIBLE_TEMPERATURE:kind=attribute",
+      "src/lib/providers/openai-compatible.ts:attribute:DEFAULT_OPENAI_COMPATIBLE_TEMPERATURE:type=number",
+      "src/lib/providers/openai-compatible.ts:attribute:GROQ_BASE_URL",
+      "src/lib/providers/openai-compatible.ts:attribute:GROQ_BASE_URL:kind=attribute",
+      "src/lib/providers/openai-compatible.ts:attribute:GROQ_BASE_URL:type=string",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible:arg=options:type=OpenAICompatibleOptions:default={}",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible:kind=function",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible:returns=ChatProvider",
+      "src/lib/providers/types.ts:attribute:AnthropicClientLike.beta",
+      "src/lib/providers/types.ts:attribute:AnthropicClientLike.beta:kind=attribute",
+      "src/lib/providers/types.ts:attribute:AnthropicClientLike.beta:of=AnthropicClientLike",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.apiKey",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.apiKey:kind=attribute",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.apiKey:of=AnthropicOptions",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.cacheSystem",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.cacheSystem:kind=attribute",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.cacheSystem:of=AnthropicOptions",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.client",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.client:kind=attribute",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.client:of=AnthropicOptions",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.effort",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.effort:kind=attribute",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.effort:of=AnthropicOptions",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.fallbacks",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.fallbacks:kind=attribute",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.fallbacks:of=AnthropicOptions",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.maxTokens",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.maxTokens:kind=attribute",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.maxTokens:of=AnthropicOptions",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.model",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.model:kind=attribute",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.model:of=AnthropicOptions",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.name",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.name:kind=attribute",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.name:of=AnthropicOptions",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.timeoutMs",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.timeoutMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.timeoutMs:of=AnthropicOptions",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.tools",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.tools:kind=attribute",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.tools:of=AnthropicOptions",
+      "src/lib/providers/types.ts:attribute:ChatProvider.name",
+      "src/lib/providers/types.ts:attribute:ChatProvider.name:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ChatProvider.name:of=ChatProvider",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.cooldownMs",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.cooldownMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.cooldownMs:of=KeyHeadroom",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.keyIndex",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.keyIndex:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.keyIndex:of=KeyHeadroom",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.remainingRequests",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.remainingRequests:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.remainingRequests:of=KeyHeadroom",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.remainingTokens",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.remainingTokens:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.remainingTokens:of=KeyHeadroom",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.resetRequestsMs",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.resetRequestsMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.resetRequestsMs:of=KeyHeadroom",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.resetTokensMs",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.resetTokensMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyHeadroom.resetTokensMs:of=KeyHeadroom",
+      "src/lib/providers/types.ts:attribute:KeyLease.index",
+      "src/lib/providers/types.ts:attribute:KeyLease.index:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyLease.index:of=KeyLease",
+      "src/lib/providers/types.ts:attribute:KeyLease.key",
+      "src/lib/providers/types.ts:attribute:KeyLease.key:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyLease.key:of=KeyLease",
+      "src/lib/providers/types.ts:attribute:KeyLease.model",
+      "src/lib/providers/types.ts:attribute:KeyLease.model:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyLease.model:of=KeyLease",
+      "src/lib/providers/types.ts:attribute:KeyLease.sentAt",
+      "src/lib/providers/types.ts:attribute:KeyLease.sentAt:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyLease.sentAt:of=KeyLease",
+      "src/lib/providers/types.ts:attribute:KeyState.coolUntil",
+      "src/lib/providers/types.ts:attribute:KeyState.coolUntil:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyState.coolUntil:of=KeyState",
+      "src/lib/providers/types.ts:attribute:KeyState.observedAt",
+      "src/lib/providers/types.ts:attribute:KeyState.observedAt:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyState.observedAt:of=KeyState",
+      "src/lib/providers/types.ts:attribute:KeyState.remainingRequests",
+      "src/lib/providers/types.ts:attribute:KeyState.remainingRequests:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyState.remainingRequests:of=KeyState",
+      "src/lib/providers/types.ts:attribute:KeyState.remainingTokens",
+      "src/lib/providers/types.ts:attribute:KeyState.remainingTokens:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyState.remainingTokens:of=KeyState",
+      "src/lib/providers/types.ts:attribute:KeyState.resetRequestsAt",
+      "src/lib/providers/types.ts:attribute:KeyState.resetRequestsAt:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyState.resetRequestsAt:of=KeyState",
+      "src/lib/providers/types.ts:attribute:KeyState.resetTokensAt",
+      "src/lib/providers/types.ts:attribute:KeyState.resetTokensAt:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyState.resetTokensAt:of=KeyState",
+      "src/lib/providers/types.ts:attribute:Keyring.size",
+      "src/lib/providers/types.ts:attribute:Keyring.size:kind=attribute",
+      "src/lib/providers/types.ts:attribute:Keyring.size:of=Keyring",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.defaultCooldownMs",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.defaultCooldownMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.defaultCooldownMs:of=KeyringOptions",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.invalidKeyCooldownMs",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.invalidKeyCooldownMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.invalidKeyCooldownMs:of=KeyringOptions",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.minRemainingRequests",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.minRemainingRequests:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.minRemainingRequests:of=KeyringOptions",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.minRemainingTokens",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.minRemainingTokens:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.minRemainingTokens:of=KeyringOptions",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.stateTtlMs",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.stateTtlMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.stateTtlMs:of=KeyringOptions",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.store",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.store:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.store:of=KeyringOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.baseUrl",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.baseUrl:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.baseUrl:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.fetch",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.fetch:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.fetch:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.headers",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.headers:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.headers:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.keyring",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.keyring:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.keyring:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.keys",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.keys:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.keys:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxAttempts",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxAttempts:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxAttempts:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxTokens",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxTokens:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxTokens:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.models",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.models:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.models:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.name",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.name:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.name:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.temperature",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.temperature:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.temperature:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.timeoutMs",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.timeoutMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.timeoutMs:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:ProviderErrorDetails.category",
+      "src/lib/providers/types.ts:attribute:ProviderErrorDetails.category:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderErrorDetails.category:of=ProviderErrorDetails",
+      "src/lib/providers/types.ts:attribute:ProviderErrorDetails.cause",
+      "src/lib/providers/types.ts:attribute:ProviderErrorDetails.cause:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderErrorDetails.cause:of=ProviderErrorDetails",
+      "src/lib/providers/types.ts:attribute:ProviderErrorDetails.retryAfterMs",
+      "src/lib/providers/types.ts:attribute:ProviderErrorDetails.retryAfterMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderErrorDetails.retryAfterMs:of=ProviderErrorDetails",
+      "src/lib/providers/types.ts:attribute:ProviderErrorDetails.status",
+      "src/lib/providers/types.ts:attribute:ProviderErrorDetails.status:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderErrorDetails.status:of=ProviderErrorDetails",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.category",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.category:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.category:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.cooldownMs",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.cooldownMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.cooldownMs:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.durationMs",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.durationMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.durationMs:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.inputTokens",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.inputTokens:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.inputTokens:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.keyIndex",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.keyIndex:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.keyIndex:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.kind",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.kind:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.kind:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.model",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.model:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.model:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.outcome",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.outcome:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.outcome:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.outputTokens",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.outputTokens:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.outputTokens:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.provider",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.provider:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.provider:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.remainingRequests",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.remainingRequests:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.remainingRequests:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.remainingTokens",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.remainingTokens:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.remainingTokens:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.resetRequestsMs",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.resetRequestsMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.resetRequestsMs:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.resetTokensMs",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.resetTokensMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.resetTokensMs:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.retryAfterMs",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.retryAfterMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.retryAfterMs:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.servedBy",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.servedBy:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.servedBy:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.status",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.status:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.status:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderGenerateOptions.maxTokens",
+      "src/lib/providers/types.ts:attribute:ProviderGenerateOptions.maxTokens:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderGenerateOptions.maxTokens:of=ProviderGenerateOptions",
+      "src/lib/providers/types.ts:attribute:ProviderGenerateOptions.system",
+      "src/lib/providers/types.ts:attribute:ProviderGenerateOptions.system:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderGenerateOptions.system:of=ProviderGenerateOptions",
+      "src/lib/providers/types.ts:attribute:ProviderKey.group",
+      "src/lib/providers/types.ts:attribute:ProviderKey.group:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderKey.group:of=ProviderKey",
+      "src/lib/providers/types.ts:attribute:ProviderKey.key",
+      "src/lib/providers/types.ts:attribute:ProviderKey.key:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderKey.key:of=ProviderKey",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.maxTokens",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.maxTokens:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.maxTokens:of=ProviderRequest",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.messages",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.messages:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.messages:of=ProviderRequest",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.signal",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.signal:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.signal:of=ProviderRequest",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.system",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.system:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.system:of=ProviderRequest",
+      "src/lib/providers/types.ts:attribute:ProviderResult.inputTokens",
+      "src/lib/providers/types.ts:attribute:ProviderResult.inputTokens:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderResult.inputTokens:of=ProviderResult",
+      "src/lib/providers/types.ts:attribute:ProviderResult.keyIndex",
+      "src/lib/providers/types.ts:attribute:ProviderResult.keyIndex:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderResult.keyIndex:of=ProviderResult",
+      "src/lib/providers/types.ts:attribute:ProviderResult.model",
+      "src/lib/providers/types.ts:attribute:ProviderResult.model:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderResult.model:of=ProviderResult",
+      "src/lib/providers/types.ts:attribute:ProviderResult.outputTokens",
+      "src/lib/providers/types.ts:attribute:ProviderResult.outputTokens:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderResult.outputTokens:of=ProviderResult",
+      "src/lib/providers/types.ts:attribute:ProviderResult.provider",
+      "src/lib/providers/types.ts:attribute:ProviderResult.provider:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderResult.provider:of=ProviderResult",
+      "src/lib/providers/types.ts:attribute:ProviderResult.text",
+      "src/lib/providers/types.ts:attribute:ProviderResult.text:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderResult.text:of=ProviderResult",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.remainingRequests",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.remainingRequests:kind=attribute",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.remainingRequests:of=RateLimitObservation",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.remainingTokens",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.remainingTokens:kind=attribute",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.remainingTokens:of=RateLimitObservation",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.resetRequestsMs",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.resetRequestsMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.resetRequestsMs:of=RateLimitObservation",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.resetTokensMs",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.resetTokensMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.resetTokensMs:of=RateLimitObservation",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.retryAfterMs",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.retryAfterMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:RateLimitObservation.retryAfterMs:of=RateLimitObservation",
+      "src/lib/providers/types.ts:interface:AnthropicClientLike",
+      "src/lib/providers/types.ts:interface:AnthropicClientLike:kind=interface",
+      "src/lib/providers/types.ts:interface:AnthropicOptions",
+      "src/lib/providers/types.ts:interface:AnthropicOptions:kind=interface",
+      "src/lib/providers/types.ts:interface:ChatProvider",
+      "src/lib/providers/types.ts:interface:ChatProvider:kind=interface",
+      "src/lib/providers/types.ts:interface:HeadersLike",
+      "src/lib/providers/types.ts:interface:HeadersLike:kind=interface",
+      "src/lib/providers/types.ts:interface:KeyHeadroom",
+      "src/lib/providers/types.ts:interface:KeyHeadroom:kind=interface",
+      "src/lib/providers/types.ts:interface:KeyLease",
+      "src/lib/providers/types.ts:interface:KeyLease:kind=interface",
+      "src/lib/providers/types.ts:interface:KeyState",
+      "src/lib/providers/types.ts:interface:KeyState:kind=interface",
+      "src/lib/providers/types.ts:interface:KeyStateStore",
+      "src/lib/providers/types.ts:interface:KeyStateStore:kind=interface",
+      "src/lib/providers/types.ts:interface:Keyring",
+      "src/lib/providers/types.ts:interface:Keyring:kind=interface",
+      "src/lib/providers/types.ts:interface:KeyringOptions",
+      "src/lib/providers/types.ts:interface:KeyringOptions:kind=interface",
+      "src/lib/providers/types.ts:interface:OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:interface:OpenAICompatibleOptions:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderErrorDetails",
+      "src/lib/providers/types.ts:interface:ProviderErrorDetails:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderEvent",
+      "src/lib/providers/types.ts:interface:ProviderEvent:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderGenerateOptions",
+      "src/lib/providers/types.ts:interface:ProviderGenerateOptions:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderKey",
+      "src/lib/providers/types.ts:interface:ProviderKey:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderRequest",
+      "src/lib/providers/types.ts:interface:ProviderRequest:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderResult",
+      "src/lib/providers/types.ts:interface:ProviderResult:kind=interface",
+      "src/lib/providers/types.ts:interface:RateLimitObservation",
+      "src/lib/providers/types.ts:interface:RateLimitObservation:kind=interface",
+      "src/lib/providers/types.ts:method:AnthropicOptions.loadSdk",
+      "src/lib/providers/types.ts:method:AnthropicOptions.loadSdk:kind=method",
+      "src/lib/providers/types.ts:method:AnthropicOptions.loadSdk:of=AnthropicOptions",
+      "src/lib/providers/types.ts:method:AnthropicOptions.now",
+      "src/lib/providers/types.ts:method:AnthropicOptions.now:kind=method",
+      "src/lib/providers/types.ts:method:AnthropicOptions.now:of=AnthropicOptions",
+      "src/lib/providers/types.ts:method:AnthropicOptions.onEvent",
+      "src/lib/providers/types.ts:method:AnthropicOptions.onEvent:kind=method",
+      "src/lib/providers/types.ts:method:AnthropicOptions.onEvent:of=AnthropicOptions",
+      "src/lib/providers/types.ts:method:ChatProvider.generate",
+      "src/lib/providers/types.ts:method:ChatProvider.generate:kind=method",
+      "src/lib/providers/types.ts:method:ChatProvider.generate:of=ChatProvider",
+      "src/lib/providers/types.ts:method:HeadersLike.get",
+      "src/lib/providers/types.ts:method:HeadersLike.get:kind=method",
+      "src/lib/providers/types.ts:method:HeadersLike.get:of=HeadersLike",
+      "src/lib/providers/types.ts:method:KeyStateStore.get",
+      "src/lib/providers/types.ts:method:KeyStateStore.get:kind=method",
+      "src/lib/providers/types.ts:method:KeyStateStore.get:of=KeyStateStore",
+      "src/lib/providers/types.ts:method:KeyStateStore.set",
+      "src/lib/providers/types.ts:method:KeyStateStore.set:kind=method",
+      "src/lib/providers/types.ts:method:KeyStateStore.set:of=KeyStateStore",
+      "src/lib/providers/types.ts:method:Keyring.acquire",
+      "src/lib/providers/types.ts:method:Keyring.acquire:kind=method",
+      "src/lib/providers/types.ts:method:Keyring.acquire:of=Keyring",
+      "src/lib/providers/types.ts:method:Keyring.record",
+      "src/lib/providers/types.ts:method:Keyring.record:kind=method",
+      "src/lib/providers/types.ts:method:Keyring.record:of=Keyring",
+      "src/lib/providers/types.ts:method:Keyring.release",
+      "src/lib/providers/types.ts:method:Keyring.release:kind=method",
+      "src/lib/providers/types.ts:method:Keyring.release:of=Keyring",
+      "src/lib/providers/types.ts:method:KeyringOptions.now",
+      "src/lib/providers/types.ts:method:KeyringOptions.now:kind=method",
+      "src/lib/providers/types.ts:method:KeyringOptions.now:of=KeyringOptions",
+      "src/lib/providers/types.ts:method:OpenAICompatibleOptions.now",
+      "src/lib/providers/types.ts:method:OpenAICompatibleOptions.now:kind=method",
+      "src/lib/providers/types.ts:method:OpenAICompatibleOptions.now:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:method:OpenAICompatibleOptions.onEvent",
+      "src/lib/providers/types.ts:method:OpenAICompatibleOptions.onEvent:kind=method",
+      "src/lib/providers/types.ts:method:OpenAICompatibleOptions.onEvent:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:type:AnthropicEffort",
+      "src/lib/providers/types.ts:type:AnthropicEffort:kind=type",
+      "src/lib/providers/types.ts:type:AnthropicFallbacks",
+      "src/lib/providers/types.ts:type:AnthropicFallbacks:kind=type",
+      "src/lib/providers/types.ts:type:KeyAcquireResult",
+      "src/lib/providers/types.ts:type:KeyAcquireResult:kind=type",
+      "src/lib/providers/types.ts:type:ProviderAttemptOutcome",
+      "src/lib/providers/types.ts:type:ProviderAttemptOutcome:kind=type",
+      "src/lib/providers/types.ts:type:ProviderErrorCode",
+      "src/lib/providers/types.ts:type:ProviderErrorCode:kind=type",
+      "src/lib/providers/types.ts:type:ProviderEventKind",
+      "src/lib/providers/types.ts:type:ProviderEventKind:kind=type"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/core/history-caps.unit.test.ts",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts",
+        "src/__tests__/unit/providers/keyring.unit.test.ts",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts",
+        "src/lib/providers/anthropic.ts",
+        "src/lib/providers/errors.ts",
+        "src/lib/providers/generate.ts",
+        "src/lib/providers/keyring.ts",
+        "src/lib/providers/openai-compatible.ts",
+        "src/lib/providers/types.ts"
+      ],
+      "edit": [
+        "src/lib/core/client-history.ts",
+        "src/lib/core/pipeline.ts",
+        "src/lib/core/signed-history.ts"
+      ],
+      "read": [
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/core-pipeline-guards.manifest.yaml",
+        "src/lib/core/signed-history.ts",
+        "src/lib/core/types.ts",
+        "src/lib/server/groq.ts"
+      ],
+      "scope": [
+        "dist/core/client-history.js",
+        "dist/core/pipeline.js",
+        "dist/core/signed-history.d.ts",
+        "dist/core/signed-history.js",
+        "dist/providers/anthropic.d.ts",
+        "dist/providers/anthropic.js",
+        "dist/providers/errors.d.ts",
+        "dist/providers/errors.js",
+        "dist/providers/generate.d.ts",
+        "dist/providers/generate.js",
+        "dist/providers/index.d.ts",
+        "dist/providers/index.js",
+        "dist/providers/keyring.d.ts",
+        "dist/providers/keyring.js",
+        "dist/providers/openai-compatible.d.ts",
+        "dist/providers/openai-compatible.js",
+        "dist/providers/types.d.ts",
+        "dist/providers/types.js",
+        "dist/server.d.ts",
+        "dist/server.js",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "package.json",
+        "src/lib/providers/index.ts",
+        "src/lib/server.ts"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/lib/providers/types.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "ProviderRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "messages",
+              "of": "ProviderRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "system",
+              "of": "ProviderRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxTokens",
+              "of": "ProviderRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "signal",
+              "of": "ProviderRequest"
+            },
+            {
+              "kind": "interface",
+              "name": "ProviderResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "text",
+              "of": "ProviderResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "provider",
+              "of": "ProviderResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "model",
+              "of": "ProviderResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "keyIndex",
+              "of": "ProviderResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "inputTokens",
+              "of": "ProviderResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "outputTokens",
+              "of": "ProviderResult"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatProvider"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "ChatProvider"
+            },
+            {
+              "kind": "method",
+              "name": "generate",
+              "of": "ChatProvider"
+            },
+            {
+              "kind": "type",
+              "name": "ProviderErrorCode"
+            },
+            {
+              "kind": "type",
+              "name": "ProviderAttemptOutcome"
+            },
+            {
+              "kind": "type",
+              "name": "ProviderEventKind"
+            },
+            {
+              "kind": "interface",
+              "name": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "kind",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "provider",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "model",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "keyIndex",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "outcome",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "status",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "durationMs",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "remainingRequests",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "remainingTokens",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "resetRequestsMs",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "resetTokensMs",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "cooldownMs",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "retryAfterMs",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "category",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "servedBy",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "inputTokens",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "outputTokens",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "interface",
+              "name": "ProviderErrorDetails"
+            },
+            {
+              "kind": "attribute",
+              "name": "status",
+              "of": "ProviderErrorDetails"
+            },
+            {
+              "kind": "attribute",
+              "name": "retryAfterMs",
+              "of": "ProviderErrorDetails"
+            },
+            {
+              "kind": "attribute",
+              "name": "category",
+              "of": "ProviderErrorDetails"
+            },
+            {
+              "kind": "attribute",
+              "name": "cause",
+              "of": "ProviderErrorDetails"
+            },
+            {
+              "kind": "interface",
+              "name": "ProviderKey"
+            },
+            {
+              "kind": "attribute",
+              "name": "key",
+              "of": "ProviderKey"
+            },
+            {
+              "kind": "attribute",
+              "name": "group",
+              "of": "ProviderKey"
+            },
+            {
+              "kind": "interface",
+              "name": "KeyState"
+            },
+            {
+              "kind": "attribute",
+              "name": "remainingRequests",
+              "of": "KeyState"
+            },
+            {
+              "kind": "attribute",
+              "name": "remainingTokens",
+              "of": "KeyState"
+            },
+            {
+              "kind": "attribute",
+              "name": "resetRequestsAt",
+              "of": "KeyState"
+            },
+            {
+              "kind": "attribute",
+              "name": "resetTokensAt",
+              "of": "KeyState"
+            },
+            {
+              "kind": "attribute",
+              "name": "coolUntil",
+              "of": "KeyState"
+            },
+            {
+              "kind": "attribute",
+              "name": "observedAt",
+              "of": "KeyState"
+            },
+            {
+              "kind": "interface",
+              "name": "KeyStateStore"
+            },
+            {
+              "kind": "method",
+              "name": "get",
+              "of": "KeyStateStore"
+            },
+            {
+              "kind": "method",
+              "name": "set",
+              "of": "KeyStateStore"
+            },
+            {
+              "kind": "interface",
+              "name": "KeyringOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "store",
+              "of": "KeyringOptions"
+            },
+            {
+              "kind": "method",
+              "name": "now",
+              "of": "KeyringOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "minRemainingRequests",
+              "of": "KeyringOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "minRemainingTokens",
+              "of": "KeyringOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "stateTtlMs",
+              "of": "KeyringOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "defaultCooldownMs",
+              "of": "KeyringOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "invalidKeyCooldownMs",
+              "of": "KeyringOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "HeadersLike"
+            },
+            {
+              "kind": "method",
+              "name": "get",
+              "of": "HeadersLike"
+            },
+            {
+              "kind": "interface",
+              "name": "KeyLease"
+            },
+            {
+              "kind": "attribute",
+              "name": "index",
+              "of": "KeyLease"
+            },
+            {
+              "kind": "attribute",
+              "name": "key",
+              "of": "KeyLease"
+            },
+            {
+              "kind": "attribute",
+              "name": "model",
+              "of": "KeyLease"
+            },
+            {
+              "kind": "attribute",
+              "name": "sentAt",
+              "of": "KeyLease"
+            },
+            {
+              "kind": "type",
+              "name": "KeyAcquireResult"
+            },
+            {
+              "kind": "interface",
+              "name": "KeyHeadroom"
+            },
+            {
+              "kind": "attribute",
+              "name": "keyIndex",
+              "of": "KeyHeadroom"
+            },
+            {
+              "kind": "attribute",
+              "name": "remainingRequests",
+              "of": "KeyHeadroom"
+            },
+            {
+              "kind": "attribute",
+              "name": "remainingTokens",
+              "of": "KeyHeadroom"
+            },
+            {
+              "kind": "attribute",
+              "name": "resetRequestsMs",
+              "of": "KeyHeadroom"
+            },
+            {
+              "kind": "attribute",
+              "name": "resetTokensMs",
+              "of": "KeyHeadroom"
+            },
+            {
+              "kind": "attribute",
+              "name": "cooldownMs",
+              "of": "KeyHeadroom"
+            },
+            {
+              "kind": "interface",
+              "name": "Keyring"
+            },
+            {
+              "kind": "attribute",
+              "name": "size",
+              "of": "Keyring"
+            },
+            {
+              "kind": "method",
+              "name": "acquire",
+              "of": "Keyring"
+            },
+            {
+              "kind": "method",
+              "name": "record",
+              "of": "Keyring"
+            },
+            {
+              "kind": "method",
+              "name": "release",
+              "of": "Keyring"
+            },
+            {
+              "kind": "interface",
+              "name": "RateLimitObservation"
+            },
+            {
+              "kind": "attribute",
+              "name": "remainingRequests",
+              "of": "RateLimitObservation"
+            },
+            {
+              "kind": "attribute",
+              "name": "remainingTokens",
+              "of": "RateLimitObservation"
+            },
+            {
+              "kind": "attribute",
+              "name": "resetRequestsMs",
+              "of": "RateLimitObservation"
+            },
+            {
+              "kind": "attribute",
+              "name": "resetTokensMs",
+              "of": "RateLimitObservation"
+            },
+            {
+              "kind": "attribute",
+              "name": "retryAfterMs",
+              "of": "RateLimitObservation"
+            },
+            {
+              "kind": "interface",
+              "name": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "baseUrl",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "keys",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "models",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "temperature",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxTokens",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "timeoutMs",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxAttempts",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "headers",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "fetch",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "keyring",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "method",
+              "name": "onEvent",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "method",
+              "name": "now",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "type",
+              "name": "AnthropicEffort"
+            },
+            {
+              "kind": "type",
+              "name": "AnthropicFallbacks"
+            },
+            {
+              "kind": "interface",
+              "name": "AnthropicClientLike"
+            },
+            {
+              "kind": "attribute",
+              "name": "beta",
+              "of": "AnthropicClientLike"
+            },
+            {
+              "kind": "interface",
+              "name": "AnthropicOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "AnthropicOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "apiKey",
+              "of": "AnthropicOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "client",
+              "of": "AnthropicOptions"
+            },
+            {
+              "kind": "method",
+              "name": "loadSdk",
+              "of": "AnthropicOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "model",
+              "of": "AnthropicOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxTokens",
+              "of": "AnthropicOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "effort",
+              "of": "AnthropicOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "fallbacks",
+              "of": "AnthropicOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "cacheSystem",
+              "of": "AnthropicOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "tools",
+              "of": "AnthropicOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "timeoutMs",
+              "of": "AnthropicOptions"
+            },
+            {
+              "kind": "method",
+              "name": "onEvent",
+              "of": "AnthropicOptions"
+            },
+            {
+              "kind": "method",
+              "name": "now",
+              "of": "AnthropicOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "ProviderGenerateOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "system",
+              "of": "ProviderGenerateOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxTokens",
+              "of": "ProviderGenerateOptions"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/errors.ts",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "ProviderError"
+            },
+            {
+              "kind": "attribute",
+              "name": "code",
+              "of": "ProviderError"
+            },
+            {
+              "kind": "attribute",
+              "name": "provider",
+              "of": "ProviderError"
+            },
+            {
+              "kind": "attribute",
+              "name": "status",
+              "of": "ProviderError"
+            },
+            {
+              "kind": "attribute",
+              "name": "retryAfterMs",
+              "of": "ProviderError"
+            },
+            {
+              "kind": "attribute",
+              "name": "category",
+              "of": "ProviderError"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/keyring.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "parseRateLimitHeaders",
+              "args": [
+                {
+                  "name": "headers",
+                  "type": "HeadersLike"
+                },
+                {
+                  "name": "nowMs",
+                  "type": "number",
+                  "default": "Date.now()"
+                }
+              ],
+              "returns": "RateLimitObservation"
+            },
+            {
+              "kind": "function",
+              "name": "createMemoryKeyStateStore",
+              "args": [
+                {
+                  "name": "now",
+                  "type": "() => number",
+                  "default": "Date.now"
+                }
+              ],
+              "returns": "KeyStateStore"
+            },
+            {
+              "kind": "function",
+              "name": "createKeyring",
+              "args": [
+                {
+                  "name": "keys",
+                  "type": "ReadonlyArray<string | ProviderKey>"
+                },
+                {
+                  "name": "options",
+                  "type": "KeyringOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "Keyring"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/openai-compatible.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "GROQ_BASE_URL",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_OPENAI_COMPATIBLE_TEMPERATURE",
+              "type": "number"
+            },
+            {
+              "kind": "function",
+              "name": "openAICompatible",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "OpenAICompatibleOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ChatProvider"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/anthropic.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_ANTHROPIC_MODEL",
+              "type": "string"
+            },
+            {
+              "kind": "function",
+              "name": "anthropic",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "AnthropicOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ChatProvider"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/generate.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "generateWithProvider",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "options",
+                  "type": "ProviderGenerateOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "(input: GenerateInput) => Promise<GenerateResult>"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/keyring.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given Groq remaining and reset headers, when parsed, then counts and reset durations in milliseconds are read"
+            },
+            {
+              "kind": "test_function",
+              "name": "given retry-after in seconds or as an HTTP date, when parsed, then the wait is read in milliseconds"
+            },
+            {
+              "kind": "test_function",
+              "name": "given missing, negative or malformed headers, when parsed, then they are ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no keys, an empty key or a bad threshold, when created, then it throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given keys with no learned state, when acquired one after another, then they rotate round robin"
+            },
+            {
+              "kind": "test_function",
+              "name": "given learned remaining counts, when a key is acquired, then the key with the most headroom wins and its key and send time are leased"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a key below the request or token threshold, when acquired, then it is skipped until its reset time passes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a 429 with retry-after, when recorded, then the key cools for that long, is skipped meanwhile and returns when the cooldown expires"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a 429 without retry-after, when recorded, then the default cooldown applies; a 401 cools the key for the invalid-key cooldown"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a key already cooling for a long time, when a later 429 with a shorter retry-after is recorded, then the longer cooldown stays"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every key cooling, when acquired, then no lease is given and the wait is the earliest cooldown end"
+            },
+            {
+              "kind": "test_function",
+              "name": "given concurrent acquires and keys with one request left each, when leased before any response, then each lease takes a different key and the third finds none"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a lease recorded or released twice, when acquired again, then the in-flight reservation is freed only once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given responses that arrive out of order, when recorded, then an older observation never overwrites newer counts but its cooldown still applies"
+            },
+            {
+              "kind": "test_function",
+              "name": "given keys in one organization group, when one is rate limited, then the whole group cools and a key in another group is used"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a model is rate limited on a key, when another model is acquired, then that model still uses the key"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two keyrings sharing a state store, when one learns a key is cooling, then the other skips it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a memory store, when an entry outlives its time to live, then it is forgotten"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a store that throws, when keys are acquired and recorded, then rotation still works from local state"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a store whose get re-enters acquire, when keys with one request left are acquired, then nothing deadlocks, no key is leased twice and no reservation is lost"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a store whose set re-enters record, when two leased keys are recorded, then nothing deadlocks, both reservations are freed once and no key can be leased twice"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a recorded response, when headroom is returned, then it carries counts and relative resets and never the key"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/openai-compatible.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given Groq defaults, when generating, then it posts the system prompt and turns to Groq with temperature 0.2, max tokens and no streaming and returns the text and usage"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a custom endpoint without keys, when generating, then it posts to that endpoint without authorization, with the extra headers, model, temperature and request max tokens"
+            },
+            {
+              "kind": "test_function",
+              "name": "given bad options, when created, then it throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a 429 with retry-after on the first key, when generating, then the same body is retried on the next key and the first key is skipped until its cooldown ends"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the only key is rate limited on the primary model, when generating, then the fallback model is tried with that key"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every key cooling for every model, when generating, then it fails RATE_LIMITED with the earliest wait and sends nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a rejected key, when generating, then the next key is used and the rejected key rests"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a server error or an unreachable endpoint on the primary model, when generating, then the fallback model answers; when every model fails, then it fails UNAVAILABLE"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a response without text or with a malformed body, when generating, then it is treated as unavailable"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a 400 bad request, when generating, then it fails BAD_REQUEST without trying other keys or models"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a model that hangs past the timeout, when generating, then the attempt is aborted and the fallback model answers; when all hang, then it fails TIMEOUT"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the caller aborts, when generating, then it fails ABORTED and makes no further attempts"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a key with one request left, when an attempt times out, is aborted by the caller, throws a network error or returns a malformed body, then the lease is freed and the next request still gets the key"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the caller aborts while an attempt waits on the keyring, when the keyring answers late, then it fails ABORTED, sends nothing and leaves the key free"
+            },
+            {
+              "kind": "test_function",
+              "name": "given onEvent re-enters generate synchronously, when two keys have one request left, then the nested requests lease different keys, finish, and nothing stays reserved"
+            },
+            {
+              "kind": "test_function",
+              "name": "given maxAttempts, when every attempt is rate limited, then no more than that many requests are sent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given concurrent requests and two keys with one request left each, when generating together, then each request uses a different key"
+            },
+            {
+              "kind": "test_function",
+              "name": "given headroom headers, when a request succeeds, then an attempt event reports the remaining requests and tokens, resets, status and duration"
+            },
+            {
+              "kind": "test_function",
+              "name": "given any outcome, when events are emitted, then they never contain the key or message text, and a throwing onEvent changes nothing"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/anthropic.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given defaults, when generating, then it calls Opus 5.5 with low effort, default fallbacks, a cached system prompt and no temperature or tools"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a custom model, effort, max tokens, timeout, no fallbacks, no caching and no system prompt, when generating, then the request follows them"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tools, when generating, then they are sent with tool_choice auto and never a forced choice"
+            },
+            {
+              "kind": "test_function",
+              "name": "given bad options, when created, then it throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a response served by a fallback model, when generating, then only text blocks form the reply and the serving model is reported"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a refusal, when generating, then it fails REFUSED with the category and a content-free event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an empty reply, when generating, then it fails UNAVAILABLE"
+            },
+            {
+              "kind": "test_function",
+              "name": "given SDK errors, when generating, then rate limits, rejected keys, bad requests, timeouts, aborts and outages map to typed codes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no client, when created, then the SDK is not loaded until the first generate and concurrent calls share one client built with the api key"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the SDK is missing or malformed, when generating, then it fails SDK_MISSING and a later call tries to load it again"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/provider-pipeline.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a provider and a fixed system prompt, when the generate step runs, then the provider gets the system prompt and all turns and its text and token counts come back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a system prompt builder and no options, when the generate step runs, then the builder sees the documents and an absent prompt is left out"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an OpenAI-compatible provider and a session secret, when a conversation runs, then the provider receives system, history and message and the signed turns keep chaining"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the provider fails, when a message is handled, then the pipeline fails CHAT_UNAVAILABLE at generate with the provider error as cause"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the providers entry, when its runtime exports are listed, then the providers, keyring, adapter, error and defaults exist and the server entry re-exports them"
+            },
+            {
+              "kind": "test_function",
+              "name": "given package.json, when read, then a providers entry points at the packaged files and the Anthropic SDK is an optional peer dependency"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the option, key-state and event types, when composed into configs and stored, then they carry the documented fields"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the provider types, when composed, then a provider is a named object with a generate method taking turns and returning text"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/core/history-caps.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a turn of 1000 emoji, when validated with the default cap, then all 1000 are kept"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a turn of 1001 emoji or 1001 letters, when validated, then each is capped to 1000 code points"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a cap that falls inside an emoji in UTF-16 units, when validated, then no half emoji is left and the code-point count decides"
+            },
+            {
+              "kind": "test_function",
+              "name": "given control characters inside a capped turn, when validated, then they are removed after capping by code points"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a session and a reply longer than 4000 code points, when finalized, then the returned reply and the signed assistant turn are the same first 4000 code points"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an over-long reply was capped, when its signed turns come back, then both turns verify and the chain continues"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a custom maxAssistantChars, when a longer reply is finalized, then it is capped there and a reply at the cap is unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an output filter, when a reply is finalized with a session, then the cap applies to the filtered text and the signed turn matches it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no session, when a long reply is finalized, then it is returned unchanged because nothing is signed"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "src/lib/core/signed-history.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_MAX_ASSISTANT_CHARS",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/core/client-history.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "validateClientHistory",
+              "args": [
+                {
+                  "name": "raw",
+                  "type": "unknown"
+                },
+                {
+                  "name": "options",
+                  "type": "ClientHistoryOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ClientHistoryResult"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/core/pipeline.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createChatPipeline",
+              "args": [
+                {
+                  "name": "config",
+                  "type": "ChatPipelineConfig"
+                }
+              ],
+              "returns": "ChatPipeline"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/core/types.ts",
+        "src/lib/core/signed-history.ts",
+        "src/lib/server/groq.ts",
+        "manifests/core-pipeline-guards.manifest.yaml",
+        "docs/plans/v1-rag/decisions-log.md"
+      ],
+      "scope": [
+        {
+          "path": "src/lib/providers/index.ts",
+          "reason": "Re-export barrel for the ./providers entry; proven by provider-pipeline.unit.test.ts."
+        },
+        {
+          "path": "src/lib/server.ts",
+          "reason": "Additive re-export of the providers entry; proven by provider-pipeline and C1 public-exports tests."
+        },
+        {
+          "path": "package.json",
+          "reason": "Adds the ./providers export and @anthropic-ai/sdk as an optional peer dependency; proven by provider-pipeline.unit.test.ts and pnpm package."
+        },
+        {
+          "path": "dist/providers/anthropic.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/anthropic.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/errors.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/errors.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/generate.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/generate.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/index.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/index.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/keyring.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/keyring.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/openai-compatible.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/openai-compatible.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/types.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/types.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/client-history.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/pipeline.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/signed-history.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/signed-history.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/server.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/server.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C2 tracker line at closeout."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/characterization/client.unit.test.ts",
+      "src/__tests__/unit/characterization/exports.unit.test.ts",
+      "src/__tests__/unit/characterization/handler.unit.test.ts",
+      "src/__tests__/unit/characterization/prompt-builder.unit.test.ts",
+      "src/__tests__/unit/characterization/security.unit.test.ts",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts",
+      "src/__tests__/unit/core/client-history.unit.test.ts",
+      "src/__tests__/unit/core/history-caps.unit.test.ts",
+      "src/__tests__/unit/core/hmac.unit.test.ts",
+      "src/__tests__/unit/core/public-exports.unit.test.ts",
+      "src/__tests__/unit/core/signed-history.unit.test.ts",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts",
+      "src/__tests__/unit/providers/keyring.unit.test.ts",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization",
+      "pnpm lint",
+      "pnpm check",
+      "pnpm package",
+      "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization"
+    ]
+  }
+}

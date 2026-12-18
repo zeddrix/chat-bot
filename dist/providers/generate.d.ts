@@ -1,0 +1,3 @@
+import type { GenerateInput, GenerateResult } from '../core/types.js';
+import type { ChatProvider, ProviderGenerateOptions } from './types.js';
+export declare function generateWithProvider(provider: ChatProvider, options?: ProviderGenerateOptions): (input: GenerateInput) => Promise<GenerateResult>;

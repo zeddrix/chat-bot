@@ -2,7 +2,7 @@ import { hmacSign, hmacVerify, importHmacKey } from './hmac.js';
 export const CHAT_HISTORY_MAX_TURNS = 10;
 const DEFAULT_PURPOSE = 'chat-bot:turn:v1';
 const DEFAULT_MAX_USER_CHARS = 1000;
-const DEFAULT_MAX_ASSISTANT_CHARS = 4000;
+export const DEFAULT_MAX_ASSISTANT_CHARS = 4000;
 function isPosition(value) {
     return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
 }

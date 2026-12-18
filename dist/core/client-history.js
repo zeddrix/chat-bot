@@ -45,8 +45,10 @@ export function validateClientHistory(raw, options = {}) {
     const turns = [];
     let dropped = 0;
     for (const entry of entries) {
-        const capped = entry.content.slice(0, maxTurnChars);
-        const content = sanitizeMessage(capped, maxTurnChars);
+        const capped = Array.from(entry.content.slice(0, maxTurnChars * 2))
+            .slice(0, maxTurnChars)
+            .join('');
+        const content = sanitizeMessage(capped, capped.length);
         if (!content) {
             dropped += 1;
             continue;

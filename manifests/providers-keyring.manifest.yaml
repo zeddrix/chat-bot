@@ -1,0 +1,897 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'Chat providers exist behind one ChatProvider interface (OpenAI-compatible with a header-driven Groq keyring, timeout and model fallback; lazy native Anthropic) and plug into the C1 pipeline generate step, and client-history and signed assistant turns are capped in code points so the signed chain never breaks'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C2
+  release:
+    none: 'library feature for v0.2.0 (C9 prepares the tag); dist is regenerated and committed'
+description: |
+  Child C2 of manifests/drafts/v1-rag.epic.yaml. Start cca3828. Decisions log rows 3, 4, 9; C1 Outcome advisory (a)(b).
+  EVIDENCE (2026-12-19): client-history.ts:59-60 caps in UTF-16 units (1000 emoji keep 500, odd caps leave a lone
+  surrogate). pipeline.ts finalize signs the full reply while signed-history.ts candidate() skips assistant
+  content over 4000, so a long reply restarts the chain. Queue groq-key-rotation.ts rotates by error count and
+  ignores Groq headers; its route tries llama-3.3-70b then llama-3.1-8b per key, 12 s timeout. No provider layer.
+
+  LOCKED DESIGN
+  - src/lib/providers (framework-free, new ./providers entry, re-exported by ./server). ChatProvider { name,
+    generate(ProviderRequest{messages, system?, maxTokens?, signal?}): Promise<ProviderResult> }; C6 adds an optional
+    stream method without breaking it. Failures throw ProviderError{code, provider, status?, retryAfterMs?, category?,
+    cause}; codes RATE_LIMITED TIMEOUT UNAVAILABLE BAD_REQUEST UNAUTHORIZED REFUSED ABORTED SDK_MISSING; messages
+    content-free. onEvent (attempt | exhausted) carries counts, status, durations, key index, headroom; never key or text; errors swallowed.
+  - Keyring: state per (key group, model); keys of one Groq organization share limits, so they share a group.
+    Headers x-ratelimit-remaining-requests/-tokens, x-ratelimit-reset-requests/-tokens (Go durations), retry-after
+    (seconds or HTTP date). Pick: skip excluded, cooling (429 retry-after, default 10 s; 401/403 10 min) and keys
+    under minRemainingRequests (1) / minRemainingTokens (1) until reset; prefer most remaining (unknown = most), tie
+    = least recently leased. In-flight leases reserve one request; record/release free it once. Older observations
+    (sentAt) never overwrite newer counts; cooldowns only extend. Optional KeyStateStore get/set(ttl), default
+    memory; store errors fall back to local state. No lease: earliest wait.
+  - openAICompatible: Groq base URL default, no keys = no Authorization (local vLLM), extra headers, temperature 0.2,
+    max_tokens 500, stream false, timeoutMs 12000 per attempt, models chain (default llama-3.3-70b-versatile),
+    maxAttempts (default keys x models). 429/401/403 next key; 5xx, network, empty body, 404, timeout next model;
+    400/413/422 BAD_REQUEST at once; caller abort ABORTED. Same body per model on every key.
+  - anthropic(): beta.messages.create with model claude-opus-5-5, max_tokens 1024, output_config.effort low,
+    betas server-side-fallback-2026-07-01 + fallbacks "default" (configurable, null = off), system text with
+    cache_control ephemeral, tool_choice auto only with tools, no temperature/top_p/thinking; request options
+    timeout 30000 and signal. stop_reason refusal = REFUSED with stop_details.category; text blocks only. SDK loaded
+    lazily once by loadSdk, whose default imports a non-literal specifier constant (no literal import: bundlers
+    skip an uninstalled optional peer, pnpm check needs no SDK types, pnpm-lock.yaml unchanged; Workers apps pass
+    client or loadSdk); optional peer dependency; injected client in tests.
+  - generateWithProvider(provider, {system string|builder, maxTokens}) is a ChatPipelineConfig.generate.
+  - Fixes: client-history caps by code points (Array.from slice) then sanitizeMessage(capped, capped.length);
+    security.ts sanitizeMessage stays UTF-16 and unchanged (jw-tabs-f3 depends on it) and maxTurnChars is never
+    its second argument. finalize caps the reply AFTER filterOutput to session.maxAssistantChars code points with
+    a session, returning and signing the same text; no session = unchanged. A cut can split a ZWJ emoji cluster
+    (accepted: code points are the signed unit). The default is signed-history's DEFAULT_MAX_ASSISTANT_CHARS,
+    now exported (4000, wire-neutral); pipeline.ts imports it and never repeats 4000.
+  - Untouched: signed-history wire format and pinned JW Tabs fixture, legacy createChatHandler (0.7, top_p 1).
+  INTERLEAVING: concurrent leases; out-of-order headers; cooldown expiry; all cooling; double record/release;
+  429 then fallback model; timeout; caller abort; shared store; throwing store and onEvent; synchronous re-entry
+  (onEvent re-enters generate; a store get or set re-enters acquire or record: no deadlock, no double lease, no
+  lost reservation, so record and release precede emit and no lock spans store I/O); lease freed after timeout,
+  abort, thrown fetch and malformed body; abort while acquire waits on the store. Each has a test.
+  RED: providers red run skipped: feature absent (modules missing). history-caps: genuine red on unfixed code.
+temptations:
+  - risk: Assume each Groq key has its own limits, or keep a shared usage ledger between apps.
+    instead: State per key group and model from response headers only; the app names the groups.
+  - risk: Import @anthropic-ai/sdk at module level or call any real provider in tests.
+    instead: Lazy loader plus injected client and fake fetch; no network.
+  - risk: Change the signed-turn format or the legacy handler's temperature, top_p or stream to reuse the provider.
+    instead: Leave the signed-history wire format and src/lib/server untouched (signed-history.ts only exports a constant); the new API is opt-in.
+  - risk: Put message text, reply text or key material in events or error messages.
+    instead: Counts, codes, indexes and durations only.
+files:
+  create:
+    - path: src/lib/providers/types.ts
+      artifacts:
+        - kind: interface
+          name: ProviderRequest
+        - kind: attribute
+          name: messages
+          of: ProviderRequest
+        - kind: attribute
+          name: system
+          of: ProviderRequest
+        - kind: attribute
+          name: maxTokens
+          of: ProviderRequest
+        - kind: attribute
+          name: signal
+          of: ProviderRequest
+        - kind: interface
+          name: ProviderResult
+        - kind: attribute
+          name: text
+          of: ProviderResult
+        - kind: attribute
+          name: provider
+          of: ProviderResult
+        - kind: attribute
+          name: model
+          of: ProviderResult
+        - kind: attribute
+          name: keyIndex
+          of: ProviderResult
+        - kind: attribute
+          name: inputTokens
+          of: ProviderResult
+        - kind: attribute
+          name: outputTokens
+          of: ProviderResult
+        - kind: interface
+          name: ChatProvider
+        - kind: attribute
+          name: name
+          of: ChatProvider
+        - kind: method
+          name: generate
+          of: ChatProvider
+        - kind: type
+          name: ProviderErrorCode
+        - kind: type
+          name: ProviderAttemptOutcome
+        - kind: type
+          name: ProviderEventKind
+        - kind: interface
+          name: ProviderEvent
+        - kind: attribute
+          name: kind
+          of: ProviderEvent
+        - kind: attribute
+          name: provider
+          of: ProviderEvent
+        - kind: attribute
+          name: model
+          of: ProviderEvent
+        - kind: attribute
+          name: keyIndex
+          of: ProviderEvent
+        - kind: attribute
+          name: outcome
+          of: ProviderEvent
+        - kind: attribute
+          name: status
+          of: ProviderEvent
+        - kind: attribute
+          name: durationMs
+          of: ProviderEvent
+        - kind: attribute
+          name: remainingRequests
+          of: ProviderEvent
+        - kind: attribute
+          name: remainingTokens
+          of: ProviderEvent
+        - kind: attribute
+          name: resetRequestsMs
+          of: ProviderEvent
+        - kind: attribute
+          name: resetTokensMs
+          of: ProviderEvent
+        - kind: attribute
+          name: cooldownMs
+          of: ProviderEvent
+        - kind: attribute
+          name: retryAfterMs
+          of: ProviderEvent
+        - kind: attribute
+          name: category
+          of: ProviderEvent
+        - kind: attribute
+          name: servedBy
+          of: ProviderEvent
+        - kind: attribute
+          name: inputTokens
+          of: ProviderEvent
+        - kind: attribute
+          name: outputTokens
+          of: ProviderEvent
+        - kind: interface
+          name: ProviderErrorDetails
+        - kind: attribute
+          name: status
+          of: ProviderErrorDetails
+        - kind: attribute
+          name: retryAfterMs
+          of: ProviderErrorDetails
+        - kind: attribute
+          name: category
+          of: ProviderErrorDetails
+        - kind: attribute
+          name: cause
+          of: ProviderErrorDetails
+        - kind: interface
+          name: ProviderKey
+        - kind: attribute
+          name: key
+          of: ProviderKey
+        - kind: attribute
+          name: group
+          of: ProviderKey
+        - kind: interface
+          name: KeyState
+        - kind: attribute
+          name: remainingRequests
+          of: KeyState
+        - kind: attribute
+          name: remainingTokens
+          of: KeyState
+        - kind: attribute
+          name: resetRequestsAt
+          of: KeyState
+        - kind: attribute
+          name: resetTokensAt
+          of: KeyState
+        - kind: attribute
+          name: coolUntil
+          of: KeyState
+        - kind: attribute
+          name: observedAt
+          of: KeyState
+        - kind: interface
+          name: KeyStateStore
+        - kind: method
+          name: get
+          of: KeyStateStore
+        - kind: method
+          name: set
+          of: KeyStateStore
+        - kind: interface
+          name: KeyringOptions
+        - kind: attribute
+          name: store
+          of: KeyringOptions
+        - kind: method
+          name: now
+          of: KeyringOptions
+        - kind: attribute
+          name: minRemainingRequests
+          of: KeyringOptions
+        - kind: attribute
+          name: minRemainingTokens
+          of: KeyringOptions
+        - kind: attribute
+          name: stateTtlMs
+          of: KeyringOptions
+        - kind: attribute
+          name: defaultCooldownMs
+          of: KeyringOptions
+        - kind: attribute
+          name: invalidKeyCooldownMs
+          of: KeyringOptions
+        - kind: interface
+          name: HeadersLike
+        - kind: method
+          name: get
+          of: HeadersLike
+        - kind: interface
+          name: KeyLease
+        - kind: attribute
+          name: index
+          of: KeyLease
+        - kind: attribute
+          name: key
+          of: KeyLease
+        - kind: attribute
+          name: model
+          of: KeyLease
+        - kind: attribute
+          name: sentAt
+          of: KeyLease
+        - kind: type
+          name: KeyAcquireResult
+        - kind: interface
+          name: KeyHeadroom
+        - kind: attribute
+          name: keyIndex
+          of: KeyHeadroom
+        - kind: attribute
+          name: remainingRequests
+          of: KeyHeadroom
+        - kind: attribute
+          name: remainingTokens
+          of: KeyHeadroom
+        - kind: attribute
+          name: resetRequestsMs
+          of: KeyHeadroom
+        - kind: attribute
+          name: resetTokensMs
+          of: KeyHeadroom
+        - kind: attribute
+          name: cooldownMs
+          of: KeyHeadroom
+        - kind: interface
+          name: Keyring
+        - kind: attribute
+          name: size
+          of: Keyring
+        - kind: method
+          name: acquire
+          of: Keyring
+        - kind: method
+          name: record
+          of: Keyring
+        - kind: method
+          name: release
+          of: Keyring
+        - kind: interface
+          name: RateLimitObservation
+        - kind: attribute
+          name: remainingRequests
+          of: RateLimitObservation
+        - kind: attribute
+          name: remainingTokens
+          of: RateLimitObservation
+        - kind: attribute
+          name: resetRequestsMs
+          of: RateLimitObservation
+        - kind: attribute
+          name: resetTokensMs
+          of: RateLimitObservation
+        - kind: attribute
+          name: retryAfterMs
+          of: RateLimitObservation
+        - kind: interface
+          name: OpenAICompatibleOptions
+        - kind: attribute
+          name: name
+          of: OpenAICompatibleOptions
+        - kind: attribute
+          name: baseUrl
+          of: OpenAICompatibleOptions
+        - kind: attribute
+          name: keys
+          of: OpenAICompatibleOptions
+        - kind: attribute
+          name: models
+          of: OpenAICompatibleOptions
+        - kind: attribute
+          name: temperature
+          of: OpenAICompatibleOptions
+        - kind: attribute
+          name: maxTokens
+          of: OpenAICompatibleOptions
+        - kind: attribute
+          name: timeoutMs
+          of: OpenAICompatibleOptions
+        - kind: attribute
+          name: maxAttempts
+          of: OpenAICompatibleOptions
+        - kind: attribute
+          name: headers
+          of: OpenAICompatibleOptions
+        - kind: attribute
+          name: fetch
+          of: OpenAICompatibleOptions
+        - kind: attribute
+          name: keyring
+          of: OpenAICompatibleOptions
+        - kind: method
+          name: onEvent
+          of: OpenAICompatibleOptions
+        - kind: method
+          name: now
+          of: OpenAICompatibleOptions
+        - kind: type
+          name: AnthropicEffort
+        - kind: type
+          name: AnthropicFallbacks
+        - kind: interface
+          name: AnthropicClientLike
+        - kind: attribute
+          name: beta
+          of: AnthropicClientLike
+        - kind: interface
+          name: AnthropicOptions
+        - kind: attribute
+          name: name
+          of: AnthropicOptions
+        - kind: attribute
+          name: apiKey
+          of: AnthropicOptions
+        - kind: attribute
+          name: client
+          of: AnthropicOptions
+        - kind: method
+          name: loadSdk
+          of: AnthropicOptions
+        - kind: attribute
+          name: model
+          of: AnthropicOptions
+        - kind: attribute
+          name: maxTokens
+          of: AnthropicOptions
+        - kind: attribute
+          name: effort
+          of: AnthropicOptions
+        - kind: attribute
+          name: fallbacks
+          of: AnthropicOptions
+        - kind: attribute
+          name: cacheSystem
+          of: AnthropicOptions
+        - kind: attribute
+          name: tools
+          of: AnthropicOptions
+        - kind: attribute
+          name: timeoutMs
+          of: AnthropicOptions
+        - kind: method
+          name: onEvent
+          of: AnthropicOptions
+        - kind: method
+          name: now
+          of: AnthropicOptions
+        - kind: interface
+          name: ProviderGenerateOptions
+        - kind: attribute
+          name: system
+          of: ProviderGenerateOptions
+        - kind: attribute
+          name: maxTokens
+          of: ProviderGenerateOptions
+    - path: src/lib/providers/errors.ts
+      artifacts:
+        - kind: class
+          name: ProviderError
+        - kind: attribute
+          name: code
+          of: ProviderError
+        - kind: attribute
+          name: provider
+          of: ProviderError
+        - kind: attribute
+          name: status
+          of: ProviderError
+        - kind: attribute
+          name: retryAfterMs
+          of: ProviderError
+        - kind: attribute
+          name: category
+          of: ProviderError
+    - path: src/lib/providers/keyring.ts
+      artifacts:
+        - kind: function
+          name: parseRateLimitHeaders
+          args:
+            - name: headers
+              type: 'HeadersLike'
+            - name: nowMs
+              type: 'number'
+              default: 'Date.now()'
+          returns: 'RateLimitObservation'
+        - kind: function
+          name: createMemoryKeyStateStore
+          args:
+            - name: now
+              type: '() => number'
+              default: 'Date.now'
+          returns: 'KeyStateStore'
+        - kind: function
+          name: createKeyring
+          args:
+            - name: keys
+              type: 'ReadonlyArray<string | ProviderKey>'
+            - name: options
+              type: 'KeyringOptions'
+              default: '{}'
+          returns: 'Keyring'
+    - path: src/lib/providers/openai-compatible.ts
+      artifacts:
+        - kind: attribute
+          name: GROQ_BASE_URL
+          type: string
+        - kind: attribute
+          name: DEFAULT_OPENAI_COMPATIBLE_TEMPERATURE
+          type: number
+        - kind: function
+          name: openAICompatible
+          args:
+            - name: options
+              type: 'OpenAICompatibleOptions'
+              default: '{}'
+          returns: 'ChatProvider'
+    - path: src/lib/providers/anthropic.ts
+      artifacts:
+        - kind: attribute
+          name: DEFAULT_ANTHROPIC_MODEL
+          type: string
+        - kind: function
+          name: anthropic
+          args:
+            - name: options
+              type: 'AnthropicOptions'
+              default: '{}'
+          returns: 'ChatProvider'
+    - path: src/lib/providers/generate.ts
+      artifacts:
+        - kind: function
+          name: generateWithProvider
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: options
+              type: 'ProviderGenerateOptions'
+              default: '{}'
+          returns: '(input: GenerateInput) => Promise<GenerateResult>'
+    - path: src/__tests__/unit/providers/keyring.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given Groq remaining and reset headers, when parsed, then counts and reset durations in milliseconds are read'
+        - kind: test_function
+          name: 'given retry-after in seconds or as an HTTP date, when parsed, then the wait is read in milliseconds'
+        - kind: test_function
+          name: 'given missing, negative or malformed headers, when parsed, then they are ignored'
+        - kind: test_function
+          name: 'given no keys, an empty key or a bad threshold, when created, then it throws'
+        - kind: test_function
+          name: 'given keys with no learned state, when acquired one after another, then they rotate round robin'
+        - kind: test_function
+          name: 'given learned remaining counts, when a key is acquired, then the key with the most headroom wins and its key and send time are leased'
+        - kind: test_function
+          name: 'given a key below the request or token threshold, when acquired, then it is skipped until its reset time passes'
+        - kind: test_function
+          name: 'given a 429 with retry-after, when recorded, then the key cools for that long, is skipped meanwhile and returns when the cooldown expires'
+        - kind: test_function
+          name: 'given a 429 without retry-after, when recorded, then the default cooldown applies; a 401 cools the key for the invalid-key cooldown'
+        - kind: test_function
+          name: 'given a key already cooling for a long time, when a later 429 with a shorter retry-after is recorded, then the longer cooldown stays'
+        - kind: test_function
+          name: 'given every key cooling, when acquired, then no lease is given and the wait is the earliest cooldown end'
+        - kind: test_function
+          name: 'given concurrent acquires and keys with one request left each, when leased before any response, then each lease takes a different key and the third finds none'
+        - kind: test_function
+          name: 'given a lease recorded or released twice, when acquired again, then the in-flight reservation is freed only once'
+        - kind: test_function
+          name: 'given responses that arrive out of order, when recorded, then an older observation never overwrites newer counts but its cooldown still applies'
+        - kind: test_function
+          name: 'given keys in one organization group, when one is rate limited, then the whole group cools and a key in another group is used'
+        - kind: test_function
+          name: 'given a model is rate limited on a key, when another model is acquired, then that model still uses the key'
+        - kind: test_function
+          name: 'given two keyrings sharing a state store, when one learns a key is cooling, then the other skips it'
+        - kind: test_function
+          name: 'given a memory store, when an entry outlives its time to live, then it is forgotten'
+        - kind: test_function
+          name: 'given a store that throws, when keys are acquired and recorded, then rotation still works from local state'
+        - kind: test_function
+          name: 'given a store whose get re-enters acquire, when keys with one request left are acquired, then nothing deadlocks, no key is leased twice and no reservation is lost'
+        - kind: test_function
+          name: 'given a store whose set re-enters record, when two leased keys are recorded, then nothing deadlocks, both reservations are freed once and no key can be leased twice'
+        - kind: test_function
+          name: 'given a recorded response, when headroom is returned, then it carries counts and relative resets and never the key'
+    - path: src/__tests__/unit/providers/openai-compatible.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given Groq defaults, when generating, then it posts the system prompt and turns to Groq with temperature 0.2, max tokens and no streaming and returns the text and usage'
+        - kind: test_function
+          name: 'given a custom endpoint without keys, when generating, then it posts to that endpoint without authorization, with the extra headers, model, temperature and request max tokens'
+        - kind: test_function
+          name: 'given bad options, when created, then it throws'
+        - kind: test_function
+          name: 'given a 429 with retry-after on the first key, when generating, then the same body is retried on the next key and the first key is skipped until its cooldown ends'
+        - kind: test_function
+          name: 'given the only key is rate limited on the primary model, when generating, then the fallback model is tried with that key'
+        - kind: test_function
+          name: 'given every key cooling for every model, when generating, then it fails RATE_LIMITED with the earliest wait and sends nothing'
+        - kind: test_function
+          name: 'given a rejected key, when generating, then the next key is used and the rejected key rests'
+        - kind: test_function
+          name: 'given a server error or an unreachable endpoint on the primary model, when generating, then the fallback model answers; when every model fails, then it fails UNAVAILABLE'
+        - kind: test_function
+          name: 'given a response without text or with a malformed body, when generating, then it is treated as unavailable'
+        - kind: test_function
+          name: 'given a 400 bad request, when generating, then it fails BAD_REQUEST without trying other keys or models'
+        - kind: test_function
+          name: 'given a model that hangs past the timeout, when generating, then the attempt is aborted and the fallback model answers; when all hang, then it fails TIMEOUT'
+        - kind: test_function
+          name: 'given the caller aborts, when generating, then it fails ABORTED and makes no further attempts'
+        - kind: test_function
+          name: 'given a key with one request left, when an attempt times out, is aborted by the caller, throws a network error or returns a malformed body, then the lease is freed and the next request still gets the key'
+        - kind: test_function
+          name: 'given the caller aborts while an attempt waits on the keyring, when the keyring answers late, then it fails ABORTED, sends nothing and leaves the key free'
+        - kind: test_function
+          name: 'given onEvent re-enters generate synchronously, when two keys have one request left, then the nested requests lease different keys, finish, and nothing stays reserved'
+        - kind: test_function
+          name: 'given maxAttempts, when every attempt is rate limited, then no more than that many requests are sent'
+        - kind: test_function
+          name: 'given concurrent requests and two keys with one request left each, when generating together, then each request uses a different key'
+        - kind: test_function
+          name: 'given headroom headers, when a request succeeds, then an attempt event reports the remaining requests and tokens, resets, status and duration'
+        - kind: test_function
+          name: 'given any outcome, when events are emitted, then they never contain the key or message text, and a throwing onEvent changes nothing'
+    - path: src/__tests__/unit/providers/anthropic.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given defaults, when generating, then it calls Opus 5.5 with low effort, default fallbacks, a cached system prompt and no temperature or tools'
+        - kind: test_function
+          name: 'given a custom model, effort, max tokens, timeout, no fallbacks, no caching and no system prompt, when generating, then the request follows them'
+        - kind: test_function
+          name: 'given tools, when generating, then they are sent with tool_choice auto and never a forced choice'
+        - kind: test_function
+          name: 'given bad options, when created, then it throws'
+        - kind: test_function
+          name: 'given a response served by a fallback model, when generating, then only text blocks form the reply and the serving model is reported'
+        - kind: test_function
+          name: 'given a refusal, when generating, then it fails REFUSED with the category and a content-free event'
+        - kind: test_function
+          name: 'given an empty reply, when generating, then it fails UNAVAILABLE'
+        - kind: test_function
+          name: 'given SDK errors, when generating, then rate limits, rejected keys, bad requests, timeouts, aborts and outages map to typed codes'
+        - kind: test_function
+          name: 'given no client, when created, then the SDK is not loaded until the first generate and concurrent calls share one client built with the api key'
+        - kind: test_function
+          name: 'given the SDK is missing or malformed, when generating, then it fails SDK_MISSING and a later call tries to load it again'
+    - path: src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a provider and a fixed system prompt, when the generate step runs, then the provider gets the system prompt and all turns and its text and token counts come back'
+        - kind: test_function
+          name: 'given a system prompt builder and no options, when the generate step runs, then the builder sees the documents and an absent prompt is left out'
+        - kind: test_function
+          name: 'given an OpenAI-compatible provider and a session secret, when a conversation runs, then the provider receives system, history and message and the signed turns keep chaining'
+        - kind: test_function
+          name: 'given the provider fails, when a message is handled, then the pipeline fails CHAT_UNAVAILABLE at generate with the provider error as cause'
+        - kind: test_function
+          name: 'given the providers entry, when its runtime exports are listed, then the providers, keyring, adapter, error and defaults exist and the server entry re-exports them'
+        - kind: test_function
+          name: 'given package.json, when read, then a providers entry points at the packaged files and the Anthropic SDK is an optional peer dependency'
+        - kind: test_function
+          name: 'given the option, key-state and event types, when composed into configs and stored, then they carry the documented fields'
+        - kind: test_function
+          name: 'given the provider types, when composed, then a provider is a named object with a generate method taking turns and returning text'
+    - path: src/__tests__/unit/core/history-caps.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a turn of 1000 emoji, when validated with the default cap, then all 1000 are kept'
+        - kind: test_function
+          name: 'given a turn of 1001 emoji or 1001 letters, when validated, then each is capped to 1000 code points'
+        - kind: test_function
+          name: 'given a cap that falls inside an emoji in UTF-16 units, when validated, then no half emoji is left and the code-point count decides'
+        - kind: test_function
+          name: 'given control characters inside a capped turn, when validated, then they are removed after capping by code points'
+        - kind: test_function
+          name: 'given a session and a reply longer than 4000 code points, when finalized, then the returned reply and the signed assistant turn are the same first 4000 code points'
+        - kind: test_function
+          name: 'given an over-long reply was capped, when its signed turns come back, then both turns verify and the chain continues'
+        - kind: test_function
+          name: 'given a custom maxAssistantChars, when a longer reply is finalized, then it is capped there and a reply at the cap is unchanged'
+        - kind: test_function
+          name: 'given an output filter, when a reply is finalized with a session, then the cap applies to the filtered text and the signed turn matches it'
+        - kind: test_function
+          name: 'given no session, when a long reply is finalized, then it is returned unchanged because nothing is signed'
+  edit:
+    - path: src/lib/core/signed-history.ts
+      artifacts:
+        - kind: attribute
+          name: DEFAULT_MAX_ASSISTANT_CHARS
+          type: number
+    - path: src/lib/core/client-history.ts
+      artifacts:
+        - kind: function
+          name: validateClientHistory
+          args:
+            - name: raw
+              type: 'unknown'
+            - name: options
+              type: 'ClientHistoryOptions'
+              default: '{}'
+          returns: 'ClientHistoryResult'
+    - path: src/lib/core/pipeline.ts
+      artifacts:
+        - kind: function
+          name: createChatPipeline
+          args:
+            - name: config
+              type: 'ChatPipelineConfig'
+          returns: 'ChatPipeline'
+  scope:
+    - path: src/lib/providers/index.ts
+      reason: 'Re-export barrel for the ./providers entry; proven by provider-pipeline.unit.test.ts.'
+    - path: src/lib/server.ts
+      reason: 'Additive re-export of the providers entry; proven by provider-pipeline and C1 public-exports tests.'
+    - path: package.json
+      reason: 'Adds the ./providers export and @anthropic-ai/sdk as an optional peer dependency; proven by provider-pipeline.unit.test.ts and pnpm package.'
+    - path: dist/providers/anthropic.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/anthropic.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/errors.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/errors.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/generate.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/generate.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/index.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/index.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/keyring.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/keyring.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/openai-compatible.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/openai-compatible.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/types.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/types.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/core/client-history.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/core/pipeline.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/core/signed-history.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/core/signed-history.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/server.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/server.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C2 tracker line at closeout.'
+  read:
+    - src/lib/core/types.ts
+    - src/lib/core/signed-history.ts
+    - src/lib/server/groq.ts
+    - manifests/core-pipeline-guards.manifest.yaml
+    - docs/plans/v1-rag/decisions-log.md
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/providers/keyring.unit.test.ts
+      - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+      - src/__tests__/unit/providers/anthropic.unit.test.ts
+      - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+      - src/__tests__/unit/core/history-caps.unit.test.ts
+      - src/__tests__/unit/core/hmac.unit.test.ts
+      - src/__tests__/unit/core/signed-history.unit.test.ts
+      - src/__tests__/unit/core/client-history.unit.test.ts
+      - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+      - src/__tests__/unit/core/public-exports.unit.test.ts
+      - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+      - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+      - src/__tests__/unit/characterization
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/providers/keyring.unit.test.ts
+    - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+    - src/__tests__/unit/providers/anthropic.unit.test.ts
+    - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+    - src/__tests__/unit/core/history-caps.unit.test.ts
+    - src/__tests__/unit/core/hmac.unit.test.ts
+    - src/__tests__/unit/core/signed-history.unit.test.ts
+    - src/__tests__/unit/core/client-history.unit.test.ts
+    - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+    - src/__tests__/unit/core/public-exports.unit.test.ts
+    - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+    - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+    - src/__tests__/unit/characterization
+  - [pnpm, lint]
+  - [pnpm, check]
+  - [pnpm, package]
+  - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
+created: '2026-12-18T22:25:42Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-18T22:42:17Z'
+  summary: >
+    Added src/lib/providers behind a new ./providers entry, re-exported additively from ./server: the ChatProvider
+    interface and typed ProviderError; createKeyring (state per key group and model, driven by Groq remaining and reset
+    headers and retry-after, in-flight reservations, optional KeyStateStore, no lock across store I/O);
+    openAICompatible (Groq default, temperature 0.2, 12 s timeout per attempt, model fallback chain, 429/401/403 next key,
+    5xx/network/timeout/malformed next model, 400/413/422 BAD_REQUEST, caller abort ABORTED, content-free events);
+    anthropic() (Opus 5.5 low effort, server-side fallback beta, cached system prompt, lazy optional-peer SDK through a
+    non-literal specifier); generateWithProvider as a ChatPipelineConfig.generate. C1 review fixes: client-history caps by
+    code points then sanitizeMessage(capped, capped.length) with security.ts untouched; finalize caps the reply after
+    filterOutput to session.maxAssistantChars (default DEFAULT_MAX_ASSISTANT_CHARS, now exported, wire-neutral) so the signed
+    chain never breaks. Legacy handler and signed-history wire format untouched. dist regenerated and committed.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: implementer,
+        severity: info,
+        summary: 'Plan checkpoint 1 (draft, acceptance tests, red) was drafted by an earlier Opus 5.5 implementer; this Sonnet 5.5 implementer revised the plan (checkpoint 2), locked, implemented and closed out.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: blocking,
+        summary: 'Plan review (Sonnet 5.5) round 1 BLOCKED on 2 issues, both fixed before lock: synchronous re-entry untested (onEvent re-entering generate, store get/set re-entering acquire/record) and no test that a lease is freed after timeout, abort, thrown fetch or malformed body (plus abort while waiting on the keyring). Advisories adopted: exported DEFAULT_MAX_ASSISTANT_CHARS, no sanitizeMessage change, non-literal SDK specifier, cap-after-filterOutput test.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Plan review round 2 (delta) APPROVED, no blockers. Implementation review (Sonnet 5.5) round 1 APPROVED, no blockers: it ran the whole validate list (17 files, 264 tests pass), did NOT run its own mutation spot-checks, and spot-checked dist rather than byte-diffing it.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'One post-lock plan revise (--stash-implementation, 60 s): the mutation check found the "cooldowns only extend" property unprotected (mutant survived); a keyring test for a later shorter 429 retry-after was added and the mutant is now red.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: advisory,
+        summary: 'keyring.ts parse of retry-after and reset headers is uncapped: a huge value cools a key indefinitely and passes a huge TTL to store.set. Suggest a 1 h cap (candidate for C2b).'
+      }
+    - {
+        source: maid-reviewer,
+        severity: advisory,
+        summary: 'An ungrouped key reaches the store as key:<8-byte sha256 prefix>; consider requiring an explicit group when a store is supplied.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: advisory,
+        summary: 'openAICompatible baseUrl is not validated beyond non-empty (developer-configured).'
+      }
+    - {
+        source: maid-reviewer,
+        severity: advisory,
+        summary: 'generateWithProvider cannot forward an abort signal because GenerateInput has none; pipeline aborts do not cancel the provider call and the per-attempt timeout bounds it (candidate for C6 streaming).'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Cross-isolate stale shared-store writes are untested (record writes the locally merged state, no read-merge-write). The non-literal SDK import may produce a dynamic-import warning in consumer Vite builds (no vite-ignore comment because of the no-comments rule; Workers apps pass client or loadSdk). Peer range for @anthropic-ai/sdk is "*" (owner call). Keyring default choices not covered by locked tests: remaining count without a reset header blocks for defaultCooldownMs from observation; in-flight-only blocking with no known reset reports defaultCooldownMs.'
+      }
+  validation:
+    - {
+        command: [npx, vitest, run, <13 declared files and directories>],
+        status: passed,
+        summary: '17 files, 264 tests passed (8.8 s). Red at lock: provider files failed on missing modules (feature absent); history-caps 8 of 9 failed on unfixed code for the intended reason.'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            validate,
+            manifests/providers-keyring.manifest.yaml,
+            --mode,
+            implementation
+          ],
+        status: passed,
+        summary: 'PASS (12 s); behavioral with --check-assertions PASS at plan time (9 s)'
+      }
+    - {
+        command: [pnpm, lint],
+        status: passed,
+        summary: '0 errors, 3 pre-existing warnings in untouched Svelte components (7 s)'
+      }
+    - {
+        command: [pnpm, check],
+        status: passed,
+        summary: '417 files, 0 errors, 0 warnings (12 s and 17 s, second run after the last edit)'
+      }
+    - {
+        command: [pnpm, package],
+        status: passed,
+        summary: 'dist regenerated (9 s): 14 new files under dist/providers, 6 modified; Node smoke from dist: anthropic() with no SDK rejects SDK_MISSING, createKeyring works'
+      }
+    - {
+        command: [pnpm, quality:changed],
+        status: passed,
+        summary: 'clean, nothing reformatted (14 s)'
+      }
+    - {
+        command: [./scripts/maid, plan, lock],
+        status: passed,
+        summary: '70 s (over 60 s: runs the acceptance command for red evidence under load 14 to 24)'
+      }
+    - {
+        command: [./scripts/maid, plan, revise, --stash-implementation],
+        status: passed,
+        summary: '60 s (over 60 s: fresh red capture); lock revision 3, plan status OK'
+      }
+    - {
+        command: [mutation, M1-M17],
+        status: passed,
+        summary: 'All red then restored: lease never freed 8 failed; no in-flight reservation 4; older observation overwrites newer 1; cooldown can shrink 1 (first run survived, red after the added test); token threshold ignored 1; store error rethrown 1; network failure leaks lease 1; late lease after abort not released 1; 429 not next key 3; 400 not fatal 1; event loses headroom 3; cap before filter 1; cap ignored 4; client-history UTF-16 cap 4; anthropic forced tool_choice 1; SDK failure cached 1.'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            verify,
+            --profile,
+            handoff,
+            --since,
+            maid-baseline-2026-12,
+            --file-tracking-scope,
+            task,
+            --plan-lock-scope,
+            task
+          ],
+        status: passed,
+        summary: '9/9 stages passed (97 s, over 60 s: includes the task test run under load about 20; repeated optimization candidate with C1 at 76 s)'
+      }

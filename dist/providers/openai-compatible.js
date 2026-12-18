@@ -1,0 +1,300 @@
+import { ProviderError } from './errors.js';
+import { createKeyring } from './keyring.js';
+export const GROQ_BASE_URL = 'https://api.groq.com/openai/v1';
+export const DEFAULT_OPENAI_COMPATIBLE_TEMPERATURE = 0.2;
+const DEFAULT_MODEL = 'llama-3.3-70b-versatile';
+const DEFAULT_MAX_TOKENS = 500;
+const DEFAULT_TIMEOUT_MS = 12_000;
+function positive(value) {
+    return typeof value === 'number' && Number.isFinite(value) && value > 0;
+}
+function isCount(value) {
+    return typeof value === 'number' && Number.isFinite(value);
+}
+function parseCompletion(body) {
+    if (typeof body !== 'object' || body === null)
+        return null;
+    const choices = body.choices;
+    if (!Array.isArray(choices) || choices.length === 0)
+        return null;
+    const message = choices[0]?.message;
+    const text = message?.content;
+    if (typeof text !== 'string' || text.trim() === '')
+        return null;
+    const usage = body
+        .usage;
+    return {
+        text,
+        ...(isCount(usage?.prompt_tokens) ? { inputTokens: usage.prompt_tokens } : {}),
+        ...(isCount(usage?.completion_tokens) ? { outputTokens: usage.completion_tokens } : {})
+    };
+}
+export function openAICompatible(options = {}) {
+    const name = options.name ?? 'groq';
+    const baseUrl = options.baseUrl ?? GROQ_BASE_URL;
+    const models = options.models ?? [DEFAULT_MODEL];
+    const temperature = options.temperature ?? DEFAULT_OPENAI_COMPATIBLE_TEMPERATURE;
+    const maxTokens = options.maxTokens ?? DEFAULT_MAX_TOKENS;
+    const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+    const keys = options.keys ?? [];
+    const now = options.now ?? Date.now;
+    if (typeof name !== 'string' || !name)
+        throw new TypeError('name must be a non-empty string');
+    if (typeof baseUrl !== 'string' || !baseUrl)
+        throw new TypeError('baseUrl must be non-empty');
+    if (!Array.isArray(models) ||
+        models.length === 0 ||
+        !models.every((model) => typeof model === 'string' && model)) {
+        throw new TypeError('models must be a non-empty list of model names');
+    }
+    if (!isCount(temperature) || temperature < 0) {
+        throw new TypeError('temperature must be a non-negative number');
+    }
+    if (!Number.isSafeInteger(maxTokens) || maxTokens <= 0) {
+        throw new TypeError('maxTokens must be a positive integer');
+    }
+    if (!positive(timeoutMs))
+        throw new TypeError('timeoutMs must be a positive number');
+    const keyCount = Math.max(keys.length, 1);
+    const maxAttempts = options.maxAttempts ?? keyCount * models.length;
+    if (!Number.isSafeInteger(maxAttempts) || maxAttempts <= 0) {
+        throw new TypeError('maxAttempts must be a positive integer');
+    }
+    const ring = keys.length > 0 ? createKeyring(keys, { now, ...options.keyring }) : null;
+    const url = `${baseUrl.replace(/\/+$/, '')}/chat/completions`;
+    const send = options.fetch ?? ((input, init) => globalThis.fetch(input, init));
+    function emit(event) {
+        const sink = options.onEvent;
+        if (!sink)
+            return;
+        try {
+            void Promise.resolve(sink(event)).catch(() => undefined);
+        }
+        catch {
+            return;
+        }
+    }
+    function abortedError(cause) {
+        return new ProviderError('ABORTED', name, { cause });
+    }
+    function eventFor(model, outcome, started, details) {
+        const { headroom } = details;
+        const event = {
+            kind: 'attempt',
+            provider: name,
+            model,
+            outcome,
+            durationMs: now() - started
+        };
+        const keyIndex = details.keyIndex ?? headroom?.keyIndex;
+        if (keyIndex !== undefined)
+            event.keyIndex = keyIndex;
+        if (details.status !== undefined)
+            event.status = details.status;
+        if (headroom?.remainingRequests !== undefined) {
+            event.remainingRequests = headroom.remainingRequests;
+        }
+        if (headroom?.remainingTokens !== undefined)
+            event.remainingTokens = headroom.remainingTokens;
+        if (headroom?.resetRequestsMs !== undefined)
+            event.resetRequestsMs = headroom.resetRequestsMs;
+        if (headroom?.resetTokensMs !== undefined)
+            event.resetTokensMs = headroom.resetTokensMs;
+        if (headroom?.cooldownMs !== undefined)
+            event.cooldownMs = headroom.cooldownMs;
+        if (details.inputTokens !== undefined)
+            event.inputTokens = details.inputTokens;
+        if (details.outputTokens !== undefined)
+            event.outputTokens = details.outputTokens;
+        return event;
+    }
+    async function obtain(model, exclude, signal) {
+        if (!ring)
+            return exclude.size === 0 ? { lease: null, keyless: true } : { lease: null };
+        const pending = ring.acquire(model, exclude);
+        if (!signal)
+            return pending;
+        let onAbort = () => undefined;
+        const aborted = new Promise((resolve) => {
+            onAbort = () => resolve(null);
+            signal.addEventListener('abort', onAbort, { once: true });
+        });
+        try {
+            const winner = await Promise.race([pending, aborted]);
+            if (winner === null || signal.aborted) {
+                void pending.then((late) => {
+                    if (late.lease)
+                        ring.release(late.lease);
+                }, () => undefined);
+                throw abortedError();
+            }
+            return winner;
+        }
+        finally {
+            signal.removeEventListener('abort', onAbort);
+        }
+    }
+    async function attempt(model, body, lease, signal) {
+        const started = now();
+        const controller = new AbortController();
+        let timedOut = false;
+        const timer = setTimeout(() => {
+            timedOut = true;
+            controller.abort();
+        }, timeoutMs);
+        const onCaller = () => controller.abort();
+        signal?.addEventListener('abort', onCaller, { once: true });
+        const headers = {
+            'Content-Type': 'application/json',
+            ...options.headers
+        };
+        if (lease)
+            headers.Authorization = `Bearer ${lease.key}`;
+        let status = 0;
+        let responseHeaders = null;
+        let text = '';
+        try {
+            const response = await send(url, {
+                method: 'POST',
+                headers,
+                body,
+                signal: controller.signal
+            });
+            status = response.status;
+            responseHeaders = response.headers;
+            if (response.ok)
+                text = await response.text();
+            else
+                void response.body?.cancel().catch(() => undefined);
+        }
+        catch (cause) {
+            if (lease)
+                ring?.release(lease);
+            const code = signal?.aborted
+                ? 'ABORTED'
+                : timedOut
+                    ? 'TIMEOUT'
+                    : 'UNAVAILABLE';
+            const outcome = code === 'ABORTED' ? 'aborted' : code === 'TIMEOUT' ? 'timeout' : 'unavailable';
+            emit(eventFor(model, outcome, started, { keyIndex: lease?.index }));
+            if (code === 'ABORTED')
+                return { kind: 'fatal', failure: { code, cause } };
+            return { kind: 'next-model', failure: { code, cause } };
+        }
+        finally {
+            clearTimeout(timer);
+            signal?.removeEventListener('abort', onCaller);
+        }
+        const headroom = lease && ring ? await ring.record(lease, { status, headers: responseHeaders }) : undefined;
+        const report = (outcome, extra = {}) => emit(eventFor(model, outcome, started, { status, headroom, keyIndex: lease?.index, ...extra }));
+        if (status >= 200 && status < 300) {
+            let parsed = null;
+            try {
+                parsed = parseCompletion(JSON.parse(text));
+            }
+            catch {
+                parsed = null;
+            }
+            if (!parsed) {
+                report('unavailable');
+                return { kind: 'next-model', failure: { code: 'UNAVAILABLE', status } };
+            }
+            report('ok', parsed);
+            return {
+                kind: 'ok',
+                result: {
+                    text: parsed.text,
+                    provider: name,
+                    model,
+                    ...(lease ? { keyIndex: lease.index } : {}),
+                    ...(parsed.inputTokens !== undefined ? { inputTokens: parsed.inputTokens } : {}),
+                    ...(parsed.outputTokens !== undefined ? { outputTokens: parsed.outputTokens } : {})
+                }
+            };
+        }
+        if (status === 429) {
+            report('rate_limited');
+            return {
+                kind: 'next-key',
+                failure: {
+                    code: 'RATE_LIMITED',
+                    status,
+                    ...(headroom?.cooldownMs !== undefined ? { retryAfterMs: headroom.cooldownMs } : {})
+                }
+            };
+        }
+        if (status === 401 || status === 403) {
+            report('unauthorized');
+            return { kind: 'next-key', failure: { code: 'UNAUTHORIZED', status } };
+        }
+        if (status === 400 || status === 413 || status === 422) {
+            report('bad_request');
+            return { kind: 'fatal', failure: { code: 'BAD_REQUEST', status } };
+        }
+        report('unavailable');
+        return { kind: 'next-model', failure: { code: 'UNAVAILABLE', status } };
+    }
+    async function generate(request) {
+        const signal = request.signal;
+        if (signal?.aborted)
+            throw abortedError();
+        const waits = [];
+        let attempts = 0;
+        let last = null;
+        search: for (const model of models) {
+            const body = JSON.stringify({
+                model,
+                messages: [
+                    ...(request.system ? [{ role: 'system', content: request.system }] : []),
+                    ...request.messages
+                ],
+                temperature,
+                max_tokens: request.maxTokens ?? maxTokens,
+                stream: false
+            });
+            const exclude = new Set();
+            for (;;) {
+                if (attempts >= maxAttempts)
+                    break search;
+                const taken = await obtain(model, exclude, signal);
+                if (!taken.lease && !taken.keyless) {
+                    if (taken.retryAfterMs !== undefined) {
+                        waits.push(taken.retryAfterMs);
+                        last = { code: 'RATE_LIMITED', retryAfterMs: taken.retryAfterMs };
+                        emit({
+                            kind: 'exhausted',
+                            provider: name,
+                            model,
+                            retryAfterMs: taken.retryAfterMs
+                        });
+                    }
+                    break;
+                }
+                attempts += 1;
+                const lease = taken.lease;
+                if (lease)
+                    exclude.add(lease.index);
+                const outcome = await attempt(model, body, lease, signal);
+                if (outcome.kind === 'ok')
+                    return outcome.result;
+                last = outcome.failure;
+                if (outcome.failure.retryAfterMs !== undefined)
+                    waits.push(outcome.failure.retryAfterMs);
+                if (outcome.kind === 'fatal')
+                    break search;
+                if (outcome.kind === 'next-model' || !lease)
+                    break;
+            }
+        }
+        const failure = last ?? { code: 'UNAVAILABLE' };
+        if (failure.code === 'ABORTED')
+            throw abortedError(failure.cause);
+        const retryAfterMs = failure.code === 'RATE_LIMITED' && waits.length > 0 ? Math.min(...waits) : undefined;
+        throw new ProviderError(failure.code, name, {
+            status: failure.status,
+            retryAfterMs,
+            cause: failure.cause
+        });
+    }
+    return { name, generate };
+}

@@ -1,7 +1,7 @@
 import { detectPromptInjection, sanitizeMessage } from '../server/security.js';
 import { checkInjectionForms, validateClientHistory } from './client-history.js';
 import { issueChatSession, readChatSession } from './session-token.js';
-import { CHAT_HISTORY_MAX_TURNS, createSignedHistory } from './signed-history.js';
+import { CHAT_HISTORY_MAX_TURNS, DEFAULT_MAX_ASSISTANT_CHARS, createSignedHistory } from './signed-history.js';
 export const DEFAULT_MAX_MESSAGE_CHARS = 1000;
 const DEFAULT_MAX_TURN_CHARS = 1000;
 const ACCESS_REASONS = [
@@ -32,6 +32,11 @@ function isOptionalNumber(value) {
 }
 function codePointLength(text) {
     return Array.from(text).length;
+}
+function capCodePoints(text, cap) {
+    if (text.length <= cap)
+        return text;
+    return Array.from(text).slice(0, cap).join('');
 }
 function malformed(hook) {
     throw new MalformedHookResult(`${hook} returned a malformed result`);
@@ -383,12 +388,15 @@ export function createChatPipeline(config) {
             const messages = [...history, { role: 'user', content: userMessage }];
             const generated = await stage('generate', async () => checkGenerated(await config.generate({ messages, userMessage, history, documents, ctx })));
             const filterOutput = config.filterOutput;
-            const reply = filterOutput
+            const filtered = filterOutput
                 ? await stage('output', async () => {
                     const text = await filterOutput({ text: generated.text, documents, ctx });
                     return typeof text === 'string' ? text : malformed('filterOutput');
                 })
                 : generated.text;
+            const reply = session
+                ? capCodePoints(filtered, session.maxAssistantChars ?? DEFAULT_MAX_ASSISTANT_CHARS)
+                : filtered;
             counts.replyChars = codePointLength(reply);
             if (budget) {
                 const usage = {
