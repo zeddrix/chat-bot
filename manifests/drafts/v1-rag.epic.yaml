@@ -1,0 +1,81 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: '@zeddrix/chat-bot becomes a tested, portfolio-grade RAG support-chat library built with MAID: grounded answers with sources, pluggable retrieval and providers (OpenAI-compatible incl. Groq and local vLLM, plus Anthropic), header-driven Groq key rotation, abuse-guard hooks, streaming and evals, released as v0.2.0'
+type: feature
+metadata:
+  status_date: '2026-12-18'
+  status: active
+  session_branch: epic/v1-rag
+  session_worktree: /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag
+  handoff: docs/plans/v1-rag/decisions-log.md
+  baseline: maid-baseline-2026-12
+  restrictions: 'Owner approved the plan 2026-12-18 (orchestrator session chatbot-repo-and-app-users). No push to main and no tags without separate owner approval; checkpoint pushes of epic/v1-rag are allowed. No paid eval runs without owner approval.'
+description: |
+  ORIGIN
+  - Owner request 2026-12-16..18: the package does no retrieval and no grounding; Queue built the real pieces in-app
+    (BM25 help search, answer cache, history validation, Groq key rotation) and JW Tabs duplicates the Groq call.
+    Consumers: ~/Documents/queue and ~/Documents/jw-tabs (both pin the GitHub repo). Plan of record:
+    ~/.claude/plans/sure-let-s-also-incorporate-linked-cocke-of-eec19a22-7ae7-4071-ac34-952da0c4ae7e.md
+
+  LOCKED DECISIONS
+  - Retrieval: BM25 lexical by default behind a Retriever interface (embeddings may plug in later). No new paid service.
+  - Releases: semver git tags (vX.Y.Z); dist stays committed for GitHub installs; apps pin github:zeddrix/chat-bot#vX.Y.Z.
+  - Providers: any OpenAI-compatible API (Groq default, local vLLM such as the owner's Zorin box) plus native Anthropic
+    via @anthropic-ai/sdk as an optional peer dependency (default model claude-opus-5-5, configurable; effort low;
+    no temperature; refusal handling with fallbacks "default"; tool_choice auto).
+  - Groq keys: rotation is driven by Groq's x-ratelimit-remaining-*/reset-* headers and retry-after on 429 (per-key
+    cooldown), with an optional short-lived state store; remaining headroom is reported via onEvent. No shared ledger
+    between apps. Groq limits are per organization, not per key.
+  - Package gives mechanisms and hooks; apps give policy and storage: maxMessageChars, signed history (HMAC over
+    turns + chat-session token; forged/edited turns dropped; nothing stored), verifyHuman hook once per chat session,
+    Limiter interface with several named limits, budget hook (80%/100% events), checkAccess typed reasons
+    (unconfirmed, banned, cooldown, warmup, guest), onFlagged + cooldown hook, onEvent content-free by default,
+    moderate() hook + output filter.
+  - Grounded prompting: cacheable fixed system prompt + delimited <documents> treated as data; answer only from
+    documents, cite, otherwise say "I don't know" with an escalation link; responses return sources[].
+  - Tools: provider-neutral, read-only, strict JSON schema, max 3 steps, none by default.
+  - Svelte 4 syntax only; peer svelte ^4 || ^5. Backward compatibility: existing exports (buildSystemPrompt,
+    sanitizeMessage, detectPromptInjection, createChatHandler, ChatWidget) keep working until a documented major.
+  - Model routing: Opus 5.5 medium for planning, reviews and children marked opus; Sonnet 5.5 for the rest.
+
+  EXCLUSIONS
+  - App adoption (Queue Q1/Q2, JW Tabs J0-J5) lives in those repos' epics, not here.
+  - Turning on the Zorin box for any app (owner go needed; runbook only).
+
+  CHILDREN (promotion order; one line per child)
+  - F1 | maid-bootstrap | to do | model: sonnet | pinned scripts/maid (maid-runner[all]==2.29.1, same wrapper as jw-tabs), .claude skills+agents adapted from jw-tabs (epic-orchestrator without Supabase/PWA/mockup lanes), docs/agent maid-workflow + child checklist trimmed, CLAUDE.md, pnpm lockfile, vitest + eslint + prettier, scripts test/quality:changed/quality/check/package, GitHub Actions CI, svelte peer ^4 || ^5 | prerequisites: none
+  - F2 | baseline | to do | model: sonnet | characterization tests for buildSystemPrompt, sanitizeMessage, detectPromptInjection and createChatHandler shape; tag maid-baseline-2026-12 (local) and prepare v0.1.1 | prerequisites: F1
+  - C1 | core-pipeline-guards | to do | model: opus | framework-free core + thin SvelteKit adapter; pipeline parse -> maxMessageChars -> signed history verify -> checkAccess -> verifyHuman -> limiters -> budget -> injection/moderate -> retrieve -> generate -> output filter -> onEvent; typed error codes; history validation ported from queue support-chat-request-body.ts | prerequisites: F2
+  - C2 | providers-keyring | to do | model: opus | ChatProvider interface; openAICompatible with header-driven keyring (remaining/reset headers, retry-after cooldown, optional state store), timeout, model fallback chain, temperature 0.2; anthropic() adapter | prerequisites: C1
+  - C2b | provider-health-busy-skip | to do | model: sonnet | optional /metrics busy check and first-token timeout so a local vLLM can lead the chain and hand off; docs/runbooks/zorin-tunnel.md draft (Cloudflare Tunnel + Access service token) | prerequisites: C2
+  - C3 | retrieval-bm25 | to do | model: opus | Retriever interface, markdown/heading chunker, BM25 ported from queue support-chat-knowledge.ts with synonyms, context budgets, corpus version hash, KnowledgeSource loaders, answer-cache interface (memory + Cloudflare Cache) and FAQ short-circuit | prerequisites: C1
+  - C4 | grounded-prompting | to do | model: opus | grounded prompt builder, sources[], output filter, legacy buildSystemPrompt kept | prerequisites: C3
+  - C5 | tool-calling | to do | model: opus | read-only tool interface and loop (max 3 steps) for both provider families | prerequisites: C2, C4
+  - C6 | streaming-headless-ui | to do | model: opus | SSE streaming end to end; headless widget/store exposing gate states, counter, human-check slot, sources and tool-card slots; a11y; demo route | prerequisites: C5
+  - C7 | rate-limits-secure | to do | model: sonnet | Limiter implementations (memory, Supabase); migrations/002_rate_limits_secure.sql (RLS, revokes, search_path '', atomic consume_rate_limit); Postgres integration test in CI | prerequisites: C1
+  - C8 | evals | to do | model: opus | golden questions; eval:retrieval (hit@k, MRR) in CI; eval:answers opt-in paid; exported runner | prerequisites: C4
+  - C9 | docs-release | to do | model: sonnet | README rewrite (architecture, security model, provider matrix), CHANGELOG, SECURITY.md, examples/; prepare v0.2.0 tag (tag/push need owner approval) | prerequisites: C6, C7, C8
+  - C11 | mcp | deferred | model: opus | MCP client (Anthropic connector; @modelcontextprotocol/sdk for OpenAI-compatible) and createMcpServer(retriever) | prerequisites: V0
+  - V0 | epic closure | to do | full quality, all tests, eval:retrieval, MAID handoff, owner approval for main merge and tag
+
+temptations:
+  - risk: Port queue- or jw-tabs-specific policy (venue context, Taglish wording, JW Tabs prices) into the package.
+    instead: Expose a hook or config; the app supplies policy.
+  - risk: Break the three exports both apps use today.
+    instead: Keep them and their characterization tests green until a documented major version.
+  - risk: Push main or create tags from inside the epic.
+    instead: Stop and ask the owner.
+files:
+  scope:
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: Planning inventory only; production scope belongs in child manifests.
+  read:
+    - docs/agent/maid-workflow.md
+validate:
+  - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
+created: '2026-12-18T00:00:00Z'
