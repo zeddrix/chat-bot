@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v uvx >/dev/null 2>&1; then
+  echo "uvx is required to run MAID." >&2
+  echo "Install uv: https://docs.astral.sh/uv/getting-started/installation/" >&2
+  exit 127
+fi
+
+# Pinned MAID Runner release for this repository. Override only for upgrade checks:
+#   MAID_RUNNER_SPEC="maid-runner[all]==X.Y.Z" ./scripts/maid --version
+MAID_RUNNER_SPEC="${MAID_RUNNER_SPEC:-maid-runner[all]==2.29.1}"
+
+# BEGIN MAID LOCAL WHEEL ISOLATION
+case "$MAID_RUNNER_SPEC" in
+  *" @ file://"*)
+    if ! command -v node >/dev/null 2>&1; then
+      echo "node is required to checksum a local MAID runner wheel." >&2
+      exit 127
+    fi
+    MAID_LOCAL_WHEEL_SHA="$(
+      node --input-type=module - "$MAID_RUNNER_SPEC" <<'NODE'
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const spec = process.argv[2];
+const fileUrl = new URL(spec.slice(spec.indexOf('file://')));
+const wheelBytes = readFileSync(fileURLToPath(fileUrl));
+process.stdout.write(createHash('sha256').update(wheelBytes).digest('hex'));
+NODE
+    )"
+    export UV_CACHE_DIR="${UV_CACHE_DIR:-/tmp/uv-cache-maid-wheel-${MAID_LOCAL_WHEEL_SHA}}"
+    export UV_TOOL_DIR="${UV_TOOL_DIR:-/tmp/uv-tools-maid-wheel-${MAID_LOCAL_WHEEL_SHA}}"
+    ;;
+  *)
+    export UV_CACHE_DIR="${UV_CACHE_DIR:-/tmp/uv-cache}"
+    export UV_TOOL_DIR="${UV_TOOL_DIR:-/tmp/uv-tools}"
+    ;;
+esac
+# END MAID LOCAL WHEEL ISOLATION
+
+# The installed console script resolves python through coreutils `realpath`,
+# which macOS lacks. Run MAID through the uvx-managed interpreter instead.
+PYTHON_BIN="$(uvx --from "$MAID_RUNNER_SPEC" python -c 'import sys; print(sys.executable)')"
+exec "$PYTHON_BIN" -c 'from maid_runner.cli.commands._main import main; raise SystemExit(main())' "$@"

@@ -1,0 +1,407 @@
+{
+  "manifest_path": "manifests/maid-bootstrap.manifest.yaml",
+  "manifest_hash": "sha256-contract:5b424de8f4ed3edb334759b2403d960852c9dec19cf0afc5138093b42b08e37b",
+  "test_hashes": {
+    "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65"
+  },
+  "created_at": "2026-12-18T12:32:07.556017+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:0cc2aff0f4f579aee968a21a2fa72555c05fb89045d23655d70ccd2f9cac74af",
+      "prior_test_hashes": {
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65"
+      },
+      "revised_at": "2026-12-18T12:33:35.237769+00:00",
+      "reason": "Correct the recorded red count in the description (8 of 16; the $lib case already resolves through vite.config.ts)",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:3b9e7afda5e424f4ba82c19f8e5056d8eb90663e6090e50bac56c4c998a6c24f",
+      "prior_test_hashes": {
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65"
+      },
+      "revised_at": "2026-12-18T12:33:36.655411+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/maid-bootstrap.manifest.yaml -> manifests/maid-bootstrap.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-18T12:33:13.782001+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/config/maid-bootstrap.unit.test.ts",
+        "exit_code": 1,
+        "output_tail": "\n FAIL  src/__tests__/unit/config/maid-bootstrap.unit.test.ts > MAID bootstrap > given an unknown mode, when changed-quality-files runs, then it exits 2 with usage\nAssertionError: expected 1 to be 2 // Object.is equality\n\n\u001b[32m- Expected\u001b[39m\n\u001b[31m+ Received\u001b[39m\n\n\u001b[32m- 2\u001b[39m\n\u001b[31m+ 1\u001b[39m\n\n \u276f src/__tests__/unit/config/maid-bootstrap.unit.test.ts:299:25\n    297|   const result = spawnSync('node', [script, 'bogus'], { cwd: ROOT, enc\u2026\n    298| \n    299|   expect(result.status).toBe(2);\n       |                         ^\n    300|   expect(result.stderr).toContain('Usage: changed-quality-files.mjs');\n    301|  });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[8/8]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatMessage.svelte\n  24:5  warning  Each block should have a key  svelte/require-each-key\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatWidget.svelte\n  27:4   warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n  27:34  warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n\n\u2716 3 problems (0 errors, 3 warnings)\n",
+        "classification": "not_red"
+      },
+      {
+        "command": "pnpm format:check",
+        "exit_code": 1,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 format:check /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> prettier --check .\n\nChecking formatting...\n\u2009ELIFECYCLE\u2009 Command failed with exit code 1.\n\n[warn] CLAUDE.md\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm check",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 check /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-check --tsconfig ./tsconfig.json\n\n1797597180544 START \"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\"\n1797597180549 COMPLETED 384 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS",
+        "classification": "not_red"
+      },
+      {
+        "command": "pnpm package",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 package /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-package\n\nsrc/lib -> dist",
+        "classification": "not_red"
+      },
+      {
+        "command": "git diff --exit-code fdc66f0 -- src/lib dist",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      },
+      {
+        "command": "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given .claude, when listed, then the ten MAID skills, the orchestrator and both agents are real committed files",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given .claude, when listed, then the ten MAID skills, the orchestrator and both agents are real committed files:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given CLAUDE.md, when read, then it states the package rules and points at the MAID workflow",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given CLAUDE.md, when read, then it states the package rules and points at the MAID workflow:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given a clean git repo, when changed-quality-files runs, then it reports nothing to do and exits 0",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given a clean git repo, when changed-quality-files runs, then it reports nothing to do and exits 0:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given a git repo with edits, when changed-quality-files lists lint targets, then it returns changed and untracked code files only",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given a git repo with edits, when changed-quality-files lists lint targets, then it returns changed and untracked code files only:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given an unknown mode, when changed-quality-files runs, then it exits 2 with usage",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given an unknown mode, when changed-quality-files runs, then it exits 2 with usage:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given docs/agent, when the workflow and checklist are read, then they name the scripts, gates, baseline and stop rules",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given docs/agent, when the workflow and checklist are read, then they name the scripts, gates, baseline and stop rules:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given package.json, when its scripts are read, then every required script exists and quality composes the gates",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given package.json, when its scripts are read, then every required script exists and quality composes the gates:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given package.json, when peer and dev dependencies are read, then svelte 4 and 5 are both supported and vitest is installed",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given package.json, when peer and dev dependencies are read, then svelte 4 and 5 are both supported and vitest is installed:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the CI workflow, when parsed, then it installs uv and pnpm, installs frozen, and runs lint, check, test and package on LTS node",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the CI workflow, when parsed, then it installs uv and pnpm, installs frozen, and runs lint, check, test and package on LTS node:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the adapted orchestrator and agents, when read, then they carry no JW Tabs lane specifics but keep the epic loop rules",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the adapted orchestrator and agents, when read, then they carry no JW Tabs lane specifics but keep the epic loop rules:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the eslint config, when a file with an explicit any is linted, then the run fails on no-explicit-any",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the eslint config, when a file with an explicit any is linted, then the run fails on no-explicit-any:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the eslint config, when a svelte file with a type annotation is linted, then it parses without errors",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the eslint config, when a svelte file with a type annotation is linted, then it parses without errors:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the repo, when ./scripts/maid --version runs, then it executes the pinned 2.29.1 runner",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the repo, when ./scripts/maid --version runs, then it executes the pinned 2.29.1 runner:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the repo, when .maidrc.yaml is parsed, then it points at manifests/ with schema 2",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the repo, when .maidrc.yaml is parsed, then it points at manifests/ with schema 2:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the repo, when git is asked about the lockfile, then pnpm-lock.yaml exists and is not ignored",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the repo, when git is asked about the lockfile, then pnpm-lock.yaml exists and is not ignored:kind=test_function",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the vitest config, when a test imports through $lib, then the alias resolves to src/lib",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts:given the vitest config, when a test imports through $lib, then the alias resolves to src/lib:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts"
+      ],
+      "edit": [],
+      "read": [
+        "manifests/drafts/v1-rag.epic.yaml"
+      ],
+      "scope": [
+        ".claude/agents/maid-child-implementer.md",
+        ".claude/agents/maid-implementation-reviewer.md",
+        ".claude/agents/maid-reviewer.md",
+        ".claude/manifest.json",
+        ".claude/settings.json",
+        ".claude/skills/epic-orchestrator/SKILL.md",
+        ".claude/skills/maid-auditor/SKILL.md",
+        ".claude/skills/maid-evolver/SKILL.md",
+        ".claude/skills/maid-implement-draft/SKILL.md",
+        ".claude/skills/maid-implementation-review/SKILL.md",
+        ".claude/skills/maid-implementer/SKILL.md",
+        ".claude/skills/maid-incident-logger/SKILL.md",
+        ".claude/skills/maid-outcome-enrich/SKILL.md",
+        ".claude/skills/maid-plan-review/SKILL.md",
+        ".claude/skills/maid-planner/SKILL.md",
+        ".claude/skills/maid-run-review/SKILL.md",
+        ".github/workflows/ci.yml",
+        ".gitignore",
+        ".maidrc.yaml",
+        ".pre-commit-config.yaml",
+        ".prettierignore",
+        ".prettierrc",
+        "CLAUDE.md",
+        "docs/agent/maid-child-checklist.md",
+        "docs/agent/maid-workflow.md",
+        "docs/draft-manifest-workflow.md",
+        "docs/manifest-outcome-records.md",
+        "eslint.config.js",
+        "manifests/drafts/README.md",
+        "package.json",
+        "pnpm-lock.yaml",
+        "scripts/changed-quality-files.mjs",
+        "scripts/maid",
+        "vitest.config.ts"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/__tests__/unit/config/maid-bootstrap.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the repo, when ./scripts/maid --version runs, then it executes the pinned 2.29.1 runner"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the repo, when .maidrc.yaml is parsed, then it points at manifests/ with schema 2"
+            },
+            {
+              "kind": "test_function",
+              "name": "given package.json, when its scripts are read, then every required script exists and quality composes the gates"
+            },
+            {
+              "kind": "test_function",
+              "name": "given package.json, when peer and dev dependencies are read, then svelte 4 and 5 are both supported and vitest is installed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the repo, when git is asked about the lockfile, then pnpm-lock.yaml exists and is not ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the CI workflow, when parsed, then it installs uv and pnpm, installs frozen, and runs lint, check, test and package on LTS node"
+            },
+            {
+              "kind": "test_function",
+              "name": "given .claude, when listed, then the ten MAID skills, the orchestrator and both agents are real committed files"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the adapted orchestrator and agents, when read, then they carry no JW Tabs lane specifics but keep the epic loop rules"
+            },
+            {
+              "kind": "test_function",
+              "name": "given docs/agent, when the workflow and checklist are read, then they name the scripts, gates, baseline and stop rules"
+            },
+            {
+              "kind": "test_function",
+              "name": "given CLAUDE.md, when read, then it states the package rules and points at the MAID workflow"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a git repo with edits, when changed-quality-files lists lint targets, then it returns changed and untracked code files only"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a clean git repo, when changed-quality-files runs, then it reports nothing to do and exits 0"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an unknown mode, when changed-quality-files runs, then it exits 2 with usage"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the eslint config, when a file with an explicit any is linted, then the run fails on no-explicit-any"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the eslint config, when a svelte file with a type annotation is linted, then it parses without errors"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the vitest config, when a test imports through $lib, then the alias resolves to src/lib"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/v1-rag.epic.yaml"
+      ],
+      "scope": [
+        {
+          "path": "scripts/maid",
+          "reason": "Bash wrapper copied from JW Tabs; pins maid-runner[all]==2.29.1; no artifact parser for shell."
+        },
+        {
+          "path": "scripts/changed-quality-files.mjs",
+          "reason": "Changed-file format and lint helper behind format:changed and lint:changed; behavior proven through the guard test by spawning it."
+        },
+        {
+          "path": ".maidrc.yaml",
+          "reason": "MAID Runner configuration written by maid init."
+        },
+        {
+          "path": ".pre-commit-config.yaml",
+          "reason": "MAID-managed pre-commit declaration written by maid init (not installed)."
+        },
+        {
+          "path": ".gitignore",
+          "reason": "MAID generated-files block; pnpm-lock.yaml is no longer ignored."
+        },
+        {
+          "path": ".prettierrc",
+          "reason": "Prettier options (tabs, single quotes) plus the svelte plugin."
+        },
+        {
+          "path": ".prettierignore",
+          "reason": "Keeps Prettier off MAID plan locks, dist, the six pre-MAID sources that are not Prettier-formatted, README.md and docs/plans/ (formatted by later children)."
+        },
+        {
+          "path": "eslint.config.js",
+          "reason": "ESLint 9 flat config: typescript-eslint, eslint-plugin-svelte, prettier; no-explicit-any stays an error."
+        },
+        {
+          "path": "vitest.config.ts",
+          "reason": "Vitest config: unit tests under src/__tests__, $lib alias, no SvelteKit plugin."
+        },
+        {
+          "path": "package.json",
+          "reason": "Scripts, svelte peer ^4 || ^5, packageManager, devDependencies."
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "reason": "Generated lockfile for pnpm install --frozen-lockfile."
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "reason": "CI: frozen install, lint, check, test, package on LTS node."
+        },
+        {
+          "path": "CLAUDE.md",
+          "reason": "Repo rules, MAID pointers and the generated MAID Runner block."
+        },
+        {
+          "path": "manifests/drafts/README.md",
+          "reason": "Generated by maid init."
+        },
+        {
+          "path": "docs/draft-manifest-workflow.md",
+          "reason": "Generated by maid init."
+        },
+        {
+          "path": "docs/manifest-outcome-records.md",
+          "reason": "Generated by maid init."
+        },
+        {
+          "path": "docs/agent/maid-workflow.md",
+          "reason": "Trimmed MAID workflow for this repo."
+        },
+        {
+          "path": "docs/agent/maid-child-checklist.md",
+          "reason": "Trimmed child definition of done, budgets and stop rules."
+        },
+        {
+          "path": ".claude/settings.json",
+          "reason": "maid init scope-check PreToolUse hook."
+        },
+        {
+          "path": ".claude/manifest.json",
+          "reason": "maid init payload manifest."
+        },
+        {
+          "path": ".claude/agents/maid-implementation-reviewer.md",
+          "reason": "maid init reviewer agent payload."
+        },
+        {
+          "path": ".claude/agents/maid-child-implementer.md",
+          "reason": "Child implementer agent adapted from JW Tabs."
+        },
+        {
+          "path": ".claude/agents/maid-reviewer.md",
+          "reason": "Read-only reviewer agent adapted from JW Tabs."
+        },
+        {
+          "path": ".claude/skills/epic-orchestrator/SKILL.md",
+          "reason": "Epic orchestrator adapted from JW Tabs without app-specific lanes."
+        },
+        {
+          "path": ".claude/skills/maid-auditor/SKILL.md",
+          "reason": "Copied unchanged from the JW Tabs maid init payload."
+        },
+        {
+          "path": ".claude/skills/maid-evolver/SKILL.md",
+          "reason": "Copied unchanged from the JW Tabs maid init payload."
+        },
+        {
+          "path": ".claude/skills/maid-implement-draft/SKILL.md",
+          "reason": "Copied unchanged from the JW Tabs maid init payload."
+        },
+        {
+          "path": ".claude/skills/maid-implementation-review/SKILL.md",
+          "reason": "Copied unchanged from the JW Tabs maid init payload."
+        },
+        {
+          "path": ".claude/skills/maid-implementer/SKILL.md",
+          "reason": "Copied unchanged from the JW Tabs maid init payload."
+        },
+        {
+          "path": ".claude/skills/maid-incident-logger/SKILL.md",
+          "reason": "Copied unchanged from the JW Tabs maid init payload."
+        },
+        {
+          "path": ".claude/skills/maid-outcome-enrich/SKILL.md",
+          "reason": "Copied unchanged from the JW Tabs maid init payload."
+        },
+        {
+          "path": ".claude/skills/maid-plan-review/SKILL.md",
+          "reason": "Copied unchanged from the JW Tabs maid init payload."
+        },
+        {
+          "path": ".claude/skills/maid-planner/SKILL.md",
+          "reason": "Copied unchanged from the JW Tabs maid init payload."
+        },
+        {
+          "path": ".claude/skills/maid-run-review/SKILL.md",
+          "reason": "Copied unchanged from the JW Tabs maid init payload."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/config/maid-bootstrap.unit.test.ts",
+      "pnpm lint",
+      "pnpm format:check",
+      "pnpm check",
+      "pnpm package",
+      "git diff --exit-code fdc66f0 -- src/lib dist",
+      "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/config/maid-bootstrap.unit.test.ts"
+    ]
+  }
+}

@@ -27,12 +27,20 @@
 		"prepublishOnly": "pnpm package",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"test": "vitest run",
+		"test:unit": "vitest run src/__tests__/unit",
 		"lint": "eslint .",
-		"format": "prettier --write ."
+		"lint:changed": "node ./scripts/changed-quality-files.mjs lint",
+		"lint:changed:fix": "node ./scripts/changed-quality-files.mjs lint --fix",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"format:changed": "node ./scripts/changed-quality-files.mjs format",
+		"quality:changed": "pnpm format:changed && pnpm lint:changed",
+		"quality": "pnpm format:check && pnpm lint && pnpm check && pnpm test"
 	},
 	"peerDependencies": {
 		"@supabase/supabase-js": "^2.0.0",
-		"svelte": "^4.0.0"
+		"svelte": "^4.0.0 || ^5.0.0"
 	},
 	"peerDependenciesMeta": {
 		"@supabase/supabase-js": {
@@ -40,6 +48,7 @@
 		}
 	},
 	"devDependencies": {
+		"@eslint/js": "^9.39.5",
 		"@supabase/supabase-js": "^2.86.0",
 		"@sveltejs/adapter-auto": "^3.0.0",
 		"@sveltejs/kit": "^2.0.0",
@@ -47,12 +56,18 @@
 		"@sveltejs/vite-plugin-svelte": "^3.0.0",
 		"@types/node": "^20.0.0",
 		"eslint": "^9.0.0",
+		"eslint-config-prettier": "^10.2.0",
+		"eslint-plugin-svelte": "^3.24.1",
+		"globals": "^17.15.0",
 		"prettier": "^3.0.0",
 		"prettier-plugin-svelte": "^3.0.0",
 		"svelte": "^4.0.0",
 		"svelte-check": "^4.0.0",
 		"typescript": "^5.0.0",
-		"vite": "^5.0.0"
+		"typescript-eslint": "^8.76.0",
+		"vite": "^5.0.0",
+		"vitest": "^3.2.7",
+		"yaml": "^2.9.1"
 	},
 	"repository": {
 		"type": "git",
@@ -69,5 +84,6 @@
 		"groq",
 		"support"
 	],
-	"license": "MIT"
+	"license": "MIT",
+	"packageManager": "pnpm@10.30.3"
 }
