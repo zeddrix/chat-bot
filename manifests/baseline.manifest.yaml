@@ -1,0 +1,340 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'The public behavior of buildSystemPrompt, sanitizeMessage, detectPromptInjection, createChatHandler and the two entry-point export lists is pinned by characterization tests, so later children cannot silently break the Queue and JW Tabs consumers'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: F2
+  release:
+    none: 'tests and baseline tag only; no library behavior or published export changes (v0.1.1 needs owner approval)'
+description: |
+  Child F2 of manifests/drafts/v1-rag.epic.yaml. Baseline commit c8bd913. The library has no tests of its own
+  (F1 added tooling only); C1-C9 will rewrite the handler pipeline, so today's behavior is pinned first.
+  Consumers import buildSystemPrompt, sanitizeMessage, detectPromptInjection and createChatHandler from
+  '@zeddrix/chat-bot/server'; Queue's SupportChatWidget imports createChatStore and parseMarkdown from the root.
+
+  EVIDENCE (read 2026-12-18): src/lib/server/security.ts (21 injection + 10 suspicious patterns, sanitize = slice
+  then drop C0/DEL then trim), prompt-builder.ts, handler.ts (order: apiKey 503, checkAccess 403, limit check 429,
+  body parse 400, message 400, sanitize 400, injection, history slice, Groq, increment, onMessageSent), groq.ts,
+  rate-limit.ts (rpc check_rate_limit / increment_rate_limit, fails open), stores/chatStore.ts, utils/markdown.ts,
+  and the index.ts / server.ts export lists.
+
+  LOCKED DESIGN
+  - Pure characterization: no src/lib or dist edit (validate guards it with git diff against c8bd913).
+  - Handler tests call the returned handler with a real Request and a stubbed global fetch (no network, no paid
+    call); a fake supabase client records rpc calls so the order check, Groq, increment is asserted. Store tests
+    stub fetch the same way. Logging (console.warn) is incidental and not asserted.
+  - Exports: documented runtime names pinned with arrayContaining and typeof function (additions allowed); the
+    three .svelte files are mocked with vi.mock (no Svelte plugin); type names are pinned by expectTypeOf imports
+    that pnpm check compiles.
+  - Legacy-handler policy: createChatHandler keeps temperature 0.7, top_p 1 and stream false for backward
+    compatibility; the new providers' 0.2 belongs to the new API only. Security fixes (history validation, injection
+    forms) apply to the legacy handler too.
+
+  Queue relies on update(fn) replacing the whole store state for its own optimistic messages, so any child that
+  wraps or narrows update must treat Queue as a consumer.
+
+  EXPECTED TO EVOLVE (each later child declares the F2 test file in files.edit, inverts the named assertion for a
+  genuine red and uses plan revise or the evolver with fresh red, never preserve):
+  - C1: 429-before-bad-JSON order; 503 never reads the body; non-array history TypeError becomes a typed 400;
+    unvalidated history roles/contents/length; maxHistoryMessages 0 keeping all history; newline-split injection gap
+    (C1 checks raw and sanitized forms).
+  - C7: rate limiter failing open on an rpc error.   C6: stream false (streaming field).
+
+  EDGE CASES: every quirk above has its own test named "(pinned gap)" or "(pinned quirk)"; other Groq failures
+  share one generic-error test; anonymous users and a missing supabase client skip the limiter; store covers
+  blank send, pending state, success, failure with and without error text, success without message, network and
+  non-JSON failure, clear actions. ChatWidget rendering needs a Svelte plugin: N/A, a later child.
+
+  RED: red run skipped: characterization of existing behavior (tests pass on the unchanged baseline). Planned
+  mutation checks (results go in the Outcome): swap injection/suspicious order; drop trim in sanitizeMessage;
+  change slice(-max) in the handler; move the rate-limit increment before Groq; drop the store's history slice(0,-1).
+temptations:
+  - risk: Fix a quirk (history validation, fail-open limiter, newline injection gap) while pinning it.
+    instead: Pin the current behavior, name it in the test and report an advisory for C1 or C7.
+  - risk: Assert behavior by reading src/lib source text.
+    instead: Call the real functions and handler with fakes.
+  - risk: Add a Svelte vite plugin or test helper module to import the components.
+    instead: Mock the .svelte modules in the one export test; new infrastructure is its own child.
+files:
+  create:
+    - path: src/__tests__/unit/characterization/prompt-builder.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a minimal knowledge base, when the prompt is built, then it holds the intro, about section and the five default rules in order'
+        - kind: test_function
+          name: 'given a full knowledge base, when the prompt is built, then every section appears in the documented order with exact text'
+        - kind: test_function
+          name: 'given custom section names in mixed case, when the prompt is built, then headings are uppercased and keep insertion order'
+        - kind: test_function
+          name: 'given custom response rules, when the prompt is built, then custom rules come first and numbering continues through the defaults'
+        - kind: test_function
+          name: 'given empty optional collections, when the prompt is built, then links, FAQ and custom sections are omitted and only the defaults are numbered'
+        - kind: test_function
+          name: 'given a knowledge base with markdown and symbols, when the prompt is built, then values are inserted verbatim without escaping'
+        - kind: test_function
+          name: 'given the same knowledge base twice, when the prompt is built, then the result is identical and the input is not mutated'
+    - path: src/__tests__/unit/characterization/security.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given one example per INJECTION_PATTERNS entry, when detected, then each is flagged as an injection with its own pattern source'
+        - kind: test_function
+          name: 'given one example per SUSPICIOUS_PATTERNS entry, when detected, then each is suspicious but not an injection'
+        - kind: test_function
+          name: 'given benign messages, when detected, then the result is the clean shape with no pattern key'
+        - kind: test_function
+          name: 'given mixed case and surrounding whitespace, when detected, then matching is case-insensitive and trimmed'
+        - kind: test_function
+          name: 'given a message with both kinds of pattern, when detected, then the injection result wins'
+        - kind: test_function
+          name: 'given a message matching several injection patterns, when detected, then the first listed pattern is reported'
+        - kind: test_function
+          name: 'given patterns without word boundaries, when benign text contains them, then they are flagged (pinned false positives)'
+        - kind: test_function
+          name: 'given a message over 1000 characters, when sanitized with the default cap, then it is cut to 1000'
+        - kind: test_function
+          name: 'given a custom maxLength, when sanitized, then the cap is applied before trimming so leading spaces count'
+        - kind: test_function
+          name: 'given control characters including newlines and tabs, when sanitized, then they are removed and neighbours are joined'
+        - kind: test_function
+          name: 'given C1 control codes, when sanitized, then they are kept because only C0 and DEL are removed'
+        - kind: test_function
+          name: 'given surrounding whitespace, when sanitized, then the result is trimmed and inner spaces are kept'
+        - kind: test_function
+          name: 'given empty, whitespace-only or control-only input, when sanitized, then the result is an empty string'
+        - kind: test_function
+          name: 'given unicode text, when sanitized, then letters, emoji and accents are preserved'
+    - path: src/__tests__/unit/characterization/handler.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a valid config, when createChatHandler is called, then it returns a function and makes no network call'
+        - kind: test_function
+          name: 'given no apiKey, when a request arrives, then it answers 503 with the unavailable message and never reads the body, access check or Groq'
+        - kind: test_function
+          name: 'given a body that is not JSON, when a request arrives, then it answers 400 Invalid request body'
+        - kind: test_function
+          name: 'given an empty, missing or non-string message, when a request arrives, then it answers 400 Please enter a message'
+        - kind: test_function
+          name: 'given a message that is empty after sanitizing, when a request arrives, then it answers 400 Please enter a message'
+        - kind: test_function
+          name: 'given a prompt injection, when a request arrives, then it answers 200 flagged with the knowledge base name and never calls Groq'
+        - kind: test_function
+          name: 'given an injection phrase split by a newline, when a request arrives, then sanitizing joins the words first and the message is forwarded (pinned gap)'
+        - kind: test_function
+          name: 'given a suspicious but not injecting message, when a request arrives, then it is logged and still answered'
+        - kind: test_function
+          name: 'given only the required config, when a message succeeds, then Groq receives the documented URL, headers and default body and the reply is returned'
+        - kind: test_function
+          name: 'given custom model, temperature and maxTokens, when a message succeeds, then they are forwarded to Groq'
+        - kind: test_function
+          name: 'given a message over 1000 characters, when it is sent, then Groq receives it cut to 1000 characters'
+        - kind: test_function
+          name: 'given twelve history turns and the default limit, when a message is sent, then only the last ten turns follow the system prompt'
+        - kind: test_function
+          name: 'given maxHistoryMessages of 2, when a message is sent, then only the last two turns are forwarded'
+        - kind: test_function
+          name: 'given maxHistoryMessages of 0, when a message is sent, then the whole history is forwarded because slice(-0) keeps everything (pinned quirk)'
+        - kind: test_function
+          name: 'given history with any role and extra fields, when a message is sent, then roles and contents are forwarded unvalidated and extra fields are dropped (pinned gap)'
+        - kind: test_function
+          name: 'given a history that is not an array, when a message is sent, then the handler rejects with a TypeError instead of answering 400 (pinned gap)'
+        - kind: test_function
+          name: 'given Groq answers 429, when a message is sent, then the busy message is returned with status 200 and success false'
+        - kind: test_function
+          name: 'given Groq answers 500, an empty choice list or a network failure, when a message is sent, then the generic error is returned with status 200'
+        - kind: test_function
+          name: 'given onMessageSent, when a message succeeds, then it is called once with the sanitized message and the user id'
+        - kind: test_function
+          name: 'given onMessageSent and an anonymous request, when a message succeeds, then the user id is null'
+        - kind: test_function
+          name: 'given onMessageSent, when Groq fails or the message is flagged, then it is not called'
+        - kind: test_function
+          name: 'given checkAccess returns false, when a request arrives, then it answers 403 before any rate limit or Groq call'
+        - kind: test_function
+          name: 'given checkAccess returns true for an anonymous request, when a message is sent, then it is called with a null user id and the request proceeds'
+        - kind: test_function
+          name: 'given rate limiting and a signed-in user, when a message succeeds, then it checks the limit, calls Groq, then increments, with default keys and limits'
+        - kind: test_function
+          name: 'given a custom rateLimitConfig, when a message is sent, then the key prefix and limits reach the check call'
+        - kind: test_function
+          name: 'given the limit check denies, when a request arrives, then it answers 429 with remaining 0 and neither calls Groq nor increments'
+        - kind: test_function
+          name: 'given the limit check denies and the body is not JSON, when a request arrives, then 429 wins because the limit runs before body parsing'
+        - kind: test_function
+          name: 'given no signed-in user or no client from getSupabase, when a message succeeds, then the rate limiter is skipped and remaining is absent'
+        - kind: test_function
+          name: 'given getSupabase without rateLimitConfig, when a message succeeds, then the rate limiter is skipped'
+        - kind: test_function
+          name: 'given the limit check returns an error, when a message is sent, then the request fails open with the full hourly allowance (pinned gap)'
+        - kind: test_function
+          name: 'given Groq fails after an allowed check, when a message is sent, then the counter is not incremented and the pre-call remaining is returned'
+        - kind: test_function
+          name: 'given an injection after an allowed check, when a request arrives, then the counter is not incremented and the flagged body has no remaining'
+        - kind: test_function
+          name: 'given a knowledge base mutated after creation, when the handler runs twice, then both system messages come from the prompt built at creation'
+    - path: src/__tests__/unit/characterization/exports.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given the server entry, when its runtime exports are listed, then the five documented names exist as functions'
+        - kind: test_function
+          name: 'given the client entry with its Svelte components mocked, when its runtime exports are listed, then the five documented names exist'
+        - kind: test_function
+          name: 'given the type exports of both entries, when they are imported, then every documented type name resolves with its documented shape'
+    - path: src/__tests__/unit/characterization/client.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a new store, when its state is read, then it is closed, empty, idle, error-free and has no remaining count'
+        - kind: test_function
+          name: 'given a store, when open, close and toggle are called, then only isOpen changes'
+        - kind: test_function
+          name: 'given a blank message, when sendMessage is called, then nothing is added and no request is made'
+        - kind: test_function
+          name: 'given a first message, when sendMessage is called, then it posts the trimmed message with an empty history as JSON to the endpoint'
+        - kind: test_function
+          name: 'given a pending request, when sendMessage is called, then isLoading is true with the user message shown until the reply arrives'
+        - kind: test_function
+          name: 'given a successful reply with remaining, when sendMessage resolves, then the assistant message is appended with id and timestamp and remaining is stored'
+        - kind: test_function
+          name: 'given earlier turns, when the next message is sent, then history holds the earlier role and content pairs without the new message or system turns'
+        - kind: test_function
+          name: 'given a failure reply, when sendMessage resolves, then the server error and remaining are stored and the user message stays'
+        - kind: test_function
+          name: 'given a failure reply without an error text or remaining, when sendMessage resolves, then the generic error is used and remaining is kept'
+        - kind: test_function
+          name: 'given a success reply with no message, when sendMessage resolves, then it is treated as a failure'
+        - kind: test_function
+          name: 'given a network failure or a non-JSON reply, when sendMessage resolves, then the send-failed error is set and loading stops'
+        - kind: test_function
+          name: 'given an error, when the next message is sent, then the error is cleared before the reply, and clearError clears it on demand'
+        - kind: test_function
+          name: 'given messages and an error, when clearMessages is called, then messages and error are reset but remaining and isOpen are kept'
+        - kind: test_function
+          name: 'given a store, when its keys are listed, then the documented actions and the advanced set and update are exposed'
+        - kind: test_function
+          name: 'given plain text, when parsed, then one text segment is returned'
+        - kind: test_function
+          name: 'given an empty string, when parsed, then no segments are returned'
+        - kind: test_function
+          name: 'given a relative link and an https link, when parsed, then they become link segments with their urls'
+        - kind: test_function
+          name: 'given links with unsafe or non-https urls, when parsed, then only the link text is kept as plain text and a stray closing parenthesis becomes its own segment (pinned quirk)'
+        - kind: test_function
+          name: 'given bold markers, when parsed, then bold segments carry the inner text'
+        - kind: test_function
+          name: 'given text with unmatched markers, when parsed, then they stay as literal text'
+        - kind: test_function
+          name: 'given mixed bold and links back to back, when parsed, then the segment order follows the text'
+  read:
+    - src/lib/server/security.ts
+    - src/lib/server/prompt-builder.ts
+    - src/lib/server/handler.ts
+    - src/lib/server/groq.ts
+    - src/lib/server/rate-limit.ts
+    - src/lib/index.ts
+    - src/lib/server.ts
+    - src/lib/types/index.ts
+    - src/lib/stores/chatStore.ts
+    - src/lib/utils/markdown.ts
+acceptance:
+  tests:
+    - [npx, vitest, run, src/__tests__/unit/characterization]
+validate:
+  - [npx, vitest, run, src/__tests__/unit/characterization]
+  - [pnpm, lint]
+  - [pnpm, format:check]
+  - [pnpm, check]
+  - [git, diff, --exit-code, c8bd913, --, src/lib, dist]
+  - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
+created: '2026-12-18T12:56:58Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-18T15:10:00Z'
+  summary: >
+    Pinned the v0.1.0 public behavior of @zeddrix/chat-bot with 78 characterization tests in five files under
+    src/__tests__/unit/characterization: buildSystemPrompt exact output, sanitizeMessage and detectPromptInjection
+    (all 21 injection and 10 suspicious patterns), createChatHandler (Groq request and response shapes, status
+    codes, history slicing, rate-limit call order with a fake supabase rpc, checkAccess and onMessageSent), the
+    root and server export surface, and createChatStore plus parseMarkdown used by Queue's widget. src/lib and dist
+    are byte-identical to c8bd913. Test-only-green lock: characterization of existing behavior; mutation checks
+    substitute for red. Lock commands: (1) plan lock --no-run, used only to create the lock because a plain lock
+    refuses with not_red on a green characterization set and plan lock has no --test-only-green; (2) plan revise
+    --test-only-green --reason "test-only-green lock: characterization of existing behavior; mutation checks
+    substitute for red", which recorded red_evidence mode test_only_green (kept through promote). The local
+    annotated tag maid-baseline-2026-12 is created on the closeout commit and not pushed. The v0.1.1 tag is NOT
+    created and needs owner approval.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: blocking,
+        summary: 'Plan review BLOCKED once on 2 issues (an inexact flagged-body assertion and a weak system-prompt-at-creation test), both fixed; plan re-review APPROVED in round 2 with advisories applied (arrayContaining on store keys, pinned-quirk title, files.read additions, Queue update(fn) consumer note).'
+      }
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Implementation review APPROVED in 1 round, no blockers.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'For C1: when it inverts the 503-never-reads-body order, add expect(request.bodyUsed).toBe(false) to the 503 test. Pinned gaps mapped to C1/C6/C7 are listed under EXPECTED TO EVOLVE.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Tooling/docs backlog: plan lock has no --test-only-green in maid-runner 2.29.1 (use plan lock --no-run then plan revise --test-only-green); record this in docs/agent/maid-workflow.md in a later tooling/docs child.'
+      }
+  validation:
+    - {
+        command: [npx, vitest, run, src/__tests__/unit/characterization],
+        status: passed,
+        summary: '5 files, 78 tests passed (3.2 s)'
+      }
+    - {
+        command: [./scripts/maid, validate, manifests/baseline.manifest.yaml],
+        status: passed,
+        summary: 'PASS (1.5 s)'
+      }
+    - { command: [pnpm, quality:changed], status: passed, summary: 'format and scoped lint clean' }
+    - {
+        command: [pnpm, lint],
+        status: passed,
+        summary: '0 errors, 3 pre-existing component warnings'
+      }
+    - { command: [pnpm, format:check], status: passed, summary: 'all files formatted' }
+    - {
+        command: [pnpm, check],
+        status: passed,
+        summary: '389 files, 0 errors, 0 warnings (13 s, load about 21)'
+      }
+    - {
+        command: [git, diff, --exit-code, c8bd913, --, src/lib, dist],
+        status: passed,
+        summary: clean
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            verify,
+            --profile,
+            handoff,
+            --since,
+            c8bd913,
+            --file-tracking-scope,
+            task,
+            --plan-lock-scope,
+            task
+          ],
+        status: passed,
+        summary: '9/9 stages passed incl. --require-red-evidence (36 s); rerun against maid-baseline-2026-12 after the tag'
+      }
+    - {
+        command: [mutation, M1-M5],
+        status: passed,
+        summary: 'M1 swap injection/suspicious order: 1 test red. M2 drop trim: 6+ red. M3 slice(-max-1): 3 red. M4 increment before Groq: 2 red. M5 drop store slice(0,-1): 2 red. Each restored; src/lib diff against c8bd913 clean.'
+      }
