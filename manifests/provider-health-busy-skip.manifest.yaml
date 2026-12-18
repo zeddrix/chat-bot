@@ -1,0 +1,581 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'A local OpenAI-compatible server such as the Zorin vLLM box can lead a provider chain: a cached /metrics busy check skips it when busy, unreachable or slow, a first-byte timeout hands a stalled attempt to the next provider, keyring cooldowns and stored TTLs are capped at one hour, and a Cloudflare Tunnel runbook is drafted'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C2b
+  release:
+    none: 'library feature for v0.2.0 (C9 prepares the tag); dist is regenerated and committed'
+description: |
+  Child C2b of manifests/drafts/v1-rag.epic.yaml. Start 0c6a84e. Decisions log rows 7 and 12-18 (package ready, activation needs owner go).
+  EVIDENCE (2026-12-19): openai-compatible.ts has one total timeout and no provider-level chain; keyring.ts parses 400
+  digits to Infinity, a far date to days, and stores coolUntil/reset/TTL uncapped (C2 review). Zorin box (queue docs
+  zorin-llm-box.md): vLLM, --max-num-seqs 2, no key, tailnet only, open /metrics with vllm:num_requests_running and
+  vllm:num_requests_waiting. openAICompatible already has headers (CF-Access-Client-Id/Secret need no change).
+
+  LOCKED DESIGN (health.ts, chain.ts new; types.ts, keyring.ts, openai-compatible.ts edited; all additive)
+  - createMetricsHealth({metricsUrl http(s) only, headers, fetch, now, name, timeoutMs 1500, ttlMs 5000, failureTtlMs 10000,
+    skipWhenWaiting 1, skipWhenRunning 2, runningMetric, waitingMetric}) -> ProviderHealth {check(signal?)}: verdict
+    {ok, reason busy|unreachable|slow|invalid, running, waiting, cached}; throws only ABORTED. GET with redirect 'error'
+    (a redirect is unreachable, access headers never forwarded); timeoutMs bounds headers and body (stalled body = slow);
+    no body size cap (advisory). parsePrometheusMetric sums series; NaN/Inf/negative/garbled = undefined; similar names ignored.
+  - FAIL OPEN, decided: busy, unreachable, slow or invalid = SKIPPED and the chain continues; a sole skipped provider fails SKIPPED.
+  - Cache: success ttlMs, failure failureTtlMs, counted from read start (a read longer than ttlMs is already stale); each caller
+    gets its own verdict object; single-flight; a caller abort rejects only that caller; a late answer after timeout never
+    replaces a newer reading; onEvent runs after the cache is set (re-entry sees it).
+  - withHealthCheck(provider, health, {onEvent, now}): same name; skip throws ProviderError SKIPPED (category = reason)
+    and emits {kind skipped, provider, reason, running, waiting, cached, durationMs}; no url, secret or text in events or errors.
+  - chainProviders(providers, {name 'chain'}): in order, same request; stops on BAD_REQUEST, REFUSED, ABORTED (also a
+    caller abort between members); anything else (plain Errors too) moves on; all failed: last non-SKIPPED error, else last.
+  - openAICompatible firstByteTimeoutMs (positive, default off): separate timer cleared when headers arrive; expiry = TIMEOUT
+    with event phase first_byte; total timeoutMs reports phase total and wins when it is shorter. Non-streaming vLLM sends
+    headers after generation, so today it bounds the whole wait; C6 clears the same timer on the first chunk (no type change).
+  - openAICompatible extraBody: plain JSON object (e.g. chat_template_kwargs {enable_thinking: false}), deep-copied at
+    creation, merged into every attempt; functions, undefined, bigint, symbol, NaN, cycles, class instances, accessors and
+    own __proto__ keys throw TypeError; reserved model, messages, stream, temperature, max_tokens throw at creation;
+    tools, n, stream_options allowed (app policy); never in events or errors.
+  - keyring maxCooldownMs (default 3600000) caps coolUntil, resets, default/invalid cooldowns and the store TTL
+    min(max(stateTtlMs, furthest - now), cap); parsing drops non-finite values. requireGroups (default false): store plus
+    ungrouped key throws; not default-on because C2 tests/consumers use ungrouped keys. Stored state is not clamped on load (C2 unreleased).
+  - Untouched: C2 tests, signed-history wire format, legacy handler. ProviderErrorCode gains SKIPPED, ProviderEventKind skipped.
+  RUNBOOK CONTRACT docs/runbooks/zorin-tunnel.md (draft, owner-facing, plain language): numbered steps in order naming the exact
+  Cloudflare dashboard places (Zero Trust, Networks, Tunnels; Access, Service Auth; Access applications and policy) and the
+  exact app files/settings where a secret is pasted (never the secret itself); states what stays OFF until the owner says go
+  (decision 7), that nothing needs a production change now, that vLLM must not log request bodies (no request-logging flags),
+  that firstByteTimeoutMs means time to headers today, an extraBody example, the chain example (box first, Groq second),
+  the privacy-policy line owed before go, and a rollback (remove the provider from the chain, revoke the token, stop cloudflared).
+  INTERLEAVING (each has a test): stale vs fresh, TTL boundaries and read longer than TTL, single-flight, abort on a shared read,
+  late answer, onEvent re-entry, retry idempotency, first-byte then fallback, lease freed, abort with timer pending, chain abort.
+  RED: health.unit.test.ts feature absent (chain.ts, health.ts missing); keyring-caps, first-byte-timeout, extra-body genuine red
+  on existing C2 code (some tests are intentional guards).
+temptations:
+  - risk: Fail closed when the box cannot be reached, or add one metrics request per chat.
+    instead: Skip and continue the chain; cache the verdict and share one in-flight read.
+  - risk: Treat first-byte timeout as a real first-token timeout for non-streaming vLLM, or raise timeoutMs to hide stalls.
+    instead: Document it as time-to-headers today; C6 clears the same timer on the first chunk.
+  - risk: Let a shared metrics read be cancelled by one caller, or let a late answer overwrite a newer reading.
+    instead: Per-caller abort race and a settled flag on each read.
+  - risk: Let extraBody override model, messages, stream, temperature or max_tokens, or echo it into events.
+    instead: Reject reserved keys at creation; events carry counts and codes only.
+  - risk: Put CF-Access secrets, keys or message text in events, errors or the runbook.
+    instead: Counts, reasons and durations only; the runbook names where to paste secrets and shows none.
+files:
+  create:
+    - path: src/lib/providers/health.ts
+      artifacts:
+        - kind: function
+          name: parsePrometheusMetric
+          args:
+            - name: text
+              type: 'string'
+            - name: name
+              type: 'string'
+          returns: 'number | undefined'
+        - kind: function
+          name: createMetricsHealth
+          args:
+            - name: options
+              type: 'MetricsHealthOptions'
+          returns: 'ProviderHealth'
+        - kind: function
+          name: withHealthCheck
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: health
+              type: 'ProviderHealth'
+            - name: options
+              type: 'HealthCheckOptions'
+              default: '{}'
+          returns: 'ChatProvider'
+    - path: src/lib/providers/chain.ts
+      artifacts:
+        - kind: function
+          name: chainProviders
+          args:
+            - name: providers
+              type: 'ReadonlyArray<ChatProvider>'
+            - name: options
+              type: 'ChainOptions'
+              default: '{}'
+          returns: 'ChatProvider'
+    - path: src/__tests__/unit/providers/health.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given the providers and server entries, when their exports are listed, then the busy check, wrapper, chain and parser are exposed and identical'
+        - kind: test_function
+          name: 'given a vLLM exposition, when parsed, then the named series is read and similarly named series, comments and other metrics are ignored'
+        - kind: test_function
+          name: 'given several series, no labels, exponents, timestamps and braces inside label values, when parsed, then the values are read and summed'
+        - kind: test_function
+          name: 'given a missing metric, a NaN, infinite, negative or garbled value, when parsed, then nothing is returned'
+        - kind: test_function
+          name: 'given bad options, when created, then it throws'
+        - kind: test_function
+          name: 'given an idle box, when checked, then the verdict is ok with the counts and the metrics are fetched with GET and the extra headers'
+        - kind: test_function
+          name: 'given counts around the thresholds, when checked, then waiting at 1 or running at 2 is busy by default and both thresholds and metric names are configurable'
+        - kind: test_function
+          name: 'given an unreachable box, an error status or a body that is not metrics, when checked, then the verdict says why and never throws'
+        - kind: test_function
+          name: 'given a box that answers slower than the timeout, when checked, then the read is aborted and the verdict is slow'
+        - kind: test_function
+          name: 'given headers that arrive but a body that never completes, when the timeout passes, then the verdict is slow'
+        - kind: test_function
+          name: 'given the box answers with a redirect, when checked, then redirects are refused so the access headers are never forwarded and the verdict is unreachable'
+        - kind: test_function
+          name: 'given a busy reading, when checked again before the time to live ends and then after, then the cached verdict is served until it expires and a fresh reading replaces it'
+        - kind: test_function
+          name: 'given a read that takes longer than the time to live, when checked right after, then the verdict is already expired because the time to live counts from the read start'
+        - kind: test_function
+          name: 'given a fresh verdict and later cached callers, when one caller changes its verdict object, then the others are unaffected'
+        - kind: test_function
+          name: 'given an unreachable box, when checked again, then the failure is cached for its own time to live and the box is read again after it'
+        - kind: test_function
+          name: 'given concurrent checks, when one read is in flight, then they share it and every caller gets the same verdict from one fetch'
+        - kind: test_function
+          name: 'given a caller aborts while a shared read is in flight, when the read finishes, then only that caller fails ABORTED and the others and the cache keep the reading'
+        - kind: test_function
+          name: 'given a signal that is already aborted, when checked, then it fails ABORTED without reading the box'
+        - kind: test_function
+          name: 'given a slow read that answers after it timed out, when a newer reading exists, then the late answer never replaces it'
+        - kind: test_function
+          name: 'given an idle box, when generating, then the wrapped provider answers and keeps its name'
+        - kind: test_function
+          name: 'given a busy, unreachable, slow or invalid box, when generating, then the provider is skipped with a SKIPPED error naming the reason and a content-free skipped event'
+        - kind: test_function
+          name: 'given a busy reading, when the skipped event is emitted, then it carries the counts, the check time and whether the verdict was cached'
+        - kind: test_function
+          name: 'given the caller aborts, when generating, then it fails ABORTED, not SKIPPED, and the wrapped provider is not called'
+        - kind: test_function
+          name: 'given a throwing or asynchronous event sink, when a provider is skipped, then the skip still happens'
+        - kind: test_function
+          name: 'given onEvent re-enters generate synchronously, when a skipped provider reports, then the nested call is skipped too from the cached verdict and nothing deadlocks'
+        - kind: test_function
+          name: 'given repeated attempts, when the box is busy and then idle, then retries are skipped from the cache and the provider is called once per request after it frees'
+        - kind: test_function
+          name: 'given a custom health source, when generating, then its verdict decides whether the provider is called'
+        - kind: test_function
+          name: 'given no providers or a bad entry, when created, then it throws'
+        - kind: test_function
+          name: 'given the first provider answers, when generating, then the others are never called and the same request reaches it'
+        - kind: test_function
+          name: 'given the first provider is skipped, rate limited, slow, down or unauthorized, when generating, then the next provider answers with the same request'
+        - kind: test_function
+          name: 'given a plain error from a provider, when generating, then the chain treats it as unavailable and continues'
+        - kind: test_function
+          name: 'given a bad request, a refusal or an abort, when generating, then the chain stops and the next provider is never called'
+        - kind: test_function
+          name: 'given the caller aborts after the first provider fails, when the chain continues, then it fails ABORTED and the next provider is not called'
+        - kind: test_function
+          name: 'given every provider fails, when generating, then the last real failure is thrown with its retry hint and a skip never hides it'
+        - kind: test_function
+          name: 'given a custom health source that throws, when chained ahead of another provider, then the chain treats it as unavailable and the next provider answers'
+        - kind: test_function
+          name: 'given repeated requests, when the first provider keeps failing, then every request walks the chain from the start with no state kept'
+        - kind: test_function
+          name: 'given the option and verdict types, when composed, then they carry the documented fields'
+        - kind: test_function
+          name: 'given an idle box, when chatting, then the box answers with the access headers and no Authorization and Groq is never called'
+        - kind: test_function
+          name: 'given a busy or unreachable box, when chatting, then Groq answers and the box receives no chat request'
+        - kind: test_function
+          name: 'given an idle box that then stalls, when chatting, then the first-byte timeout hands off to Groq well before the total timeout'
+    - path: src/__tests__/unit/providers/keyring-caps.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given retry-after or reset values too large to represent, when parsed, then they are ignored like malformed values'
+        - kind: test_function
+          name: 'given a retry-after date or number that is huge but finite, when parsed, then the value is read as is and left for the keyring to cap'
+        - kind: test_function
+          name: 'given a 429 with a retry-after far beyond the cap, when recorded, then the key cools for at most the default hour and returns after it'
+        - kind: test_function
+          name: 'given a retry-after as a far future HTTP date or an unrepresentable number, when recorded, then the date is capped and the number falls back to the default cooldown'
+        - kind: test_function
+          name: 'given maxCooldownMs, when a longer cooldown is learned, then the configured cap applies to retry-after, the default cooldown and the invalid-key cooldown'
+        - kind: test_function
+          name: 'given a reset time far beyond the cap and no requests left, when recorded, then the key waits at most the cap'
+        - kind: test_function
+          name: 'given no cap option, when keys are created with a bad one, then it throws'
+        - kind: test_function
+          name: 'given a cooldown or reset far beyond the cap, when state is stored, then the time to live is at most the cap'
+        - kind: test_function
+          name: 'given ordinary headers and a configured cap, when state is stored, then the default time to live is kept and the cap still bounds a larger state time to live'
+        - kind: test_function
+          name: 'given requireGroups and a state store, when a key has no group, then it throws; with every key grouped it is accepted'
+        - kind: test_function
+          name: 'given requireGroups without a state store or not set, when keys have no group, then they are accepted and still rotate'
+    - path: src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given bad values, when created, then it throws; given a positive number or nothing, it is accepted'
+        - kind: test_function
+          name: 'given response headers that never arrive, when the first-byte timeout passes, then the attempt is aborted as TIMEOUT long before the total timeout and the event names the first-byte phase'
+        - kind: test_function
+          name: 'given headers arrive in time but the body stalls, when the total timeout passes, then the first-byte timer no longer applies and the event names the total phase'
+        - kind: test_function
+          name: 'given no first-byte timeout, when headers never arrive, then only the total timeout applies'
+        - kind: test_function
+          name: 'given a first-byte timeout longer than the total timeout, when headers never arrive, then the total timeout wins and reports the total phase'
+        - kind: test_function
+          name: 'given headers that arrive before the first-byte timeout, when the response completes, then the answer is returned, no timeout phase is reported and the timer never fires later'
+        - kind: test_function
+          name: 'given the primary model stalls past the first-byte timeout, when a fallback model exists, then the fallback answers'
+        - kind: test_function
+          name: 'given a key with one request left, when an attempt hits the first-byte timeout, then the lease is freed and the next request still gets the key'
+        - kind: test_function
+          name: 'given the caller aborts while waiting for headers, when the first-byte timer is pending, then it fails ABORTED, not TIMEOUT, and no timer fires later'
+        - kind: test_function
+          name: 'given repeated requests against a stalled box, when each hits the first-byte timeout, then every request fails the same way with no state kept'
+    - path: src/__tests__/unit/providers/extra-body.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given extraBody, when generating, then its keys are merged into the request body and the provider keys are unchanged'
+        - kind: test_function
+          name: 'given no extraBody or an empty one, when generating, then the body holds only the provider keys'
+        - kind: test_function
+          name: 'given extraBody holds a key the provider always sets, when created, then it throws so it can never override model, messages, stream, temperature or max_tokens'
+        - kind: test_function
+          name: 'given extraBody that is not a plain JSON object, when created, then it throws'
+        - kind: test_function
+          name: 'given extraBody with an own __proto__ key, a nested one or an accessor property, when created, then it throws'
+        - kind: test_function
+          name: 'given extraBody keys the provider does not set, when created, then tools, n and stream_options are allowed as app policy and reach the request'
+        - kind: test_function
+          name: 'given several keys and models, when attempts retry, then every attempt carries the identical extraBody'
+        - kind: test_function
+          name: 'given the caller mutates the object after creation, when generating, then the request still carries the original values'
+        - kind: test_function
+          name: 'given extraBody values, when events are emitted and every attempt fails, then neither events nor errors contain them'
+  edit:
+    - path: src/lib/providers/types.ts
+      artifacts:
+        - kind: type
+          name: ProviderErrorCode
+        - kind: type
+          name: ProviderEventKind
+        - kind: type
+          name: ProviderSkipReason
+        - kind: type
+          name: ProviderTimeoutPhase
+        - kind: attribute
+          name: reason
+          of: ProviderEvent
+        - kind: attribute
+          name: running
+          of: ProviderEvent
+        - kind: attribute
+          name: waiting
+          of: ProviderEvent
+        - kind: attribute
+          name: cached
+          of: ProviderEvent
+        - kind: attribute
+          name: phase
+          of: ProviderEvent
+        - kind: attribute
+          name: maxCooldownMs
+          of: KeyringOptions
+        - kind: attribute
+          name: requireGroups
+          of: KeyringOptions
+        - kind: attribute
+          name: firstByteTimeoutMs
+          of: OpenAICompatibleOptions
+        - kind: attribute
+          name: extraBody
+          of: OpenAICompatibleOptions
+        - kind: interface
+          name: ProviderHealthVerdict
+        - kind: attribute
+          name: ok
+          of: ProviderHealthVerdict
+        - kind: attribute
+          name: reason
+          of: ProviderHealthVerdict
+        - kind: attribute
+          name: running
+          of: ProviderHealthVerdict
+        - kind: attribute
+          name: waiting
+          of: ProviderHealthVerdict
+        - kind: attribute
+          name: cached
+          of: ProviderHealthVerdict
+        - kind: interface
+          name: ProviderHealth
+        - kind: method
+          name: check
+          of: ProviderHealth
+        - kind: interface
+          name: MetricsHealthOptions
+        - kind: attribute
+          name: metricsUrl
+          of: MetricsHealthOptions
+        - kind: attribute
+          name: headers
+          of: MetricsHealthOptions
+        - kind: attribute
+          name: fetch
+          of: MetricsHealthOptions
+        - kind: attribute
+          name: name
+          of: MetricsHealthOptions
+        - kind: attribute
+          name: timeoutMs
+          of: MetricsHealthOptions
+        - kind: attribute
+          name: ttlMs
+          of: MetricsHealthOptions
+        - kind: attribute
+          name: failureTtlMs
+          of: MetricsHealthOptions
+        - kind: attribute
+          name: skipWhenWaiting
+          of: MetricsHealthOptions
+        - kind: attribute
+          name: skipWhenRunning
+          of: MetricsHealthOptions
+        - kind: attribute
+          name: runningMetric
+          of: MetricsHealthOptions
+        - kind: attribute
+          name: waitingMetric
+          of: MetricsHealthOptions
+        - kind: method
+          name: now
+          of: MetricsHealthOptions
+        - kind: interface
+          name: HealthCheckOptions
+        - kind: method
+          name: onEvent
+          of: HealthCheckOptions
+        - kind: method
+          name: now
+          of: HealthCheckOptions
+        - kind: interface
+          name: ChainOptions
+        - kind: attribute
+          name: name
+          of: ChainOptions
+    - path: src/lib/providers/keyring.ts
+      artifacts:
+        - kind: function
+          name: parseRateLimitHeaders
+          args:
+            - name: headers
+              type: 'HeadersLike'
+            - name: nowMs
+              type: 'number'
+              default: 'Date.now()'
+          returns: 'RateLimitObservation'
+        - kind: function
+          name: createKeyring
+          args:
+            - name: keys
+              type: 'ReadonlyArray<string | ProviderKey>'
+            - name: options
+              type: 'KeyringOptions'
+              default: '{}'
+          returns: 'Keyring'
+    - path: src/lib/providers/openai-compatible.ts
+      artifacts:
+        - kind: function
+          name: openAICompatible
+          args:
+            - name: options
+              type: 'OpenAICompatibleOptions'
+              default: '{}'
+          returns: 'ChatProvider'
+  scope:
+    - path: src/lib/providers/index.ts
+      reason: 'Re-export barrel: adds the health, chain and new type exports; proven by the provider entries test in health.unit.test.ts (providers and server entries expose the same functions).'
+    - path: src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+      reason: 'C2-owned test pinned by two locks: its two exact-union type assertions (ProviderEventKind, ProviderError code) widen by skipped and SKIPPED; no assertion removed or weakened.'
+    - path: .maid/plan-locks/providers-keyring.lock.json
+      reason: 'C2 owner lock refreshed with plan revise --preserve-red-evidence after the shared test change above.'
+    - path: docs/runbooks/zorin-tunnel.md
+      reason: 'Owner runbook draft (Cloudflare Tunnel + Access service token); markdown, no behavior; reviewed by the plan and implementation reviewers.'
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C2b decisions (fail open, chain stop codes, requireGroups opt-in, first-byte semantics).'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C2b tracker line at closeout.'
+    - path: dist/providers/health.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/health.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/chain.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/chain.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/index.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/index.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/keyring.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/openai-compatible.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/types.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+  read:
+    - src/lib/providers/errors.ts
+    - src/lib/providers/generate.ts
+    - manifests/providers-keyring.manifest.yaml
+    - docs/plans/v1-rag/decisions-log.md
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/providers/health.unit.test.ts
+      - src/__tests__/unit/providers/keyring-caps.unit.test.ts
+      - src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+      - src/__tests__/unit/providers/extra-body.unit.test.ts
+      - src/__tests__/unit/providers/keyring.unit.test.ts
+      - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+      - src/__tests__/unit/providers/anthropic.unit.test.ts
+      - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+      - src/__tests__/unit/core/history-caps.unit.test.ts
+      - src/__tests__/unit/core/hmac.unit.test.ts
+      - src/__tests__/unit/core/signed-history.unit.test.ts
+      - src/__tests__/unit/core/client-history.unit.test.ts
+      - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+      - src/__tests__/unit/core/public-exports.unit.test.ts
+      - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+      - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+      - src/__tests__/unit/characterization
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/providers/health.unit.test.ts
+    - src/__tests__/unit/providers/keyring-caps.unit.test.ts
+    - src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+    - src/__tests__/unit/providers/extra-body.unit.test.ts
+    - src/__tests__/unit/providers/keyring.unit.test.ts
+    - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+    - src/__tests__/unit/providers/anthropic.unit.test.ts
+    - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+    - src/__tests__/unit/core/history-caps.unit.test.ts
+    - src/__tests__/unit/core/hmac.unit.test.ts
+    - src/__tests__/unit/core/signed-history.unit.test.ts
+    - src/__tests__/unit/core/client-history.unit.test.ts
+    - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+    - src/__tests__/unit/core/public-exports.unit.test.ts
+    - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+    - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+    - src/__tests__/unit/characterization
+  - [pnpm, lint]
+  - [pnpm, check]
+  - [pnpm, package]
+  - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
+created: '2026-12-18T23:03:04Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-18T23:21:24Z'
+  summary: >
+    A local OpenAI-compatible server (the Zorin vLLM box) can now lead a provider chain. Added health.ts
+    (createMetricsHealth: http(s)-only metricsUrl, GET with redirect error, one deadline for headers and body,
+    Prometheus parsing of num_requests_running/waiting, single-flight, TTL counted from read start, per-caller verdict
+    objects, verdict busy|unreachable|slow|invalid; withHealthCheck: SKIPPED ProviderError with category = reason and a
+    content-free skipped event; parsePrometheusMetric) and chain.ts (chainProviders: stops on BAD_REQUEST, REFUSED, ABORTED,
+    otherwise moves on, last non-SKIPPED error wins). openAICompatible gains firstByteTimeoutMs (separate timer cleared on
+    response headers, event phase first_byte or total) and extraBody (validated deep copy, reserved keys model, messages,
+    stream, temperature and max_tokens rejected, applied on every attempt, never in events or errors). Keyring gains
+    maxCooldownMs (1 h cap on cooldowns, resets and store TTLs), non-finite header values dropped, and opt-in requireGroups.
+    Fail open decided: a busy, unreachable, slow or invalid box is skipped and the chain continues. Runbook draft
+    docs/runbooks/zorin-tunnel.md (Cloudflare Tunnel + Access service token; activation waits for the owner's go). dist regenerated.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: blocking,
+        summary: 'Plan review round 1 (Sonnet 5.5) BLOCKED on one locked-acceptance item: the index.ts/server re-exports were not proven by any declared test. Fixed by a provider entries test in health.unit.test.ts (providers and server expose the same four functions). Advisories adopted before lock: runbook content contract, metrics read hardening (redirect error, http(s) only, stalled body), TTL-from-read-start and verdict-object tests, secrecy checks for all four skip reasons, fake timers instead of absolute real-time bounds, firstByteTimeoutMs longer than timeoutMs pinned, extraBody __proto__ and accessor cases.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Plan delta review APPROVED (3 plan rounds including the delta). Implementation review (Sonnet 5.5) round 1 APPROVED, no blockers: it ran the whole validate list (21 files, 334 tests), confirmed the C2 test edit is only the added skipped and SKIPPED union members, C2 manifest unchanged and both locks verify at revision 4. It did NOT re-run the mutants.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Red split at lock: health.unit.test.ts = red run skipped, feature absent (chain.ts and health.ts missing); keyring-caps, first-byte-timeout and extra-body = genuine red on the existing C2 code (uncapped cooldowns and TTL, Infinity parsed, options ignored); a few tests in those files are intentional guards that pass on unfixed code.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Mutation check, 31 mutants run by the implementer (reviewer did not re-run): 29 went red and were restored; M16b (accessor check removed) survived as an equivalent mutant (an accessor descriptor has no value, so cloning undefined still throws TypeError); one no-op mutant (M24) was replaced by two real abort mutants that went red.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Two post-lock plan revises (budget used): revision 3 for a mechanical test defect (ungrouped keys use async crypto.subtle, which fake timers cannot advance; grouped keys used), revision 4 for a health test type error and the shared C2 provider-pipeline test union widening (providers-keyring lock revised with --preserve-red-evidence, revision 4). Runbook review items fixed after the implementation review: cloudflared install as the dashboard shows it with a system-service stop, unsourced safety-tuning claim removed, service token menu wording, Queue only if its support chat is added later.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Remaining advisories: no body size cap on the metrics read; accessor properties inside extraBody arrays are not rejected (Array.from invokes getters) though the result is still a deep-copied JSON value; cause is kept on the plain-Error path of chainProviders; stored keyring state is not clamped on load (C2 unreleased); the ungrouped-key fingerprint is async so fake-timer tests need grouped keys; peer range for @anthropic-ai/sdk stays *; the description is 43 lines because of the runbook contract.'
+      }
+  validation:
+    - {
+        command: [npx, vitest, run, <17 declared files and directories>],
+        status: passed,
+        summary: '21 files, 334 tests passed (about 11 s)'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            validate,
+            manifests/provider-health-busy-skip.manifest.yaml,
+            --mode,
+            implementation
+          ],
+        status: passed,
+        summary: 'PASS (6 s); behavioral with --check-assertions PASS at plan time (4.6 s)'
+      }
+    - {
+        command: [pnpm, lint],
+        status: passed,
+        summary: '0 errors, 3 pre-existing warnings in ChatWidget.svelte (12 s)'
+      }
+    - {
+        command: [pnpm, check],
+        status: passed,
+        summary: '423 files, 0 errors, 0 warnings (13.5 s)'
+      }
+    - {
+        command: [pnpm, package],
+        status: passed,
+        summary: 'dist regenerated (11 s): 4 new files, 5 modified, exactly the declared list; Node smoke from dist: the four new exports are functions on providers and identical on server, a busy fake box falls through to the next provider'
+      }
+    - { command: [pnpm, quality:changed], status: passed, summary: 'clean (16 s)' }
+    - {
+        command: [./scripts/maid, plan, lock],
+        status: passed,
+        summary: '37 s; revisions 3 and 4 via plan revise --stash-implementation took 53 s and 2:00 (over 60 s: fresh red capture under load 20 to 54)'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            verify,
+            --profile,
+            handoff,
+            --since,
+            maid-baseline-2026-12,
+            --file-tracking-scope,
+            task,
+            --plan-lock-scope,
+            task
+          ],
+        status: passed,
+        summary: '9/9 stages passed (90.5 s, over 60 s: includes the task test run under load; repeated optimization candidate with C1 and C2)'
+      }

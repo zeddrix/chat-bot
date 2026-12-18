@@ -3,4 +3,6 @@ export { createKeyring, createMemoryKeyStateStore, parseRateLimitHeaders } from 
 export { DEFAULT_OPENAI_COMPATIBLE_TEMPERATURE, GROQ_BASE_URL, openAICompatible } from './openai-compatible.js';
 export { DEFAULT_ANTHROPIC_MODEL, anthropic } from './anthropic.js';
 export { generateWithProvider } from './generate.js';
-export type { AnthropicClientLike, AnthropicEffort, AnthropicFallbacks, AnthropicOptions, ChatProvider, HeadersLike, KeyAcquireResult, KeyHeadroom, KeyLease, KeyState, KeyStateStore, Keyring, KeyringOptions, OpenAICompatibleOptions, ProviderAttemptOutcome, ProviderErrorCode, ProviderErrorDetails, ProviderEvent, ProviderEventKind, ProviderGenerateOptions, ProviderKey, ProviderRequest, ProviderResult, RateLimitObservation } from './types.js';
+export { chainProviders } from './chain.js';
+export { createMetricsHealth, parsePrometheusMetric, withHealthCheck } from './health.js';
+export type { AnthropicClientLike, AnthropicEffort, AnthropicFallbacks, AnthropicOptions, ChainOptions, ChatProvider, HeadersLike, HealthCheckOptions, KeyAcquireResult, KeyHeadroom, KeyLease, KeyState, KeyStateStore, Keyring, KeyringOptions, MetricsHealthOptions, OpenAICompatibleOptions, ProviderAttemptOutcome, ProviderErrorCode, ProviderErrorDetails, ProviderEvent, ProviderEventKind, ProviderGenerateOptions, ProviderHealth, ProviderHealthVerdict, ProviderKey, ProviderRequest, ProviderResult, ProviderSkipReason, ProviderTimeoutPhase, RateLimitObservation } from './types.js';

@@ -3,3 +3,5 @@ export { createKeyring, createMemoryKeyStateStore, parseRateLimitHeaders } from 
 export { DEFAULT_OPENAI_COMPATIBLE_TEMPERATURE, GROQ_BASE_URL, openAICompatible } from './openai-compatible.js';
 export { DEFAULT_ANTHROPIC_MODEL, anthropic } from './anthropic.js';
 export { generateWithProvider } from './generate.js';
+export { chainProviders } from './chain.js';
+export { createMetricsHealth, parsePrometheusMetric, withHealthCheck } from './health.js';

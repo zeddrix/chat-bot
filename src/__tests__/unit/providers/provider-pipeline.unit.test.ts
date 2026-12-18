@@ -271,7 +271,7 @@ describe('provider exports', () => {
 		expect([outcome, kind]).toEqual(['rate_limited', 'exhausted']);
 		expectTypeOf<AnthropicEffort>().toEqualTypeOf<'low' | 'medium' | 'high' | 'xhigh' | 'max'>();
 		expectTypeOf<AnthropicFallbacks>().toEqualTypeOf<'default' | Array<{ model: string }> | null>();
-		expectTypeOf<ProviderEventKind>().toEqualTypeOf<'attempt' | 'exhausted'>();
+		expectTypeOf<ProviderEventKind>().toEqualTypeOf<'attempt' | 'exhausted' | 'skipped'>();
 	});
 
 	it('given the provider types, when composed, then a provider is a named object with a generate method taking turns and returning text', async () => {
@@ -294,6 +294,7 @@ describe('provider exports', () => {
 			| 'REFUSED'
 			| 'ABORTED'
 			| 'SDK_MISSING'
+			| 'SKIPPED'
 		>();
 	});
 });

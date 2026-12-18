@@ -10,7 +10,8 @@ import type {
 	ProviderErrorCode,
 	ProviderEvent,
 	ProviderRequest,
-	ProviderResult
+	ProviderResult,
+	ProviderTimeoutPhase
 } from './types.js';
 
 export const GROQ_BASE_URL = 'https://api.groq.com/openai/v1';
@@ -19,6 +20,7 @@ export const DEFAULT_OPENAI_COMPATIBLE_TEMPERATURE = 0.2;
 const DEFAULT_MODEL = 'llama-3.3-70b-versatile';
 const DEFAULT_MAX_TOKENS = 500;
 const DEFAULT_TIMEOUT_MS = 12_000;
+const RESERVED_BODY_KEYS = ['model', 'messages', 'stream', 'temperature', 'max_tokens'];
 
 interface Failure {
 	code: ProviderErrorCode;
@@ -59,6 +61,48 @@ function parseCompletion(
 	};
 }
 
+function cloneJson(value: unknown, active: Set<object>): unknown {
+	if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
+	if (typeof value === 'number') {
+		if (!Number.isFinite(value)) throw new TypeError('extraBody numbers must be finite');
+		return value;
+	}
+	if (typeof value !== 'object') throw new TypeError('extraBody must be JSON-serializable');
+	if (active.has(value)) throw new TypeError('extraBody must not contain cycles');
+	active.add(value);
+	try {
+		if (Array.isArray(value)) return Array.from(value, (item) => cloneJson(item, active));
+		const prototype = Object.getPrototypeOf(value);
+		if (prototype !== Object.prototype && prototype !== null) {
+			throw new TypeError('extraBody may only hold plain objects and arrays');
+		}
+		const copy: Record<string, unknown> = {};
+		for (const key of Reflect.ownKeys(value)) {
+			if (typeof key !== 'string') throw new TypeError('extraBody keys must be strings');
+			if (key === '__proto__') throw new TypeError('extraBody must not set __proto__');
+			const descriptor = Object.getOwnPropertyDescriptor(value, key);
+			if (!descriptor || !('value' in descriptor)) {
+				throw new TypeError('extraBody must not use accessor properties');
+			}
+			if (descriptor.enumerable) copy[key] = cloneJson(descriptor.value, active);
+		}
+		return copy;
+	} finally {
+		active.delete(value);
+	}
+}
+
+function copyExtraBody(value: unknown): Record<string, unknown> {
+	if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+		throw new TypeError('extraBody must be a plain object');
+	}
+	const copy = cloneJson(value, new Set()) as Record<string, unknown>;
+	for (const key of RESERVED_BODY_KEYS) {
+		if (Object.hasOwn(copy, key)) throw new TypeError(`extraBody must not set ${key}`);
+	}
+	return copy;
+}
+
 export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatProvider {
 	const name = options.name ?? 'groq';
 	const baseUrl = options.baseUrl ?? GROQ_BASE_URL;
@@ -66,6 +110,7 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 	const temperature = options.temperature ?? DEFAULT_OPENAI_COMPATIBLE_TEMPERATURE;
 	const maxTokens = options.maxTokens ?? DEFAULT_MAX_TOKENS;
 	const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+	const firstByteTimeoutMs = options.firstByteTimeoutMs;
 	const keys = options.keys ?? [];
 	const now = options.now ?? Date.now;
 	if (typeof name !== 'string' || !name) throw new TypeError('name must be a non-empty string');
@@ -84,6 +129,10 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 		throw new TypeError('maxTokens must be a positive integer');
 	}
 	if (!positive(timeoutMs)) throw new TypeError('timeoutMs must be a positive number');
+	if (firstByteTimeoutMs !== undefined && !positive(firstByteTimeoutMs)) {
+		throw new TypeError('firstByteTimeoutMs must be a positive number');
+	}
+	const extraBody = options.extraBody === undefined ? {} : copyExtraBody(options.extraBody);
 	const keyCount = Math.max(keys.length, 1);
 	const maxAttempts = options.maxAttempts ?? keyCount * models.length;
 	if (!Number.isSafeInteger(maxAttempts) || maxAttempts <= 0) {
@@ -118,6 +167,7 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 			keyIndex?: number;
 			inputTokens?: number;
 			outputTokens?: number;
+			phase?: ProviderTimeoutPhase;
 		}
 	): ProviderEvent {
 		const { headroom } = details;
@@ -140,6 +190,7 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 		if (headroom?.cooldownMs !== undefined) event.cooldownMs = headroom.cooldownMs;
 		if (details.inputTokens !== undefined) event.inputTokens = details.inputTokens;
 		if (details.outputTokens !== undefined) event.outputTokens = details.outputTokens;
+		if (details.phase !== undefined) event.phase = details.phase;
 		return event;
 	}
 
@@ -182,10 +233,20 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 		const started = now();
 		const controller = new AbortController();
 		let timedOut = false;
+		let phase: ProviderTimeoutPhase | undefined;
 		const timer = setTimeout(() => {
 			timedOut = true;
+			phase ??= 'total';
 			controller.abort();
 		}, timeoutMs);
+		const firstByteTimer =
+			firstByteTimeoutMs === undefined
+				? undefined
+				: setTimeout(() => {
+						timedOut = true;
+						phase ??= 'first_byte';
+						controller.abort();
+					}, firstByteTimeoutMs);
 		const onCaller = () => controller.abort();
 		signal?.addEventListener('abort', onCaller, { once: true });
 		const headers: Record<string, string> = {
@@ -204,6 +265,7 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 				body,
 				signal: controller.signal
 			});
+			clearTimeout(firstByteTimer);
 			status = response.status;
 			responseHeaders = response.headers;
 			if (response.ok) text = await response.text();
@@ -217,11 +279,17 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 					: 'UNAVAILABLE';
 			const outcome: ProviderAttemptOutcome =
 				code === 'ABORTED' ? 'aborted' : code === 'TIMEOUT' ? 'timeout' : 'unavailable';
-			emit(eventFor(model, outcome, started, { keyIndex: lease?.index }));
+			emit(
+				eventFor(model, outcome, started, {
+					keyIndex: lease?.index,
+					...(code === 'TIMEOUT' && phase ? { phase } : {})
+				})
+			);
 			if (code === 'ABORTED') return { kind: 'fatal', failure: { code, cause } };
 			return { kind: 'next-model', failure: { code, cause } };
 		} finally {
 			clearTimeout(timer);
+			clearTimeout(firstByteTimer);
 			signal?.removeEventListener('abort', onCaller);
 		}
 
@@ -291,6 +359,7 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 
 		search: for (const model of models) {
 			const body = JSON.stringify({
+				...extraBody,
 				model,
 				messages: [
 					...(request.system ? [{ role: 'system', content: request.system }] : []),

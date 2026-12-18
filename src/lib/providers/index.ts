@@ -7,13 +7,17 @@ export {
 } from './openai-compatible.js';
 export { DEFAULT_ANTHROPIC_MODEL, anthropic } from './anthropic.js';
 export { generateWithProvider } from './generate.js';
+export { chainProviders } from './chain.js';
+export { createMetricsHealth, parsePrometheusMetric, withHealthCheck } from './health.js';
 export type {
 	AnthropicClientLike,
 	AnthropicEffort,
 	AnthropicFallbacks,
 	AnthropicOptions,
+	ChainOptions,
 	ChatProvider,
 	HeadersLike,
+	HealthCheckOptions,
 	KeyAcquireResult,
 	KeyHeadroom,
 	KeyLease,
@@ -21,6 +25,7 @@ export type {
 	KeyStateStore,
 	Keyring,
 	KeyringOptions,
+	MetricsHealthOptions,
 	OpenAICompatibleOptions,
 	ProviderAttemptOutcome,
 	ProviderErrorCode,
@@ -28,8 +33,12 @@ export type {
 	ProviderEvent,
 	ProviderEventKind,
 	ProviderGenerateOptions,
+	ProviderHealth,
+	ProviderHealthVerdict,
 	ProviderKey,
 	ProviderRequest,
 	ProviderResult,
+	ProviderSkipReason,
+	ProviderTimeoutPhase,
 	RateLimitObservation
 } from './types.js';

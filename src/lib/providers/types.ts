@@ -29,7 +29,8 @@ export type ProviderErrorCode =
 	| 'UNAUTHORIZED'
 	| 'REFUSED'
 	| 'ABORTED'
-	| 'SDK_MISSING';
+	| 'SDK_MISSING'
+	| 'SKIPPED';
 
 export type ProviderAttemptOutcome =
 	| 'ok'
@@ -41,7 +42,11 @@ export type ProviderAttemptOutcome =
 	| 'aborted'
 	| 'refused';
 
-export type ProviderEventKind = 'attempt' | 'exhausted';
+export type ProviderEventKind = 'attempt' | 'exhausted' | 'skipped';
+
+export type ProviderSkipReason = 'busy' | 'unreachable' | 'slow' | 'invalid';
+
+export type ProviderTimeoutPhase = 'first_byte' | 'total';
 
 export interface ProviderEvent {
 	kind: ProviderEventKind;
@@ -61,6 +66,11 @@ export interface ProviderEvent {
 	servedBy?: string;
 	inputTokens?: number;
 	outputTokens?: number;
+	reason?: ProviderSkipReason;
+	running?: number;
+	waiting?: number;
+	cached?: boolean;
+	phase?: ProviderTimeoutPhase;
 }
 
 export interface ProviderErrorDetails {
@@ -97,6 +107,8 @@ export interface KeyringOptions {
 	stateTtlMs?: number;
 	defaultCooldownMs?: number;
 	invalidKeyCooldownMs?: number;
+	maxCooldownMs?: number;
+	requireGroups?: boolean;
 }
 
 export interface HeadersLike {
@@ -147,8 +159,10 @@ export interface OpenAICompatibleOptions {
 	temperature?: number;
 	maxTokens?: number;
 	timeoutMs?: number;
+	firstByteTimeoutMs?: number;
 	maxAttempts?: number;
 	headers?: Record<string, string>;
+	extraBody?: Record<string, unknown>;
 	fetch?: typeof fetch;
 	keyring?: KeyringOptions;
 	onEvent?(event: ProviderEvent): void | Promise<void>;
@@ -189,4 +203,40 @@ export interface AnthropicOptions {
 export interface ProviderGenerateOptions {
 	system?: string | ((input: GenerateInput) => string | undefined | Promise<string | undefined>);
 	maxTokens?: number;
+}
+
+export interface ProviderHealthVerdict {
+	ok: boolean;
+	reason?: ProviderSkipReason;
+	running?: number;
+	waiting?: number;
+	cached: boolean;
+}
+
+export interface ProviderHealth {
+	check(signal?: AbortSignal): Promise<ProviderHealthVerdict>;
+}
+
+export interface MetricsHealthOptions {
+	metricsUrl: string;
+	headers?: Record<string, string>;
+	fetch?: typeof fetch;
+	now?(): number;
+	name?: string;
+	timeoutMs?: number;
+	ttlMs?: number;
+	failureTtlMs?: number;
+	skipWhenWaiting?: number;
+	skipWhenRunning?: number;
+	runningMetric?: string;
+	waitingMetric?: string;
+}
+
+export interface HealthCheckOptions {
+	onEvent?(event: ProviderEvent): void | Promise<void>;
+	now?(): number;
+}
+
+export interface ChainOptions {
+	name?: string;
 }

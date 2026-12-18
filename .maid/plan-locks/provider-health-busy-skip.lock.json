@@ -1,0 +1,1233 @@
+{
+  "manifest_path": "manifests/provider-health-busy-skip.manifest.yaml",
+  "manifest_hash": "sha256-contract:a6076faaa41634cfb5b1c6f0015bdcb17c8e38dac12a4d4aefbabbd882e41add",
+  "test_hashes": {
+    "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+    "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+    "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+    "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+    "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+    "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+    "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+    "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+    "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+    "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+    "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+    "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+    "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+    "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+    "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+    "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+    "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+    "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+    "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+    "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+    "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+  },
+  "created_at": "2026-12-18T23:02:24.544684+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:d592d89eb99861601e0615cffd5f442a81d53896407d8b502aec77229d1908a3",
+      "prior_test_hashes": {
+        "src/__tests__/unit/providers/health.unit.test.ts": "sha256:d97ef9b5f9a2517030cb822cbc8849a560307b2a254f63ae7afe809be013244b",
+        "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+        "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:8e69bb771a32d23ad755331d540663113078ed4c9bcd0e786f37704f2d959da1",
+        "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+        "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:4e1b7fa417b9bff7875eb5a5f51383a04a151eb704f84da22c22f3b647e0c398",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-18T23:03:04.835334+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/provider-health-busy-skip.manifest.yaml -> manifests/provider-health-busy-skip.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:1b55d07bfa1d17b389926b59fdf0ff9d2eebe609b898c843119599ed88b74e21",
+      "prior_test_hashes": {
+        "src/__tests__/unit/providers/health.unit.test.ts": "sha256:d97ef9b5f9a2517030cb822cbc8849a560307b2a254f63ae7afe809be013244b",
+        "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+        "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:8e69bb771a32d23ad755331d540663113078ed4c9bcd0e786f37704f2d959da1",
+        "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+        "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:4e1b7fa417b9bff7875eb5a5f51383a04a151eb704f84da22c22f3b647e0c398",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-18T23:09:47.954538+00:00",
+      "reason": "Mechanical test defect: keys in two locked tests used the ungrouped key fingerprint (async crypto.subtle digest) which fake timers cannot advance; use grouped keys",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:1b55d07bfa1d17b389926b59fdf0ff9d2eebe609b898c843119599ed88b74e21",
+      "prior_test_hashes": {
+        "src/__tests__/unit/providers/health.unit.test.ts": "sha256:23c34bc4bade4c2c9647d311bc72ba8078e0c49c4594d331bd82627a79dc6ce3",
+        "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+        "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+        "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+        "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:4e1b7fa417b9bff7875eb5a5f51383a04a151eb704f84da22c22f3b647e0c398",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-18T23:12:53.142913+00:00",
+      "reason": "Mechanical test defects: health test type error (fetch self-reference); C2 provider-pipeline type unions widened (shared test); scope for the C2 test and its owner lock",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:.maid/plan-locks/providers-keyring.lock.json",
+          "scope:src/__tests__/unit/providers/provider-pipeline.unit.test.ts"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-18T23:14:46.974796+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization",
+        "exit_code": 1,
+        "output_tail": "    197|   await rateLimit(wide, { 'x-ratelimit-remaining-requests': '5' }, 200\u2026\n    198|   expect(second.writes[0].ttlMs).toBe(HOUR);\n       |                                  ^\n    199|  });\n    200| });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[24/25]\u23af\n\n FAIL  src/__tests__/unit/providers/keyring-caps.unit.test.ts > key groups with a state store > given requireGroups and a state store, when a key has no group, then it throws; with every key grouped it is accepted\nAssertionError: expected function to throw an error, but it didn't\n \u276f src/__tests__/unit/providers/keyring-caps.unit.test.ts:206:74\n    204|   const { store } = recordingStore();\n    205| \n    206|   expect(() => createKeyring(['gsk_a'], { store, requireGroups: true }\u2026\n       |                                                                          ^\n    207|   expect(() =>\n    208|    createKeyring([{ key: 'gsk_a', group: 'org' }, { key: 'gsk_b' }], {\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[25/25]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatMessage.svelte\n  24:5  warning  Each block should have a key  svelte/require-each-key\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatWidget.svelte\n  27:4   warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n  27:34  warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n\n\u2716 3 problems (0 errors, 3 warnings)\n",
+        "classification": "not_red"
+      },
+      {
+        "command": "pnpm check",
+        "exit_code": 1,
+        "output_tail": "1797635668387 ERROR \"src/__tests__/unit/providers/health.unit.test.ts\" 20:2 \"Module '\\\"../../../lib/providers/types.js\\\"' has no exported member 'ProviderHealthVerdict'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/health.unit.test.ts\" 23:2 \"Module '\\\"../../../lib/providers/types.js\\\"' has no exported member 'ProviderSkipReason'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/health.unit.test.ts\" 24:2 \"Module '\\\"../../../lib/providers/types.js\\\"' has no exported member 'ProviderTimeoutPhase'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/health.unit.test.ts\" 626:14 \"Parameter 'event' implicitly has an 'any' type.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/health.unit.test.ts\" 706:4 \"Type '\\\"SKIPPED\\\"' is not assignable to type 'ProviderErrorCode'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/health.unit.test.ts\" 775:36 \"Argument of type '\\\"SKIPPED\\\"' is not assignable to parameter of type 'ProviderErrorCode'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/health.unit.test.ts\" 782:37 \"Argument of type '\\\"SKIPPED\\\"' is not assignable to parameter of type 'ProviderErrorCode'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/health.unit.test.ts\" 914:5 \"Object literal may only specify known properties, and 'firstByteTimeoutMs' does not exist in type 'OpenAICompatibleOptions'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/health.unit.test.ts\" 963:36 \"This comparison appears to be unintentional because the types 'ProviderEventKind' and '\\\"skipped\\\"' have no overlap.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/keyring-caps.unit.test.ts\" 146:44 \"Object literal may only specify known properties, and 'maxCooldownMs' does not exist in type 'KeyringOptions'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/keyring-caps.unit.test.ts\" 195:4 \"Object literal may only specify known properties, and 'maxCooldownMs' does not exist in type 'KeyringOptions'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/keyring-caps.unit.test.ts\" 206:50 \"Object literal may only specify known properties, and 'requireGroups' does not exist in type 'KeyringOptions'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/keyring-caps.unit.test.ts\" 210:5 \"Object literal may only specify known properties, and 'requireGroups' does not exist in type 'KeyringOptions'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/keyring-caps.unit.test.ts\" 219:14 \"Object literal may only specify known properties, and 'requireGroups' does not exist in type 'KeyringOptions'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/keyring-caps.unit.test.ts\" 227:43 \"Object literal may only specify known properties, and 'requireGroups' does not exist in type 'KeyringOptions'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/keyring-caps.unit.test.ts\" 229:50 \"Object literal may only specify known properties, and 'requireGroups' does not exist in type 'KeyringOptions'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/provider-pipeline.unit.test.ts\" 274:51 \"Type '\\\"attempt\\\" | \\\"exhausted\\\" | \\\"skipped\\\"' does not satisfy the constraint '\\\"Expected: literal string: attempt, Actual: never\\\" | \\\"Expected: literal string: exhausted, Actual: never\\\" | \\\"Expected: literal string: skipped, Actual: never\\\"'.\\n  Type '\\\"attempt\\\"' is not assignable to type '\\\"Expected: literal string: attempt, Actual: never\\\" | \\\"Expected: literal string: exhausted, Actual: never\\\" | \\\"Expected: literal string: skipped, Actual: never\\\"'.\"\n1797635668387 ERROR \"src/__tests__/unit/providers/provider-pipeline.unit.test.ts\" 289:4 \"Type '\\\"RATE_LIMITED\\\" | \\\"TIMEOUT\\\" | \\\"UNAVAILABLE\\\" | \\\"BAD_REQUEST\\\" | \\\"UNAUTHORIZED\\\" | \\\"REFUSED\\\" | \\\"ABORTED\\\" | \\\"SDK_MISSING\\\" | \\\"SKIPPED\\\"' does not satisfy the constraint '\\\"Expected: literal string: RATE_LIMITED, Actual: never\\\" | \\\"Expected: literal string: TIMEOUT, Actual: never\\\" | \\\"Expected: literal string: UNAVAILABLE, Actual: never\\\" | ... 5 more ... | \\\"Expected: literal string: SKIPPED, Actual: never\\\"'.\\n  Type '\\\"RATE_LIMITED\\\"' is not assignable to type '\\\"Expected: literal string: RATE_LIMITED, Actual: never\\\" | \\\"Expected: literal string: TIMEOUT, Actual: never\\\" | \\\"Expected: literal string: UNAVAILABLE, Actual: never\\\" | ... 5 more ... | \\\"Expected: literal string: SKIPPED, Actual: never\\\"'.\"\n1797635668388 COMPLETED 421 FILES 47 ERRORS 0 WARNINGS 5 FILES_WITH_PROBLEMS\n\u2009ELIFECYCLE\u2009 Command failed with exit code 1.",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm package",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 package /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-package\n\nsrc/lib -> dist",
+        "classification": "not_red"
+      },
+      {
+        "command": "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given extraBody holds a key the provider always sets, when created, then it throws so it can never override model, messages, stream, temperature or max_tokens",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given extraBody holds a key the provider always sets, when created, then it throws so it can never override model, messages, stream, temperature or max_tokens:kind=test_function",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given extraBody keys the provider does not set, when created, then tools, n and stream_options are allowed as app policy and reach the request",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given extraBody keys the provider does not set, when created, then tools, n and stream_options are allowed as app policy and reach the request:kind=test_function",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given extraBody that is not a plain JSON object, when created, then it throws",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given extraBody that is not a plain JSON object, when created, then it throws:kind=test_function",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given extraBody values, when events are emitted and every attempt fails, then neither events nor errors contain them",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given extraBody values, when events are emitted and every attempt fails, then neither events nor errors contain them:kind=test_function",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given extraBody with an own __proto__ key, a nested one or an accessor property, when created, then it throws",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given extraBody with an own __proto__ key, a nested one or an accessor property, when created, then it throws:kind=test_function",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given extraBody, when generating, then its keys are merged into the request body and the provider keys are unchanged",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given extraBody, when generating, then its keys are merged into the request body and the provider keys are unchanged:kind=test_function",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given no extraBody or an empty one, when generating, then the body holds only the provider keys",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given no extraBody or an empty one, when generating, then the body holds only the provider keys:kind=test_function",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given several keys and models, when attempts retry, then every attempt carries the identical extraBody",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given several keys and models, when attempts retry, then every attempt carries the identical extraBody:kind=test_function",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given the caller mutates the object after creation, when generating, then the request still carries the original values",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts:given the caller mutates the object after creation, when generating, then the request still carries the original values:kind=test_function",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given a first-byte timeout longer than the total timeout, when headers never arrive, then the total timeout wins and reports the total phase",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given a first-byte timeout longer than the total timeout, when headers never arrive, then the total timeout wins and reports the total phase:kind=test_function",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given a key with one request left, when an attempt hits the first-byte timeout, then the lease is freed and the next request still gets the key",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given a key with one request left, when an attempt hits the first-byte timeout, then the lease is freed and the next request still gets the key:kind=test_function",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given bad values, when created, then it throws; given a positive number or nothing, it is accepted",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given bad values, when created, then it throws; given a positive number or nothing, it is accepted:kind=test_function",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given headers arrive in time but the body stalls, when the total timeout passes, then the first-byte timer no longer applies and the event names the total phase",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given headers arrive in time but the body stalls, when the total timeout passes, then the first-byte timer no longer applies and the event names the total phase:kind=test_function",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given headers that arrive before the first-byte timeout, when the response completes, then the answer is returned, no timeout phase is reported and the timer never fires later",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given headers that arrive before the first-byte timeout, when the response completes, then the answer is returned, no timeout phase is reported and the timer never fires later:kind=test_function",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given no first-byte timeout, when headers never arrive, then only the total timeout applies",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given no first-byte timeout, when headers never arrive, then only the total timeout applies:kind=test_function",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given repeated requests against a stalled box, when each hits the first-byte timeout, then every request fails the same way with no state kept",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given repeated requests against a stalled box, when each hits the first-byte timeout, then every request fails the same way with no state kept:kind=test_function",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given response headers that never arrive, when the first-byte timeout passes, then the attempt is aborted as TIMEOUT long before the total timeout and the event names the first-byte phase",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given response headers that never arrive, when the first-byte timeout passes, then the attempt is aborted as TIMEOUT long before the total timeout and the event names the first-byte phase:kind=test_function",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given the caller aborts while waiting for headers, when the first-byte timer is pending, then it fails ABORTED, not TIMEOUT, and no timer fires later",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given the caller aborts while waiting for headers, when the first-byte timer is pending, then it fails ABORTED, not TIMEOUT, and no timer fires later:kind=test_function",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given the primary model stalls past the first-byte timeout, when a fallback model exists, then the fallback answers",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts:given the primary model stalls past the first-byte timeout, when a fallback model exists, then the fallback answers:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a bad request, a refusal or an abort, when generating, then the chain stops and the next provider is never called",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a bad request, a refusal or an abort, when generating, then the chain stops and the next provider is never called:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a box that answers slower than the timeout, when checked, then the read is aborted and the verdict is slow",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a box that answers slower than the timeout, when checked, then the read is aborted and the verdict is slow:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a busy or unreachable box, when chatting, then Groq answers and the box receives no chat request",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a busy or unreachable box, when chatting, then Groq answers and the box receives no chat request:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a busy reading, when checked again before the time to live ends and then after, then the cached verdict is served until it expires and a fresh reading replaces it",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a busy reading, when checked again before the time to live ends and then after, then the cached verdict is served until it expires and a fresh reading replaces it:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a busy reading, when the skipped event is emitted, then it carries the counts, the check time and whether the verdict was cached",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a busy reading, when the skipped event is emitted, then it carries the counts, the check time and whether the verdict was cached:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a busy, unreachable, slow or invalid box, when generating, then the provider is skipped with a SKIPPED error naming the reason and a content-free skipped event",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a busy, unreachable, slow or invalid box, when generating, then the provider is skipped with a SKIPPED error naming the reason and a content-free skipped event:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a caller aborts while a shared read is in flight, when the read finishes, then only that caller fails ABORTED and the others and the cache keep the reading",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a caller aborts while a shared read is in flight, when the read finishes, then only that caller fails ABORTED and the others and the cache keep the reading:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a custom health source that throws, when chained ahead of another provider, then the chain treats it as unavailable and the next provider answers",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a custom health source that throws, when chained ahead of another provider, then the chain treats it as unavailable and the next provider answers:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a custom health source, when generating, then its verdict decides whether the provider is called",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a custom health source, when generating, then its verdict decides whether the provider is called:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a fresh verdict and later cached callers, when one caller changes its verdict object, then the others are unaffected",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a fresh verdict and later cached callers, when one caller changes its verdict object, then the others are unaffected:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a missing metric, a NaN, infinite, negative or garbled value, when parsed, then nothing is returned",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a missing metric, a NaN, infinite, negative or garbled value, when parsed, then nothing is returned:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a plain error from a provider, when generating, then the chain treats it as unavailable and continues",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a plain error from a provider, when generating, then the chain treats it as unavailable and continues:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a read that takes longer than the time to live, when checked right after, then the verdict is already expired because the time to live counts from the read start",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a read that takes longer than the time to live, when checked right after, then the verdict is already expired because the time to live counts from the read start:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a signal that is already aborted, when checked, then it fails ABORTED without reading the box",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a signal that is already aborted, when checked, then it fails ABORTED without reading the box:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a slow read that answers after it timed out, when a newer reading exists, then the late answer never replaces it",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a slow read that answers after it timed out, when a newer reading exists, then the late answer never replaces it:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a throwing or asynchronous event sink, when a provider is skipped, then the skip still happens",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a throwing or asynchronous event sink, when a provider is skipped, then the skip still happens:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a vLLM exposition, when parsed, then the named series is read and similarly named series, comments and other metrics are ignored",
+      "src/__tests__/unit/providers/health.unit.test.ts:given a vLLM exposition, when parsed, then the named series is read and similarly named series, comments and other metrics are ignored:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given an idle box that then stalls, when chatting, then the first-byte timeout hands off to Groq well before the total timeout",
+      "src/__tests__/unit/providers/health.unit.test.ts:given an idle box that then stalls, when chatting, then the first-byte timeout hands off to Groq well before the total timeout:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given an idle box, when chatting, then the box answers with the access headers and no Authorization and Groq is never called",
+      "src/__tests__/unit/providers/health.unit.test.ts:given an idle box, when chatting, then the box answers with the access headers and no Authorization and Groq is never called:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given an idle box, when checked, then the verdict is ok with the counts and the metrics are fetched with GET and the extra headers",
+      "src/__tests__/unit/providers/health.unit.test.ts:given an idle box, when checked, then the verdict is ok with the counts and the metrics are fetched with GET and the extra headers:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given an idle box, when generating, then the wrapped provider answers and keeps its name",
+      "src/__tests__/unit/providers/health.unit.test.ts:given an idle box, when generating, then the wrapped provider answers and keeps its name:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given an unreachable box, an error status or a body that is not metrics, when checked, then the verdict says why and never throws",
+      "src/__tests__/unit/providers/health.unit.test.ts:given an unreachable box, an error status or a body that is not metrics, when checked, then the verdict says why and never throws:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given an unreachable box, when checked again, then the failure is cached for its own time to live and the box is read again after it",
+      "src/__tests__/unit/providers/health.unit.test.ts:given an unreachable box, when checked again, then the failure is cached for its own time to live and the box is read again after it:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given bad options, when created, then it throws",
+      "src/__tests__/unit/providers/health.unit.test.ts:given bad options, when created, then it throws:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given concurrent checks, when one read is in flight, then they share it and every caller gets the same verdict from one fetch",
+      "src/__tests__/unit/providers/health.unit.test.ts:given concurrent checks, when one read is in flight, then they share it and every caller gets the same verdict from one fetch:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given counts around the thresholds, when checked, then waiting at 1 or running at 2 is busy by default and both thresholds and metric names are configurable",
+      "src/__tests__/unit/providers/health.unit.test.ts:given counts around the thresholds, when checked, then waiting at 1 or running at 2 is busy by default and both thresholds and metric names are configurable:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given every provider fails, when generating, then the last real failure is thrown with its retry hint and a skip never hides it",
+      "src/__tests__/unit/providers/health.unit.test.ts:given every provider fails, when generating, then the last real failure is thrown with its retry hint and a skip never hides it:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given headers that arrive but a body that never completes, when the timeout passes, then the verdict is slow",
+      "src/__tests__/unit/providers/health.unit.test.ts:given headers that arrive but a body that never completes, when the timeout passes, then the verdict is slow:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given no providers or a bad entry, when created, then it throws",
+      "src/__tests__/unit/providers/health.unit.test.ts:given no providers or a bad entry, when created, then it throws:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given onEvent re-enters generate synchronously, when a skipped provider reports, then the nested call is skipped too from the cached verdict and nothing deadlocks",
+      "src/__tests__/unit/providers/health.unit.test.ts:given onEvent re-enters generate synchronously, when a skipped provider reports, then the nested call is skipped too from the cached verdict and nothing deadlocks:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given repeated attempts, when the box is busy and then idle, then retries are skipped from the cache and the provider is called once per request after it frees",
+      "src/__tests__/unit/providers/health.unit.test.ts:given repeated attempts, when the box is busy and then idle, then retries are skipped from the cache and the provider is called once per request after it frees:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given repeated requests, when the first provider keeps failing, then every request walks the chain from the start with no state kept",
+      "src/__tests__/unit/providers/health.unit.test.ts:given repeated requests, when the first provider keeps failing, then every request walks the chain from the start with no state kept:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given several series, no labels, exponents, timestamps and braces inside label values, when parsed, then the values are read and summed",
+      "src/__tests__/unit/providers/health.unit.test.ts:given several series, no labels, exponents, timestamps and braces inside label values, when parsed, then the values are read and summed:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given the box answers with a redirect, when checked, then redirects are refused so the access headers are never forwarded and the verdict is unreachable",
+      "src/__tests__/unit/providers/health.unit.test.ts:given the box answers with a redirect, when checked, then redirects are refused so the access headers are never forwarded and the verdict is unreachable:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given the caller aborts after the first provider fails, when the chain continues, then it fails ABORTED and the next provider is not called",
+      "src/__tests__/unit/providers/health.unit.test.ts:given the caller aborts after the first provider fails, when the chain continues, then it fails ABORTED and the next provider is not called:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given the caller aborts, when generating, then it fails ABORTED, not SKIPPED, and the wrapped provider is not called",
+      "src/__tests__/unit/providers/health.unit.test.ts:given the caller aborts, when generating, then it fails ABORTED, not SKIPPED, and the wrapped provider is not called:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given the first provider answers, when generating, then the others are never called and the same request reaches it",
+      "src/__tests__/unit/providers/health.unit.test.ts:given the first provider answers, when generating, then the others are never called and the same request reaches it:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given the first provider is skipped, rate limited, slow, down or unauthorized, when generating, then the next provider answers with the same request",
+      "src/__tests__/unit/providers/health.unit.test.ts:given the first provider is skipped, rate limited, slow, down or unauthorized, when generating, then the next provider answers with the same request:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given the option and verdict types, when composed, then they carry the documented fields",
+      "src/__tests__/unit/providers/health.unit.test.ts:given the option and verdict types, when composed, then they carry the documented fields:kind=test_function",
+      "src/__tests__/unit/providers/health.unit.test.ts:given the providers and server entries, when their exports are listed, then the busy check, wrapper, chain and parser are exposed and identical",
+      "src/__tests__/unit/providers/health.unit.test.ts:given the providers and server entries, when their exports are listed, then the busy check, wrapper, chain and parser are exposed and identical:kind=test_function",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given a 429 with a retry-after far beyond the cap, when recorded, then the key cools for at most the default hour and returns after it",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given a 429 with a retry-after far beyond the cap, when recorded, then the key cools for at most the default hour and returns after it:kind=test_function",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given a cooldown or reset far beyond the cap, when state is stored, then the time to live is at most the cap",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given a cooldown or reset far beyond the cap, when state is stored, then the time to live is at most the cap:kind=test_function",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given a reset time far beyond the cap and no requests left, when recorded, then the key waits at most the cap",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given a reset time far beyond the cap and no requests left, when recorded, then the key waits at most the cap:kind=test_function",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given a retry-after as a far future HTTP date or an unrepresentable number, when recorded, then the date is capped and the number falls back to the default cooldown",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given a retry-after as a far future HTTP date or an unrepresentable number, when recorded, then the date is capped and the number falls back to the default cooldown:kind=test_function",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given a retry-after date or number that is huge but finite, when parsed, then the value is read as is and left for the keyring to cap",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given a retry-after date or number that is huge but finite, when parsed, then the value is read as is and left for the keyring to cap:kind=test_function",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given maxCooldownMs, when a longer cooldown is learned, then the configured cap applies to retry-after, the default cooldown and the invalid-key cooldown",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given maxCooldownMs, when a longer cooldown is learned, then the configured cap applies to retry-after, the default cooldown and the invalid-key cooldown:kind=test_function",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given no cap option, when keys are created with a bad one, then it throws",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given no cap option, when keys are created with a bad one, then it throws:kind=test_function",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given ordinary headers and a configured cap, when state is stored, then the default time to live is kept and the cap still bounds a larger state time to live",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given ordinary headers and a configured cap, when state is stored, then the default time to live is kept and the cap still bounds a larger state time to live:kind=test_function",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given requireGroups and a state store, when a key has no group, then it throws; with every key grouped it is accepted",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given requireGroups and a state store, when a key has no group, then it throws; with every key grouped it is accepted:kind=test_function",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given requireGroups without a state store or not set, when keys have no group, then they are accepted and still rotate",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given requireGroups without a state store or not set, when keys have no group, then they are accepted and still rotate:kind=test_function",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given retry-after or reset values too large to represent, when parsed, then they are ignored like malformed values",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts:given retry-after or reset values too large to represent, when parsed, then they are ignored like malformed values:kind=test_function",
+      "src/lib/providers/chain.ts:function:chainProviders",
+      "src/lib/providers/chain.ts:function:chainProviders:arg=options:type=ChainOptions:default={}",
+      "src/lib/providers/chain.ts:function:chainProviders:arg=providers:type=ReadonlyArray<ChatProvider>:default=None",
+      "src/lib/providers/chain.ts:function:chainProviders:kind=function",
+      "src/lib/providers/chain.ts:function:chainProviders:returns=ChatProvider",
+      "src/lib/providers/health.ts:function:createMetricsHealth",
+      "src/lib/providers/health.ts:function:createMetricsHealth:arg=options:type=MetricsHealthOptions:default=None",
+      "src/lib/providers/health.ts:function:createMetricsHealth:kind=function",
+      "src/lib/providers/health.ts:function:createMetricsHealth:returns=ProviderHealth",
+      "src/lib/providers/health.ts:function:parsePrometheusMetric",
+      "src/lib/providers/health.ts:function:parsePrometheusMetric:arg=name:type=string:default=None",
+      "src/lib/providers/health.ts:function:parsePrometheusMetric:arg=text:type=string:default=None",
+      "src/lib/providers/health.ts:function:parsePrometheusMetric:kind=function",
+      "src/lib/providers/health.ts:function:parsePrometheusMetric:returns=number | undefined",
+      "src/lib/providers/health.ts:function:withHealthCheck",
+      "src/lib/providers/health.ts:function:withHealthCheck:arg=health:type=ProviderHealth:default=None",
+      "src/lib/providers/health.ts:function:withHealthCheck:arg=options:type=HealthCheckOptions:default={}",
+      "src/lib/providers/health.ts:function:withHealthCheck:arg=provider:type=ChatProvider:default=None",
+      "src/lib/providers/health.ts:function:withHealthCheck:kind=function",
+      "src/lib/providers/health.ts:function:withHealthCheck:returns=ChatProvider",
+      "src/lib/providers/keyring.ts:function:createKeyring",
+      "src/lib/providers/keyring.ts:function:createKeyring:arg=keys:type=ReadonlyArray<string | ProviderKey>:default=None",
+      "src/lib/providers/keyring.ts:function:createKeyring:arg=options:type=KeyringOptions:default={}",
+      "src/lib/providers/keyring.ts:function:createKeyring:kind=function",
+      "src/lib/providers/keyring.ts:function:createKeyring:returns=Keyring",
+      "src/lib/providers/keyring.ts:function:parseRateLimitHeaders",
+      "src/lib/providers/keyring.ts:function:parseRateLimitHeaders:arg=headers:type=HeadersLike:default=None",
+      "src/lib/providers/keyring.ts:function:parseRateLimitHeaders:arg=nowMs:type=number:default=Date.now()",
+      "src/lib/providers/keyring.ts:function:parseRateLimitHeaders:kind=function",
+      "src/lib/providers/keyring.ts:function:parseRateLimitHeaders:returns=RateLimitObservation",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible:arg=options:type=OpenAICompatibleOptions:default={}",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible:kind=function",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible:returns=ChatProvider",
+      "src/lib/providers/types.ts:attribute:ChainOptions.name",
+      "src/lib/providers/types.ts:attribute:ChainOptions.name:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ChainOptions.name:of=ChainOptions",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.maxCooldownMs",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.maxCooldownMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.maxCooldownMs:of=KeyringOptions",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.requireGroups",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.requireGroups:kind=attribute",
+      "src/lib/providers/types.ts:attribute:KeyringOptions.requireGroups:of=KeyringOptions",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.failureTtlMs",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.failureTtlMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.failureTtlMs:of=MetricsHealthOptions",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.fetch",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.fetch:kind=attribute",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.fetch:of=MetricsHealthOptions",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.headers",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.headers:kind=attribute",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.headers:of=MetricsHealthOptions",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.metricsUrl",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.metricsUrl:kind=attribute",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.metricsUrl:of=MetricsHealthOptions",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.name",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.name:kind=attribute",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.name:of=MetricsHealthOptions",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.runningMetric",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.runningMetric:kind=attribute",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.runningMetric:of=MetricsHealthOptions",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.skipWhenRunning",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.skipWhenRunning:kind=attribute",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.skipWhenRunning:of=MetricsHealthOptions",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.skipWhenWaiting",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.skipWhenWaiting:kind=attribute",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.skipWhenWaiting:of=MetricsHealthOptions",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.timeoutMs",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.timeoutMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.timeoutMs:of=MetricsHealthOptions",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.ttlMs",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.ttlMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.ttlMs:of=MetricsHealthOptions",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.waitingMetric",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.waitingMetric:kind=attribute",
+      "src/lib/providers/types.ts:attribute:MetricsHealthOptions.waitingMetric:of=MetricsHealthOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.extraBody",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.extraBody:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.extraBody:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.firstByteTimeoutMs",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.firstByteTimeoutMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.firstByteTimeoutMs:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.cached",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.cached:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.cached:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.phase",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.phase:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.phase:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.reason",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.reason:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.reason:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.running",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.running:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.running:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.waiting",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.waiting:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.waiting:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.cached",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.cached:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.cached:of=ProviderHealthVerdict",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.ok",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.ok:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.ok:of=ProviderHealthVerdict",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.reason",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.reason:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.reason:of=ProviderHealthVerdict",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.running",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.running:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.running:of=ProviderHealthVerdict",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.waiting",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.waiting:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderHealthVerdict.waiting:of=ProviderHealthVerdict",
+      "src/lib/providers/types.ts:interface:ChainOptions",
+      "src/lib/providers/types.ts:interface:ChainOptions:kind=interface",
+      "src/lib/providers/types.ts:interface:HealthCheckOptions",
+      "src/lib/providers/types.ts:interface:HealthCheckOptions:kind=interface",
+      "src/lib/providers/types.ts:interface:MetricsHealthOptions",
+      "src/lib/providers/types.ts:interface:MetricsHealthOptions:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderHealth",
+      "src/lib/providers/types.ts:interface:ProviderHealth:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderHealthVerdict",
+      "src/lib/providers/types.ts:interface:ProviderHealthVerdict:kind=interface",
+      "src/lib/providers/types.ts:method:HealthCheckOptions.now",
+      "src/lib/providers/types.ts:method:HealthCheckOptions.now:kind=method",
+      "src/lib/providers/types.ts:method:HealthCheckOptions.now:of=HealthCheckOptions",
+      "src/lib/providers/types.ts:method:HealthCheckOptions.onEvent",
+      "src/lib/providers/types.ts:method:HealthCheckOptions.onEvent:kind=method",
+      "src/lib/providers/types.ts:method:HealthCheckOptions.onEvent:of=HealthCheckOptions",
+      "src/lib/providers/types.ts:method:MetricsHealthOptions.now",
+      "src/lib/providers/types.ts:method:MetricsHealthOptions.now:kind=method",
+      "src/lib/providers/types.ts:method:MetricsHealthOptions.now:of=MetricsHealthOptions",
+      "src/lib/providers/types.ts:method:ProviderHealth.check",
+      "src/lib/providers/types.ts:method:ProviderHealth.check:kind=method",
+      "src/lib/providers/types.ts:method:ProviderHealth.check:of=ProviderHealth",
+      "src/lib/providers/types.ts:type:ProviderErrorCode",
+      "src/lib/providers/types.ts:type:ProviderErrorCode:kind=type",
+      "src/lib/providers/types.ts:type:ProviderEventKind",
+      "src/lib/providers/types.ts:type:ProviderEventKind:kind=type",
+      "src/lib/providers/types.ts:type:ProviderSkipReason",
+      "src/lib/providers/types.ts:type:ProviderSkipReason:kind=type",
+      "src/lib/providers/types.ts:type:ProviderTimeoutPhase",
+      "src/lib/providers/types.ts:type:ProviderTimeoutPhase:kind=type"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/providers/extra-body.unit.test.ts",
+        "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts",
+        "src/__tests__/unit/providers/health.unit.test.ts",
+        "src/__tests__/unit/providers/keyring-caps.unit.test.ts",
+        "src/lib/providers/chain.ts",
+        "src/lib/providers/health.ts"
+      ],
+      "edit": [
+        "src/lib/providers/keyring.ts",
+        "src/lib/providers/openai-compatible.ts",
+        "src/lib/providers/types.ts"
+      ],
+      "read": [
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/providers-keyring.manifest.yaml",
+        "src/lib/providers/errors.ts",
+        "src/lib/providers/generate.ts"
+      ],
+      "scope": [
+        ".maid/plan-locks/providers-keyring.lock.json",
+        "dist/providers/chain.d.ts",
+        "dist/providers/chain.js",
+        "dist/providers/health.d.ts",
+        "dist/providers/health.js",
+        "dist/providers/index.d.ts",
+        "dist/providers/index.js",
+        "dist/providers/keyring.js",
+        "dist/providers/openai-compatible.js",
+        "dist/providers/types.d.ts",
+        "docs/plans/v1-rag/decisions-log.md",
+        "docs/runbooks/zorin-tunnel.md",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts",
+        "src/lib/providers/index.ts"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/lib/providers/health.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "parsePrometheusMetric",
+              "args": [
+                {
+                  "name": "text",
+                  "type": "string"
+                },
+                {
+                  "name": "name",
+                  "type": "string"
+                }
+              ],
+              "returns": "number | undefined"
+            },
+            {
+              "kind": "function",
+              "name": "createMetricsHealth",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "MetricsHealthOptions"
+                }
+              ],
+              "returns": "ProviderHealth"
+            },
+            {
+              "kind": "function",
+              "name": "withHealthCheck",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "health",
+                  "type": "ProviderHealth"
+                },
+                {
+                  "name": "options",
+                  "type": "HealthCheckOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ChatProvider"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/chain.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "chainProviders",
+              "args": [
+                {
+                  "name": "providers",
+                  "type": "ReadonlyArray<ChatProvider>"
+                },
+                {
+                  "name": "options",
+                  "type": "ChainOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ChatProvider"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/health.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the providers and server entries, when their exports are listed, then the busy check, wrapper, chain and parser are exposed and identical"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a vLLM exposition, when parsed, then the named series is read and similarly named series, comments and other metrics are ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given several series, no labels, exponents, timestamps and braces inside label values, when parsed, then the values are read and summed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a missing metric, a NaN, infinite, negative or garbled value, when parsed, then nothing is returned"
+            },
+            {
+              "kind": "test_function",
+              "name": "given bad options, when created, then it throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an idle box, when checked, then the verdict is ok with the counts and the metrics are fetched with GET and the extra headers"
+            },
+            {
+              "kind": "test_function",
+              "name": "given counts around the thresholds, when checked, then waiting at 1 or running at 2 is busy by default and both thresholds and metric names are configurable"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an unreachable box, an error status or a body that is not metrics, when checked, then the verdict says why and never throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a box that answers slower than the timeout, when checked, then the read is aborted and the verdict is slow"
+            },
+            {
+              "kind": "test_function",
+              "name": "given headers that arrive but a body that never completes, when the timeout passes, then the verdict is slow"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the box answers with a redirect, when checked, then redirects are refused so the access headers are never forwarded and the verdict is unreachable"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a busy reading, when checked again before the time to live ends and then after, then the cached verdict is served until it expires and a fresh reading replaces it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a read that takes longer than the time to live, when checked right after, then the verdict is already expired because the time to live counts from the read start"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a fresh verdict and later cached callers, when one caller changes its verdict object, then the others are unaffected"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an unreachable box, when checked again, then the failure is cached for its own time to live and the box is read again after it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given concurrent checks, when one read is in flight, then they share it and every caller gets the same verdict from one fetch"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a caller aborts while a shared read is in flight, when the read finishes, then only that caller fails ABORTED and the others and the cache keep the reading"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a signal that is already aborted, when checked, then it fails ABORTED without reading the box"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a slow read that answers after it timed out, when a newer reading exists, then the late answer never replaces it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an idle box, when generating, then the wrapped provider answers and keeps its name"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a busy, unreachable, slow or invalid box, when generating, then the provider is skipped with a SKIPPED error naming the reason and a content-free skipped event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a busy reading, when the skipped event is emitted, then it carries the counts, the check time and whether the verdict was cached"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the caller aborts, when generating, then it fails ABORTED, not SKIPPED, and the wrapped provider is not called"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a throwing or asynchronous event sink, when a provider is skipped, then the skip still happens"
+            },
+            {
+              "kind": "test_function",
+              "name": "given onEvent re-enters generate synchronously, when a skipped provider reports, then the nested call is skipped too from the cached verdict and nothing deadlocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "given repeated attempts, when the box is busy and then idle, then retries are skipped from the cache and the provider is called once per request after it frees"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a custom health source, when generating, then its verdict decides whether the provider is called"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no providers or a bad entry, when created, then it throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the first provider answers, when generating, then the others are never called and the same request reaches it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the first provider is skipped, rate limited, slow, down or unauthorized, when generating, then the next provider answers with the same request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a plain error from a provider, when generating, then the chain treats it as unavailable and continues"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a bad request, a refusal or an abort, when generating, then the chain stops and the next provider is never called"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the caller aborts after the first provider fails, when the chain continues, then it fails ABORTED and the next provider is not called"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every provider fails, when generating, then the last real failure is thrown with its retry hint and a skip never hides it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a custom health source that throws, when chained ahead of another provider, then the chain treats it as unavailable and the next provider answers"
+            },
+            {
+              "kind": "test_function",
+              "name": "given repeated requests, when the first provider keeps failing, then every request walks the chain from the start with no state kept"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the option and verdict types, when composed, then they carry the documented fields"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an idle box, when chatting, then the box answers with the access headers and no Authorization and Groq is never called"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a busy or unreachable box, when chatting, then Groq answers and the box receives no chat request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an idle box that then stalls, when chatting, then the first-byte timeout hands off to Groq well before the total timeout"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/keyring-caps.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given retry-after or reset values too large to represent, when parsed, then they are ignored like malformed values"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a retry-after date or number that is huge but finite, when parsed, then the value is read as is and left for the keyring to cap"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a 429 with a retry-after far beyond the cap, when recorded, then the key cools for at most the default hour and returns after it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a retry-after as a far future HTTP date or an unrepresentable number, when recorded, then the date is capped and the number falls back to the default cooldown"
+            },
+            {
+              "kind": "test_function",
+              "name": "given maxCooldownMs, when a longer cooldown is learned, then the configured cap applies to retry-after, the default cooldown and the invalid-key cooldown"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a reset time far beyond the cap and no requests left, when recorded, then the key waits at most the cap"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no cap option, when keys are created with a bad one, then it throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a cooldown or reset far beyond the cap, when state is stored, then the time to live is at most the cap"
+            },
+            {
+              "kind": "test_function",
+              "name": "given ordinary headers and a configured cap, when state is stored, then the default time to live is kept and the cap still bounds a larger state time to live"
+            },
+            {
+              "kind": "test_function",
+              "name": "given requireGroups and a state store, when a key has no group, then it throws; with every key grouped it is accepted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given requireGroups without a state store or not set, when keys have no group, then they are accepted and still rotate"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given bad values, when created, then it throws; given a positive number or nothing, it is accepted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given response headers that never arrive, when the first-byte timeout passes, then the attempt is aborted as TIMEOUT long before the total timeout and the event names the first-byte phase"
+            },
+            {
+              "kind": "test_function",
+              "name": "given headers arrive in time but the body stalls, when the total timeout passes, then the first-byte timer no longer applies and the event names the total phase"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no first-byte timeout, when headers never arrive, then only the total timeout applies"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a first-byte timeout longer than the total timeout, when headers never arrive, then the total timeout wins and reports the total phase"
+            },
+            {
+              "kind": "test_function",
+              "name": "given headers that arrive before the first-byte timeout, when the response completes, then the answer is returned, no timeout phase is reported and the timer never fires later"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the primary model stalls past the first-byte timeout, when a fallback model exists, then the fallback answers"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a key with one request left, when an attempt hits the first-byte timeout, then the lease is freed and the next request still gets the key"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the caller aborts while waiting for headers, when the first-byte timer is pending, then it fails ABORTED, not TIMEOUT, and no timer fires later"
+            },
+            {
+              "kind": "test_function",
+              "name": "given repeated requests against a stalled box, when each hits the first-byte timeout, then every request fails the same way with no state kept"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/extra-body.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given extraBody, when generating, then its keys are merged into the request body and the provider keys are unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no extraBody or an empty one, when generating, then the body holds only the provider keys"
+            },
+            {
+              "kind": "test_function",
+              "name": "given extraBody holds a key the provider always sets, when created, then it throws so it can never override model, messages, stream, temperature or max_tokens"
+            },
+            {
+              "kind": "test_function",
+              "name": "given extraBody that is not a plain JSON object, when created, then it throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given extraBody with an own __proto__ key, a nested one or an accessor property, when created, then it throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given extraBody keys the provider does not set, when created, then tools, n and stream_options are allowed as app policy and reach the request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given several keys and models, when attempts retry, then every attempt carries the identical extraBody"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the caller mutates the object after creation, when generating, then the request still carries the original values"
+            },
+            {
+              "kind": "test_function",
+              "name": "given extraBody values, when events are emitted and every attempt fails, then neither events nor errors contain them"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "src/lib/providers/types.ts",
+          "artifacts": [
+            {
+              "kind": "type",
+              "name": "ProviderErrorCode"
+            },
+            {
+              "kind": "type",
+              "name": "ProviderEventKind"
+            },
+            {
+              "kind": "type",
+              "name": "ProviderSkipReason"
+            },
+            {
+              "kind": "type",
+              "name": "ProviderTimeoutPhase"
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "running",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "waiting",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "cached",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "phase",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxCooldownMs",
+              "of": "KeyringOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "requireGroups",
+              "of": "KeyringOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "firstByteTimeoutMs",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "extraBody",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "ProviderHealthVerdict"
+            },
+            {
+              "kind": "attribute",
+              "name": "ok",
+              "of": "ProviderHealthVerdict"
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "of": "ProviderHealthVerdict"
+            },
+            {
+              "kind": "attribute",
+              "name": "running",
+              "of": "ProviderHealthVerdict"
+            },
+            {
+              "kind": "attribute",
+              "name": "waiting",
+              "of": "ProviderHealthVerdict"
+            },
+            {
+              "kind": "attribute",
+              "name": "cached",
+              "of": "ProviderHealthVerdict"
+            },
+            {
+              "kind": "interface",
+              "name": "ProviderHealth"
+            },
+            {
+              "kind": "method",
+              "name": "check",
+              "of": "ProviderHealth"
+            },
+            {
+              "kind": "interface",
+              "name": "MetricsHealthOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "metricsUrl",
+              "of": "MetricsHealthOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "headers",
+              "of": "MetricsHealthOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "fetch",
+              "of": "MetricsHealthOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "MetricsHealthOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "timeoutMs",
+              "of": "MetricsHealthOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "ttlMs",
+              "of": "MetricsHealthOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "failureTtlMs",
+              "of": "MetricsHealthOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "skipWhenWaiting",
+              "of": "MetricsHealthOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "skipWhenRunning",
+              "of": "MetricsHealthOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "runningMetric",
+              "of": "MetricsHealthOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "waitingMetric",
+              "of": "MetricsHealthOptions"
+            },
+            {
+              "kind": "method",
+              "name": "now",
+              "of": "MetricsHealthOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "HealthCheckOptions"
+            },
+            {
+              "kind": "method",
+              "name": "onEvent",
+              "of": "HealthCheckOptions"
+            },
+            {
+              "kind": "method",
+              "name": "now",
+              "of": "HealthCheckOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "ChainOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "ChainOptions"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/keyring.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "parseRateLimitHeaders",
+              "args": [
+                {
+                  "name": "headers",
+                  "type": "HeadersLike"
+                },
+                {
+                  "name": "nowMs",
+                  "type": "number",
+                  "default": "Date.now()"
+                }
+              ],
+              "returns": "RateLimitObservation"
+            },
+            {
+              "kind": "function",
+              "name": "createKeyring",
+              "args": [
+                {
+                  "name": "keys",
+                  "type": "ReadonlyArray<string | ProviderKey>"
+                },
+                {
+                  "name": "options",
+                  "type": "KeyringOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "Keyring"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/openai-compatible.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "openAICompatible",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "OpenAICompatibleOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ChatProvider"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/providers/errors.ts",
+        "src/lib/providers/generate.ts",
+        "manifests/providers-keyring.manifest.yaml",
+        "docs/plans/v1-rag/decisions-log.md"
+      ],
+      "scope": [
+        {
+          "path": "src/lib/providers/index.ts",
+          "reason": "Re-export barrel: adds the health, chain and new type exports; proven by the provider entries test in health.unit.test.ts (providers and server entries expose the same functions)."
+        },
+        {
+          "path": "src/__tests__/unit/providers/provider-pipeline.unit.test.ts",
+          "reason": "C2-owned test pinned by two locks: its two exact-union type assertions (ProviderEventKind, ProviderError code) widen by skipped and SKIPPED; no assertion removed or weakened."
+        },
+        {
+          "path": ".maid/plan-locks/providers-keyring.lock.json",
+          "reason": "C2 owner lock refreshed with plan revise --preserve-red-evidence after the shared test change above."
+        },
+        {
+          "path": "docs/runbooks/zorin-tunnel.md",
+          "reason": "Owner runbook draft (Cloudflare Tunnel + Access service token); markdown, no behavior; reviewed by the plan and implementation reviewers."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the C2b decisions (fail open, chain stop codes, requireGroups opt-in, first-byte semantics)."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C2b tracker line at closeout."
+        },
+        {
+          "path": "dist/providers/health.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/health.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/chain.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/chain.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/index.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/index.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/keyring.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/openai-compatible.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/types.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/characterization/client.unit.test.ts",
+      "src/__tests__/unit/characterization/exports.unit.test.ts",
+      "src/__tests__/unit/characterization/handler.unit.test.ts",
+      "src/__tests__/unit/characterization/prompt-builder.unit.test.ts",
+      "src/__tests__/unit/characterization/security.unit.test.ts",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts",
+      "src/__tests__/unit/core/client-history.unit.test.ts",
+      "src/__tests__/unit/core/history-caps.unit.test.ts",
+      "src/__tests__/unit/core/hmac.unit.test.ts",
+      "src/__tests__/unit/core/public-exports.unit.test.ts",
+      "src/__tests__/unit/core/signed-history.unit.test.ts",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts",
+      "src/__tests__/unit/providers/health.unit.test.ts",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts",
+      "src/__tests__/unit/providers/keyring.unit.test.ts",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization",
+      "pnpm lint",
+      "pnpm check",
+      "pnpm package",
+      "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization"
+    ]
+  }
+}

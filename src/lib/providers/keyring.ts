@@ -14,6 +14,7 @@ import type {
 const DEFAULT_COOLDOWN_MS = 10_000;
 const DEFAULT_INVALID_KEY_COOLDOWN_MS = 600_000;
 const DEFAULT_STATE_TTL_MS = 300_000;
+const DEFAULT_MAX_COOLDOWN_MS = 3_600_000;
 const STORE_PREFIX = 'chat-bot:keyring:';
 const DURATION_UNITS: Record<string, number> = { h: 3_600_000, m: 60_000, s: 1000, ms: 1 };
 
@@ -37,16 +38,21 @@ function parseDuration(value: string | null): number | undefined {
 		total += Number(match[1]) * DURATION_UNITS[match[2]];
 		consumed = part.lastIndex;
 	}
-	return Math.round(total);
+	const rounded = Math.round(total);
+	return Number.isFinite(rounded) ? rounded : undefined;
 }
 
 function parseRetryAfter(value: string | null, nowMs: number): number | undefined {
 	if (value === null) return undefined;
 	const text = value.trim();
-	if (/^\d+(?:\.\d+)?$/.test(text)) return Math.round(Number(text) * 1000);
+	if (/^\d+(?:\.\d+)?$/.test(text)) {
+		const ms = Math.round(Number(text) * 1000);
+		return Number.isFinite(ms) ? ms : undefined;
+	}
 	if (!text) return undefined;
 	const date = Date.parse(text);
-	return Number.isNaN(date) ? undefined : Math.max(0, date - nowMs);
+	const wait = Math.max(0, date - nowMs);
+	return Number.isFinite(wait) ? wait : undefined;
 }
 
 export function parseRateLimitHeaders(
@@ -164,19 +170,33 @@ export function createKeyring(
 	const minRequests = options.minRemainingRequests ?? 1;
 	const minTokens = options.minRemainingTokens ?? 1;
 	const ttlMs = options.stateTtlMs ?? DEFAULT_STATE_TTL_MS;
-	const defaultCooldownMs = options.defaultCooldownMs ?? DEFAULT_COOLDOWN_MS;
-	const invalidKeyCooldownMs = options.invalidKeyCooldownMs ?? DEFAULT_INVALID_KEY_COOLDOWN_MS;
+	const maxCooldownMs = options.maxCooldownMs ?? DEFAULT_MAX_COOLDOWN_MS;
+	const rawDefaultCooldownMs = options.defaultCooldownMs ?? DEFAULT_COOLDOWN_MS;
+	const rawInvalidKeyCooldownMs = options.invalidKeyCooldownMs ?? DEFAULT_INVALID_KEY_COOLDOWN_MS;
 	if (!isNonNegative(minRequests) || !isNonNegative(minTokens)) {
 		throw new TypeError('minimum remaining thresholds must be non-negative numbers');
 	}
 	if (
 		!isNonNegative(ttlMs) ||
-		!isNonNegative(defaultCooldownMs) ||
-		!isNonNegative(invalidKeyCooldownMs)
+		!isNonNegative(rawDefaultCooldownMs) ||
+		!isNonNegative(rawInvalidKeyCooldownMs)
 	) {
 		throw new TypeError('durations must be non-negative numbers');
 	}
+	if (!isNonNegative(maxCooldownMs) || maxCooldownMs === 0) {
+		throw new TypeError('maxCooldownMs must be a positive finite number');
+	}
 	const store = options.store;
+	if (
+		store &&
+		options.requireGroups === true &&
+		entries.some((entry) => entry.group === undefined)
+	) {
+		throw new TypeError('every key needs a group when a state store is used with requireGroups');
+	}
+	const cap = (ms: number): number => Math.min(ms, maxCooldownMs);
+	const defaultCooldownMs = cap(rawDefaultCooldownMs);
+	const invalidKeyCooldownMs = cap(rawInvalidKeyCooldownMs);
 	const slots = new Map<string, Slot>();
 	const leased = new WeakMap<KeyLease, LeaseRecord>();
 	const lastLeased: number[] = entries.map(() => -1);
@@ -327,17 +347,17 @@ export function createKeyring(
 		if (observation.remainingRequests !== undefined) {
 			incoming.remainingRequests = observation.remainingRequests;
 			if (observation.resetRequestsMs !== undefined) {
-				incoming.resetRequestsAt = at + observation.resetRequestsMs;
+				incoming.resetRequestsAt = at + cap(observation.resetRequestsMs);
 			}
 		}
 		if (observation.remainingTokens !== undefined) {
 			incoming.remainingTokens = observation.remainingTokens;
 			if (observation.resetTokensMs !== undefined) {
-				incoming.resetTokensAt = at + observation.resetTokensMs;
+				incoming.resetTokensAt = at + cap(observation.resetTokensMs);
 			}
 		}
 		if (response.status === 429) {
-			incoming.coolUntil = at + (observation.retryAfterMs ?? defaultCooldownMs);
+			incoming.coolUntil = at + cap(observation.retryAfterMs ?? defaultCooldownMs);
 		} else if (response.status === 401 || response.status === 403) {
 			incoming.coolUntil = at + invalidKeyCooldownMs;
 		}
@@ -351,7 +371,7 @@ export function createKeyring(
 				state.resetTokensAt ?? 0
 			);
 			try {
-				await store.set(slot.id, state, Math.max(ttlMs, furthest - at));
+				await store.set(slot.id, state, cap(Math.max(ttlMs, furthest - at)));
 			} catch {
 				return headroom;
 			}
