@@ -17,6 +17,14 @@ export { detectPromptInjection, sanitizeMessage } from './server/security.js';
 // Prompt builder
 export { buildSystemPrompt } from './server/prompt-builder.js';
 
+export * from './core/index.js';
+export {
+	createSvelteKitChatHandler,
+	chatErrorStatus,
+	DEFAULT_CHAT_ERROR_MESSAGES
+} from './sveltekit/index.js';
+export type { SvelteKitChatHandlerConfig } from './sveltekit/index.js';
+
 // Types
 export type {
 	// Handler config

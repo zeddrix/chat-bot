@@ -8,4 +8,7 @@ export { createChatHandler } from './server/handler.js';
 export { createSupabaseRateLimiter } from './server/rate-limit.js';
 export { detectPromptInjection, sanitizeMessage } from './server/security.js';
 export { buildSystemPrompt } from './server/prompt-builder.js';
+export * from './core/index.js';
+export { createSvelteKitChatHandler, chatErrorStatus, DEFAULT_CHAT_ERROR_MESSAGES } from './sveltekit/index.js';
+export type { SvelteKitChatHandlerConfig } from './sveltekit/index.js';
 export type { ChatHandlerConfig, RequestLocals, RateLimitConfig, RateLimitResult, InjectionDetectionResult, KnowledgeBase, KnowledgeBaseLink, KnowledgeFaqItem } from './types/index.js';

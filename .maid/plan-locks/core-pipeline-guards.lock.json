@@ -1,0 +1,3098 @@
+{
+  "manifest_path": "manifests/core-pipeline-guards.manifest.yaml",
+  "manifest_hash": "sha256-contract:a5181b2e5854c0ac2b102f094692e0e6abe9e9fc6de5848901507dc0fa51f375",
+  "test_hashes": {
+    "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+    "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+    "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+    "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+    "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+    "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+    "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+    "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+    "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+    "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+    "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+    "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+  },
+  "created_at": "2026-12-18T13:37:40.475105+00:00",
+  "revision": 6,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:f41cb723b884da72eb82e218bfd31330e7a2d1b013e3fcc331657fee84fdff4f",
+      "prior_test_hashes": {
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:b003ce38b532c26f065b53296c344514b2fbde8cb1008213e0027fb4cf1c4515",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:b930ebe3d8c51bdca29c7f1f22b76c56f102d7f03de020b02d63f4fc9fbff59b",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:d22781fd268690a64fc7651b4881ec8bde844d95cc48b0022a7473969a038372",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-18T13:38:16.600786+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/core-pipeline-guards.manifest.yaml -> manifests/core-pipeline-guards.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:313b4cd5e7fa0d69aa583bb89de84f94e27a3d4482837881ee4224fb7a070327",
+      "prior_test_hashes": {
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:b003ce38b532c26f065b53296c344514b2fbde8cb1008213e0027fb4cf1c4515",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:b930ebe3d8c51bdca29c7f1f22b76c56f102d7f03de020b02d63f4fc9fbff59b",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:d22781fd268690a64fc7651b4881ec8bde844d95cc48b0022a7473969a038372",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-18T13:43:14.656026+00:00",
+      "reason": "Mechanical defects in C1's own locked tests found by pnpm check: an out-of-scope boom reference in the chat-pipeline onEvent failure test and two mock.calls tuple-index type errors in the adapter tests; no behavior change",
+      "agent": {
+        "model": "claude-opus-5-5",
+        "client": "claude-code",
+        "skills": [
+          "maid-implement-draft"
+        ],
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:313b4cd5e7fa0d69aa583bb89de84f94e27a3d4482837881ee4224fb7a070327",
+      "prior_test_hashes": {
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:af266f1649cf3efcceef8e7248b36cabd71ee0c4af1d5f12f9f2cc68ad1391e3",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:d22781fd268690a64fc7651b4881ec8bde844d95cc48b0022a7473969a038372",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-18T13:47:02.005645+00:00",
+      "reason": "Declare interface members (attributes and methods with of) that MAID implementation validation requires (E301), and reference ChatEvent.timings in the content-free events test (E200); no behavior change",
+      "agent": {
+        "model": "claude-opus-5-5",
+        "client": "claude-code",
+        "skills": [
+          "maid-implement-draft"
+        ],
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [
+          "src/lib/core/types.ts:attribute:BudgetConsumeResult.limit",
+          "src/lib/core/types.ts:attribute:BudgetConsumeResult.limit:kind=attribute",
+          "src/lib/core/types.ts:attribute:BudgetConsumeResult.limit:of=BudgetConsumeResult",
+          "src/lib/core/types.ts:attribute:BudgetConsumeResult.usedAfter",
+          "src/lib/core/types.ts:attribute:BudgetConsumeResult.usedAfter:kind=attribute",
+          "src/lib/core/types.ts:attribute:BudgetConsumeResult.usedAfter:of=BudgetConsumeResult",
+          "src/lib/core/types.ts:attribute:BudgetConsumeResult.usedBefore",
+          "src/lib/core/types.ts:attribute:BudgetConsumeResult.usedBefore:kind=attribute",
+          "src/lib/core/types.ts:attribute:BudgetConsumeResult.usedBefore:of=BudgetConsumeResult",
+          "src/lib/core/types.ts:attribute:ChatContext.clientId",
+          "src/lib/core/types.ts:attribute:ChatContext.clientId:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatContext.clientId:of=ChatContext",
+          "src/lib/core/types.ts:attribute:ChatContext.locals",
+          "src/lib/core/types.ts:attribute:ChatContext.locals:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatContext.locals:of=ChatContext",
+          "src/lib/core/types.ts:attribute:ChatContext.userId",
+          "src/lib/core/types.ts:attribute:ChatContext.userId:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatContext.userId:of=ChatContext",
+          "src/lib/core/types.ts:attribute:ChatEvent.category",
+          "src/lib/core/types.ts:attribute:ChatEvent.category:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.category:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.code",
+          "src/lib/core/types.ts:attribute:ChatEvent.code:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.code:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.content",
+          "src/lib/core/types.ts:attribute:ChatEvent.content:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.content:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.counts",
+          "src/lib/core/types.ts:attribute:ChatEvent.counts:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.counts:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.durationMs",
+          "src/lib/core/types.ts:attribute:ChatEvent.durationMs:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.durationMs:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.kind",
+          "src/lib/core/types.ts:attribute:ChatEvent.kind:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.kind:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.limit",
+          "src/lib/core/types.ts:attribute:ChatEvent.limit:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.limit:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.limiter",
+          "src/lib/core/types.ts:attribute:ChatEvent.limiter:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.limiter:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.reason",
+          "src/lib/core/types.ts:attribute:ChatEvent.reason:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.reason:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.rule",
+          "src/lib/core/types.ts:attribute:ChatEvent.rule:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.rule:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.sessionId",
+          "src/lib/core/types.ts:attribute:ChatEvent.sessionId:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.sessionId:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.source",
+          "src/lib/core/types.ts:attribute:ChatEvent.source:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.source:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.stage",
+          "src/lib/core/types.ts:attribute:ChatEvent.stage:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.stage:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.threshold",
+          "src/lib/core/types.ts:attribute:ChatEvent.threshold:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.threshold:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.timings",
+          "src/lib/core/types.ts:attribute:ChatEvent.timings:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.timings:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.used",
+          "src/lib/core/types.ts:attribute:ChatEvent.used:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.used:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatEvent.userId",
+          "src/lib/core/types.ts:attribute:ChatEvent.userId:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatEvent.userId:of=ChatEvent",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.budget",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.budget:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.budget:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.history",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.history:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.history:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.includeContent",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.includeContent:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.includeContent:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.limiters",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.limiters:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.limiters:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.maxMessageChars",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.maxMessageChars:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.maxMessageChars:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.session",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.session:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineConfig.session:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.cause",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.cause:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.cause:of=ChatPipelineFailure",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.code",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.code:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.code:of=ChatPipelineFailure",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.detail",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.detail:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.detail:of=ChatPipelineFailure",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.flag",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.flag:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.flag:of=ChatPipelineFailure",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.limiter",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.limiter:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.limiter:of=ChatPipelineFailure",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.ok",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.ok:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.ok:of=ChatPipelineFailure",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.reason",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.reason:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.reason:of=ChatPipelineFailure",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.remaining",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.remaining:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.remaining:of=ChatPipelineFailure",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.retryAfterMs",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.retryAfterMs:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.retryAfterMs:of=ChatPipelineFailure",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.sessionToken",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.sessionToken:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.sessionToken:of=ChatPipelineFailure",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.stage",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.stage:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineFailure.stage:of=ChatPipelineFailure",
+          "src/lib/core/types.ts:attribute:ChatPipelineRequest.body",
+          "src/lib/core/types.ts:attribute:ChatPipelineRequest.body:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineRequest.body:of=ChatPipelineRequest",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.documents",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.documents:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.documents:of=ChatPipelineSuccess",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.ok",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.ok:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.ok:of=ChatPipelineSuccess",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.remaining",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.remaining:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.remaining:of=ChatPipelineSuccess",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.reply",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.reply:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.reply:of=ChatPipelineSuccess",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.sessionToken",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.sessionToken:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.sessionToken:of=ChatPipelineSuccess",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.turns",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.turns:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.turns:of=ChatPipelineSuccess",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.userMessage",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.userMessage:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatPipelineSuccess.userMessage:of=ChatPipelineSuccess",
+          "src/lib/core/types.ts:attribute:ChatSession.expiresAt",
+          "src/lib/core/types.ts:attribute:ChatSession.expiresAt:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatSession.expiresAt:of=ChatSession",
+          "src/lib/core/types.ts:attribute:ChatSession.sessionId",
+          "src/lib/core/types.ts:attribute:ChatSession.sessionId:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatSession.sessionId:of=ChatSession",
+          "src/lib/core/types.ts:attribute:ChatSession.userId",
+          "src/lib/core/types.ts:attribute:ChatSession.userId:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatSession.userId:of=ChatSession",
+          "src/lib/core/types.ts:attribute:ChatSessionConfig.maxAssistantChars",
+          "src/lib/core/types.ts:attribute:ChatSessionConfig.maxAssistantChars:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatSessionConfig.maxAssistantChars:of=ChatSessionConfig",
+          "src/lib/core/types.ts:attribute:ChatSessionConfig.purpose",
+          "src/lib/core/types.ts:attribute:ChatSessionConfig.purpose:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatSessionConfig.purpose:of=ChatSessionConfig",
+          "src/lib/core/types.ts:attribute:ChatSessionConfig.secret",
+          "src/lib/core/types.ts:attribute:ChatSessionConfig.secret:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatSessionConfig.secret:of=ChatSessionConfig",
+          "src/lib/core/types.ts:attribute:ChatSessionConfig.ttlMs",
+          "src/lib/core/types.ts:attribute:ChatSessionConfig.ttlMs:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatSessionConfig.ttlMs:of=ChatSessionConfig",
+          "src/lib/core/types.ts:attribute:ChatTurn.content",
+          "src/lib/core/types.ts:attribute:ChatTurn.content:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatTurn.content:of=ChatTurn",
+          "src/lib/core/types.ts:attribute:ChatTurn.role",
+          "src/lib/core/types.ts:attribute:ChatTurn.role:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatTurn.role:of=ChatTurn",
+          "src/lib/core/types.ts:attribute:ChatUsage.inputTokens",
+          "src/lib/core/types.ts:attribute:ChatUsage.inputTokens:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatUsage.inputTokens:of=ChatUsage",
+          "src/lib/core/types.ts:attribute:ChatUsage.outputTokens",
+          "src/lib/core/types.ts:attribute:ChatUsage.outputTokens:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatUsage.outputTokens:of=ChatUsage",
+          "src/lib/core/types.ts:attribute:ChatUsage.requests",
+          "src/lib/core/types.ts:attribute:ChatUsage.requests:kind=attribute",
+          "src/lib/core/types.ts:attribute:ChatUsage.requests:of=ChatUsage",
+          "src/lib/core/types.ts:attribute:ClientHistoryOptions.maxTurnChars",
+          "src/lib/core/types.ts:attribute:ClientHistoryOptions.maxTurnChars:kind=attribute",
+          "src/lib/core/types.ts:attribute:ClientHistoryOptions.maxTurnChars:of=ClientHistoryOptions",
+          "src/lib/core/types.ts:attribute:ClientHistoryOptions.maxTurns",
+          "src/lib/core/types.ts:attribute:ClientHistoryOptions.maxTurns:kind=attribute",
+          "src/lib/core/types.ts:attribute:ClientHistoryOptions.maxTurns:of=ClientHistoryOptions",
+          "src/lib/core/types.ts:attribute:FlagCooldown.cooldown",
+          "src/lib/core/types.ts:attribute:FlagCooldown.cooldown:kind=attribute",
+          "src/lib/core/types.ts:attribute:FlagCooldown.cooldown:of=FlagCooldown",
+          "src/lib/core/types.ts:attribute:FlagCooldown.retryAfterMs",
+          "src/lib/core/types.ts:attribute:FlagCooldown.retryAfterMs:kind=attribute",
+          "src/lib/core/types.ts:attribute:FlagCooldown.retryAfterMs:of=FlagCooldown",
+          "src/lib/core/types.ts:attribute:FlagInfo.category",
+          "src/lib/core/types.ts:attribute:FlagInfo.category:kind=attribute",
+          "src/lib/core/types.ts:attribute:FlagInfo.category:of=FlagInfo",
+          "src/lib/core/types.ts:attribute:FlagInfo.rule",
+          "src/lib/core/types.ts:attribute:FlagInfo.rule:kind=attribute",
+          "src/lib/core/types.ts:attribute:FlagInfo.rule:of=FlagInfo",
+          "src/lib/core/types.ts:attribute:FlagInfo.source",
+          "src/lib/core/types.ts:attribute:FlagInfo.source:kind=attribute",
+          "src/lib/core/types.ts:attribute:FlagInfo.source:of=FlagInfo",
+          "src/lib/core/types.ts:attribute:GenerateInput.ctx",
+          "src/lib/core/types.ts:attribute:GenerateInput.ctx:kind=attribute",
+          "src/lib/core/types.ts:attribute:GenerateInput.ctx:of=GenerateInput",
+          "src/lib/core/types.ts:attribute:GenerateInput.documents",
+          "src/lib/core/types.ts:attribute:GenerateInput.documents:kind=attribute",
+          "src/lib/core/types.ts:attribute:GenerateInput.documents:of=GenerateInput",
+          "src/lib/core/types.ts:attribute:GenerateInput.history",
+          "src/lib/core/types.ts:attribute:GenerateInput.history:kind=attribute",
+          "src/lib/core/types.ts:attribute:GenerateInput.history:of=GenerateInput",
+          "src/lib/core/types.ts:attribute:GenerateInput.messages",
+          "src/lib/core/types.ts:attribute:GenerateInput.messages:kind=attribute",
+          "src/lib/core/types.ts:attribute:GenerateInput.messages:of=GenerateInput",
+          "src/lib/core/types.ts:attribute:GenerateInput.userMessage",
+          "src/lib/core/types.ts:attribute:GenerateInput.userMessage:kind=attribute",
+          "src/lib/core/types.ts:attribute:GenerateInput.userMessage:of=GenerateInput",
+          "src/lib/core/types.ts:attribute:GenerateResult.inputTokens",
+          "src/lib/core/types.ts:attribute:GenerateResult.inputTokens:kind=attribute",
+          "src/lib/core/types.ts:attribute:GenerateResult.inputTokens:of=GenerateResult",
+          "src/lib/core/types.ts:attribute:GenerateResult.outputTokens",
+          "src/lib/core/types.ts:attribute:GenerateResult.outputTokens:kind=attribute",
+          "src/lib/core/types.ts:attribute:GenerateResult.outputTokens:of=GenerateResult",
+          "src/lib/core/types.ts:attribute:GenerateResult.text",
+          "src/lib/core/types.ts:attribute:GenerateResult.text:kind=attribute",
+          "src/lib/core/types.ts:attribute:GenerateResult.text:of=GenerateResult",
+          "src/lib/core/types.ts:attribute:Limiter.name",
+          "src/lib/core/types.ts:attribute:Limiter.name:kind=attribute",
+          "src/lib/core/types.ts:attribute:Limiter.name:of=Limiter",
+          "src/lib/core/types.ts:attribute:Limiter.phase",
+          "src/lib/core/types.ts:attribute:Limiter.phase:kind=attribute",
+          "src/lib/core/types.ts:attribute:Limiter.phase:of=Limiter",
+          "src/lib/core/types.ts:attribute:LimiterResult.allowed",
+          "src/lib/core/types.ts:attribute:LimiterResult.allowed:kind=attribute",
+          "src/lib/core/types.ts:attribute:LimiterResult.allowed:of=LimiterResult",
+          "src/lib/core/types.ts:attribute:LimiterResult.remaining",
+          "src/lib/core/types.ts:attribute:LimiterResult.remaining:kind=attribute",
+          "src/lib/core/types.ts:attribute:LimiterResult.remaining:of=LimiterResult",
+          "src/lib/core/types.ts:attribute:LimiterResult.resetAt",
+          "src/lib/core/types.ts:attribute:LimiterResult.resetAt:kind=attribute",
+          "src/lib/core/types.ts:attribute:LimiterResult.resetAt:of=LimiterResult",
+          "src/lib/core/types.ts:attribute:ModerationResult.category",
+          "src/lib/core/types.ts:attribute:ModerationResult.category:kind=attribute",
+          "src/lib/core/types.ts:attribute:ModerationResult.category:of=ModerationResult",
+          "src/lib/core/types.ts:attribute:ModerationResult.flagged",
+          "src/lib/core/types.ts:attribute:ModerationResult.flagged:kind=attribute",
+          "src/lib/core/types.ts:attribute:ModerationResult.flagged:of=ModerationResult",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.content",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.content:kind=attribute",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.content:of=RetrievedDocument",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.id",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.id:kind=attribute",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.id:of=RetrievedDocument",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.score",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.score:kind=attribute",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.score:of=RetrievedDocument",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.title",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.title:kind=attribute",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.title:of=RetrievedDocument",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.url",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.url:kind=attribute",
+          "src/lib/core/types.ts:attribute:RetrievedDocument.url:of=RetrievedDocument",
+          "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxAssistantChars",
+          "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxAssistantChars:kind=attribute",
+          "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxAssistantChars:of=SignedHistoryOptions",
+          "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxTurns",
+          "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxTurns:kind=attribute",
+          "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxTurns:of=SignedHistoryOptions",
+          "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxUserChars",
+          "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxUserChars:kind=attribute",
+          "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxUserChars:of=SignedHistoryOptions",
+          "src/lib/core/types.ts:attribute:SignedHistoryOptions.purpose",
+          "src/lib/core/types.ts:attribute:SignedHistoryOptions.purpose:kind=attribute",
+          "src/lib/core/types.ts:attribute:SignedHistoryOptions.purpose:of=SignedHistoryOptions",
+          "src/lib/core/types.ts:attribute:SignedTurn.prev",
+          "src/lib/core/types.ts:attribute:SignedTurn.prev:kind=attribute",
+          "src/lib/core/types.ts:attribute:SignedTurn.prev:of=SignedTurn",
+          "src/lib/core/types.ts:attribute:SignedTurn.seq",
+          "src/lib/core/types.ts:attribute:SignedTurn.seq:kind=attribute",
+          "src/lib/core/types.ts:attribute:SignedTurn.seq:of=SignedTurn",
+          "src/lib/core/types.ts:attribute:SignedTurn.sig",
+          "src/lib/core/types.ts:attribute:SignedTurn.sig:kind=attribute",
+          "src/lib/core/types.ts:attribute:SignedTurn.sig:of=SignedTurn",
+          "src/lib/core/types.ts:attribute:VerifiedHistory.lastSig",
+          "src/lib/core/types.ts:attribute:VerifiedHistory.lastSig:kind=attribute",
+          "src/lib/core/types.ts:attribute:VerifiedHistory.lastSig:of=VerifiedHistory",
+          "src/lib/core/types.ts:attribute:VerifiedHistory.nextSeq",
+          "src/lib/core/types.ts:attribute:VerifiedHistory.nextSeq:kind=attribute",
+          "src/lib/core/types.ts:attribute:VerifiedHistory.nextSeq:of=VerifiedHistory",
+          "src/lib/core/types.ts:attribute:VerifiedHistory.turns",
+          "src/lib/core/types.ts:attribute:VerifiedHistory.turns:kind=attribute",
+          "src/lib/core/types.ts:attribute:VerifiedHistory.turns:of=VerifiedHistory",
+          "src/lib/core/types.ts:method:ChatBudget.consume",
+          "src/lib/core/types.ts:method:ChatBudget.consume:kind=method",
+          "src/lib/core/types.ts:method:ChatBudget.consume:of=ChatBudget",
+          "src/lib/core/types.ts:method:ChatBudget.isExhausted",
+          "src/lib/core/types.ts:method:ChatBudget.isExhausted:kind=method",
+          "src/lib/core/types.ts:method:ChatBudget.isExhausted:of=ChatBudget",
+          "src/lib/core/types.ts:method:ChatPipeline.handle",
+          "src/lib/core/types.ts:method:ChatPipeline.handle:kind=method",
+          "src/lib/core/types.ts:method:ChatPipeline.handle:of=ChatPipeline",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.checkAccess",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.checkAccess:kind=method",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.checkAccess:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.detectInjection",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.detectInjection:kind=method",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.detectInjection:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.filterOutput",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.filterOutput:kind=method",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.filterOutput:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.generate",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.generate:kind=method",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.generate:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.limitKey",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.limitKey:kind=method",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.limitKey:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.moderate",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.moderate:kind=method",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.moderate:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.now",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.now:kind=method",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.now:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.onEvent",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.onEvent:kind=method",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.onEvent:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.onFlagged",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.onFlagged:kind=method",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.onFlagged:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.retrieve",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.retrieve:kind=method",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.retrieve:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.verifyHuman",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.verifyHuman:kind=method",
+          "src/lib/core/types.ts:method:ChatPipelineConfig.verifyHuman:of=ChatPipelineConfig",
+          "src/lib/core/types.ts:method:ClientHistoryOptions.detectInjection",
+          "src/lib/core/types.ts:method:ClientHistoryOptions.detectInjection:kind=method",
+          "src/lib/core/types.ts:method:ClientHistoryOptions.detectInjection:of=ClientHistoryOptions",
+          "src/lib/core/types.ts:method:Limiter.consume",
+          "src/lib/core/types.ts:method:Limiter.consume:kind=method",
+          "src/lib/core/types.ts:method:Limiter.consume:of=Limiter",
+          "src/lib/core/types.ts:method:SignedHistory.sign",
+          "src/lib/core/types.ts:method:SignedHistory.sign:kind=method",
+          "src/lib/core/types.ts:method:SignedHistory.sign:of=SignedHistory",
+          "src/lib/core/types.ts:method:SignedHistory.verify",
+          "src/lib/core/types.ts:method:SignedHistory.verify:kind=method",
+          "src/lib/core/types.ts:method:SignedHistory.verify:of=SignedHistory",
+          "src/lib/sveltekit/handler.ts:attribute:SvelteKitChatHandlerConfig.errorMessages",
+          "src/lib/sveltekit/handler.ts:attribute:SvelteKitChatHandlerConfig.errorMessages:kind=attribute",
+          "src/lib/sveltekit/handler.ts:attribute:SvelteKitChatHandlerConfig.errorMessages:of=SvelteKitChatHandlerConfig",
+          "src/lib/sveltekit/handler.ts:method:SvelteKitChatHandlerConfig.getContext",
+          "src/lib/sveltekit/handler.ts:method:SvelteKitChatHandlerConfig.getContext:kind=method",
+          "src/lib/sveltekit/handler.ts:method:SvelteKitChatHandlerConfig.getContext:of=SvelteKitChatHandlerConfig",
+          "src/lib/sveltekit/handler.ts:method:SvelteKitChatHandlerConfig.statusFor",
+          "src/lib/sveltekit/handler.ts:method:SvelteKitChatHandlerConfig.statusFor:kind=method",
+          "src/lib/sveltekit/handler.ts:method:SvelteKitChatHandlerConfig.statusFor:of=SvelteKitChatHandlerConfig"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:e321ecd2fd2f8f02c21ab3b3be09ce2716a8afd6174f72457cdd72931130d975",
+      "prior_test_hashes": {
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:d22781fd268690a64fc7651b4881ec8bde844d95cc48b0022a7473969a038372",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-18T13:50:47.073871+00:00",
+      "reason": "Mechanical: the type-only public exports test had no runtime assertion (MAID E210 at handoff); add runtime expects, no behavior change",
+      "agent": {
+        "model": "claude-opus-5-5",
+        "client": "claude-code",
+        "skills": [
+          "maid-implement-draft"
+        ],
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:e321ecd2fd2f8f02c21ab3b3be09ce2716a8afd6174f72457cdd72931130d975",
+      "prior_test_hashes": {
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-18T13:54:01.069024+00:00",
+      "reason": "Metadata only: list each regenerated dist file in files.scope because worktree scope matches exact paths, not the dist directory",
+      "agent": {
+        "model": "claude-opus-5-5",
+        "client": "claude-code",
+        "skills": [
+          "maid-implement-draft"
+        ],
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:dist/core/client-history.d.ts",
+          "scope:dist/core/client-history.js",
+          "scope:dist/core/hmac.d.ts",
+          "scope:dist/core/hmac.js",
+          "scope:dist/core/index.d.ts",
+          "scope:dist/core/index.js",
+          "scope:dist/core/pipeline.d.ts",
+          "scope:dist/core/pipeline.js",
+          "scope:dist/core/session-token.d.ts",
+          "scope:dist/core/session-token.js",
+          "scope:dist/core/signed-history.d.ts",
+          "scope:dist/core/signed-history.js",
+          "scope:dist/core/types.d.ts",
+          "scope:dist/core/types.js",
+          "scope:dist/server.d.ts",
+          "scope:dist/server.js",
+          "scope:dist/server/handler.js",
+          "scope:dist/sveltekit/handler.d.ts",
+          "scope:dist/sveltekit/handler.js",
+          "scope:dist/sveltekit/index.d.ts",
+          "scope:dist/sveltekit/index.js",
+          "scope:dist/types/index.d.ts"
+        ],
+        "files_removed": [
+          "scope:dist"
+        ],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-18T13:51:29.414006+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization",
+        "exit_code": 1,
+        "output_tail": "    111|    })\n \u276f src/lib/server/handler.ts:65:28\n \u276f post src/__tests__/unit/server/legacy-handler-security.unit.test.ts:43:9\n \u276f src/__tests__/unit/server/legacy-handler-security.unit.test.ts:114:26\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[15/16]\u23af\n\n FAIL  src/__tests__/unit/server/legacy-handler-security.unit.test.ts > legacy createChatHandler security > given a JSON body that is not an object, when a request arrives, then it answers 400 Invalid request body\nTypeError: Cannot destructure property 'message' of 'body' as it is null.\n \u276f src/lib/server/handler.ts:114:20\n    112|   }\n    113| \n    114|   const { message: userMessage, history = [] } = body;\n       |                    ^\n    115| \n    116|   // Validate message\n \u276f src/__tests__/unit/server/legacy-handler-security.unit.test.ts:128:21\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[16/16]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatMessage.svelte\n  24:5  warning  Each block should have a key  svelte/require-each-key\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatWidget.svelte\n  27:4   warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n  27:34  warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n\n\u2716 3 problems (0 errors, 3 warnings)\n",
+        "classification": "not_red"
+      },
+      {
+        "command": "pnpm check",
+        "exit_code": 1,
+        "output_tail": "1797601875464 ERROR \"src/__tests__/unit/core/public-exports.unit.test.ts\" 14:2 \"Module '\\\"../../../lib/server.js\\\"' has no exported member 'VerifiedHistory'.\"\n1797601875464 ERROR \"src/__tests__/unit/core/public-exports.unit.test.ts\" 16:49 \"Cannot find module '../../../lib/sveltekit/index.js' or its corresponding type declarations.\"\n1797601875465 ERROR \"src/__tests__/unit/core/public-exports.unit.test.ts\" 66:17 \"Property 'createChatPipeline' does not exist on type 'typeof import(\\\"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/server\\\")'.\"\n1797601875465 ERROR \"src/__tests__/unit/core/public-exports.unit.test.ts\" 67:17 \"Property 'createSvelteKitChatHandler' does not exist on type 'typeof import(\\\"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/server\\\")'.\"\n1797601875465 ERROR \"src/__tests__/unit/core/public-exports.unit.test.ts\" 105:35 \"This expression is not callable.\\n  Type 'ExpectString<Limiter>' has no call signatures.\"\n1797601875465 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 3:61 \"Cannot find module '../../../lib/core/signed-history.js' or its corresponding type declarations.\"\n1797601875465 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 8:8 \"Cannot find module '../../../lib/core/session-token.js' or its corresponding type declarations.\"\n1797601875465 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 16:8 \"Cannot find module '../../../lib/core/types.js' or its corresponding type declarations.\"\n1797601875465 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 166:30 \"Parameter 'turn' implicitly has an 'any' type.\"\n1797601875465 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 180:30 \"Parameter 'turn' implicitly has an 'any' type.\"\n1797601875465 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 212:29 \"Parameter 'turn' implicitly has an 'any' type.\"\n1797601875465 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 221:60 \"Parameter 't' implicitly has an 'any' type.\"\n1797601875465 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 227:80 \"Parameter 't' implicitly has an 'any' type.\"\n1797601875465 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 236:52 \"Parameter 'turn' implicitly has an 'any' type.\"\n1797601875465 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 327:25 \"Parameter 't' implicitly has an 'any' type.\"\n1797601875465 ERROR \"src/__tests__/unit/sveltekit/chat-handler.unit.test.ts\" 7:8 \"Cannot find module '../../../lib/sveltekit/handler.js' or its corresponding type declarations.\"\n1797601875465 ERROR \"src/__tests__/unit/sveltekit/chat-handler.unit.test.ts\" 8:49 \"Cannot find module '../../../lib/sveltekit/handler.js' or its corresponding type declarations.\"\n1797601875465 ERROR \"src/__tests__/unit/sveltekit/chat-handler.unit.test.ts\" 9:72 \"Cannot find module '../../../lib/core/types.js' or its corresponding type declarations.\"\n1797601875465 COMPLETED 396 FILES 44 ERRORS 0 WARNINGS 6 FILES_WITH_PROBLEMS\n\u2009ELIFECYCLE\u2009 Command failed with exit code 1.",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm package",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 package /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-package\n\nsrc/lib -> dist",
+        "classification": "not_red"
+      },
+      {
+        "command": "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": {
+    "model": "claude-opus-5-5",
+    "client": "claude-code",
+    "skills": [
+      "maid-implement-draft"
+    ],
+    "source": "flags"
+  },
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given a history that is not an array, when a message is sent, then it answers a typed 400 INVALID_HISTORY instead of throwing",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given a history that is not an array, when a message is sent, then it answers a typed 400 INVALID_HISTORY instead of throwing:kind=test_function",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given an injection phrase split by a newline, when a request arrives, then the raw form is checked too and the message is flagged without calling Groq",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given an injection phrase split by a newline, when a request arrives, then the raw form is checked too and the message is flagged without calling Groq:kind=test_function",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given history with a system or unknown role, when a message is sent, then it answers a typed 400 INVALID_HISTORY and never calls Groq",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given history with a system or unknown role, when a message is sent, then it answers a typed 400 INVALID_HISTORY and never calls Groq:kind=test_function",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given maxHistoryMessages of 0, when a message is sent, then no history is forwarded",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given maxHistoryMessages of 0, when a message is sent, then no history is forwarded:kind=test_function",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given no apiKey, when a request arrives, then it answers 503 with the unavailable message and never reads the body, access check or Groq",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given no apiKey, when a request arrives, then it answers 503 with the unavailable message and never reads the body, access check or Groq:kind=test_function",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given the limit check denies and the body is not JSON, when a request arrives, then 400 wins because the body is parsed before the limiter runs",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given the limit check denies and the body is not JSON, when a request arrives, then 400 wins because the body is parsed before the limiter runs:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a body that is not an object, when handled, then it fails INVALID_BODY at parse and no hook runs",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a body that is not an object, when handled, then it fails INVALID_BODY at parse and no hook runs:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a custom maxMessageChars, when a longer message arrives, then it is rejected rather than truncated",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a custom maxMessageChars, when a longer message arrives, then it is rejected rather than truncated:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a forged turn or turns from another session, when sent with a valid session token, then they never reach generate",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a forged turn or turns from another session, when sent with a valid session token, then they never reach generate:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a guest, an anonymous context or a custom limitKey, when limited, then the key is the client id, anonymous, or the custom key",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a guest, an anonymous context or a custom limitKey, when limited, then the key is the client id, anonymous, or the custom key:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a hook error and a suspicious message that both quote the message text, when events are emitted, then no event contains that text or the error",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a hook error and a suspicious message that both quote the message text, when events are emitted, then no event contains that text or the error:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a human check passed and a later stage rejects, when handled, then the failure still carries the new session token",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a human check passed and a later stage rejects, when handled, then the failure still carries the new session token:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a missing generate hook, verifyHuman without a session secret, an empty secret or a bad maxMessageChars, when created, then it throws",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a missing generate hook, verifyHuman without a session secret, an empty secret or a bad maxMessageChars, when created, then it throws:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a missing or non-string message, when handled, then it fails INVALID_MESSAGE; a blank message fails EMPTY_MESSAGE",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a missing or non-string message, when handled, then it fails INVALID_MESSAGE; a blank message fails EMPTY_MESSAGE:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a session secret and non-array history, when handled, then it fails INVALID_HISTORY",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a session secret and non-array history, when handled, then it fails INVALID_HISTORY:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a session secret, when a conversation runs, then each reply returns signed user and assistant turns that verify as history on the next request",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a session secret, when a conversation runs, then each reply returns signed user and assistant turns that verify as history on the next request:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a suspicious but not injecting message, when handled, then a suspicious event is emitted and the reply is generated",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a suspicious but not injecting message, when handled, then a suspicious event is emitted and the reply is generated:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a valid session token, when later messages arrive, then verifyHuman is not asked again; an expired or foreign token asks again",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given a valid session token, when later messages arrive, then verifyHuman is not asked again; an expired or foreign token asks again:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given an exhausted budget, when handled, then it fails BUDGET_EXHAUSTED and generate never runs",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given an exhausted budget, when handled, then it fails BUDGET_EXHAUSTED and generate never runs:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given an injection in the raw or sanitized message, when handled, then it fails FLAGGED from the message, calls onFlagged and emits a flagged event",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given an injection in the raw or sanitized message, when handled, then it fails FLAGGED from the message, calls onFlagged and emits a flagged event:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given an output filter, when a reply is generated, then the filtered text is returned",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given an output filter, when a reply is generated, then the filtered text is returned:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given budget usage crossing 80 percent, 100 percent, both or neither, when a reply completes, then one budget event is emitted per crossed threshold with the usage passed to consume",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given budget usage crossing 80 percent, 100 percent, both or neither, when a reply completes, then one budget event is emitted per crossed threshold with the usage passed to consume:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given checkAccess denies with a custom reason and detail, when handled, then the failure carries the detail",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given checkAccess denies with a custom reason and detail, when handled, then the failure carries the detail:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given checkAccess denies with each typed reason, when handled, then it fails ACCESS_DENIED with that reason and retry hint and no later hook runs",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given checkAccess denies with each typed reason, when handled, then it fails ACCESS_DENIED with that reason and retry hint and no later hook runs:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given checkAccess receives the context, when it allows, then the request proceeds",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given checkAccess receives the context, when it allows, then the request proceeds:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given client history without a session secret, when handled, then generate receives the validated turns then the sanitized user message",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given client history without a session secret, when handled, then generate receives the validated turns then the sanitized user message:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given default config, when requests complete, are rejected or are flagged, then no event contains message, history or reply text",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given default config, when requests complete, are rejected or are flagged, then no event contains message, history or reply text:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given every hook configured, when a message succeeds, then the hooks run in the documented stage order",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given every hook configured, when a message succeeds, then the hooks run in the documented stage order:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given generate fails after limiters allowed, when handled, then the failure keeps the remaining count",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given generate fails after limiters allowed, when handled, then the failure keeps the remaining count:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given hooks that return malformed decisions, when handled, then each fails CHAT_UNAVAILABLE instead of allowing",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given hooks that return malformed decisions, when handled, then each fails CHAT_UNAVAILABLE instead of allowing:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given includeContent true, when a request completes, then the completed event carries the message and reply",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given includeContent true, when a request completes, then the completed event carries the message and reply:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given invalid client history, a flagged user turn or a flagged assistant turn, when handled, then they fail INVALID_HISTORY, fail FLAGGED from history, or drop the turn",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given invalid client history, a flagged user turn or a flagged assistant turn, when handled, then they fail INVALID_HISTORY, fail FLAGGED from history, or drop the turn:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given limiters in the before and after human-check phases, when handled, then before-phase limiters run between access and verifyHuman and a before-phase denial skips verifyHuman",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given limiters in the before and after human-check phases, when handled, then before-phase limiters run between access and verifyHuman and a before-phase denial skips verifyHuman:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given maxMessageChars, when signed history comes back, then user turns longer than maxMessageChars are dropped before verification",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given maxMessageChars, when signed history comes back, then user turns longer than maxMessageChars are dropped before verification:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given messages at and over the default cap counted in code points, when handled, then the cap passes unchanged and one more is rejected MESSAGE_TOO_LONG before any hook",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given messages at and over the default cap counted in code points, when handled, then the cap passes unchanged and one more is rejected MESSAGE_TOO_LONG before any hook:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given moderate flags a message, when handled, then it fails FLAGGED from moderation with the category and onFlagged runs",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given moderate flags a message, when handled, then it fails FLAGGED from moderation with the category and onFlagged runs:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given onEvent returns a rejected promise, when requests succeed and fail, then results are unaffected and no unhandled rejection escapes",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given onEvent returns a rejected promise, when requests succeed and fail, then results are unaffected and no unhandled rejection escapes:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given onEvent throws, when a request completes, then the result is unaffected",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given onEvent throws, when a request completes, then the result is unaffected:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given onEvent throws, when a request is rejected or a hook fails, then the typed failure is still returned",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given onEvent throws, when a request is rejected or a hook fails, then the typed failure is still returned:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given onFlagged returns a cooldown, when a message is flagged, then the FLAGGED failure carries reason cooldown and the retry hint",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given onFlagged returns a cooldown, when a message is flagged, then the FLAGGED failure carries reason cooldown and the retry hint:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given onFlagged throws on a flagged message, when handled, then it fails CHAT_UNAVAILABLE rather than continuing",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given onFlagged throws on a flagged message, when handled, then it fails CHAT_UNAVAILABLE rather than continuing:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given rejections, when events are emitted, then they carry the code, stage, reason and limiter name",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given rejections, when events are emitted, then they carry the code, stage, reason and limiter name:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given retrieve returns documents, when handled, then generate receives them and the result returns them; without retrieve the list is empty",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given retrieve returns documents, when handled, then generate receives them and the result returns them; without retrieve the list is empty:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given several named limiters, when all allow, then each is consumed with the user key and the lowest remaining is returned",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given several named limiters, when all allow, then each is consumed with the user key and the lowest remaining is returned:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given the core types, when composed into a config, request, results and events, then they carry the documented fields",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given the core types, when composed into a config, request, results and events, then they carry the documented fields:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given the first limiter denies, when handled, then it fails RATE_LIMITED naming it with remaining 0 and a retry hint, and later limiters and generate never run",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given the first limiter denies, when handled, then it fails RATE_LIMITED naming it with remaining 0 and a retry hint, and later limiters and generate never run:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given verifyHuman and no session token, when no proof, a rejected proof or an accepted proof arrives, then it fails HUMAN_CHECK_REQUIRED, fails HUMAN_CHECK_FAILED, or succeeds with a session token",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given verifyHuman and no session token, when no proof, a rejected proof or an accepted proof arrives, then it fails HUMAN_CHECK_REQUIRED, fails HUMAN_CHECK_FAILED, or succeeds with a session token:kind=test_function",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given verifyHuman returns a truthy non-true value, when handled, then the check fails rather than passing",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts:given verifyHuman returns a truthy non-true value, when handled, then the check fails rather than passing:kind=test_function",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given a custom injection detector, when validated, then it decides which turns are flagged",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given a custom injection detector, when validated, then it decides which turns are flagged:kind=test_function",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given a history that is not an array, when validated, then it is rejected as INVALID_HISTORY",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given a history that is not an array, when validated, then it is rejected as INVALID_HISTORY:kind=test_function",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given a kept entry with a system, tool or missing role or non-string content, when validated, then it is rejected as INVALID_HISTORY",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given a kept entry with a system, tool or missing role or non-string content, when validated, then it is rejected as INVALID_HISTORY:kind=test_function",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given a suspicious message and a benign message, when checked, then suspicious is reported without injection and benign is clean",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given a suspicious message and a benign message, when checked, then suspicious is reported without injection and benign is clean:kind=test_function",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given a user turn with an injection in its raw or sanitized form, when validated, then the whole history is flagged with the rule",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given a user turn with an injection in its raw or sanitized form, when validated, then the whole history is flagged with the rule:kind=test_function",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given an assistant turn with an injection in either form, when validated, then that turn is dropped and the rest are kept",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given an assistant turn with an injection in either form, when validated, then that turn is dropped and the rest are kept:kind=test_function",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given an injection hidden by a newline, when the raw and sanitized forms are checked, then the raw form with gaps kept is flagged",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given an injection hidden by a newline, when the raw and sanitized forms are checked, then the raw form with gaps kept is flagged:kind=test_function",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given an injection only in the sanitized form, when checked, then it is flagged",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given an injection only in the sanitized form, when checked, then it is flagged:kind=test_function",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given long, padded or control-character turns, when validated, then each is sanitized and capped and empty turns are dropped",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given long, padded or control-character turns, when validated, then each is sanitized and capped and empty turns are dropped:kind=test_function",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given maxTurns of 0, when validated, then no turns are kept but a non-array is still rejected",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given maxTurns of 0, when validated, then no turns are kept but a non-array is still rejected:kind=test_function",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given more turns than maxTurns, when validated, then only the last turns are kept and older malformed entries are ignored",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given more turns than maxTurns, when validated, then only the last turns are kept and older malformed entries are ignored:kind=test_function",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given no history, when validated, then it is an empty valid history",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given no history, when validated, then it is an empty valid history:kind=test_function",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given valid turns with extra fields, when validated, then only role and content are kept in order",
+      "src/__tests__/unit/core/client-history.unit.test.ts:given valid turns with extra fields, when validated, then only role and content are kept in order:kind=test_function",
+      "src/__tests__/unit/core/hmac.unit.test.ts:given a secret and a message, when signed, then the signature matches node HMAC-SHA256 and verifies only for the same message and key",
+      "src/__tests__/unit/core/hmac.unit.test.ts:given a secret and a message, when signed, then the signature matches node HMAC-SHA256 and verifies only for the same message and key:kind=test_function",
+      "src/__tests__/unit/core/hmac.unit.test.ts:given bytes, when base64url encoded and decoded, then they round-trip without padding or unsafe characters",
+      "src/__tests__/unit/core/hmac.unit.test.ts:given bytes, when base64url encoded and decoded, then they round-trip without padding or unsafe characters:kind=test_function",
+      "src/__tests__/unit/core/hmac.unit.test.ts:given non-canonical, padded or foreign-alphabet text, when decoded, then it is refused",
+      "src/__tests__/unit/core/hmac.unit.test.ts:given non-canonical, padded or foreign-alphabet text, when decoded, then it is refused:kind=test_function",
+      "src/__tests__/unit/core/public-exports.unit.test.ts:given package.json, when its exports map is read, then the core and sveltekit entries point at the packaged files and the old entries stay",
+      "src/__tests__/unit/core/public-exports.unit.test.ts:given package.json, when its exports map is read, then the core and sveltekit entries point at the packaged files and the old entries stay:kind=test_function",
+      "src/__tests__/unit/core/public-exports.unit.test.ts:given the core entry, when its runtime exports are listed, then the pipeline, signed history, session and history functions and constants exist",
+      "src/__tests__/unit/core/public-exports.unit.test.ts:given the core entry, when its runtime exports are listed, then the pipeline, signed history, session and history functions and constants exist:kind=test_function",
+      "src/__tests__/unit/core/public-exports.unit.test.ts:given the public types, when imported from the server entry, then they resolve with their documented shapes",
+      "src/__tests__/unit/core/public-exports.unit.test.ts:given the public types, when imported from the server entry, then they resolve with their documented shapes:kind=test_function",
+      "src/__tests__/unit/core/public-exports.unit.test.ts:given the server entry, when its runtime exports are listed, then the legacy names stay and the core and adapter names are added",
+      "src/__tests__/unit/core/public-exports.unit.test.ts:given the server entry, when its runtime exports are listed, then the legacy names stay and the core and adapter names are added:kind=test_function",
+      "src/__tests__/unit/core/public-exports.unit.test.ts:given the sveltekit entry, when its runtime exports are listed, then the adapter, status mapping and default messages exist",
+      "src/__tests__/unit/core/public-exports.unit.test.ts:given the sveltekit entry, when its runtime exports are listed, then the adapter, status mapping and default messages exist:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given 10 valid turns followed by junk, when verified, then the 10 are kept, and entries beyond twice the kept number are never checked",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given 10 valid turns followed by junk, when verified, then the 10 are kept, and entries beyond twice the kept number are never checked:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given 14 chained turns, when only the last 10 are sent, then all 10 are kept, nextSeq is 14 and lastSig is the last signature",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given 14 chained turns, when only the last 10 are sent, then all 10 are kept, nextSeq is 14 and lastSig is the last signature:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given a custom maxTurns, when verified, then that many turns are kept and zero keeps none and resets the chain",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given a custom maxTurns, when verified, then that many turns are kept and zero keeps none and resets the chain:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given a forged assistant turn, an edited turn, a swapped role and a moved position, when verified, then only the untouched signed turns are kept",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given a forged assistant turn, an edited turn, a swapped role and a moved position, when verified, then only the untouched signed turns are kept:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given a fresh token, when it is read by the same user before it expires, then it verifies with that user and its expiry",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given a fresh token, when it is read by the same user before it expires, then it verifies with that user and its expiry:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given a genuine suffix of a longer chain, when verified, then it anchors on its first turn and a dropped middle turn breaks the chain",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given a genuine suffix of a longer chain, when verified, then it anchors on its first turn and a dropped middle turn breaks the chain:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given a guest token and a custom lifetime, when it is read, then a null user verifies and the custom expiry applies",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given a guest token and a custom lifetime, when it is read, then a null user verifies and the custom expiry applies:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given a token signed for a well-formed but foreign payload, when it is read, then it is refused",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given a token signed for a well-formed but foreign payload, when it is read, then it is refused:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given a validly signed turn that links to the last kept signature but does not raise seq, when verified, then it is dropped",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given a validly signed turn that links to the last kept signature but does not raise seq, when verified, then it is dropped:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given an expired, foreign, tampered, wrongly signed or malformed token, when it is read, then it is refused",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given an expired, foreign, tampered, wrongly signed or malformed token, when it is read, then it is refused:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given contents with delimiters, quotes, newlines and emoji, when signed, then they verify unchanged and a signature never fits a shifted position, text or previous link",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given contents with delimiters, quotes, newlines and emoji, when signed, then they verify unchanged and a signature never fits a shifted position, text or previous link:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given duplicated and out-of-order signed turns, when verified, then each position is kept once and only in chain order",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given duplicated and out-of-order signed turns, when verified, then each position is kept once and only in chain order:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given history that is not a list or holds junk entries, when verified, then nothing invalid is kept and nothing throws",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given history that is not a list or holds junk entries, when verified, then nothing invalid is kept and nothing throws:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given more than the kept number of valid turns, when verified, then only the last turns are kept in order",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given more than the kept number of valid turns, when verified, then only the last turns are kept in order:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given no purpose option, when a turn is signed, then the default purpose chat-bot:turn:v1 is used",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given no purpose option, when a turn is signed, then the default purpose chat-bot:turn:v1 is used:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given no secret or an invalid position, when a history is created or a turn is signed, then it throws instead of signing",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given no secret or an invalid position, when a history is created or a turn is signed, then it throws instead of signing:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given no signing secret, when a token is issued or read, then issuing rejects and reading refuses",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given no signing secret, when a token is issued or read, then issuing rejects and reading refuses:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given the pinned cross-compat fixture, when its turns are signed with the JW Tabs purpose, then the signatures match the pinned values and verify",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given the pinned cross-compat fixture, when its turns are signed with the JW Tabs purpose, then the signatures match the pinned values and verify:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given turns signed in another chat session or with another secret, when verified in this session, then they are dropped",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given turns signed in another chat session or with another secret, when verified in this session, then they are dropped:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given turns the server signed in a chain, when the same session sends them back, then all are kept with role and content only and the chain continues from the last",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given turns the server signed in a chain, when the same session sends them back, then all are kept with role and content only and the chain continues from the last:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given turns whose content exceeds the user or assistant cap, when verified, then they are rejected before any HMAC work",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given turns whose content exceeds the user or assistant cap, when verified, then they are rejected before any HMAC work:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given two branches of one session, when turns from both are spliced together, then the chain stops at the splice",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given two branches of one session, when turns from both are spliced together, then the chain stops at the splice:kind=test_function",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given two tokens for the same user, when issued, then each names a different chat session",
+      "src/__tests__/unit/core/signed-history.unit.test.ts:given two tokens for the same user, when issued, then each names a different chat session:kind=test_function",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts:given a JSON body that is not an object, when a request arrives, then it answers 400 Invalid request body",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts:given a JSON body that is not an object, when a request arrives, then it answers 400 Invalid request body:kind=test_function",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts:given a history assistant turn with an injection, when a message is sent, then that turn is dropped and the rest are forwarded",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts:given a history assistant turn with an injection, when a message is sent, then that turn is dropped and the rest are forwarded:kind=test_function",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts:given a history user turn with an injection in its raw or sanitized form, when a message is sent, then it answers the flagged reply and never calls Groq",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts:given a history user turn with an injection in its raw or sanitized form, when a message is sent, then it answers the flagged reply and never calls Groq:kind=test_function",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts:given checkAccess throws, when a request arrives, then it fails closed with 503 and never calls Groq",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts:given checkAccess throws, when a request arrives, then it fails closed with 503 and never calls Groq:kind=test_function",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts:given long, padded or blank history turns with extra fields, when a message is sent, then each turn is sanitized, capped at 1000 characters, stripped to role and content, and blanks are dropped",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts:given long, padded or blank history turns with extra fields, when a message is sent, then each turn is sanitized, capped at 1000 characters, stripped to role and content, and blanks are dropped:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a body that is not JSON, when posted, then it answers 400 INVALID_BODY without running any hook",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a body that is not JSON, when posted, then it answers 400 INVALID_BODY without running any hook:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a custom getContext, when posted, then the pipeline receives its context; when it throws, the answer is 503",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a custom getContext, when posted, then the pipeline receives its context; when it throws, the answer is 503:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a flagged message, when posted, then it answers 400 FLAGGED with flagged true",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a flagged message, when posted, then it answers 400 FLAGGED with flagged true:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a getClientAddress that throws, when posted, then the client id is null and the request proceeds",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a getClientAddress that throws, when posted, then the client id is null and the request proceeds:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a hook throws, when posted, then it answers 503 CHAT_UNAVAILABLE without leaking the error",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a hook throws, when posted, then it answers 503 CHAT_UNAVAILABLE without leaking the error:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a human check is required, when posted without proof, then it answers 403 HUMAN_CHECK_REQUIRED",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a human check is required, when posted without proof, then it answers 403 HUMAN_CHECK_REQUIRED:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a limiter denies, when posted, then it answers 429 naming the limiter with remaining 0 and Retry-After",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a limiter denies, when posted, then it answers 429 naming the limiter with remaining 0 and Retry-After:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a message over the cap, when posted, then it answers 400 MESSAGE_TOO_LONG",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a message over the cap, when posted, then it answers 400 MESSAGE_TOO_LONG:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a session secret, when a reply succeeds, then the session token and signed turns are returned",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a session secret, when a reply succeeds, then the session token and signed turns are returned:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a statusFor override, when a request fails, then its status wins and an undefined answer keeps the default",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a statusFor override, when a request fails, then its status wins and an undefined answer keeps the default:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a valid message, when posted, then it answers 200 with success, the reply and remaining",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given a valid message, when posted, then it answers 200 with success, the reply and remaining:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given checkAccess denies as banned or with a custom detail, when posted, then it answers 403 and passes the detail through",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given checkAccess denies as banned or with a custom detail, when posted, then it answers 403 and passes the detail through:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given checkAccess denies with a cooldown, when posted, then it answers 429 with the reason, retry hint and a Retry-After header",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given checkAccess denies with a cooldown, when posted, then it answers 429 with the reason, retry hint and a Retry-After header:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given custom error messages, when a request fails, then the app wording replaces the default",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given custom error messages, when a request fails, then the app wording replaces the default:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given every error code, when mapped, then client errors are 400, access 403 except timed cooldown or warmup 429, limits 429 and outages 503",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given every error code, when mapped, then client errors are 400, access 403 except timed cooldown or warmup 429, limits 429 and outages 503:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given no getContext, when posted, then the user id comes from locals.session and the client id from the client address",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given no getContext, when posted, then the user id comes from locals.session and the client id from the client address:kind=test_function",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given the human check passed and a later stage refuses, when posted, then the error body still carries the session token",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts:given the human check passed and a later stage refuses, when posted, then the error body still carries the session token:kind=test_function",
+      "src/lib/core/client-history.ts:function:checkInjectionForms",
+      "src/lib/core/client-history.ts:function:checkInjectionForms:arg=detect:type=(text: string) => InjectionDetectionResult:default=detectPromptInjection",
+      "src/lib/core/client-history.ts:function:checkInjectionForms:arg=raw:type=string:default=None",
+      "src/lib/core/client-history.ts:function:checkInjectionForms:arg=sanitized:type=string:default=None",
+      "src/lib/core/client-history.ts:function:checkInjectionForms:kind=function",
+      "src/lib/core/client-history.ts:function:checkInjectionForms:returns=InjectionDetectionResult",
+      "src/lib/core/client-history.ts:function:validateClientHistory",
+      "src/lib/core/client-history.ts:function:validateClientHistory:arg=options:type=ClientHistoryOptions:default={}",
+      "src/lib/core/client-history.ts:function:validateClientHistory:arg=raw:type=unknown:default=None",
+      "src/lib/core/client-history.ts:function:validateClientHistory:kind=function",
+      "src/lib/core/client-history.ts:function:validateClientHistory:returns=ClientHistoryResult",
+      "src/lib/core/hmac.ts:function:base64UrlDecode",
+      "src/lib/core/hmac.ts:function:base64UrlDecode:arg=text:type=string:default=None",
+      "src/lib/core/hmac.ts:function:base64UrlDecode:kind=function",
+      "src/lib/core/hmac.ts:function:base64UrlDecode:returns=Uint8Array | null",
+      "src/lib/core/hmac.ts:function:base64UrlEncode",
+      "src/lib/core/hmac.ts:function:base64UrlEncode:arg=bytes:type=Uint8Array:default=None",
+      "src/lib/core/hmac.ts:function:base64UrlEncode:kind=function",
+      "src/lib/core/hmac.ts:function:base64UrlEncode:returns=string",
+      "src/lib/core/hmac.ts:function:hmacSign",
+      "src/lib/core/hmac.ts:function:hmacSign:arg=key:type=CryptoKey:default=None",
+      "src/lib/core/hmac.ts:function:hmacSign:arg=message:type=string:default=None",
+      "src/lib/core/hmac.ts:function:hmacSign:kind=function",
+      "src/lib/core/hmac.ts:function:hmacSign:returns=Promise<string>",
+      "src/lib/core/hmac.ts:function:hmacVerify",
+      "src/lib/core/hmac.ts:function:hmacVerify:arg=key:type=CryptoKey:default=None",
+      "src/lib/core/hmac.ts:function:hmacVerify:arg=message:type=string:default=None",
+      "src/lib/core/hmac.ts:function:hmacVerify:arg=signature:type=string:default=None",
+      "src/lib/core/hmac.ts:function:hmacVerify:kind=function",
+      "src/lib/core/hmac.ts:function:hmacVerify:returns=Promise<boolean>",
+      "src/lib/core/hmac.ts:function:importHmacKey",
+      "src/lib/core/hmac.ts:function:importHmacKey:arg=secret:type=string:default=None",
+      "src/lib/core/hmac.ts:function:importHmacKey:kind=function",
+      "src/lib/core/hmac.ts:function:importHmacKey:returns=Promise<CryptoKey>",
+      "src/lib/core/pipeline.ts:attribute:DEFAULT_MAX_MESSAGE_CHARS",
+      "src/lib/core/pipeline.ts:attribute:DEFAULT_MAX_MESSAGE_CHARS:kind=attribute",
+      "src/lib/core/pipeline.ts:attribute:DEFAULT_MAX_MESSAGE_CHARS:type=number",
+      "src/lib/core/pipeline.ts:function:createChatPipeline",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:arg=config:type=ChatPipelineConfig:default=None",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:kind=function",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:returns=ChatPipeline",
+      "src/lib/core/session-token.ts:attribute:CHAT_SESSION_TTL_MS",
+      "src/lib/core/session-token.ts:attribute:CHAT_SESSION_TTL_MS:kind=attribute",
+      "src/lib/core/session-token.ts:attribute:CHAT_SESSION_TTL_MS:type=number",
+      "src/lib/core/session-token.ts:function:issueChatSession",
+      "src/lib/core/session-token.ts:function:issueChatSession:arg=nowMs:type=number:default=Date.now()",
+      "src/lib/core/session-token.ts:function:issueChatSession:arg=secret:type=string:default=None",
+      "src/lib/core/session-token.ts:function:issueChatSession:arg=ttlMs:type=number:default=CHAT_SESSION_TTL_MS",
+      "src/lib/core/session-token.ts:function:issueChatSession:arg=userId:type=string | null:default=None",
+      "src/lib/core/session-token.ts:function:issueChatSession:kind=function",
+      "src/lib/core/session-token.ts:function:issueChatSession:returns=Promise<string>",
+      "src/lib/core/session-token.ts:function:readChatSession",
+      "src/lib/core/session-token.ts:function:readChatSession:arg=nowMs:type=number:default=Date.now()",
+      "src/lib/core/session-token.ts:function:readChatSession:arg=secret:type=string:default=None",
+      "src/lib/core/session-token.ts:function:readChatSession:arg=token:type=unknown:default=None",
+      "src/lib/core/session-token.ts:function:readChatSession:arg=userId:type=string | null:default=None",
+      "src/lib/core/session-token.ts:function:readChatSession:kind=function",
+      "src/lib/core/session-token.ts:function:readChatSession:returns=Promise<ChatSession | null>",
+      "src/lib/core/signed-history.ts:attribute:CHAT_HISTORY_MAX_TURNS",
+      "src/lib/core/signed-history.ts:attribute:CHAT_HISTORY_MAX_TURNS:kind=attribute",
+      "src/lib/core/signed-history.ts:attribute:CHAT_HISTORY_MAX_TURNS:type=number",
+      "src/lib/core/signed-history.ts:function:createSignedHistory",
+      "src/lib/core/signed-history.ts:function:createSignedHistory:arg=options:type=SignedHistoryOptions:default={}",
+      "src/lib/core/signed-history.ts:function:createSignedHistory:arg=secret:type=string:default=None",
+      "src/lib/core/signed-history.ts:function:createSignedHistory:arg=session:type=Pick<ChatSession, 'sessionId'>:default=None",
+      "src/lib/core/signed-history.ts:function:createSignedHistory:kind=function",
+      "src/lib/core/signed-history.ts:function:createSignedHistory:returns=SignedHistory",
+      "src/lib/core/types.ts:attribute:BudgetConsumeResult.limit",
+      "src/lib/core/types.ts:attribute:BudgetConsumeResult.limit:kind=attribute",
+      "src/lib/core/types.ts:attribute:BudgetConsumeResult.limit:of=BudgetConsumeResult",
+      "src/lib/core/types.ts:attribute:BudgetConsumeResult.usedAfter",
+      "src/lib/core/types.ts:attribute:BudgetConsumeResult.usedAfter:kind=attribute",
+      "src/lib/core/types.ts:attribute:BudgetConsumeResult.usedAfter:of=BudgetConsumeResult",
+      "src/lib/core/types.ts:attribute:BudgetConsumeResult.usedBefore",
+      "src/lib/core/types.ts:attribute:BudgetConsumeResult.usedBefore:kind=attribute",
+      "src/lib/core/types.ts:attribute:BudgetConsumeResult.usedBefore:of=BudgetConsumeResult",
+      "src/lib/core/types.ts:attribute:ChatContext.clientId",
+      "src/lib/core/types.ts:attribute:ChatContext.clientId:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatContext.clientId:of=ChatContext",
+      "src/lib/core/types.ts:attribute:ChatContext.locals",
+      "src/lib/core/types.ts:attribute:ChatContext.locals:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatContext.locals:of=ChatContext",
+      "src/lib/core/types.ts:attribute:ChatContext.userId",
+      "src/lib/core/types.ts:attribute:ChatContext.userId:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatContext.userId:of=ChatContext",
+      "src/lib/core/types.ts:attribute:ChatEvent.category",
+      "src/lib/core/types.ts:attribute:ChatEvent.category:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.category:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.code",
+      "src/lib/core/types.ts:attribute:ChatEvent.code:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.code:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.content",
+      "src/lib/core/types.ts:attribute:ChatEvent.content:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.content:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.counts",
+      "src/lib/core/types.ts:attribute:ChatEvent.counts:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.counts:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.durationMs",
+      "src/lib/core/types.ts:attribute:ChatEvent.durationMs:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.durationMs:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.kind",
+      "src/lib/core/types.ts:attribute:ChatEvent.kind:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.kind:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.limit",
+      "src/lib/core/types.ts:attribute:ChatEvent.limit:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.limit:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.limiter",
+      "src/lib/core/types.ts:attribute:ChatEvent.limiter:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.limiter:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.reason",
+      "src/lib/core/types.ts:attribute:ChatEvent.reason:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.reason:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.rule",
+      "src/lib/core/types.ts:attribute:ChatEvent.rule:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.rule:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.sessionId",
+      "src/lib/core/types.ts:attribute:ChatEvent.sessionId:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.sessionId:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.source",
+      "src/lib/core/types.ts:attribute:ChatEvent.source:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.source:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.stage",
+      "src/lib/core/types.ts:attribute:ChatEvent.stage:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.stage:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.threshold",
+      "src/lib/core/types.ts:attribute:ChatEvent.threshold:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.threshold:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.timings",
+      "src/lib/core/types.ts:attribute:ChatEvent.timings:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.timings:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.used",
+      "src/lib/core/types.ts:attribute:ChatEvent.used:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.used:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatEvent.userId",
+      "src/lib/core/types.ts:attribute:ChatEvent.userId:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatEvent.userId:of=ChatEvent",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.budget",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.budget:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.budget:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.history",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.history:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.history:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.includeContent",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.includeContent:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.includeContent:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.limiters",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.limiters:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.limiters:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.maxMessageChars",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.maxMessageChars:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.maxMessageChars:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.session",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.session:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineConfig.session:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.cause",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.cause:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.cause:of=ChatPipelineFailure",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.code",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.code:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.code:of=ChatPipelineFailure",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.detail",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.detail:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.detail:of=ChatPipelineFailure",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.flag",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.flag:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.flag:of=ChatPipelineFailure",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.limiter",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.limiter:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.limiter:of=ChatPipelineFailure",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.ok",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.ok:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.ok:of=ChatPipelineFailure",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.reason",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.reason:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.reason:of=ChatPipelineFailure",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.remaining",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.remaining:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.remaining:of=ChatPipelineFailure",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.retryAfterMs",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.retryAfterMs:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.retryAfterMs:of=ChatPipelineFailure",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.sessionToken",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.sessionToken:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.sessionToken:of=ChatPipelineFailure",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.stage",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.stage:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineFailure.stage:of=ChatPipelineFailure",
+      "src/lib/core/types.ts:attribute:ChatPipelineRequest.body",
+      "src/lib/core/types.ts:attribute:ChatPipelineRequest.body:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineRequest.body:of=ChatPipelineRequest",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.documents",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.documents:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.documents:of=ChatPipelineSuccess",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.ok",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.ok:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.ok:of=ChatPipelineSuccess",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.remaining",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.remaining:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.remaining:of=ChatPipelineSuccess",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.reply",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.reply:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.reply:of=ChatPipelineSuccess",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.sessionToken",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.sessionToken:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.sessionToken:of=ChatPipelineSuccess",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.turns",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.turns:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.turns:of=ChatPipelineSuccess",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.userMessage",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.userMessage:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.userMessage:of=ChatPipelineSuccess",
+      "src/lib/core/types.ts:attribute:ChatSession.expiresAt",
+      "src/lib/core/types.ts:attribute:ChatSession.expiresAt:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatSession.expiresAt:of=ChatSession",
+      "src/lib/core/types.ts:attribute:ChatSession.sessionId",
+      "src/lib/core/types.ts:attribute:ChatSession.sessionId:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatSession.sessionId:of=ChatSession",
+      "src/lib/core/types.ts:attribute:ChatSession.userId",
+      "src/lib/core/types.ts:attribute:ChatSession.userId:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatSession.userId:of=ChatSession",
+      "src/lib/core/types.ts:attribute:ChatSessionConfig.maxAssistantChars",
+      "src/lib/core/types.ts:attribute:ChatSessionConfig.maxAssistantChars:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatSessionConfig.maxAssistantChars:of=ChatSessionConfig",
+      "src/lib/core/types.ts:attribute:ChatSessionConfig.purpose",
+      "src/lib/core/types.ts:attribute:ChatSessionConfig.purpose:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatSessionConfig.purpose:of=ChatSessionConfig",
+      "src/lib/core/types.ts:attribute:ChatSessionConfig.secret",
+      "src/lib/core/types.ts:attribute:ChatSessionConfig.secret:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatSessionConfig.secret:of=ChatSessionConfig",
+      "src/lib/core/types.ts:attribute:ChatSessionConfig.ttlMs",
+      "src/lib/core/types.ts:attribute:ChatSessionConfig.ttlMs:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatSessionConfig.ttlMs:of=ChatSessionConfig",
+      "src/lib/core/types.ts:attribute:ChatTurn.content",
+      "src/lib/core/types.ts:attribute:ChatTurn.content:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatTurn.content:of=ChatTurn",
+      "src/lib/core/types.ts:attribute:ChatTurn.role",
+      "src/lib/core/types.ts:attribute:ChatTurn.role:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatTurn.role:of=ChatTurn",
+      "src/lib/core/types.ts:attribute:ChatUsage.inputTokens",
+      "src/lib/core/types.ts:attribute:ChatUsage.inputTokens:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatUsage.inputTokens:of=ChatUsage",
+      "src/lib/core/types.ts:attribute:ChatUsage.outputTokens",
+      "src/lib/core/types.ts:attribute:ChatUsage.outputTokens:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatUsage.outputTokens:of=ChatUsage",
+      "src/lib/core/types.ts:attribute:ChatUsage.requests",
+      "src/lib/core/types.ts:attribute:ChatUsage.requests:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatUsage.requests:of=ChatUsage",
+      "src/lib/core/types.ts:attribute:ClientHistoryOptions.maxTurnChars",
+      "src/lib/core/types.ts:attribute:ClientHistoryOptions.maxTurnChars:kind=attribute",
+      "src/lib/core/types.ts:attribute:ClientHistoryOptions.maxTurnChars:of=ClientHistoryOptions",
+      "src/lib/core/types.ts:attribute:ClientHistoryOptions.maxTurns",
+      "src/lib/core/types.ts:attribute:ClientHistoryOptions.maxTurns:kind=attribute",
+      "src/lib/core/types.ts:attribute:ClientHistoryOptions.maxTurns:of=ClientHistoryOptions",
+      "src/lib/core/types.ts:attribute:FlagCooldown.cooldown",
+      "src/lib/core/types.ts:attribute:FlagCooldown.cooldown:kind=attribute",
+      "src/lib/core/types.ts:attribute:FlagCooldown.cooldown:of=FlagCooldown",
+      "src/lib/core/types.ts:attribute:FlagCooldown.retryAfterMs",
+      "src/lib/core/types.ts:attribute:FlagCooldown.retryAfterMs:kind=attribute",
+      "src/lib/core/types.ts:attribute:FlagCooldown.retryAfterMs:of=FlagCooldown",
+      "src/lib/core/types.ts:attribute:FlagInfo.category",
+      "src/lib/core/types.ts:attribute:FlagInfo.category:kind=attribute",
+      "src/lib/core/types.ts:attribute:FlagInfo.category:of=FlagInfo",
+      "src/lib/core/types.ts:attribute:FlagInfo.rule",
+      "src/lib/core/types.ts:attribute:FlagInfo.rule:kind=attribute",
+      "src/lib/core/types.ts:attribute:FlagInfo.rule:of=FlagInfo",
+      "src/lib/core/types.ts:attribute:FlagInfo.source",
+      "src/lib/core/types.ts:attribute:FlagInfo.source:kind=attribute",
+      "src/lib/core/types.ts:attribute:FlagInfo.source:of=FlagInfo",
+      "src/lib/core/types.ts:attribute:GenerateInput.ctx",
+      "src/lib/core/types.ts:attribute:GenerateInput.ctx:kind=attribute",
+      "src/lib/core/types.ts:attribute:GenerateInput.ctx:of=GenerateInput",
+      "src/lib/core/types.ts:attribute:GenerateInput.documents",
+      "src/lib/core/types.ts:attribute:GenerateInput.documents:kind=attribute",
+      "src/lib/core/types.ts:attribute:GenerateInput.documents:of=GenerateInput",
+      "src/lib/core/types.ts:attribute:GenerateInput.history",
+      "src/lib/core/types.ts:attribute:GenerateInput.history:kind=attribute",
+      "src/lib/core/types.ts:attribute:GenerateInput.history:of=GenerateInput",
+      "src/lib/core/types.ts:attribute:GenerateInput.messages",
+      "src/lib/core/types.ts:attribute:GenerateInput.messages:kind=attribute",
+      "src/lib/core/types.ts:attribute:GenerateInput.messages:of=GenerateInput",
+      "src/lib/core/types.ts:attribute:GenerateInput.userMessage",
+      "src/lib/core/types.ts:attribute:GenerateInput.userMessage:kind=attribute",
+      "src/lib/core/types.ts:attribute:GenerateInput.userMessage:of=GenerateInput",
+      "src/lib/core/types.ts:attribute:GenerateResult.inputTokens",
+      "src/lib/core/types.ts:attribute:GenerateResult.inputTokens:kind=attribute",
+      "src/lib/core/types.ts:attribute:GenerateResult.inputTokens:of=GenerateResult",
+      "src/lib/core/types.ts:attribute:GenerateResult.outputTokens",
+      "src/lib/core/types.ts:attribute:GenerateResult.outputTokens:kind=attribute",
+      "src/lib/core/types.ts:attribute:GenerateResult.outputTokens:of=GenerateResult",
+      "src/lib/core/types.ts:attribute:GenerateResult.text",
+      "src/lib/core/types.ts:attribute:GenerateResult.text:kind=attribute",
+      "src/lib/core/types.ts:attribute:GenerateResult.text:of=GenerateResult",
+      "src/lib/core/types.ts:attribute:Limiter.name",
+      "src/lib/core/types.ts:attribute:Limiter.name:kind=attribute",
+      "src/lib/core/types.ts:attribute:Limiter.name:of=Limiter",
+      "src/lib/core/types.ts:attribute:Limiter.phase",
+      "src/lib/core/types.ts:attribute:Limiter.phase:kind=attribute",
+      "src/lib/core/types.ts:attribute:Limiter.phase:of=Limiter",
+      "src/lib/core/types.ts:attribute:LimiterResult.allowed",
+      "src/lib/core/types.ts:attribute:LimiterResult.allowed:kind=attribute",
+      "src/lib/core/types.ts:attribute:LimiterResult.allowed:of=LimiterResult",
+      "src/lib/core/types.ts:attribute:LimiterResult.remaining",
+      "src/lib/core/types.ts:attribute:LimiterResult.remaining:kind=attribute",
+      "src/lib/core/types.ts:attribute:LimiterResult.remaining:of=LimiterResult",
+      "src/lib/core/types.ts:attribute:LimiterResult.resetAt",
+      "src/lib/core/types.ts:attribute:LimiterResult.resetAt:kind=attribute",
+      "src/lib/core/types.ts:attribute:LimiterResult.resetAt:of=LimiterResult",
+      "src/lib/core/types.ts:attribute:ModerationResult.category",
+      "src/lib/core/types.ts:attribute:ModerationResult.category:kind=attribute",
+      "src/lib/core/types.ts:attribute:ModerationResult.category:of=ModerationResult",
+      "src/lib/core/types.ts:attribute:ModerationResult.flagged",
+      "src/lib/core/types.ts:attribute:ModerationResult.flagged:kind=attribute",
+      "src/lib/core/types.ts:attribute:ModerationResult.flagged:of=ModerationResult",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.content",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.content:kind=attribute",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.content:of=RetrievedDocument",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.id",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.id:kind=attribute",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.id:of=RetrievedDocument",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.score",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.score:kind=attribute",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.score:of=RetrievedDocument",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.title",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.title:kind=attribute",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.title:of=RetrievedDocument",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.url",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.url:kind=attribute",
+      "src/lib/core/types.ts:attribute:RetrievedDocument.url:of=RetrievedDocument",
+      "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxAssistantChars",
+      "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxAssistantChars:kind=attribute",
+      "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxAssistantChars:of=SignedHistoryOptions",
+      "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxTurns",
+      "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxTurns:kind=attribute",
+      "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxTurns:of=SignedHistoryOptions",
+      "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxUserChars",
+      "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxUserChars:kind=attribute",
+      "src/lib/core/types.ts:attribute:SignedHistoryOptions.maxUserChars:of=SignedHistoryOptions",
+      "src/lib/core/types.ts:attribute:SignedHistoryOptions.purpose",
+      "src/lib/core/types.ts:attribute:SignedHistoryOptions.purpose:kind=attribute",
+      "src/lib/core/types.ts:attribute:SignedHistoryOptions.purpose:of=SignedHistoryOptions",
+      "src/lib/core/types.ts:attribute:SignedTurn.prev",
+      "src/lib/core/types.ts:attribute:SignedTurn.prev:kind=attribute",
+      "src/lib/core/types.ts:attribute:SignedTurn.prev:of=SignedTurn",
+      "src/lib/core/types.ts:attribute:SignedTurn.seq",
+      "src/lib/core/types.ts:attribute:SignedTurn.seq:kind=attribute",
+      "src/lib/core/types.ts:attribute:SignedTurn.seq:of=SignedTurn",
+      "src/lib/core/types.ts:attribute:SignedTurn.sig",
+      "src/lib/core/types.ts:attribute:SignedTurn.sig:kind=attribute",
+      "src/lib/core/types.ts:attribute:SignedTurn.sig:of=SignedTurn",
+      "src/lib/core/types.ts:attribute:VerifiedHistory.lastSig",
+      "src/lib/core/types.ts:attribute:VerifiedHistory.lastSig:kind=attribute",
+      "src/lib/core/types.ts:attribute:VerifiedHistory.lastSig:of=VerifiedHistory",
+      "src/lib/core/types.ts:attribute:VerifiedHistory.nextSeq",
+      "src/lib/core/types.ts:attribute:VerifiedHistory.nextSeq:kind=attribute",
+      "src/lib/core/types.ts:attribute:VerifiedHistory.nextSeq:of=VerifiedHistory",
+      "src/lib/core/types.ts:attribute:VerifiedHistory.turns",
+      "src/lib/core/types.ts:attribute:VerifiedHistory.turns:kind=attribute",
+      "src/lib/core/types.ts:attribute:VerifiedHistory.turns:of=VerifiedHistory",
+      "src/lib/core/types.ts:interface:BudgetConsumeResult",
+      "src/lib/core/types.ts:interface:BudgetConsumeResult:kind=interface",
+      "src/lib/core/types.ts:interface:ChatBudget",
+      "src/lib/core/types.ts:interface:ChatBudget:kind=interface",
+      "src/lib/core/types.ts:interface:ChatContext",
+      "src/lib/core/types.ts:interface:ChatContext:kind=interface",
+      "src/lib/core/types.ts:interface:ChatEvent",
+      "src/lib/core/types.ts:interface:ChatEvent:kind=interface",
+      "src/lib/core/types.ts:interface:ChatPipeline",
+      "src/lib/core/types.ts:interface:ChatPipeline:kind=interface",
+      "src/lib/core/types.ts:interface:ChatPipelineConfig",
+      "src/lib/core/types.ts:interface:ChatPipelineConfig:kind=interface",
+      "src/lib/core/types.ts:interface:ChatPipelineFailure",
+      "src/lib/core/types.ts:interface:ChatPipelineFailure:kind=interface",
+      "src/lib/core/types.ts:interface:ChatPipelineRequest",
+      "src/lib/core/types.ts:interface:ChatPipelineRequest:kind=interface",
+      "src/lib/core/types.ts:interface:ChatPipelineSuccess",
+      "src/lib/core/types.ts:interface:ChatPipelineSuccess:kind=interface",
+      "src/lib/core/types.ts:interface:ChatSession",
+      "src/lib/core/types.ts:interface:ChatSession:kind=interface",
+      "src/lib/core/types.ts:interface:ChatSessionConfig",
+      "src/lib/core/types.ts:interface:ChatSessionConfig:kind=interface",
+      "src/lib/core/types.ts:interface:ChatTurn",
+      "src/lib/core/types.ts:interface:ChatTurn:kind=interface",
+      "src/lib/core/types.ts:interface:ChatUsage",
+      "src/lib/core/types.ts:interface:ChatUsage:kind=interface",
+      "src/lib/core/types.ts:interface:ClientHistoryOptions",
+      "src/lib/core/types.ts:interface:ClientHistoryOptions:kind=interface",
+      "src/lib/core/types.ts:interface:FlagCooldown",
+      "src/lib/core/types.ts:interface:FlagCooldown:kind=interface",
+      "src/lib/core/types.ts:interface:FlagInfo",
+      "src/lib/core/types.ts:interface:FlagInfo:kind=interface",
+      "src/lib/core/types.ts:interface:GenerateInput",
+      "src/lib/core/types.ts:interface:GenerateInput:kind=interface",
+      "src/lib/core/types.ts:interface:GenerateResult",
+      "src/lib/core/types.ts:interface:GenerateResult:kind=interface",
+      "src/lib/core/types.ts:interface:Limiter",
+      "src/lib/core/types.ts:interface:Limiter:kind=interface",
+      "src/lib/core/types.ts:interface:LimiterResult",
+      "src/lib/core/types.ts:interface:LimiterResult:kind=interface",
+      "src/lib/core/types.ts:interface:ModerationResult",
+      "src/lib/core/types.ts:interface:ModerationResult:kind=interface",
+      "src/lib/core/types.ts:interface:RetrievedDocument",
+      "src/lib/core/types.ts:interface:RetrievedDocument:kind=interface",
+      "src/lib/core/types.ts:interface:SignedHistory",
+      "src/lib/core/types.ts:interface:SignedHistory:kind=interface",
+      "src/lib/core/types.ts:interface:SignedHistoryOptions",
+      "src/lib/core/types.ts:interface:SignedHistoryOptions:kind=interface",
+      "src/lib/core/types.ts:interface:SignedTurn",
+      "src/lib/core/types.ts:interface:SignedTurn:kind=interface",
+      "src/lib/core/types.ts:interface:VerifiedHistory",
+      "src/lib/core/types.ts:interface:VerifiedHistory:kind=interface",
+      "src/lib/core/types.ts:method:ChatBudget.consume",
+      "src/lib/core/types.ts:method:ChatBudget.consume:kind=method",
+      "src/lib/core/types.ts:method:ChatBudget.consume:of=ChatBudget",
+      "src/lib/core/types.ts:method:ChatBudget.isExhausted",
+      "src/lib/core/types.ts:method:ChatBudget.isExhausted:kind=method",
+      "src/lib/core/types.ts:method:ChatBudget.isExhausted:of=ChatBudget",
+      "src/lib/core/types.ts:method:ChatPipeline.handle",
+      "src/lib/core/types.ts:method:ChatPipeline.handle:kind=method",
+      "src/lib/core/types.ts:method:ChatPipeline.handle:of=ChatPipeline",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.checkAccess",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.checkAccess:kind=method",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.checkAccess:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.detectInjection",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.detectInjection:kind=method",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.detectInjection:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.filterOutput",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.filterOutput:kind=method",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.filterOutput:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.generate",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.generate:kind=method",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.generate:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.limitKey",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.limitKey:kind=method",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.limitKey:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.moderate",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.moderate:kind=method",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.moderate:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.now",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.now:kind=method",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.now:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.onEvent",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.onEvent:kind=method",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.onEvent:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.onFlagged",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.onFlagged:kind=method",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.onFlagged:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.retrieve",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.retrieve:kind=method",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.retrieve:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.verifyHuman",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.verifyHuman:kind=method",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.verifyHuman:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:method:ClientHistoryOptions.detectInjection",
+      "src/lib/core/types.ts:method:ClientHistoryOptions.detectInjection:kind=method",
+      "src/lib/core/types.ts:method:ClientHistoryOptions.detectInjection:of=ClientHistoryOptions",
+      "src/lib/core/types.ts:method:Limiter.consume",
+      "src/lib/core/types.ts:method:Limiter.consume:kind=method",
+      "src/lib/core/types.ts:method:Limiter.consume:of=Limiter",
+      "src/lib/core/types.ts:method:SignedHistory.sign",
+      "src/lib/core/types.ts:method:SignedHistory.sign:kind=method",
+      "src/lib/core/types.ts:method:SignedHistory.sign:of=SignedHistory",
+      "src/lib/core/types.ts:method:SignedHistory.verify",
+      "src/lib/core/types.ts:method:SignedHistory.verify:kind=method",
+      "src/lib/core/types.ts:method:SignedHistory.verify:of=SignedHistory",
+      "src/lib/core/types.ts:type:AccessDecision",
+      "src/lib/core/types.ts:type:AccessDecision:kind=type",
+      "src/lib/core/types.ts:type:AccessDenialReason",
+      "src/lib/core/types.ts:type:AccessDenialReason:kind=type",
+      "src/lib/core/types.ts:type:ChatErrorCode",
+      "src/lib/core/types.ts:type:ChatErrorCode:kind=type",
+      "src/lib/core/types.ts:type:ChatEventKind",
+      "src/lib/core/types.ts:type:ChatEventKind:kind=type",
+      "src/lib/core/types.ts:type:ChatPipelineResult",
+      "src/lib/core/types.ts:type:ChatPipelineResult:kind=type",
+      "src/lib/core/types.ts:type:ChatPipelineStage",
+      "src/lib/core/types.ts:type:ChatPipelineStage:kind=type",
+      "src/lib/core/types.ts:type:ChatTurnRole",
+      "src/lib/core/types.ts:type:ChatTurnRole:kind=type",
+      "src/lib/core/types.ts:type:ClientHistoryResult",
+      "src/lib/core/types.ts:type:ClientHistoryResult:kind=type",
+      "src/lib/core/types.ts:type:LimiterPhase",
+      "src/lib/core/types.ts:type:LimiterPhase:kind=type",
+      "src/lib/server/handler.ts:function:createChatHandler",
+      "src/lib/server/handler.ts:function:createChatHandler:arg=config:type=ChatHandlerConfig:default=None",
+      "src/lib/server/handler.ts:function:createChatHandler:kind=function",
+      "src/lib/server/handler.ts:function:createChatHandler:returns=RequestHandler",
+      "src/lib/sveltekit/handler.ts:attribute:DEFAULT_CHAT_ERROR_MESSAGES",
+      "src/lib/sveltekit/handler.ts:attribute:DEFAULT_CHAT_ERROR_MESSAGES:kind=attribute",
+      "src/lib/sveltekit/handler.ts:attribute:DEFAULT_CHAT_ERROR_MESSAGES:type=Record<ChatErrorCode, string>",
+      "src/lib/sveltekit/handler.ts:attribute:SvelteKitChatHandlerConfig.errorMessages",
+      "src/lib/sveltekit/handler.ts:attribute:SvelteKitChatHandlerConfig.errorMessages:kind=attribute",
+      "src/lib/sveltekit/handler.ts:attribute:SvelteKitChatHandlerConfig.errorMessages:of=SvelteKitChatHandlerConfig",
+      "src/lib/sveltekit/handler.ts:function:chatErrorStatus",
+      "src/lib/sveltekit/handler.ts:function:chatErrorStatus:arg=code:type=ChatErrorCode:default=None",
+      "src/lib/sveltekit/handler.ts:function:chatErrorStatus:arg=reason:type=AccessDenialReason | undefined:default=undefined",
+      "src/lib/sveltekit/handler.ts:function:chatErrorStatus:kind=function",
+      "src/lib/sveltekit/handler.ts:function:chatErrorStatus:returns=number",
+      "src/lib/sveltekit/handler.ts:function:createSvelteKitChatHandler",
+      "src/lib/sveltekit/handler.ts:function:createSvelteKitChatHandler:arg=config:type=SvelteKitChatHandlerConfig:default=None",
+      "src/lib/sveltekit/handler.ts:function:createSvelteKitChatHandler:kind=function",
+      "src/lib/sveltekit/handler.ts:function:createSvelteKitChatHandler:returns=RequestHandler",
+      "src/lib/sveltekit/handler.ts:interface:SvelteKitChatHandlerConfig",
+      "src/lib/sveltekit/handler.ts:interface:SvelteKitChatHandlerConfig:kind=interface",
+      "src/lib/sveltekit/handler.ts:method:SvelteKitChatHandlerConfig.getContext",
+      "src/lib/sveltekit/handler.ts:method:SvelteKitChatHandlerConfig.getContext:kind=method",
+      "src/lib/sveltekit/handler.ts:method:SvelteKitChatHandlerConfig.getContext:of=SvelteKitChatHandlerConfig",
+      "src/lib/sveltekit/handler.ts:method:SvelteKitChatHandlerConfig.statusFor",
+      "src/lib/sveltekit/handler.ts:method:SvelteKitChatHandlerConfig.statusFor:kind=method",
+      "src/lib/sveltekit/handler.ts:method:SvelteKitChatHandlerConfig.statusFor:of=SvelteKitChatHandlerConfig",
+      "src/lib/types/index.ts:interface:ChatApiResponse",
+      "src/lib/types/index.ts:interface:ChatApiResponse:kind=interface"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts",
+        "src/__tests__/unit/core/client-history.unit.test.ts",
+        "src/__tests__/unit/core/hmac.unit.test.ts",
+        "src/__tests__/unit/core/public-exports.unit.test.ts",
+        "src/__tests__/unit/core/signed-history.unit.test.ts",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts",
+        "src/lib/core/client-history.ts",
+        "src/lib/core/hmac.ts",
+        "src/lib/core/pipeline.ts",
+        "src/lib/core/session-token.ts",
+        "src/lib/core/signed-history.ts",
+        "src/lib/core/types.ts",
+        "src/lib/sveltekit/handler.ts"
+      ],
+      "edit": [
+        "src/__tests__/unit/characterization/handler.unit.test.ts",
+        "src/lib/server/handler.ts",
+        "src/lib/types/index.ts"
+      ],
+      "read": [
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/baseline.manifest.yaml",
+        "src/lib/server/groq.ts",
+        "src/lib/server/prompt-builder.ts",
+        "src/lib/server/rate-limit.ts",
+        "src/lib/server/security.ts"
+      ],
+      "scope": [
+        ".maid/plan-locks/baseline.lock.json",
+        "dist/core/client-history.d.ts",
+        "dist/core/client-history.js",
+        "dist/core/hmac.d.ts",
+        "dist/core/hmac.js",
+        "dist/core/index.d.ts",
+        "dist/core/index.js",
+        "dist/core/pipeline.d.ts",
+        "dist/core/pipeline.js",
+        "dist/core/session-token.d.ts",
+        "dist/core/session-token.js",
+        "dist/core/signed-history.d.ts",
+        "dist/core/signed-history.js",
+        "dist/core/types.d.ts",
+        "dist/core/types.js",
+        "dist/server.d.ts",
+        "dist/server.js",
+        "dist/server/handler.js",
+        "dist/sveltekit/handler.d.ts",
+        "dist/sveltekit/handler.js",
+        "dist/sveltekit/index.d.ts",
+        "dist/sveltekit/index.js",
+        "dist/types/index.d.ts",
+        "manifests/baseline.manifest.yaml",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "package.json",
+        "src/lib/core/index.ts",
+        "src/lib/server.ts",
+        "src/lib/sveltekit/index.ts"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/lib/core/types.ts",
+          "artifacts": [
+            {
+              "kind": "type",
+              "name": "ChatTurnRole"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatTurn"
+            },
+            {
+              "kind": "attribute",
+              "name": "role",
+              "of": "ChatTurn"
+            },
+            {
+              "kind": "attribute",
+              "name": "content",
+              "of": "ChatTurn"
+            },
+            {
+              "kind": "interface",
+              "name": "SignedTurn"
+            },
+            {
+              "kind": "attribute",
+              "name": "seq",
+              "of": "SignedTurn"
+            },
+            {
+              "kind": "attribute",
+              "name": "prev",
+              "of": "SignedTurn"
+            },
+            {
+              "kind": "attribute",
+              "name": "sig",
+              "of": "SignedTurn"
+            },
+            {
+              "kind": "interface",
+              "name": "VerifiedHistory"
+            },
+            {
+              "kind": "attribute",
+              "name": "turns",
+              "of": "VerifiedHistory"
+            },
+            {
+              "kind": "attribute",
+              "name": "nextSeq",
+              "of": "VerifiedHistory"
+            },
+            {
+              "kind": "attribute",
+              "name": "lastSig",
+              "of": "VerifiedHistory"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatSession"
+            },
+            {
+              "kind": "attribute",
+              "name": "sessionId",
+              "of": "ChatSession"
+            },
+            {
+              "kind": "attribute",
+              "name": "userId",
+              "of": "ChatSession"
+            },
+            {
+              "kind": "attribute",
+              "name": "expiresAt",
+              "of": "ChatSession"
+            },
+            {
+              "kind": "interface",
+              "name": "SignedHistoryOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxTurns",
+              "of": "SignedHistoryOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "purpose",
+              "of": "SignedHistoryOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxUserChars",
+              "of": "SignedHistoryOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxAssistantChars",
+              "of": "SignedHistoryOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "SignedHistory"
+            },
+            {
+              "kind": "method",
+              "name": "sign",
+              "of": "SignedHistory"
+            },
+            {
+              "kind": "method",
+              "name": "verify",
+              "of": "SignedHistory"
+            },
+            {
+              "kind": "type",
+              "name": "ChatErrorCode"
+            },
+            {
+              "kind": "type",
+              "name": "AccessDenialReason"
+            },
+            {
+              "kind": "type",
+              "name": "AccessDecision"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatContext"
+            },
+            {
+              "kind": "attribute",
+              "name": "userId",
+              "of": "ChatContext"
+            },
+            {
+              "kind": "attribute",
+              "name": "clientId",
+              "of": "ChatContext"
+            },
+            {
+              "kind": "attribute",
+              "name": "locals",
+              "of": "ChatContext"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatPipelineRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "body",
+              "of": "ChatPipelineRequest"
+            },
+            {
+              "kind": "type",
+              "name": "LimiterPhase"
+            },
+            {
+              "kind": "interface",
+              "name": "LimiterResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "allowed",
+              "of": "LimiterResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "remaining",
+              "of": "LimiterResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "resetAt",
+              "of": "LimiterResult"
+            },
+            {
+              "kind": "interface",
+              "name": "Limiter"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "Limiter"
+            },
+            {
+              "kind": "attribute",
+              "name": "phase",
+              "of": "Limiter"
+            },
+            {
+              "kind": "method",
+              "name": "consume",
+              "of": "Limiter"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatUsage"
+            },
+            {
+              "kind": "attribute",
+              "name": "requests",
+              "of": "ChatUsage"
+            },
+            {
+              "kind": "attribute",
+              "name": "inputTokens",
+              "of": "ChatUsage"
+            },
+            {
+              "kind": "attribute",
+              "name": "outputTokens",
+              "of": "ChatUsage"
+            },
+            {
+              "kind": "interface",
+              "name": "BudgetConsumeResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "usedBefore",
+              "of": "BudgetConsumeResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "usedAfter",
+              "of": "BudgetConsumeResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "limit",
+              "of": "BudgetConsumeResult"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatBudget"
+            },
+            {
+              "kind": "method",
+              "name": "isExhausted",
+              "of": "ChatBudget"
+            },
+            {
+              "kind": "method",
+              "name": "consume",
+              "of": "ChatBudget"
+            },
+            {
+              "kind": "type",
+              "name": "ChatPipelineStage"
+            },
+            {
+              "kind": "interface",
+              "name": "FlagInfo"
+            },
+            {
+              "kind": "attribute",
+              "name": "source",
+              "of": "FlagInfo"
+            },
+            {
+              "kind": "attribute",
+              "name": "rule",
+              "of": "FlagInfo"
+            },
+            {
+              "kind": "attribute",
+              "name": "category",
+              "of": "FlagInfo"
+            },
+            {
+              "kind": "interface",
+              "name": "FlagCooldown"
+            },
+            {
+              "kind": "attribute",
+              "name": "cooldown",
+              "of": "FlagCooldown"
+            },
+            {
+              "kind": "attribute",
+              "name": "retryAfterMs",
+              "of": "FlagCooldown"
+            },
+            {
+              "kind": "interface",
+              "name": "ModerationResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "flagged",
+              "of": "ModerationResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "category",
+              "of": "ModerationResult"
+            },
+            {
+              "kind": "interface",
+              "name": "RetrievedDocument"
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "RetrievedDocument"
+            },
+            {
+              "kind": "attribute",
+              "name": "content",
+              "of": "RetrievedDocument"
+            },
+            {
+              "kind": "attribute",
+              "name": "title",
+              "of": "RetrievedDocument"
+            },
+            {
+              "kind": "attribute",
+              "name": "url",
+              "of": "RetrievedDocument"
+            },
+            {
+              "kind": "attribute",
+              "name": "score",
+              "of": "RetrievedDocument"
+            },
+            {
+              "kind": "interface",
+              "name": "GenerateInput"
+            },
+            {
+              "kind": "attribute",
+              "name": "messages",
+              "of": "GenerateInput"
+            },
+            {
+              "kind": "attribute",
+              "name": "userMessage",
+              "of": "GenerateInput"
+            },
+            {
+              "kind": "attribute",
+              "name": "history",
+              "of": "GenerateInput"
+            },
+            {
+              "kind": "attribute",
+              "name": "documents",
+              "of": "GenerateInput"
+            },
+            {
+              "kind": "attribute",
+              "name": "ctx",
+              "of": "GenerateInput"
+            },
+            {
+              "kind": "interface",
+              "name": "GenerateResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "text",
+              "of": "GenerateResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "inputTokens",
+              "of": "GenerateResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "outputTokens",
+              "of": "GenerateResult"
+            },
+            {
+              "kind": "type",
+              "name": "ChatEventKind"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "kind",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "code",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "stage",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "limiter",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "source",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "rule",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "category",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "threshold",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "used",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "limit",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "counts",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "durationMs",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "timings",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "userId",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "sessionId",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "content",
+              "of": "ChatEvent"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatSessionConfig"
+            },
+            {
+              "kind": "attribute",
+              "name": "secret",
+              "of": "ChatSessionConfig"
+            },
+            {
+              "kind": "attribute",
+              "name": "ttlMs",
+              "of": "ChatSessionConfig"
+            },
+            {
+              "kind": "attribute",
+              "name": "purpose",
+              "of": "ChatSessionConfig"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxAssistantChars",
+              "of": "ChatSessionConfig"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatPipelineConfig"
+            },
+            {
+              "kind": "method",
+              "name": "generate",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxMessageChars",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "attribute",
+              "name": "history",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "attribute",
+              "name": "session",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "method",
+              "name": "checkAccess",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "method",
+              "name": "verifyHuman",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "attribute",
+              "name": "limiters",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "method",
+              "name": "limitKey",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "attribute",
+              "name": "budget",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "method",
+              "name": "detectInjection",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "method",
+              "name": "moderate",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "method",
+              "name": "onFlagged",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "method",
+              "name": "retrieve",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "method",
+              "name": "filterOutput",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "method",
+              "name": "onEvent",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "attribute",
+              "name": "includeContent",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "method",
+              "name": "now",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatPipeline"
+            },
+            {
+              "kind": "method",
+              "name": "handle",
+              "of": "ChatPipeline"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatPipelineSuccess"
+            },
+            {
+              "kind": "attribute",
+              "name": "ok",
+              "of": "ChatPipelineSuccess"
+            },
+            {
+              "kind": "attribute",
+              "name": "reply",
+              "of": "ChatPipelineSuccess"
+            },
+            {
+              "kind": "attribute",
+              "name": "userMessage",
+              "of": "ChatPipelineSuccess"
+            },
+            {
+              "kind": "attribute",
+              "name": "documents",
+              "of": "ChatPipelineSuccess"
+            },
+            {
+              "kind": "attribute",
+              "name": "remaining",
+              "of": "ChatPipelineSuccess"
+            },
+            {
+              "kind": "attribute",
+              "name": "sessionToken",
+              "of": "ChatPipelineSuccess"
+            },
+            {
+              "kind": "attribute",
+              "name": "turns",
+              "of": "ChatPipelineSuccess"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatPipelineFailure"
+            },
+            {
+              "kind": "attribute",
+              "name": "ok",
+              "of": "ChatPipelineFailure"
+            },
+            {
+              "kind": "attribute",
+              "name": "code",
+              "of": "ChatPipelineFailure"
+            },
+            {
+              "kind": "attribute",
+              "name": "stage",
+              "of": "ChatPipelineFailure"
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "of": "ChatPipelineFailure"
+            },
+            {
+              "kind": "attribute",
+              "name": "detail",
+              "of": "ChatPipelineFailure"
+            },
+            {
+              "kind": "attribute",
+              "name": "retryAfterMs",
+              "of": "ChatPipelineFailure"
+            },
+            {
+              "kind": "attribute",
+              "name": "limiter",
+              "of": "ChatPipelineFailure"
+            },
+            {
+              "kind": "attribute",
+              "name": "remaining",
+              "of": "ChatPipelineFailure"
+            },
+            {
+              "kind": "attribute",
+              "name": "flag",
+              "of": "ChatPipelineFailure"
+            },
+            {
+              "kind": "attribute",
+              "name": "sessionToken",
+              "of": "ChatPipelineFailure"
+            },
+            {
+              "kind": "attribute",
+              "name": "cause",
+              "of": "ChatPipelineFailure"
+            },
+            {
+              "kind": "type",
+              "name": "ChatPipelineResult"
+            },
+            {
+              "kind": "interface",
+              "name": "ClientHistoryOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxTurns",
+              "of": "ClientHistoryOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxTurnChars",
+              "of": "ClientHistoryOptions"
+            },
+            {
+              "kind": "method",
+              "name": "detectInjection",
+              "of": "ClientHistoryOptions"
+            },
+            {
+              "kind": "type",
+              "name": "ClientHistoryResult"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/core/hmac.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "base64UrlEncode",
+              "args": [
+                {
+                  "name": "bytes",
+                  "type": "Uint8Array"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "base64UrlDecode",
+              "args": [
+                {
+                  "name": "text",
+                  "type": "string"
+                }
+              ],
+              "returns": "Uint8Array | null"
+            },
+            {
+              "kind": "function",
+              "name": "importHmacKey",
+              "args": [
+                {
+                  "name": "secret",
+                  "type": "string"
+                }
+              ],
+              "returns": "Promise<CryptoKey>"
+            },
+            {
+              "kind": "function",
+              "name": "hmacSign",
+              "args": [
+                {
+                  "name": "key",
+                  "type": "CryptoKey"
+                },
+                {
+                  "name": "message",
+                  "type": "string"
+                }
+              ],
+              "returns": "Promise<string>"
+            },
+            {
+              "kind": "function",
+              "name": "hmacVerify",
+              "args": [
+                {
+                  "name": "key",
+                  "type": "CryptoKey"
+                },
+                {
+                  "name": "message",
+                  "type": "string"
+                },
+                {
+                  "name": "signature",
+                  "type": "string"
+                }
+              ],
+              "returns": "Promise<boolean>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/core/session-token.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "CHAT_SESSION_TTL_MS",
+              "type": "number"
+            },
+            {
+              "kind": "function",
+              "name": "issueChatSession",
+              "args": [
+                {
+                  "name": "userId",
+                  "type": "string | null"
+                },
+                {
+                  "name": "secret",
+                  "type": "string"
+                },
+                {
+                  "name": "nowMs",
+                  "type": "number",
+                  "default": "Date.now()"
+                },
+                {
+                  "name": "ttlMs",
+                  "type": "number",
+                  "default": "CHAT_SESSION_TTL_MS"
+                }
+              ],
+              "returns": "Promise<string>"
+            },
+            {
+              "kind": "function",
+              "name": "readChatSession",
+              "args": [
+                {
+                  "name": "token",
+                  "type": "unknown"
+                },
+                {
+                  "name": "userId",
+                  "type": "string | null"
+                },
+                {
+                  "name": "secret",
+                  "type": "string"
+                },
+                {
+                  "name": "nowMs",
+                  "type": "number",
+                  "default": "Date.now()"
+                }
+              ],
+              "returns": "Promise<ChatSession | null>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/core/signed-history.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "CHAT_HISTORY_MAX_TURNS",
+              "type": "number"
+            },
+            {
+              "kind": "function",
+              "name": "createSignedHistory",
+              "args": [
+                {
+                  "name": "session",
+                  "type": "Pick<ChatSession, 'sessionId'>"
+                },
+                {
+                  "name": "secret",
+                  "type": "string"
+                },
+                {
+                  "name": "options",
+                  "type": "SignedHistoryOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "SignedHistory"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/core/client-history.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "checkInjectionForms",
+              "args": [
+                {
+                  "name": "raw",
+                  "type": "string"
+                },
+                {
+                  "name": "sanitized",
+                  "type": "string"
+                },
+                {
+                  "name": "detect",
+                  "type": "(text: string) => InjectionDetectionResult",
+                  "default": "detectPromptInjection"
+                }
+              ],
+              "returns": "InjectionDetectionResult"
+            },
+            {
+              "kind": "function",
+              "name": "validateClientHistory",
+              "args": [
+                {
+                  "name": "raw",
+                  "type": "unknown"
+                },
+                {
+                  "name": "options",
+                  "type": "ClientHistoryOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ClientHistoryResult"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/core/pipeline.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_MAX_MESSAGE_CHARS",
+              "type": "number"
+            },
+            {
+              "kind": "function",
+              "name": "createChatPipeline",
+              "args": [
+                {
+                  "name": "config",
+                  "type": "ChatPipelineConfig"
+                }
+              ],
+              "returns": "ChatPipeline"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/sveltekit/handler.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "SvelteKitChatHandlerConfig"
+            },
+            {
+              "kind": "method",
+              "name": "getContext",
+              "of": "SvelteKitChatHandlerConfig"
+            },
+            {
+              "kind": "attribute",
+              "name": "errorMessages",
+              "of": "SvelteKitChatHandlerConfig"
+            },
+            {
+              "kind": "method",
+              "name": "statusFor",
+              "of": "SvelteKitChatHandlerConfig"
+            },
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_CHAT_ERROR_MESSAGES",
+              "type": "Record<ChatErrorCode, string>"
+            },
+            {
+              "kind": "function",
+              "name": "chatErrorStatus",
+              "args": [
+                {
+                  "name": "code",
+                  "type": "ChatErrorCode"
+                },
+                {
+                  "name": "reason",
+                  "type": "AccessDenialReason | undefined",
+                  "default": "undefined"
+                }
+              ],
+              "returns": "number"
+            },
+            {
+              "kind": "function",
+              "name": "createSvelteKitChatHandler",
+              "args": [
+                {
+                  "name": "config",
+                  "type": "SvelteKitChatHandlerConfig"
+                }
+              ],
+              "returns": "RequestHandler"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/core/signed-history.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a fresh token, when it is read by the same user before it expires, then it verifies with that user and its expiry"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a guest token and a custom lifetime, when it is read, then a null user verifies and the custom expiry applies"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two tokens for the same user, when issued, then each names a different chat session"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an expired, foreign, tampered, wrongly signed or malformed token, when it is read, then it is refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a token signed for a well-formed but foreign payload, when it is read, then it is refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no signing secret, when a token is issued or read, then issuing rejects and reading refuses"
+            },
+            {
+              "kind": "test_function",
+              "name": "given turns the server signed in a chain, when the same session sends them back, then all are kept with role and content only and the chain continues from the last"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a forged assistant turn, an edited turn, a swapped role and a moved position, when verified, then only the untouched signed turns are kept"
+            },
+            {
+              "kind": "test_function",
+              "name": "given duplicated and out-of-order signed turns, when verified, then each position is kept once and only in chain order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a validly signed turn that links to the last kept signature but does not raise seq, when verified, then it is dropped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no purpose option, when a turn is signed, then the default purpose chat-bot:turn:v1 is used"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two branches of one session, when turns from both are spliced together, then the chain stops at the splice"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a genuine suffix of a longer chain, when verified, then it anchors on its first turn and a dropped middle turn breaks the chain"
+            },
+            {
+              "kind": "test_function",
+              "name": "given contents with delimiters, quotes, newlines and emoji, when signed, then they verify unchanged and a signature never fits a shifted position, text or previous link"
+            },
+            {
+              "kind": "test_function",
+              "name": "given turns signed in another chat session or with another secret, when verified in this session, then they are dropped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given more than the kept number of valid turns, when verified, then only the last turns are kept in order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given 14 chained turns, when only the last 10 are sent, then all 10 are kept, nextSeq is 14 and lastSig is the last signature"
+            },
+            {
+              "kind": "test_function",
+              "name": "given turns whose content exceeds the user or assistant cap, when verified, then they are rejected before any HMAC work"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a custom maxTurns, when verified, then that many turns are kept and zero keeps none and resets the chain"
+            },
+            {
+              "kind": "test_function",
+              "name": "given 10 valid turns followed by junk, when verified, then the 10 are kept, and entries beyond twice the kept number are never checked"
+            },
+            {
+              "kind": "test_function",
+              "name": "given history that is not a list or holds junk entries, when verified, then nothing invalid is kept and nothing throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the pinned cross-compat fixture, when its turns are signed with the JW Tabs purpose, then the signatures match the pinned values and verify"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no secret or an invalid position, when a history is created or a turn is signed, then it throws instead of signing"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/core/hmac.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given bytes, when base64url encoded and decoded, then they round-trip without padding or unsafe characters"
+            },
+            {
+              "kind": "test_function",
+              "name": "given non-canonical, padded or foreign-alphabet text, when decoded, then it is refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a secret and a message, when signed, then the signature matches node HMAC-SHA256 and verifies only for the same message and key"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/core/client-history.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given no history, when validated, then it is an empty valid history"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a history that is not an array, when validated, then it is rejected as INVALID_HISTORY"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a kept entry with a system, tool or missing role or non-string content, when validated, then it is rejected as INVALID_HISTORY"
+            },
+            {
+              "kind": "test_function",
+              "name": "given valid turns with extra fields, when validated, then only role and content are kept in order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given more turns than maxTurns, when validated, then only the last turns are kept and older malformed entries are ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given maxTurns of 0, when validated, then no turns are kept but a non-array is still rejected"
+            },
+            {
+              "kind": "test_function",
+              "name": "given long, padded or control-character turns, when validated, then each is sanitized and capped and empty turns are dropped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a user turn with an injection in its raw or sanitized form, when validated, then the whole history is flagged with the rule"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an assistant turn with an injection in either form, when validated, then that turn is dropped and the rest are kept"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a custom injection detector, when validated, then it decides which turns are flagged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an injection hidden by a newline, when the raw and sanitized forms are checked, then the raw form with gaps kept is flagged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an injection only in the sanitized form, when checked, then it is flagged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a suspicious message and a benign message, when checked, then suspicious is reported without injection and benign is clean"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/core/chat-pipeline.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a missing generate hook, verifyHuman without a session secret, an empty secret or a bad maxMessageChars, when created, then it throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every hook configured, when a message succeeds, then the hooks run in the documented stage order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a body that is not an object, when handled, then it fails INVALID_BODY at parse and no hook runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a missing or non-string message, when handled, then it fails INVALID_MESSAGE; a blank message fails EMPTY_MESSAGE"
+            },
+            {
+              "kind": "test_function",
+              "name": "given messages at and over the default cap counted in code points, when handled, then the cap passes unchanged and one more is rejected MESSAGE_TOO_LONG before any hook"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a custom maxMessageChars, when a longer message arrives, then it is rejected rather than truncated"
+            },
+            {
+              "kind": "test_function",
+              "name": "given client history without a session secret, when handled, then generate receives the validated turns then the sanitized user message"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid client history, a flagged user turn or a flagged assistant turn, when handled, then they fail INVALID_HISTORY, fail FLAGGED from history, or drop the turn"
+            },
+            {
+              "kind": "test_function",
+              "name": "given checkAccess denies with each typed reason, when handled, then it fails ACCESS_DENIED with that reason and retry hint and no later hook runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "given checkAccess denies with a custom reason and detail, when handled, then the failure carries the detail"
+            },
+            {
+              "kind": "test_function",
+              "name": "given limiters in the before and after human-check phases, when handled, then before-phase limiters run between access and verifyHuman and a before-phase denial skips verifyHuman"
+            },
+            {
+              "kind": "test_function",
+              "name": "given checkAccess receives the context, when it allows, then the request proceeds"
+            },
+            {
+              "kind": "test_function",
+              "name": "given verifyHuman and no session token, when no proof, a rejected proof or an accepted proof arrives, then it fails HUMAN_CHECK_REQUIRED, fails HUMAN_CHECK_FAILED, or succeeds with a session token"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a valid session token, when later messages arrive, then verifyHuman is not asked again; an expired or foreign token asks again"
+            },
+            {
+              "kind": "test_function",
+              "name": "given verifyHuman returns a truthy non-true value, when handled, then the check fails rather than passing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a session secret, when a conversation runs, then each reply returns signed user and assistant turns that verify as history on the next request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given maxMessageChars, when signed history comes back, then user turns longer than maxMessageChars are dropped before verification"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a forged turn or turns from another session, when sent with a valid session token, then they never reach generate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a session secret and non-array history, when handled, then it fails INVALID_HISTORY"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a human check passed and a later stage rejects, when handled, then the failure still carries the new session token"
+            },
+            {
+              "kind": "test_function",
+              "name": "given several named limiters, when all allow, then each is consumed with the user key and the lowest remaining is returned"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a guest, an anonymous context or a custom limitKey, when limited, then the key is the client id, anonymous, or the custom key"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the first limiter denies, when handled, then it fails RATE_LIMITED naming it with remaining 0 and a retry hint, and later limiters and generate never run"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an exhausted budget, when handled, then it fails BUDGET_EXHAUSTED and generate never runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "given budget usage crossing 80 percent, 100 percent, both or neither, when a reply completes, then one budget event is emitted per crossed threshold with the usage passed to consume"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an injection in the raw or sanitized message, when handled, then it fails FLAGGED from the message, calls onFlagged and emits a flagged event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given onFlagged returns a cooldown, when a message is flagged, then the FLAGGED failure carries reason cooldown and the retry hint"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a suspicious but not injecting message, when handled, then a suspicious event is emitted and the reply is generated"
+            },
+            {
+              "kind": "test_function",
+              "name": "given moderate flags a message, when handled, then it fails FLAGGED from moderation with the category and onFlagged runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "given retrieve returns documents, when handled, then generate receives them and the result returns them; without retrieve the list is empty"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an output filter, when a reply is generated, then the filtered text is returned"
+            },
+            {
+              "kind": "test_function",
+              "name": "given onFlagged throws on a flagged message, when handled, then it fails CHAT_UNAVAILABLE rather than continuing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given hooks that return malformed decisions, when handled, then each fails CHAT_UNAVAILABLE instead of allowing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given generate fails after limiters allowed, when handled, then the failure keeps the remaining count"
+            },
+            {
+              "kind": "test_function",
+              "name": "given default config, when requests complete, are rejected or are flagged, then no event contains message, history or reply text"
+            },
+            {
+              "kind": "test_function",
+              "name": "given includeContent true, when a request completes, then the completed event carries the message and reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given rejections, when events are emitted, then they carry the code, stage, reason and limiter name"
+            },
+            {
+              "kind": "test_function",
+              "name": "given onEvent throws, when a request is rejected or a hook fails, then the typed failure is still returned"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hook error and a suspicious message that both quote the message text, when events are emitted, then no event contains that text or the error"
+            },
+            {
+              "kind": "test_function",
+              "name": "given onEvent returns a rejected promise, when requests succeed and fail, then results are unaffected and no unhandled rejection escapes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given onEvent throws, when a request completes, then the result is unaffected"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the core types, when composed into a config, request, results and events, then they carry the documented fields"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given every error code, when mapped, then client errors are 400, access 403 except timed cooldown or warmup 429, limits 429 and outages 503"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a valid message, when posted, then it answers 200 with success, the reply and remaining"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a session secret, when a reply succeeds, then the session token and signed turns are returned"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a body that is not JSON, when posted, then it answers 400 INVALID_BODY without running any hook"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a message over the cap, when posted, then it answers 400 MESSAGE_TOO_LONG"
+            },
+            {
+              "kind": "test_function",
+              "name": "given checkAccess denies with a cooldown, when posted, then it answers 429 with the reason, retry hint and a Retry-After header"
+            },
+            {
+              "kind": "test_function",
+              "name": "given checkAccess denies as banned or with a custom detail, when posted, then it answers 403 and passes the detail through"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a statusFor override, when a request fails, then its status wins and an undefined answer keeps the default"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the human check passed and a later stage refuses, when posted, then the error body still carries the session token"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a limiter denies, when posted, then it answers 429 naming the limiter with remaining 0 and Retry-After"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a flagged message, when posted, then it answers 400 FLAGGED with flagged true"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hook throws, when posted, then it answers 503 CHAT_UNAVAILABLE without leaking the error"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a human check is required, when posted without proof, then it answers 403 HUMAN_CHECK_REQUIRED"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no getContext, when posted, then the user id comes from locals.session and the client id from the client address"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a getClientAddress that throws, when posted, then the client id is null and the request proceeds"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a custom getContext, when posted, then the pipeline receives its context; when it throws, the answer is 503"
+            },
+            {
+              "kind": "test_function",
+              "name": "given custom error messages, when a request fails, then the app wording replaces the default"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/server/legacy-handler-security.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a history user turn with an injection in its raw or sanitized form, when a message is sent, then it answers the flagged reply and never calls Groq"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a history assistant turn with an injection, when a message is sent, then that turn is dropped and the rest are forwarded"
+            },
+            {
+              "kind": "test_function",
+              "name": "given long, padded or blank history turns with extra fields, when a message is sent, then each turn is sanitized, capped at 1000 characters, stripped to role and content, and blanks are dropped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given checkAccess throws, when a request arrives, then it fails closed with 503 and never calls Groq"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a JSON body that is not an object, when a request arrives, then it answers 400 Invalid request body"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/core/public-exports.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the core entry, when its runtime exports are listed, then the pipeline, signed history, session and history functions and constants exist"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the sveltekit entry, when its runtime exports are listed, then the adapter, status mapping and default messages exist"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the server entry, when its runtime exports are listed, then the legacy names stay and the core and adapter names are added"
+            },
+            {
+              "kind": "test_function",
+              "name": "given package.json, when its exports map is read, then the core and sveltekit entries point at the packaged files and the old entries stay"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the public types, when imported from the server entry, then they resolve with their documented shapes"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "src/lib/server/handler.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createChatHandler",
+              "args": [
+                {
+                  "name": "config",
+                  "type": "ChatHandlerConfig"
+                }
+              ],
+              "returns": "RequestHandler"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/types/index.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "ChatApiResponse"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/characterization/handler.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given no apiKey, when a request arrives, then it answers 503 with the unavailable message and never reads the body, access check or Groq"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an injection phrase split by a newline, when a request arrives, then the raw form is checked too and the message is flagged without calling Groq"
+            },
+            {
+              "kind": "test_function",
+              "name": "given maxHistoryMessages of 0, when a message is sent, then no history is forwarded"
+            },
+            {
+              "kind": "test_function",
+              "name": "given history with a system or unknown role, when a message is sent, then it answers a typed 400 INVALID_HISTORY and never calls Groq"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a history that is not an array, when a message is sent, then it answers a typed 400 INVALID_HISTORY instead of throwing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the limit check denies and the body is not JSON, when a request arrives, then 400 wins because the body is parsed before the limiter runs"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/server/security.ts",
+        "src/lib/server/groq.ts",
+        "src/lib/server/rate-limit.ts",
+        "src/lib/server/prompt-builder.ts",
+        "manifests/baseline.manifest.yaml",
+        "docs/plans/v1-rag/decisions-log.md"
+      ],
+      "scope": [
+        {
+          "path": "src/lib/core/index.ts",
+          "reason": "Re-export barrel for the ./core entry; proven by public-exports.unit.test.ts."
+        },
+        {
+          "path": "src/lib/sveltekit/index.ts",
+          "reason": "Re-export barrel for the ./sveltekit entry; proven by public-exports.unit.test.ts."
+        },
+        {
+          "path": "src/lib/server.ts",
+          "reason": "Additive re-exports of the core and adapter names; proven by public-exports and F2 exports tests."
+        },
+        {
+          "path": "package.json",
+          "reason": "Adds the ./core and ./sveltekit export entries; proven by public-exports.unit.test.ts and pnpm package."
+        },
+        {
+          "path": "dist/server.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/server.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/server/handler.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/types/index.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/client-history.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/client-history.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/hmac.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/hmac.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/index.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/index.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/pipeline.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/pipeline.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/session-token.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/session-token.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/signed-history.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/signed-history.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/types.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/types.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/sveltekit/handler.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/sveltekit/handler.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/sveltekit/index.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/sveltekit/index.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "manifests/baseline.manifest.yaml",
+          "reason": "F2 test names inverted by C1 (EXPECTED TO EVOLVE) are renamed through plan revise with fresh red."
+        },
+        {
+          "path": ".maid/plan-locks/baseline.lock.json",
+          "reason": "Rewritten by plan revise of the F2 manifest."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C1 tracker line at closeout."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/characterization/client.unit.test.ts",
+      "src/__tests__/unit/characterization/exports.unit.test.ts",
+      "src/__tests__/unit/characterization/handler.unit.test.ts",
+      "src/__tests__/unit/characterization/prompt-builder.unit.test.ts",
+      "src/__tests__/unit/characterization/security.unit.test.ts",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts",
+      "src/__tests__/unit/core/client-history.unit.test.ts",
+      "src/__tests__/unit/core/hmac.unit.test.ts",
+      "src/__tests__/unit/core/public-exports.unit.test.ts",
+      "src/__tests__/unit/core/signed-history.unit.test.ts",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization",
+      "pnpm lint",
+      "pnpm check",
+      "pnpm package",
+      "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization/handler.unit.test.ts"
+    ]
+  }
+}

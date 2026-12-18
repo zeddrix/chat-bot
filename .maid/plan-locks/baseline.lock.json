@@ -1,15 +1,15 @@
 {
   "manifest_path": "manifests/baseline.manifest.yaml",
-  "manifest_hash": "sha256-contract:95a3d44f7a6000908aeb9317650e45324912821e8c98ba4d9e46d33a32758fd7",
+  "manifest_hash": "sha256-contract:d6c9ef24a74ec4bfc50cf2a97975a913f87e5e70bb4eb04c085185c642398742",
   "test_hashes": {
     "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
     "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036",
-    "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:e1ece3e800d0152b50ca6a274b9e17f6bc212f8e43c817d97b6cf3084d898f96",
+    "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
     "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
     "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1"
   },
   "created_at": "2026-12-18T12:56:27.053904+00:00",
-  "revision": 3,
+  "revision": 4,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:2b493d103db95877628d8a4429de84e27a424611c080ee6b7650e655f6eac889",
@@ -59,17 +59,69 @@
         "validate_commands_added": [],
         "validate_commands_removed": []
       }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:95a3d44f7a6000908aeb9317650e45324912821e8c98ba4d9e46d33a32758fd7",
+      "prior_test_hashes": {
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:e1ece3e800d0152b50ca6a274b9e17f6bc212f8e43c817d97b6cf3084d898f96",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1"
+      },
+      "revised_at": "2026-12-18T13:37:13.587716+00:00",
+      "reason": "C1 core-pipeline-guards inverts the F2 EXPECTED TO EVOLVE pins (newline-split injection, maxHistoryMessages 0, history roles, non-array history, body parsed before the limiter) and renames those five tests; drops the git diff --exit-code c8bd913 -- src/lib dist validate line because the characterization tests are F2's real guard and that line only made sense while F2 was the active child",
+      "agent": {
+        "model": "claude-opus-5-5",
+        "client": "claude-code",
+        "skills": [
+          "maid-implement-draft"
+        ],
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given a history that is not an array, when a message is sent, then it answers a typed 400 INVALID_HISTORY instead of throwing",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given a history that is not an array, when a message is sent, then it answers a typed 400 INVALID_HISTORY instead of throwing:kind=test_function",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given an injection phrase split by a newline, when a request arrives, then the raw form is checked too and the message is flagged without calling Groq",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given an injection phrase split by a newline, when a request arrives, then the raw form is checked too and the message is flagged without calling Groq:kind=test_function",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given history with a system or unknown role, when a message is sent, then it answers a typed 400 INVALID_HISTORY and never calls Groq",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given history with a system or unknown role, when a message is sent, then it answers a typed 400 INVALID_HISTORY and never calls Groq:kind=test_function",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given maxHistoryMessages of 0, when a message is sent, then no history is forwarded",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given maxHistoryMessages of 0, when a message is sent, then no history is forwarded:kind=test_function",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given the limit check denies and the body is not JSON, when a request arrives, then 400 wins because the body is parsed before the limiter runs",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given the limit check denies and the body is not JSON, when a request arrives, then 400 wins because the body is parsed before the limiter runs:kind=test_function"
+        ],
+        "artifacts_removed": [
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given a history that is not an array, when a message is sent, then the handler rejects with a TypeError instead of answering 400 (pinned gap)",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given a history that is not an array, when a message is sent, then the handler rejects with a TypeError instead of answering 400 (pinned gap):kind=test_function",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given an injection phrase split by a newline, when a request arrives, then sanitizing joins the words first and the message is forwarded (pinned gap)",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given an injection phrase split by a newline, when a request arrives, then sanitizing joins the words first and the message is forwarded (pinned gap):kind=test_function",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given history with any role and extra fields, when a message is sent, then roles and contents are forwarded unvalidated and extra fields are dropped (pinned gap)",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given history with any role and extra fields, when a message is sent, then roles and contents are forwarded unvalidated and extra fields are dropped (pinned gap):kind=test_function",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given maxHistoryMessages of 0, when a message is sent, then the whole history is forwarded because slice(-0) keeps everything (pinned quirk)",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given maxHistoryMessages of 0, when a message is sent, then the whole history is forwarded because slice(-0) keeps everything (pinned quirk):kind=test_function",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given the limit check denies and the body is not JSON, when a request arrives, then 429 wins because the limit runs before body parsing",
+          "src/__tests__/unit/characterization/handler.unit.test.ts:given the limit check denies and the body is not JSON, when a request arrives, then 429 wins because the limit runs before body parsing:kind=test_function"
+        ],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": [
+          "git diff --exit-code c8bd913 -- src/lib dist"
+        ]
+      }
     }
   ],
   "red_evidence": {
-    "red": false,
-    "captured_at": "2026-12-18T12:56:54.242910+00:00",
+    "red": true,
+    "captured_at": "2026-12-18T13:37:32.703087+00:00",
     "commands": [
       {
         "command": "npx vitest run src/__tests__/unit/characterization",
-        "exit_code": 0,
-        "output_tail": "\n RUN  v3.2.7 /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n\n \u2713 src/__tests__/unit/characterization/prompt-builder.unit.test.ts (7 tests) 7ms\n \u2713 src/__tests__/unit/characterization/security.unit.test.ts (14 tests) 20ms\n \u2713 src/__tests__/unit/characterization/exports.unit.test.ts (3 tests) 51ms\n \u2713 src/__tests__/unit/characterization/client.unit.test.ts (21 tests) 60ms\n \u2713 src/__tests__/unit/characterization/handler.unit.test.ts (33 tests) 86ms\n\n Test Files  5 passed (5)\n      Tests  78 passed (78)\n   Start at  20:56:29\n   Duration  1.98s (transform 347ms, setup 0ms, collect 871ms, tests 224ms, environment 3ms, prepare 2.56s)\n",
-        "classification": "not_red"
+        "exit_code": 1,
+        "output_tail": "\n FAIL  src/__tests__/unit/characterization/handler.unit.test.ts > createChatHandler characterization > given the limit check denies and the body is not JSON, when a request arrives, then 400 wins because the body is parsed before the limiter runs\nAssertionError: expected 429 to be 400 // Object.is equality\n\n\u001b[32m- Expected\u001b[39m\n\u001b[31m+ Received\u001b[39m\n\n\u001b[32m- 400\u001b[39m\n\u001b[31m+ 429\u001b[39m\n\n \u276f src/__tests__/unit/characterization/handler.unit.test.ts:505:27\n    503|   const response = await call(handler, rawRequest('{bad'), signedIn());\n    504| \n    505|   expect(response.status).toBe(400);\n       |                           ^\n    506|   expect(await response.json()).toStrictEqual({ success: false, error:\u2026\n    507|   expect(supabase.calls).toEqual([]);\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[5/5]\u23af\n",
+        "classification": "red"
       },
       {
         "command": "pnpm lint",
@@ -85,31 +137,17 @@
       },
       {
         "command": "pnpm check",
-        "exit_code": 0,
-        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 check /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-check --tsconfig ./tsconfig.json\n\n1797598607702 START \"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\"\n1797598607706 COMPLETED 389 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS",
-        "classification": "not_red"
-      },
-      {
-        "command": "git diff --exit-code c8bd913 -- src/lib dist",
-        "exit_code": 0,
-        "output_tail": "",
-        "classification": "not_red"
+        "exit_code": 1,
+        "output_tail": "1797601051836 ERROR \"src/__tests__/unit/core/public-exports.unit.test.ts\" 66:17 \"Property 'createChatPipeline' does not exist on type 'typeof import(\\\"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/server\\\")'.\"\n1797601051836 ERROR \"src/__tests__/unit/core/public-exports.unit.test.ts\" 67:17 \"Property 'createSvelteKitChatHandler' does not exist on type 'typeof import(\\\"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/server\\\")'.\"\n1797601051836 ERROR \"src/__tests__/unit/core/public-exports.unit.test.ts\" 100:35 \"This expression is not callable.\\n  Type 'ExpectString<Limiter>' has no call signatures.\"\n1797601051836 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 3:61 \"Cannot find module '../../../lib/core/signed-history.js' or its corresponding type declarations.\"\n1797601051836 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 8:8 \"Cannot find module '../../../lib/core/session-token.js' or its corresponding type declarations.\"\n1797601051836 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 16:8 \"Cannot find module '../../../lib/core/types.js' or its corresponding type declarations.\"\n1797601051836 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 166:30 \"Parameter 'turn' implicitly has an 'any' type.\"\n1797601051836 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 180:30 \"Parameter 'turn' implicitly has an 'any' type.\"\n1797601051836 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 212:29 \"Parameter 'turn' implicitly has an 'any' type.\"\n1797601051836 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 221:60 \"Parameter 't' implicitly has an 'any' type.\"\n1797601051836 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 227:80 \"Parameter 't' implicitly has an 'any' type.\"\n1797601051836 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 236:52 \"Parameter 'turn' implicitly has an 'any' type.\"\n1797601051836 ERROR \"src/__tests__/unit/core/signed-history.unit.test.ts\" 327:25 \"Parameter 't' implicitly has an 'any' type.\"\n1797601051836 ERROR \"src/__tests__/unit/sveltekit/chat-handler.unit.test.ts\" 7:8 \"Cannot find module '../../../lib/sveltekit/handler.js' or its corresponding type declarations.\"\n1797601051836 ERROR \"src/__tests__/unit/sveltekit/chat-handler.unit.test.ts\" 8:49 \"Cannot find module '../../../lib/sveltekit/handler.js' or its corresponding type declarations.\"\n1797601051836 ERROR \"src/__tests__/unit/sveltekit/chat-handler.unit.test.ts\" 9:72 \"Cannot find module '../../../lib/core/types.js' or its corresponding type declarations.\"\n1797601051836 ERROR \"src/__tests__/unit/sveltekit/chat-handler.unit.test.ts\" 288:36 \"Tuple type '[]' of length '0' has no element at index '0'.\"\n1797601051836 ERROR \"src/__tests__/unit/sveltekit/chat-handler.unit.test.ts\" 305:36 \"Tuple type '[]' of length '0' has no element at index '0'.\"\n1797601051836 COMPLETED 396 FILES 47 ERRORS 0 WARNINGS 6 FILES_WITH_PROBLEMS\n\u2009ELIFECYCLE\u2009 Command failed with exit code 1.",
+        "classification": "red"
       },
       {
         "command": "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet",
         "exit_code": 0,
         "output_tail": "",
         "classification": "not_red"
-      },
-      {
-        "command": "npx vitest run src/__tests__/unit/characterization",
-        "exit_code": 0,
-        "output_tail": "\n RUN  v3.2.7 /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n\n \u2713 src/__tests__/unit/characterization/prompt-builder.unit.test.ts (7 tests) 8ms\n \u2713 src/__tests__/unit/characterization/security.unit.test.ts (14 tests) 18ms\n \u2713 src/__tests__/unit/characterization/client.unit.test.ts (21 tests) 64ms\n \u2713 src/__tests__/unit/characterization/exports.unit.test.ts (3 tests) 52ms\n \u2713 src/__tests__/unit/characterization/handler.unit.test.ts (33 tests) 115ms\n\n Test Files  5 passed (5)\n      Tests  78 passed (78)\n   Start at  20:56:51\n   Duration  2.27s (transform 390ms, setup 0ms, collect 1.18s, tests 258ms, environment 4ms, prepare 2.34s)\n",
-        "classification": "not_red"
       }
-    ],
-    "command_source": "validate_and_acceptance",
-    "mode": "test_only_green"
+    ]
   },
   "legacy_baseline": null,
   "agent": {
@@ -180,8 +218,8 @@
       "src/__tests__/unit/characterization/handler.unit.test.ts:given a body that is not JSON, when a request arrives, then it answers 400 Invalid request body:kind=test_function",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given a custom rateLimitConfig, when a message is sent, then the key prefix and limits reach the check call",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given a custom rateLimitConfig, when a message is sent, then the key prefix and limits reach the check call:kind=test_function",
-      "src/__tests__/unit/characterization/handler.unit.test.ts:given a history that is not an array, when a message is sent, then the handler rejects with a TypeError instead of answering 400 (pinned gap)",
-      "src/__tests__/unit/characterization/handler.unit.test.ts:given a history that is not an array, when a message is sent, then the handler rejects with a TypeError instead of answering 400 (pinned gap):kind=test_function",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given a history that is not an array, when a message is sent, then it answers a typed 400 INVALID_HISTORY instead of throwing",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given a history that is not an array, when a message is sent, then it answers a typed 400 INVALID_HISTORY instead of throwing:kind=test_function",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given a knowledge base mutated after creation, when the handler runs twice, then both system messages come from the prompt built at creation",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given a knowledge base mutated after creation, when the handler runs twice, then both system messages come from the prompt built at creation:kind=test_function",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given a message over 1000 characters, when it is sent, then Groq receives it cut to 1000 characters",
@@ -198,8 +236,8 @@
       "src/__tests__/unit/characterization/handler.unit.test.ts:given an empty, missing or non-string message, when a request arrives, then it answers 400 Please enter a message:kind=test_function",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given an injection after an allowed check, when a request arrives, then the counter is not incremented and the flagged body has no remaining",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given an injection after an allowed check, when a request arrives, then the counter is not incremented and the flagged body has no remaining:kind=test_function",
-      "src/__tests__/unit/characterization/handler.unit.test.ts:given an injection phrase split by a newline, when a request arrives, then sanitizing joins the words first and the message is forwarded (pinned gap)",
-      "src/__tests__/unit/characterization/handler.unit.test.ts:given an injection phrase split by a newline, when a request arrives, then sanitizing joins the words first and the message is forwarded (pinned gap):kind=test_function",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given an injection phrase split by a newline, when a request arrives, then the raw form is checked too and the message is flagged without calling Groq",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given an injection phrase split by a newline, when a request arrives, then the raw form is checked too and the message is flagged without calling Groq:kind=test_function",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given checkAccess returns false, when a request arrives, then it answers 403 before any rate limit or Groq call",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given checkAccess returns false, when a request arrives, then it answers 403 before any rate limit or Groq call:kind=test_function",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given checkAccess returns true for an anonymous request, when a message is sent, then it is called with a null user id and the request proceeds",
@@ -208,10 +246,10 @@
       "src/__tests__/unit/characterization/handler.unit.test.ts:given custom model, temperature and maxTokens, when a message succeeds, then they are forwarded to Groq:kind=test_function",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given getSupabase without rateLimitConfig, when a message succeeds, then the rate limiter is skipped",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given getSupabase without rateLimitConfig, when a message succeeds, then the rate limiter is skipped:kind=test_function",
-      "src/__tests__/unit/characterization/handler.unit.test.ts:given history with any role and extra fields, when a message is sent, then roles and contents are forwarded unvalidated and extra fields are dropped (pinned gap)",
-      "src/__tests__/unit/characterization/handler.unit.test.ts:given history with any role and extra fields, when a message is sent, then roles and contents are forwarded unvalidated and extra fields are dropped (pinned gap):kind=test_function",
-      "src/__tests__/unit/characterization/handler.unit.test.ts:given maxHistoryMessages of 0, when a message is sent, then the whole history is forwarded because slice(-0) keeps everything (pinned quirk)",
-      "src/__tests__/unit/characterization/handler.unit.test.ts:given maxHistoryMessages of 0, when a message is sent, then the whole history is forwarded because slice(-0) keeps everything (pinned quirk):kind=test_function",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given history with a system or unknown role, when a message is sent, then it answers a typed 400 INVALID_HISTORY and never calls Groq",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given history with a system or unknown role, when a message is sent, then it answers a typed 400 INVALID_HISTORY and never calls Groq:kind=test_function",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given maxHistoryMessages of 0, when a message is sent, then no history is forwarded",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given maxHistoryMessages of 0, when a message is sent, then no history is forwarded:kind=test_function",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given maxHistoryMessages of 2, when a message is sent, then only the last two turns are forwarded",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given maxHistoryMessages of 2, when a message is sent, then only the last two turns are forwarded:kind=test_function",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given no apiKey, when a request arrives, then it answers 503 with the unavailable message and never reads the body, access check or Groq",
@@ -228,8 +266,8 @@
       "src/__tests__/unit/characterization/handler.unit.test.ts:given only the required config, when a message succeeds, then Groq receives the documented URL, headers and default body and the reply is returned:kind=test_function",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given rate limiting and a signed-in user, when a message succeeds, then it checks the limit, calls Groq, then increments, with default keys and limits",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given rate limiting and a signed-in user, when a message succeeds, then it checks the limit, calls Groq, then increments, with default keys and limits:kind=test_function",
-      "src/__tests__/unit/characterization/handler.unit.test.ts:given the limit check denies and the body is not JSON, when a request arrives, then 429 wins because the limit runs before body parsing",
-      "src/__tests__/unit/characterization/handler.unit.test.ts:given the limit check denies and the body is not JSON, when a request arrives, then 429 wins because the limit runs before body parsing:kind=test_function",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given the limit check denies and the body is not JSON, when a request arrives, then 400 wins because the body is parsed before the limiter runs",
+      "src/__tests__/unit/characterization/handler.unit.test.ts:given the limit check denies and the body is not JSON, when a request arrives, then 400 wins because the body is parsed before the limiter runs:kind=test_function",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given the limit check denies, when a request arrives, then it answers 429 with remaining 0 and neither calls Groq nor increments",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given the limit check denies, when a request arrives, then it answers 429 with remaining 0 and neither calls Groq nor increments:kind=test_function",
       "src/__tests__/unit/characterization/handler.unit.test.ts:given the limit check returns an error, when a message is sent, then the request fails open with the full hourly allowance (pinned gap)",
@@ -429,7 +467,7 @@
             },
             {
               "kind": "test_function",
-              "name": "given an injection phrase split by a newline, when a request arrives, then sanitizing joins the words first and the message is forwarded (pinned gap)"
+              "name": "given an injection phrase split by a newline, when a request arrives, then the raw form is checked too and the message is flagged without calling Groq"
             },
             {
               "kind": "test_function",
@@ -457,15 +495,15 @@
             },
             {
               "kind": "test_function",
-              "name": "given maxHistoryMessages of 0, when a message is sent, then the whole history is forwarded because slice(-0) keeps everything (pinned quirk)"
+              "name": "given maxHistoryMessages of 0, when a message is sent, then no history is forwarded"
             },
             {
               "kind": "test_function",
-              "name": "given history with any role and extra fields, when a message is sent, then roles and contents are forwarded unvalidated and extra fields are dropped (pinned gap)"
+              "name": "given history with a system or unknown role, when a message is sent, then it answers a typed 400 INVALID_HISTORY and never calls Groq"
             },
             {
               "kind": "test_function",
-              "name": "given a history that is not an array, when a message is sent, then the handler rejects with a TypeError instead of answering 400 (pinned gap)"
+              "name": "given a history that is not an array, when a message is sent, then it answers a typed 400 INVALID_HISTORY instead of throwing"
             },
             {
               "kind": "test_function",
@@ -509,7 +547,7 @@
             },
             {
               "kind": "test_function",
-              "name": "given the limit check denies and the body is not JSON, when a request arrives, then 429 wins because the limit runs before body parsing"
+              "name": "given the limit check denies and the body is not JSON, when a request arrives, then 400 wins because the body is parsed before the limiter runs"
             },
             {
               "kind": "test_function",
@@ -669,7 +707,6 @@
       "pnpm lint",
       "pnpm format:check",
       "pnpm check",
-      "git diff --exit-code c8bd913 -- src/lib dist",
       "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
     ],
     "acceptance_commands": [

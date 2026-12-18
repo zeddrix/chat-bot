@@ -123,7 +123,7 @@ files:
         - kind: test_function
           name: 'given a prompt injection, when a request arrives, then it answers 200 flagged with the knowledge base name and never calls Groq'
         - kind: test_function
-          name: 'given an injection phrase split by a newline, when a request arrives, then sanitizing joins the words first and the message is forwarded (pinned gap)'
+          name: 'given an injection phrase split by a newline, when a request arrives, then the raw form is checked too and the message is flagged without calling Groq'
         - kind: test_function
           name: 'given a suspicious but not injecting message, when a request arrives, then it is logged and still answered'
         - kind: test_function
@@ -137,11 +137,11 @@ files:
         - kind: test_function
           name: 'given maxHistoryMessages of 2, when a message is sent, then only the last two turns are forwarded'
         - kind: test_function
-          name: 'given maxHistoryMessages of 0, when a message is sent, then the whole history is forwarded because slice(-0) keeps everything (pinned quirk)'
+          name: 'given maxHistoryMessages of 0, when a message is sent, then no history is forwarded'
         - kind: test_function
-          name: 'given history with any role and extra fields, when a message is sent, then roles and contents are forwarded unvalidated and extra fields are dropped (pinned gap)'
+          name: 'given history with a system or unknown role, when a message is sent, then it answers a typed 400 INVALID_HISTORY and never calls Groq'
         - kind: test_function
-          name: 'given a history that is not an array, when a message is sent, then the handler rejects with a TypeError instead of answering 400 (pinned gap)'
+          name: 'given a history that is not an array, when a message is sent, then it answers a typed 400 INVALID_HISTORY instead of throwing'
         - kind: test_function
           name: 'given Groq answers 429, when a message is sent, then the busy message is returned with status 200 and success false'
         - kind: test_function
@@ -163,7 +163,7 @@ files:
         - kind: test_function
           name: 'given the limit check denies, when a request arrives, then it answers 429 with remaining 0 and neither calls Groq nor increments'
         - kind: test_function
-          name: 'given the limit check denies and the body is not JSON, when a request arrives, then 429 wins because the limit runs before body parsing'
+          name: 'given the limit check denies and the body is not JSON, when a request arrives, then 400 wins because the body is parsed before the limiter runs'
         - kind: test_function
           name: 'given no signed-in user or no client from getSupabase, when a message succeeds, then the rate limiter is skipped and remaining is absent'
         - kind: test_function
@@ -247,7 +247,6 @@ validate:
   - [pnpm, lint]
   - [pnpm, format:check]
   - [pnpm, check]
-  - [git, diff, --exit-code, c8bd913, --, src/lib, dist]
   - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
 created: '2026-12-18T12:56:58Z'
 outcome:

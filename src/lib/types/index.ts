@@ -182,6 +182,7 @@ export interface ChatApiResponse {
 	flagged?: boolean;
 	/** Remaining messages this hour (if rate limiting enabled) */
 	remaining?: number;
+	code?: string;
 }
 
 // ============================================================================
