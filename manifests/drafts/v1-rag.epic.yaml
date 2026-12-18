@@ -61,7 +61,7 @@ description: |
   - C8 | evals | to do | model: opus | golden questions; eval:retrieval (hit@k, MRR) in CI; eval:answers opt-in paid; exported runner | prerequisites: C4
   - C9 | docs-release | to do | model: sonnet | README rewrite (architecture, security model, provider matrix), CHANGELOG, SECURITY.md, examples/; prepare v0.2.0 tag (tag/push need owner approval) | prerequisites: C6, C7, C8
   - C11 | mcp | deferred | model: opus | MCP client (Anthropic connector; @modelcontextprotocol/sdk for OpenAI-compatible) and createMcpServer(retriever) | prerequisites: V0
-  - V0 | epic closure | to do | full quality, all tests, eval:retrieval, MAID handoff, owner approval for main merge and tag
+  - V0 | epic closure | to do | note: F1/F2 validate lists carry `git diff --exit-code <sha> -- src/lib dist` guards that go red once C1 edits src/lib; retire them via revise/supersede before any non-task-scoped verify | full quality, all tests, eval:retrieval, MAID handoff, owner approval for main merge and tag
 
 temptations:
   - risk: Port queue- or jw-tabs-specific policy (venue context, Taglish wording, JW Tabs prices) into the package.

@@ -12,3 +12,5 @@ Owner decisions and orchestrator choices for the `v1-rag` epic. Newest last.
 | 6 | 2026-12-18 | Read-only tools allowed, none by default. | JW Tabs song lookup. |
 | 7 | 2026-12-18 | Zorin box: package ready (C2b + runbook), activation needs owner go. | Owner chose Groq now, Zorin later. |
 | 8 | 2026-12-18 | MCP (C11) deferred until after v0.2.0. | Neither app's support chat needs it. |
+| 9 | 2026-12-18 | Legacy `createChatHandler` keeps temperature 0.7, top_p 1, stream false (F2 pins stay); new providers' 0.2 and streaming belong to the new API. Security fixes (history validation, injection forms) apply to the legacy handler too. | Backward compatibility for consumers; F2 plan review advisory. |
+| 10 | 2026-12-18 | F2 also characterizes `createChatStore` and `parseMarkdown` (root entry). | Queue's SupportChatWidget imports them; C6 rewrites the store. |
