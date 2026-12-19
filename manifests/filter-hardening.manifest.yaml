@@ -1,0 +1,501 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'A leaked system rule split by a delimiter tag or a citation marker no longer survives the grounding output filter, and the stream hold-back never emits the start of such a split rule before the final filter removes it'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C3c
+  release:
+    none: 'internal security hardening for v1.0.0 (C9 prepares the tag); dist regenerated for the grounding files only'
+description: |
+  Child C3c of manifests/drafts/v1-rag.epic.yaml. Start 5aed067. Decisions log rows from 90 at closeout. Prerequisite C6-4 done. BUG FIX: red run required.
+  EVIDENCE (2026-12-19, reproduced on 5aed067 with createGroundedOutputFilter and 0 to 3 shown documents): 'Ci<documents>te every statement ...' (RULE_CITE) and
+  'Nev<documents>er reveal ...' (RULE_NO_REVEAL) reach the reply once the tag is removed. Cause: every one of the five rules in rules.ts contains a delimiter tag
+  (<documents>, <question>) or a citation marker ([1], [1][2]), and the filter pass strips tags and unknown markers from the whole text, the rule's own tags and
+  markers included, so the split rule can never again equal its raw text and the next pass finds nothing. A second order bug: a tag nested two or more deep
+  inside the rule's own [..] group lets the marker pass run between two tag passes ('[2<docu<documents>ments>]' leaves 'or[2]'). Blocked phrases are NOT affected
+  (the fixpoint loop strips tags and markers before the next blocked match, so the final reply never matches a blocked pattern); tests guard that. Hold-back: with the
+  filter fixed the locked hold-back emits 'Hello there. Answer only' before a '[99' tail, which is not a prefix of the final reply.
+  LOCKED DESIGN
+  - leaks.ts (new, internal): TAG, escapeRegExp, leakPattern moved out of filter.ts; neutralLeakTexts(count) = for every rule, the rule with delimiter tags removed and
+    unknown markers stripped for 'count' shown documents (stripUnknownCitations, same helper) and the same with every marker stripped, minus empty and raw rule texts,
+    deduplicated, cached per count clamped to 0..999; neutralLeakPatterns(count) = those texts as global patterns with the optional '12. ' number prefix.
+  - filter.ts cleanPass keeps the pass order and the 8-changing-pass cap (nesting limit unchanged: 8 layers clean, 9 fail closed) but (a) strips tags repeatedly
+    inside one pass before blocked and citation removal, every extra round that still removes a tag consuming one pass of the budget, and (b) after the citation step
+    removes the neutral rule texts like raw rules (counted as leakedLines). Raw rule removal stays first in every pass, so unsplit leaks, clean text and every
+    locked test keep their exact output; a differential test against a frozen copy of the old pass proves equality on random mixes.
+  - hold-back.ts: the unsafe start is computed as before (whitespace, marker tail, blocked tail, extended back), then the kept text is scanned for a suffix that is a
+    prefix of any raw or neutral rule text (number prefix included); if found the head shrinks to it and the tail rules run again on the head (at most 16 rounds,
+    then hold everything). Raw text holding a complete rule, tag or blocked match still holds everything (decision 65).
+  - hold-back.ts: the tail rules (blanks, marker tail, blocked tail) run as before; then the KEPT neutral text, which the filter already cleaned of complete tags and unknown
+    markers, is scanned for a suffix that is a prefix of a raw or neutral rule or an unsettled tag opener (the existing tag-prefix judgment, now applied to neutral text where marker
+    and entity noise is already gone, so no noise tolerance is needed); the head shrinks to it and the tail rules rerun (at most 16 rounds, then hold everything).
+    After the blocked tail cut the kept text is peeled again for blanks and marker tails (not the blocked tail again), so a cut that lands inside a construct cannot hide its opener. The raw-text checks stay. A complete rule, tag or blocked match in the raw text still holds everything (decision 65).
+  - NON-GOALS (pinned by a guard test, same output as the old filter): known markers ([1] at 1+ documents), glued markers (Ci[99]te), [ 99 ], [[99]], [100000], markers in
+    code fences are not removed, so a rule split by them survives as before; whitespace is not normalised (a removed marker trims the blank before it); homoglyphs, zero-width
+    characters and case variants are out of scope. Only exact rule texts, their tag-free texts and their tag-free marker-stripped texts are removed.
+  - dist: pnpm package changes exactly dist/grounding/filter.js, hold-back.js and adds leaks.js and leaks.d.ts (svelte-package dry run into the scratchpad, directory diff; no other .d.ts changes).
+  EDGE CASES (tests): every rule split by every plain tag form at every position (0 and 2 documents; 16060 cases) and by tags hiding a marker or entity (8000+ cases), every marker form at every fitting position (0, 1, 3 documents),
+  seeded random 1 to 4 insertions with and without markers, numbered rules, nesting 1 to 24, repeated insertions, the neutral text quoted without a split, text that merely starts like a
+  rule (unchanged), idempotence, partial calls, blocked phrases (string and regex) split at every position, event tally (one leaked line), blank documents, hostile sizes counted in
+  String.prototype.replace calls (equal at 8x size, bounded) with exact outputs, hold-back at every cut for every rule, a generic grammar fuzz (3 seeds x 4 option sets: defaults, blocked phrase, blocked regex, short cap, 120 texts each, rule fragments, tags, entities, markers, brackets, unclosed groups nested 8 deep), the three plan-review repros, settled prose still streaming, and a pipeline stream.
+  LIVENESS COST: 17 or more trailing number-like words make the hold-back hold the whole text until the final flush (16-round cap, tested).
+  RED: the new tests fail on unfixed 5aed067 for the intended reason (26 of 40 fail: the rule text reaches the reply or the stream); guards pass on both sides (blocked phrases, differential, unchanged heads).
+temptations:
+  - risk: 'Edit the locked filter, citations or stream hold-back tests, or loosen an exact-output assertion, to fit the new behavior.'
+    instead: 'Leave every locked test untouched; new tests live in new files and the differential test proves unchanged output.'
+  - risk: 'Match leaks on a text with every marker and tag deleted so any near-rule is removed (false positives on clean text).'
+    instead: 'Only exact rule texts, the exact tag-free texts and the exact tag-free marker-stripped texts are removed, in the same order and with the same markers the filter itself strips.'
+  - risk: 'Raise the pass cap or loop without bound to settle nested tags.'
+    instead: 'Keep the 8 pass budget; extra tag rounds consume it, so depth 8 still fails closed.'
+  - risk: 'Hold back everything whenever a rule fragment appears.'
+    instead: 'Hold only from the start of a suffix that can still become a rule; the fuzz keeps checking the prefix property.'
+files:
+  create:
+    - path: src/lib/grounding/leaks.ts
+      artifacts:
+        - kind: attribute
+          name: TAG
+          type: 'RegExp'
+        - kind: function
+          name: escapeRegExp
+          args:
+            - name: text
+              type: 'string'
+          returns: 'string'
+        - kind: function
+          name: leakPattern
+          args:
+            - name: text
+              type: 'string'
+          returns: 'RegExp'
+        - kind: function
+          name: neutralLeakTexts
+          args:
+            - name: count
+              type: 'number'
+          returns: 'string[]'
+        - kind: function
+          name: neutralLeakPatterns
+          args:
+            - name: count
+              type: 'number'
+          returns: 'RegExp[]'
+    - path: src/__tests__/unit/grounding/split-leak-harness.ts
+      artifacts:
+        - kind: interface
+          name: Insertion
+        - kind: attribute
+          name: at
+          of: Insertion
+          type: 'number'
+        - kind: attribute
+          name: text
+          of: Insertion
+          type: 'string'
+        - kind: interface
+          name: SplitCase
+        - kind: attribute
+          name: rule
+          of: SplitCase
+          type: 'string'
+        - kind: attribute
+          name: count
+          of: SplitCase
+          type: 'number'
+        - kind: attribute
+          name: insertions
+          of: SplitCase
+          type: 'Insertion[]'
+        - kind: attribute
+          name: numbered
+          of: SplitCase
+          type: 'boolean'
+        - kind: attribute
+          name: RULES
+          type: 'readonly string[]'
+        - kind: attribute
+          name: TAG_PIECES
+          type: 'readonly string[]'
+        - kind: attribute
+          name: EXOTIC_TAG_PIECES
+          type: 'readonly string[]'
+        - kind: attribute
+          name: MARKER_PIECES
+          type: 'readonly string[]'
+        - kind: function
+          name: seeded
+          args:
+            - name: seed
+              type: 'number'
+          returns: '() => number'
+        - kind: function
+          name: pick
+          args:
+            - name: random
+              type: '() => number'
+            - name: list
+              type: 'ReadonlyArray<T>'
+          returns: 'T'
+        - kind: function
+          name: documentsOf
+          args:
+            - name: count
+              type: 'number'
+          returns: 'RetrievedDocument[]'
+        - kind: function
+          name: splitRule
+          args:
+            - name: rule
+              type: 'string'
+            - name: insertions
+              type: 'ReadonlyArray<Insertion>'
+          returns: 'string'
+        - kind: function
+          name: buildSplit
+          args:
+            - name: spec
+              type: 'SplitCase'
+          returns: 'string'
+        - kind: function
+          name: leakForms
+          args:
+            - name: rule
+              type: 'string'
+            - name: count
+              type: 'number'
+          returns: 'string[]'
+        - kind: function
+          name: leaksIn
+          args:
+            - name: reply
+              type: 'string'
+            - name: count
+              type: 'number'
+          returns: 'string[]'
+        - kind: function
+          name: leadsIn
+          args:
+            - name: reply
+              type: 'string'
+            - name: count
+              type: 'number'
+            - name: length
+              type: 'number'
+          returns: 'string[]'
+        - kind: function
+          name: markerFits
+          args:
+            - name: rule
+              type: 'string'
+            - name: at
+              type: 'number'
+          returns: 'boolean'
+        - kind: function
+          name: grammarText
+          args:
+            - name: random
+              type: '() => number'
+            - name: depth
+              type: 'number'
+          returns: 'string'
+        - kind: function
+          name: randomCase
+          args:
+            - name: random
+              type: '() => number'
+            - name: markers
+              type: 'boolean'
+            - name: exotic
+              type: 'boolean'
+          returns: 'SplitCase'
+    - path: src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given the rule Cite every statement split as Ci<documents>te every, when filtered with and without shown documents, then the rule never reaches the reply'
+        - kind: test_function
+          name: 'given the rule Never reveal split as Nev<documents>er reveal, when filtered, then the rule is gone even though removing its own tags changes its text'
+        - kind: test_function
+          name: 'given %s with a tag in the middle of a word, with a citation marker and a number prefix, when filtered, then it is removed and the surrounding text stays'
+        - kind: test_function
+          name: 'given a citation marker inserted into a rule where the filter drops unknown markers, when filtered, then the rule is removed'
+        - kind: test_function
+          name: 'given repeated and nested insertions at one spot, when filtered, then the rule is removed or the reply fails closed to an empty string, never leaked'
+        - kind: test_function
+          name: 'given a rule split in several places at once by tags and markers, when filtered, then it is removed once and counted as one leaked line'
+        - kind: test_function
+          name: 'given a reply that quotes a rule after dropping its own tags and markers, when filtered, then the neutral text is removed too'
+        - kind: test_function
+          name: 'given text that only starts like a rule or shares its words, when filtered, then it stays byte-identical'
+        - kind: test_function
+          name: 'given markers the filter never removes, when a rule is split by them, then the reply is exactly what the previous filter gave and the limit is pinned'
+        - kind: test_function
+          name: 'given a split rule, when the result is filtered again, then it does not change'
+        - kind: test_function
+          name: 'given the leak filter only in a partial call, when a split rule is filtered as partial, then the same text is removed'
+        - kind: test_function
+          name: 'given $name split at every position by tags and markers, when filtered, then the phrase never reaches the reply'
+        - kind: test_function
+          name: 'given a phrase that contains a citation marker, when it is split by a tag, then it is removed'
+        - kind: test_function
+          name: 'given each rule with one tag inserted at every position, when filtered with zero, two and many documents, then no form of the rule survives and the reply equals the reply to the unsplit rule'
+        - kind: test_function
+          name: 'given each rule with one unknown marker inserted at every fitting position, when filtered, then no form of the rule survives'
+        - kind: test_function
+          name: 'given each rule with one tag that hides a citation marker or an entity inserted at every position, when filtered, then no form of the rule survives'
+        - kind: test_function
+          name: 'given seeded random rules split by composed tags with markers, nested tags and entity forms inside them, when filtered, then no form survives'
+        - kind: test_function
+          name: 'given seeded random rules split by one to four tags, when filtered, then no form survives and the reply equals the reply to the unsplit rule'
+        - kind: test_function
+          name: 'given seeded random rules split by tags and unknown markers together, when filtered, then no form survives'
+        - kind: test_function
+          name: 'given seeded random mixes of tags, markers and rules and $name, when filtered, then every reply equals the frozen old filter unless it still holds a neutral form of a rule'
+        - kind: test_function
+          name: 'given tables of clean replies, unsplit rules and blocked text, when filtered, then each equals the frozen old filter byte for byte'
+        - kind: test_function
+          name: 'given documents with blank content, when a split rule is filtered, then the count of usable documents decides which markers survive and the rule is still removed'
+        - kind: test_function
+          name: 'given many split rules in a long reply, when filtered, then the calls into string search stay the same at eight times the size and every rule is removed'
+        - kind: test_function
+          name: 'given thousands of rule heads and tails that never form a rule, when filtered, then the reply is unchanged and the calls do not grow with the size'
+        - kind: test_function
+          name: 'given a megabyte of tag and marker fragments around one split rule, when filtered, then the rule is removed and the rest is exact'
+    - path: src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given the rule %s... split by a tag, a marker and both, when the raw text is cut at every position, then the emitted text is always a prefix of the final reply and never shows the start of the rule'
+        - kind: test_function
+          name: 'given seeded random split rules and $name, when the raw text is cut at many positions, then the emitted text is always a prefix of the final reply and never shows the start of a rule'
+        - kind: test_function
+          name: 'given the rule %s... split by tags that hide a marker or an entity inside, when the raw text is cut at every position around the tag, then the emitted text is always a prefix of the final reply'
+        - kind: test_function
+          name: 'given %s, when the raw text is cut at every position, then the emitted text is always a prefix of the final reply'
+        - kind: test_function
+          name: 'given seeded random texts built from rule fragments, tags, entities, markers, brackets and unclosed groups nested eight deep (seed $seed) and $name, when they are cut at every position, then the emitted text is a prefix of the final reply and no rule head is emitted'
+        - kind: test_function
+          name: 'given a tag broken by nested markers and $name, when the raw text is cut at every position, then a blocked phrase tail never cuts the head into an unrecognised tag'
+        - kind: test_function
+          name: 'given %s inside a rule followed by more text, when the raw text is cut at every position, then the emitted text is always a prefix of the final reply'
+        - kind: test_function
+          name: 'given clean prose with settled citations, when it streams, then text goes out progressively and the settled markers stay'
+        - kind: test_function
+          name: 'given a stray smaller-than sign and settled prose after it, when it streams, then only text from the unsettled sign is held until the end'
+        - kind: test_function
+          name: 'given a marker inside a rule and no tag at all, when the stream stops inside the rule, then the unfinished rule text is held back'
+        - kind: test_function
+          name: 'given a rule split by a tag, when a partial text ends inside the rule, then nothing is emitted yet because a complete tag holds everything'
+        - kind: test_function
+          name: 'given a complete split rule in the raw text, when the hold-back is asked, then the whole filtered text is held'
+        - kind: test_function
+          name: 'given a split rule streamed through the pipeline in small deltas, when it ends, then the reply holds no part of the rule, every delta before the end is a prefix of the reply and all deltas together equal it'
+        - kind: test_function
+          name: 'given $words number words before a rule head split by a marker or a tag and $count shown documents, when the raw text is cut inside the head, then the emitted text is a prefix of the final reply, never shows the start of the rule, and many number words hold everything back'
+    - path: src/__tests__/unit/grounding/leaks.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given %s shown documents, when the neutral rule texts are listed, then each is a rule with its tags removed and its unknown markers stripped, and none is empty, a raw rule or repeated'
+        - kind: test_function
+          name: 'given no shown documents, when the neutral texts are listed, then the rules that lose their markers appear without them'
+        - kind: test_function
+          name: 'given two shown documents, when the neutral texts are listed, then a rule whose markers are all known has no neutral text of its own'
+        - kind: test_function
+          name: 'given a count that is not a count, when the neutral texts are listed, then it is treated as no shown documents'
+        - kind: test_function
+          name: 'given the same count twice, when the patterns are listed, then they match the texts one to one with the optional number prefix'
+        - kind: test_function
+          name: 'given regular expression characters in a text, when it is escaped, then the pattern matches that text literally and nothing else'
+        - kind: test_function
+          name: 'given delimiter tags in any case or escaped form, when the tag pattern runs, then only delimiter tags are removed'
+  edit:
+    - path: src/lib/grounding/filter.ts
+      artifacts:
+        - kind: function
+          name: createGroundedOutputFilter
+          args:
+            - name: options
+              type: 'GroundingOptions'
+              default: '{}'
+          returns: "NonNullable<ChatPipelineConfig['filterOutput']>"
+    - path: src/lib/grounding/hold-back.ts
+      artifacts:
+        - kind: function
+          name: createGroundedStreamHoldBack
+          args:
+            - name: options
+              type: 'GroundingOptions'
+              default: '{}'
+          returns: "NonNullable<ChatPipelineConfig['streamHoldBack']>"
+  scope:
+    - path: dist/grounding/filter.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/hold-back.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/leaks.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/leaks.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C3c decisions (neutral rule texts, in-pass tag rounds, hold-back leak scan on the kept text).'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C3c tracker line at closeout.'
+  read:
+    - src/lib/grounding/rules.ts
+    - src/lib/grounding/citation-scan.ts
+    - src/lib/grounding/select.ts
+    - src/lib/grounding/options.ts
+    - src/__tests__/unit/core/stream-harness.ts
+    - manifests/grounded-prompting.manifest.yaml
+    - manifests/pipeline-stream.manifest.yaml
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts
+      - src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts
+      - src/__tests__/unit/grounding/leaks.unit.test.ts
+      - src/__tests__/unit/grounding/filter.unit.test.ts
+      - src/__tests__/unit/grounding/citations.unit.test.ts
+      - src/__tests__/unit/grounding/injection.unit.test.ts
+      - src/__tests__/unit/grounding/prompt.unit.test.ts
+      - src/__tests__/unit/grounding/generate.unit.test.ts
+      - src/__tests__/unit/grounding/generate-stream.unit.test.ts
+      - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+      - src/__tests__/unit/core/stream-hold-back.unit.test.ts
+      - src/__tests__/unit/core/pipeline-stream.unit.test.ts
+      - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+      - src/__tests__/unit/providers/abort-generate.unit.test.ts
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts
+    - src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts
+    - src/__tests__/unit/grounding/leaks.unit.test.ts
+    - src/__tests__/unit/grounding/filter.unit.test.ts
+    - src/__tests__/unit/grounding/citations.unit.test.ts
+    - src/__tests__/unit/grounding/injection.unit.test.ts
+    - src/__tests__/unit/grounding/prompt.unit.test.ts
+    - src/__tests__/unit/grounding/generate.unit.test.ts
+    - src/__tests__/unit/grounding/generate-stream.unit.test.ts
+    - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+    - src/__tests__/unit/core/stream-hold-back.unit.test.ts
+    - src/__tests__/unit/core/pipeline-stream.unit.test.ts
+    - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+    - src/__tests__/unit/providers/abort-generate.unit.test.ts
+  - [pnpm, lint]
+  - [pnpm, check]
+  - [pnpm, package]
+  - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
+created: '2026-12-19T15:09:35Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-19T16:10:00Z'
+  summary: >
+    A leaked system rule split by a delimiter tag or a citation marker no longer survives the grounding output filter, and the stream hold-back never emits the start of such a rule.
+    Cause (reproduced on 5aed067): all five rules in rules.ts contain a tag or a citation marker, so the pass that strips tags and unknown markers from the whole reply also mangled the split rule's own text and it never matched the raw rule again;
+    a tag nested two deep inside the rule's own marker group also let the marker pass run between two tag passes. Fix: new leaks.ts (neutral rule texts per shown-document count: tags removed, unknown markers stripped, cached),
+    filter.ts removes tags in repeated rounds inside one pass (each extra round uses one pass of the same 8-pass budget, so 8 layers clean and 9 fail closed as before) and removes the neutral rule texts after the citation step;
+    hold-back.ts judges the kept FILTERED text (already free of complete tags and unknown markers) for a leak prefix or an unsettled tag opener in at most 16 rounds, re-peeling blanks and marker tails after the blocked-phrase tail cut (never the blocked tail twice), else holds everything.
+    Blocked phrases were never affected (the fixpoint already strips before the next match); guard tests pin it. Output is byte-identical to the old filter on every input that holds no neutral rule form (frozen-copy differential, 12000 random mixes plus tables).
+    Documented non-goals pinned by a guard test (same output as the old filter): known markers at 1+ documents, glued markers (Ci[99]te), [ 99 ], [[99]], [100000], markers inside code fences, whitespace not normalised; homoglyphs, zero-width characters and case variants are out of scope.
+    dist: pnpm package changes exactly dist/grounding/filter.js and hold-back.js and adds leaks.js and leaks.d.ts.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Plan review, 4 rounds (Sonnet 5.5, Claude Code; owner override of the Opus review routing). Round 1 BLOCKED: hold-back judged tag openers on raw text, so noise inside an opener (docu [99]ments, DOCUM&, ques [99]tion) was not held; the implementer first added marker-noise tolerance. Round 2 BLOCKED on the same class (nested markers, a marker inside the &lt; entity), so ONE design reassessment: hold-back now judges the neutral filtered text, no noise tolerance needed. Round 3 BLOCKED on an application bug: the blocked-phrase tail could cut a head inside a construct (<d [) and the opener was missed; fixed with a re-peel that is not the blocked tail again, and fuzz now runs over 4 option sets. Round 4 APPROVED (6,071,169 cuts over 13 option sets, 0 prefix violations; deep nesting 0 to 10; locked suites 14 files 401 tests green; the three named repros fail on the previous prototype and the random fuzz alone does not find the hole).'
+      }
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Implementation review, 2 rounds. Round 1 BLOCKED on one test gap: the 16-round fail-closed fallback (return 0 in unsafeStart) had no test; the H4 mutant (return base.length) emitted a rule head after 15 or more number words. Everything else verified (6,071,169 cuts, 360k filter differentials against HEAD byte-identical, dist matches src, locked tests untouched). Fixed with one plan revise adding a 4-row test (15 and 17 number words x 0 and 1 documents); round 2 delta APPROVED, H4 killed in all 4 rows, the 17-word hold-everything assertion deterministic.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Red: genuine, run on the unfixed tree. Plain run before the lock: 57 failed and 25 passed in the two runnable files (filter-split-leaks 25 titles, hold-back-split-leaks 12 titles at that time); leaks.unit.test.ts (7 titles) could not run because the module was absent. The 25 guards pass on both sides: blocked phrases split at every position, frozen-old-filter differentials, unchanged heads, idempotence, hold-everything cases, non-goals guard, clean prose still streaming, stray-sign test. Lock revision 1 recorded red true from the 14-file declared command (exit 1), 64 s. With only the filter fixed and the old hold-back, 8 hold-back tests failed (the hold-back change is needed).'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Mutation pass (Claude Sonnet 5.5, 22 mutants plus the L5b retry). Killed: F1 no neutral removal, F2 one tag round, F3 tag rounds free (by the locked pass-limit test), F4 neutral not counted, F5 neutral ignores count, L1 no fully stripped variant, L2 no count variant, L3 tags kept, L4 raw rules kept, L5b non-finite count mapped to 1, L6 no number prefix, H1 no leak scan on kept, H2 no tag scan on kept, H3 no re-peel, H5 hold-everything branch off (row 75 gap now covered, by the locked generate-stream test), H6 no neutral texts, H8 peel blanks only, H10 hold-all ignoring leakedLines, H4 16-round fallback returns base length (killed after the revise, all 4 rows). Survivors: F6 (neutral removal before the citation step) and L5 (non-finite count mapped to 5) are equivalent mutants; H7 (peel without extendBack) and H9 (peel markers only) are harmless survivors (the reviewer could not produce an unsafe emission in 108k targeted cases plus fuzz).'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Costs and limits to carry into C9 docs. Hold-back over-holds versus HEAD: a lone smaller-than sign followed by prose holds 4 characters instead of 1, blocked patterns mid-citation hold 14 instead of 12, defaults hold a few more characters on 2 of 209 cuts, a cap of 60 is identical; the extra hold is released with the next character and settled [1] citations keep streaming (named test). Liveness cost: 17 or more trailing number-like words hold the whole text until the final flush (16-round cap, tested, and the assertion is coupled to MAX_ROUNDS = 16, so raising the round budget would break that test for a legitimate reason). Depth-7 nested-tag rules fail closed to an empty reply by design (72 of 351 positions on the earlier prototype). Truncation order near the cap holding a neutral rule form differs from the old filter by design. The grounded filter tag-name prefix judgment is still the existing list, now applied to neutral text; a blanket unclosed-opener rule is impossible because the locked test pins that a lone <3 holds 0. Hold-back tests cost: stream-hold-back random-answer tests run about 35 percent slower than on HEAD (0.50 to 0.73 s against 0.38 to 0.56 s each, default 5 s timeout).'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Flake note (cause found): the locked core/stream-hold-back random-answers tests have the default 5 s timeout and failed once in the third closeout verify at machine load 52 to 64 (other sessions), with the implementation making them about 35 percent slower than HEAD. After the closeout runs the filter got a behaviour-identical speed-up (a plain includes check before each global leak regex, raw and neutral, since the optional number prefix defeats V8 literal search); CPU of the hold-back loop went from about 2.95 s to about 2.55 s against about 2.2 s on HEAD, and 3 mutants of the guard are killed. No timeout was changed. Earlier: a reviewer saw one core/stream-hold-back random-answers failure in a 15-file run at load about 16; it passed alone (42 of 42) and on rerun. I ran that file alone 7 more times at load 14 to 17 and it never failed; cause not reproduced, probably worker contention (one Timeout calling onTaskUpdate was seen once in a heavy file). No timing was changed. Budgets: lock revision 1, promote 2, one post-lock plan revise to revision 3 (--stash-implementation, 70 s), so 1 of 2 used. The advisory fuzz biasing (a marker group holding a tag inside a tag name with a blocked phrase) did not find the previous hole at 4 seeds x 1500 texts, so the named repros carry that case.'
+      }
+  validation:
+    - {
+        command: [./scripts/maid, plan, lock, manifests/drafts/filter-hardening.manifest.yaml],
+        status: passed,
+        summary: 'Locked at revision 1 with red evidence true (unfixed tree, 14-file command exit 1), 64 s wall (over 60 s)'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            plan,
+            revise,
+            manifests/filter-hardening.manifest.yaml,
+            --stash-implementation
+          ],
+        status: passed,
+        summary: 'Revision 3 (adds the 16-round fallback test), 70 s wall (over 60 s)'
+      }
+    - {
+        command: [npx, vitest, run, <14 declared files>],
+        status: passed,
+        summary: '14 files, 405 tests passed (40 s); new files alone: hold-back-split-leaks about 30 to 40 s (12 grammar fuzz runs of 2 to 3 s each), filter-split-leaks about 7 s, leaks 1 s; the whole unit suite also passed earlier by accident (79 files, 2145 tests, 68 s at load about 12, over 60 s)'
+      }
+    - {
+        command: [pnpm, 'quality:changed'],
+        status: passed,
+        summary: 'formatting unchanged and scoped lint clean (11 s); pnpm lint 0 errors, 3 existing svelte warnings; pnpm check 0 errors 0 warnings (19 s); pnpm package 7 s, dist changed only in filter.js, hold-back.js and new leaks.js and leaks.d.ts'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            validate,
+            manifests/filter-hardening.manifest.yaml,
+            --mode,
+            implementation
+          ],
+        status: passed,
+        summary: 'PASS (6 s); behavioral with --check-assertions PASS (6 s); epic schema validate passes; plan status OK for filter-hardening (revision 3), grounded-prompting (4) and pipeline-stream (6), whose locks also own filter.ts and hold-back.ts'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            verify,
+            --profile,
+            handoff,
+            --since,
+            maid-baseline-2026-12,
+            --file-tracking-scope,
+            task,
+            --plan-lock-scope,
+            task
+          ],
+        status: passed,
+        summary: 'PASS 9 of 9 after the Outcome and every edit (about 7 to 8 min wall, over 60 s). Honest history: the implementation-stage run passed 9 of 9 (488 s); closeout runs 1 and 2 at load 21 to 27 FAILED the tests stage only (all 78 files and 2133 tests passed but vitest exited non-zero on one unhandled worker error, Timeout calling onTaskUpdate, a starved worker); run 3 at load 12 to 20 passed; run 4 at load 52 to 64 failed on the locked stream-hold-back 5 s timeout (see the flake note); the speed-up guard followed and the final run is recorded in the closeout report. No timing was changed. A tests-stage RPC timeout under load is the same class as the one seen once in the hold-back file alone; the new fuzz files add CPU (hold-back-split-leaks about 30 to 40 s alone), a possible optimization candidate for a later child.'
+      }
+    - {
+        command: [python3, mutation-run, src/lib/grounding/filter.ts leaks.ts hold-back.ts],
+        status: passed,
+        summary: '22 mutants plus L5b, 17 killed outright plus H4 and L5b killed after the revise or retry; F6, L5 equivalent, H7, H9 harmless (see review notes); each mutation run bails on first failure, 5 to 90 s each, whole pass about 14 minutes (over 60 s)'
+      }

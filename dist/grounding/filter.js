@@ -1,13 +1,15 @@
 import { stripUnknownCitations } from './citation-scan.js';
 import { resolveGroundingOptions } from './options.js';
+import { leakPattern, neutralLeakPatterns, neutralLeakTexts, TAG } from './leaks.js';
 import { LEAK_TEXTS } from './rules.js';
 import { selectWith } from './select.js';
 import { codePointLength, takeCodePoints } from './util.js';
-const TAG = /(?:<|&lt;)\/?(?:documents?|question)(?:\s[^<>]{0,400})?\/?(?:>|&gt;)/giu;
-function escapeRegExp(text) {
-    return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const LEAKS = LEAK_TEXTS.map(leakPattern);
+function removeLeak(text, leak, pattern) {
+    if (!text.includes(leak))
+        return { text, count: 0 };
+    return removeAll(text, pattern);
 }
-const LEAKS = LEAK_TEXTS.map((text) => new RegExp(`(?:\\d{1,2}\\. )?${escapeRegExp(text)}`, 'g'));
 function removeAll(text, pattern) {
     let count = 0;
     const next = text.replace(pattern, () => {
@@ -18,17 +20,30 @@ function removeAll(text, pattern) {
 }
 const MAX_PASSES = 8;
 function cleanPass(text, count, blocked, tally) {
+    const neutral = neutralLeakPatterns(count);
+    const neutralTexts = neutralLeakTexts(count);
     let current = text;
-    for (let pass = 0; pass <= MAX_PASSES; pass += 1) {
+    let pass = 0;
+    while (pass <= MAX_PASSES) {
         const before = current;
-        for (const leak of LEAKS) {
-            const step = removeAll(current, leak);
+        for (const [index, leak] of LEAKS.entries()) {
+            const step = removeLeak(current, LEAK_TEXTS[index] ?? '', leak);
             current = step.text;
             tally.leakedLines += step.count;
         }
-        const tags = removeAll(current, TAG);
-        current = tags.text;
-        tally.delimiterTags += tags.count;
+        let rounds = 0;
+        for (;;) {
+            const tags = removeAll(current, TAG);
+            if (tags.count === 0)
+                break;
+            current = tags.text;
+            tally.delimiterTags += tags.count;
+            if (rounds > 0)
+                pass += 1;
+            rounds += 1;
+            if (pass > MAX_PASSES)
+                return undefined;
+        }
         for (const pattern of blocked) {
             const step = removeAll(current, pattern);
             current = step.text;
@@ -37,8 +52,14 @@ function cleanPass(text, count, blocked, tally) {
         const citations = stripUnknownCitations(current, count);
         current = citations.text;
         tally.unknownCitations += citations.removed;
+        for (const [index, leak] of neutral.entries()) {
+            const step = removeLeak(current, neutralTexts[index] ?? '', leak);
+            current = step.text;
+            tally.leakedLines += step.count;
+        }
         if (current === before)
             return current;
+        pass += 1;
     }
     return undefined;
 }

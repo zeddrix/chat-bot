@@ -1,0 +1,958 @@
+{
+  "manifest_path": "manifests/filter-hardening.manifest.yaml",
+  "manifest_hash": "sha256-contract:ba9321233d61407b15c61875b78a1ee0262e39a4cdfaba02a5757722b293574c",
+  "test_hashes": {
+    "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts": "sha256:04e733f6a4320505bc9706fe38835bef0195cd8b52d25f80d8f72f68da0b1b4d",
+    "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts": "sha256:aee358908056e8baf0c7575e72dfe98b3c2cca5122c29ac095f076872526a451",
+    "src/__tests__/unit/grounding/leaks.unit.test.ts": "sha256:dcb85c493c076cb953ed3c0e5e34f38088f459c42c75af718147fd227e4921d9",
+    "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+    "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+    "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+    "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+    "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+    "src/__tests__/unit/grounding/generate-stream.unit.test.ts": "sha256:abcdabb534586c6ce7f8b998f60f2b30a4e1a069bcd143224a9362ba71ebd65c",
+    "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+    "src/__tests__/unit/core/stream-hold-back.unit.test.ts": "sha256:dc16688cfc4645d08661533c66beeefdd2f4d6e5e6d6d767dbb35a74cbaa2efe",
+    "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+    "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce"
+  },
+  "created_at": "2026-12-19T15:08:21.246370+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:f0879577eba7f105a40d887295861a8add39c5385032f11666c15d2f71fb01d3",
+      "prior_test_hashes": {
+        "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts": "sha256:04e733f6a4320505bc9706fe38835bef0195cd8b52d25f80d8f72f68da0b1b4d",
+        "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts": "sha256:227b69500645bc95b24e10e634649eeda79a78dded33310cc4769550bd5c2d6c",
+        "src/__tests__/unit/grounding/leaks.unit.test.ts": "sha256:dcb85c493c076cb953ed3c0e5e34f38088f459c42c75af718147fd227e4921d9",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/generate-stream.unit.test.ts": "sha256:abcdabb534586c6ce7f8b998f60f2b30a4e1a069bcd143224a9362ba71ebd65c",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/core/stream-hold-back.unit.test.ts": "sha256:dc16688cfc4645d08661533c66beeefdd2f4d6e5e6d6d767dbb35a74cbaa2efe",
+        "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce"
+      },
+      "revised_at": "2026-12-19T15:09:35.726721+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/filter-hardening.manifest.yaml -> manifests/filter-hardening.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:8bdbf9439fafbf753d6fe537427f8d65c646fc67e588634d4bdb856db15911cd",
+      "prior_test_hashes": {
+        "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts": "sha256:04e733f6a4320505bc9706fe38835bef0195cd8b52d25f80d8f72f68da0b1b4d",
+        "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts": "sha256:227b69500645bc95b24e10e634649eeda79a78dded33310cc4769550bd5c2d6c",
+        "src/__tests__/unit/grounding/leaks.unit.test.ts": "sha256:dcb85c493c076cb953ed3c0e5e34f38088f459c42c75af718147fd227e4921d9",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/generate-stream.unit.test.ts": "sha256:abcdabb534586c6ce7f8b998f60f2b30a4e1a069bcd143224a9362ba71ebd65c",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/core/stream-hold-back.unit.test.ts": "sha256:dc16688cfc4645d08661533c66beeefdd2f4d6e5e6d6d767dbb35a74cbaa2efe",
+        "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce"
+      },
+      "revised_at": "2026-12-19T15:46:15.416023+00:00",
+      "reason": "C3c plan-review: add the hold-back test for the 16-round fail-closed fallback (number words before a split rule head) and the liveness note",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given $words number words before a rule head split by a marker or a tag and $count shown documents, when the raw text is cut inside the head, then the emitted text is a prefix of the final reply, never shows the start of the rule, and many number words hold everything back",
+          "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given $words number words before a rule head split by a marker or a tag and $count shown documents, when the raw text is cut inside the head, then the emitted text is a prefix of the final reply, never shows the start of the rule, and many number words hold everything back:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T15:47:21.833120+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts src/__tests__/unit/grounding/leaks.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/generate-stream.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/core/stream-hold-back.unit.test.ts src/__tests__/unit/core/pipeline-stream.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts",
+        "exit_code": 1,
+        "output_tail": "Caused by: Error: Failed to load url ./split-leak-harness.js (resolved id: ./split-leak-harness.js) in /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts. Does the file exist?\n \u276f loadAndTransform node_modules/.pnpm/vite@5.4.21_@types+node@20.19.43/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/3]\u23af\n\n FAIL  src/__tests__/unit/grounding/leaks.unit.test.ts [ src/__tests__/unit/grounding/leaks.unit.test.ts ]\nError: Cannot find module '../../../lib/grounding/leaks.js' imported from '/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/grounding/leaks.unit.test.ts'\n \u276f src/__tests__/unit/grounding/leaks.unit.test.ts:2:31\n      3|  TAG,\n      4|  escapeRegExp,\n      5|  leakPattern,\n       | ^\n      6|  neutralLeakPatterns,\n      7|  neutralLeakTexts\n\nCaused by: Error: Failed to load url ../../../lib/grounding/leaks.js (resolved id: ../../../lib/grounding/leaks.js) in /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/grounding/leaks.unit.test.ts. Does the file exist?\n \u276f loadAndTransform node_modules/.pnpm/vite@5.4.21_@types+node@20.19.43/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/3]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatMessage.svelte\n  24:5  warning  Each block should have a key  svelte/require-each-key\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatWidget.svelte\n  27:4   warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n  27:34  warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n\n\u2716 3 problems (0 errors, 3 warnings)\n",
+        "classification": "not_red"
+      },
+      {
+        "command": "pnpm check",
+        "exit_code": 1,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 check /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-check --tsconfig ./tsconfig.json\n\n1797695229833 START \"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\"\n1797695229838 ERROR \"src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts\" 29:8 \"Cannot find module './split-leak-harness.js' or its corresponding type declarations.\"\n1797695229838 ERROR \"src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts\" 22:8 \"Cannot find module './split-leak-harness.js' or its corresponding type declarations.\"\n1797695229838 ERROR \"src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts\" 94:3 \"Argument of type '(_name: string, rule: string) => void' is not assignable to parameter of type '(...args: any[] | [any]) => Awaitable<void>'.\\n  Types of parameters '_name' and 'args' are incompatible.\\n    Type 'any[] | [any]' is not assignable to type '[_name: string, rule: string]'.\\n      Type 'any[]' is not assignable to type '[_name: string, rule: string]'.\\n        Target requires 2 element(s) but source may have fewer.\"\n1797695229838 ERROR \"src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts\" 168:3 \"Argument of type '(_name: string, rule: string) => void' is not assignable to parameter of type '(...args: any[] | [any]) => Awaitable<void>'.\\n  Types of parameters '_name' and 'args' are incompatible.\\n    Type 'any[] | [any]' is not assignable to type '[_name: string, rule: string]'.\\n      Type 'any[]' is not assignable to type '[_name: string, rule: string]'.\\n        Target requires 2 element(s) but source may have fewer.\"\n1797695229838 ERROR \"src/__tests__/unit/grounding/leaks.unit.test.ts\" 8:8 \"Cannot find module '../../../lib/grounding/leaks.js' or its corresponding type declarations.\"\n1797695229838 ERROR \"src/__tests__/unit/grounding/leaks.unit.test.ts\" 10:34 \"Cannot find module './split-leak-harness.js' or its corresponding type declarations.\"\n1797695229839 COMPLETED 537 FILES 6 ERRORS 0 WARNINGS 3 FILES_WITH_PROBLEMS\n\u2009ELIFECYCLE\u2009 Command failed with exit code 1.",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm package",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 package /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-package\n\nsrc/lib -> dist",
+        "classification": "not_red"
+      },
+      {
+        "command": "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given $name split at every position by tags and markers, when filtered, then the phrase never reaches the reply",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given $name split at every position by tags and markers, when filtered, then the phrase never reaches the reply:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given %s with a tag in the middle of a word, with a citation marker and a number prefix, when filtered, then it is removed and the surrounding text stays",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given %s with a tag in the middle of a word, with a citation marker and a number prefix, when filtered, then it is removed and the surrounding text stays:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given a citation marker inserted into a rule where the filter drops unknown markers, when filtered, then the rule is removed",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given a citation marker inserted into a rule where the filter drops unknown markers, when filtered, then the rule is removed:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given a megabyte of tag and marker fragments around one split rule, when filtered, then the rule is removed and the rest is exact",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given a megabyte of tag and marker fragments around one split rule, when filtered, then the rule is removed and the rest is exact:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given a phrase that contains a citation marker, when it is split by a tag, then it is removed",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given a phrase that contains a citation marker, when it is split by a tag, then it is removed:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given a reply that quotes a rule after dropping its own tags and markers, when filtered, then the neutral text is removed too",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given a reply that quotes a rule after dropping its own tags and markers, when filtered, then the neutral text is removed too:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given a rule split in several places at once by tags and markers, when filtered, then it is removed once and counted as one leaked line",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given a rule split in several places at once by tags and markers, when filtered, then it is removed once and counted as one leaked line:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given a split rule, when the result is filtered again, then it does not change",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given a split rule, when the result is filtered again, then it does not change:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given documents with blank content, when a split rule is filtered, then the count of usable documents decides which markers survive and the rule is still removed",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given documents with blank content, when a split rule is filtered, then the count of usable documents decides which markers survive and the rule is still removed:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given each rule with one tag inserted at every position, when filtered with zero, two and many documents, then no form of the rule survives and the reply equals the reply to the unsplit rule",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given each rule with one tag inserted at every position, when filtered with zero, two and many documents, then no form of the rule survives and the reply equals the reply to the unsplit rule:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given each rule with one tag that hides a citation marker or an entity inserted at every position, when filtered, then no form of the rule survives",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given each rule with one tag that hides a citation marker or an entity inserted at every position, when filtered, then no form of the rule survives:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given each rule with one unknown marker inserted at every fitting position, when filtered, then no form of the rule survives",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given each rule with one unknown marker inserted at every fitting position, when filtered, then no form of the rule survives:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given many split rules in a long reply, when filtered, then the calls into string search stay the same at eight times the size and every rule is removed",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given many split rules in a long reply, when filtered, then the calls into string search stay the same at eight times the size and every rule is removed:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given markers the filter never removes, when a rule is split by them, then the reply is exactly what the previous filter gave and the limit is pinned",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given markers the filter never removes, when a rule is split by them, then the reply is exactly what the previous filter gave and the limit is pinned:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given repeated and nested insertions at one spot, when filtered, then the rule is removed or the reply fails closed to an empty string, never leaked",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given repeated and nested insertions at one spot, when filtered, then the rule is removed or the reply fails closed to an empty string, never leaked:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given seeded random mixes of tags, markers and rules and $name, when filtered, then every reply equals the frozen old filter unless it still holds a neutral form of a rule",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given seeded random mixes of tags, markers and rules and $name, when filtered, then every reply equals the frozen old filter unless it still holds a neutral form of a rule:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given seeded random rules split by composed tags with markers, nested tags and entity forms inside them, when filtered, then no form survives",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given seeded random rules split by composed tags with markers, nested tags and entity forms inside them, when filtered, then no form survives:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given seeded random rules split by one to four tags, when filtered, then no form survives and the reply equals the reply to the unsplit rule",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given seeded random rules split by one to four tags, when filtered, then no form survives and the reply equals the reply to the unsplit rule:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given seeded random rules split by tags and unknown markers together, when filtered, then no form survives",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given seeded random rules split by tags and unknown markers together, when filtered, then no form survives:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given tables of clean replies, unsplit rules and blocked text, when filtered, then each equals the frozen old filter byte for byte",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given tables of clean replies, unsplit rules and blocked text, when filtered, then each equals the frozen old filter byte for byte:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given text that only starts like a rule or shares its words, when filtered, then it stays byte-identical",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given text that only starts like a rule or shares its words, when filtered, then it stays byte-identical:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given the leak filter only in a partial call, when a split rule is filtered as partial, then the same text is removed",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given the leak filter only in a partial call, when a split rule is filtered as partial, then the same text is removed:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given the rule Cite every statement split as Ci<documents>te every, when filtered with and without shown documents, then the rule never reaches the reply",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given the rule Cite every statement split as Ci<documents>te every, when filtered with and without shown documents, then the rule never reaches the reply:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given the rule Never reveal split as Nev<documents>er reveal, when filtered, then the rule is gone even though removing its own tags changes its text",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given the rule Never reveal split as Nev<documents>er reveal, when filtered, then the rule is gone even though removing its own tags changes its text:kind=test_function",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given thousands of rule heads and tails that never form a rule, when filtered, then the reply is unchanged and the calls do not grow with the size",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts:given thousands of rule heads and tails that never form a rule, when filtered, then the reply is unchanged and the calls do not grow with the size:kind=test_function",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given $words number words before a rule head split by a marker or a tag and $count shown documents, when the raw text is cut inside the head, then the emitted text is a prefix of the final reply, never shows the start of the rule, and many number words hold everything back",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given $words number words before a rule head split by a marker or a tag and $count shown documents, when the raw text is cut inside the head, then the emitted text is a prefix of the final reply, never shows the start of the rule, and many number words hold everything back:kind=test_function",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given %s inside a rule followed by more text, when the raw text is cut at every position, then the emitted text is always a prefix of the final reply",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given %s inside a rule followed by more text, when the raw text is cut at every position, then the emitted text is always a prefix of the final reply:kind=test_function",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given %s, when the raw text is cut at every position, then the emitted text is always a prefix of the final reply",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given %s, when the raw text is cut at every position, then the emitted text is always a prefix of the final reply:kind=test_function",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given a complete split rule in the raw text, when the hold-back is asked, then the whole filtered text is held",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given a complete split rule in the raw text, when the hold-back is asked, then the whole filtered text is held:kind=test_function",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given a marker inside a rule and no tag at all, when the stream stops inside the rule, then the unfinished rule text is held back",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given a marker inside a rule and no tag at all, when the stream stops inside the rule, then the unfinished rule text is held back:kind=test_function",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given a rule split by a tag, when a partial text ends inside the rule, then nothing is emitted yet because a complete tag holds everything",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given a rule split by a tag, when a partial text ends inside the rule, then nothing is emitted yet because a complete tag holds everything:kind=test_function",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given a split rule streamed through the pipeline in small deltas, when it ends, then the reply holds no part of the rule, every delta before the end is a prefix of the reply and all deltas together equal it",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given a split rule streamed through the pipeline in small deltas, when it ends, then the reply holds no part of the rule, every delta before the end is a prefix of the reply and all deltas together equal it:kind=test_function",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given a stray smaller-than sign and settled prose after it, when it streams, then only text from the unsettled sign is held until the end",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given a stray smaller-than sign and settled prose after it, when it streams, then only text from the unsettled sign is held until the end:kind=test_function",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given a tag broken by nested markers and $name, when the raw text is cut at every position, then a blocked phrase tail never cuts the head into an unrecognised tag",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given a tag broken by nested markers and $name, when the raw text is cut at every position, then a blocked phrase tail never cuts the head into an unrecognised tag:kind=test_function",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given clean prose with settled citations, when it streams, then text goes out progressively and the settled markers stay",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given clean prose with settled citations, when it streams, then text goes out progressively and the settled markers stay:kind=test_function",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given seeded random split rules and $name, when the raw text is cut at many positions, then the emitted text is always a prefix of the final reply and never shows the start of a rule",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given seeded random split rules and $name, when the raw text is cut at many positions, then the emitted text is always a prefix of the final reply and never shows the start of a rule:kind=test_function",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given seeded random texts built from rule fragments, tags, entities, markers, brackets and unclosed groups nested eight deep (seed $seed) and $name, when they are cut at every position, then the emitted text is a prefix of the final reply and no rule head is emitted",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given seeded random texts built from rule fragments, tags, entities, markers, brackets and unclosed groups nested eight deep (seed $seed) and $name, when they are cut at every position, then the emitted text is a prefix of the final reply and no rule head is emitted:kind=test_function",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given the rule %s... split by a tag, a marker and both, when the raw text is cut at every position, then the emitted text is always a prefix of the final reply and never shows the start of the rule",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given the rule %s... split by a tag, a marker and both, when the raw text is cut at every position, then the emitted text is always a prefix of the final reply and never shows the start of the rule:kind=test_function",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given the rule %s... split by tags that hide a marker or an entity inside, when the raw text is cut at every position around the tag, then the emitted text is always a prefix of the final reply",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given the rule %s... split by tags that hide a marker or an entity inside, when the raw text is cut at every position around the tag, then the emitted text is always a prefix of the final reply:kind=test_function",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts:given %s shown documents, when the neutral rule texts are listed, then each is a rule with its tags removed and its unknown markers stripped, and none is empty, a raw rule or repeated",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts:given %s shown documents, when the neutral rule texts are listed, then each is a rule with its tags removed and its unknown markers stripped, and none is empty, a raw rule or repeated:kind=test_function",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts:given a count that is not a count, when the neutral texts are listed, then it is treated as no shown documents",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts:given a count that is not a count, when the neutral texts are listed, then it is treated as no shown documents:kind=test_function",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts:given delimiter tags in any case or escaped form, when the tag pattern runs, then only delimiter tags are removed",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts:given delimiter tags in any case or escaped form, when the tag pattern runs, then only delimiter tags are removed:kind=test_function",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts:given no shown documents, when the neutral texts are listed, then the rules that lose their markers appear without them",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts:given no shown documents, when the neutral texts are listed, then the rules that lose their markers appear without them:kind=test_function",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts:given regular expression characters in a text, when it is escaped, then the pattern matches that text literally and nothing else",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts:given regular expression characters in a text, when it is escaped, then the pattern matches that text literally and nothing else:kind=test_function",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts:given the same count twice, when the patterns are listed, then they match the texts one to one with the optional number prefix",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts:given the same count twice, when the patterns are listed, then they match the texts one to one with the optional number prefix:kind=test_function",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts:given two shown documents, when the neutral texts are listed, then a rule whose markers are all known has no neutral text of its own",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts:given two shown documents, when the neutral texts are listed, then a rule whose markers are all known has no neutral text of its own:kind=test_function",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:EXOTIC_TAG_PIECES",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:EXOTIC_TAG_PIECES:kind=attribute",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:EXOTIC_TAG_PIECES:type=readonly string[]",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:Insertion.at",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:Insertion.at:kind=attribute",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:Insertion.at:of=Insertion",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:Insertion.at:type=number",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:Insertion.text",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:Insertion.text:kind=attribute",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:Insertion.text:of=Insertion",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:Insertion.text:type=string",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:MARKER_PIECES",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:MARKER_PIECES:kind=attribute",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:MARKER_PIECES:type=readonly string[]",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:RULES",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:RULES:kind=attribute",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:RULES:type=readonly string[]",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.count",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.count:kind=attribute",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.count:of=SplitCase",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.count:type=number",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.insertions",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.insertions:kind=attribute",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.insertions:of=SplitCase",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.insertions:type=Insertion[]",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.numbered",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.numbered:kind=attribute",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.numbered:of=SplitCase",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.numbered:type=boolean",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.rule",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.rule:kind=attribute",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.rule:of=SplitCase",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:SplitCase.rule:type=string",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:TAG_PIECES",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:TAG_PIECES:kind=attribute",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:attribute:TAG_PIECES:type=readonly string[]",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:buildSplit",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:buildSplit:arg=spec:type=SplitCase:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:buildSplit:kind=function",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:buildSplit:returns=string",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:documentsOf",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:documentsOf:arg=count:type=number:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:documentsOf:kind=function",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:documentsOf:returns=RetrievedDocument[]",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:grammarText",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:grammarText:arg=depth:type=number:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:grammarText:arg=random:type=() => number:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:grammarText:kind=function",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:grammarText:returns=string",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leadsIn",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leadsIn:arg=count:type=number:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leadsIn:arg=length:type=number:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leadsIn:arg=reply:type=string:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leadsIn:kind=function",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leadsIn:returns=string[]",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leakForms",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leakForms:arg=count:type=number:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leakForms:arg=rule:type=string:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leakForms:kind=function",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leakForms:returns=string[]",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leaksIn",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leaksIn:arg=count:type=number:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leaksIn:arg=reply:type=string:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leaksIn:kind=function",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:leaksIn:returns=string[]",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:markerFits",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:markerFits:arg=at:type=number:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:markerFits:arg=rule:type=string:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:markerFits:kind=function",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:markerFits:returns=boolean",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:pick",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:pick:arg=list:type=ReadonlyArray<T>:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:pick:arg=random:type=() => number:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:pick:kind=function",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:pick:returns=T",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:randomCase",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:randomCase:arg=exotic:type=boolean:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:randomCase:arg=markers:type=boolean:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:randomCase:arg=random:type=() => number:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:randomCase:kind=function",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:randomCase:returns=SplitCase",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:seeded",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:seeded:arg=seed:type=number:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:seeded:kind=function",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:seeded:returns=() => number",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:splitRule",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:splitRule:arg=insertions:type=ReadonlyArray<Insertion>:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:splitRule:arg=rule:type=string:default=None",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:splitRule:kind=function",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:function:splitRule:returns=string",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:interface:Insertion",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:interface:Insertion:kind=interface",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:interface:SplitCase",
+      "src/__tests__/unit/grounding/split-leak-harness.ts:interface:SplitCase:kind=interface",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter:arg=options:type=GroundingOptions:default={}",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter:kind=function",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter:returns=NonNullable<ChatPipelineConfig['filterOutput']>",
+      "src/lib/grounding/hold-back.ts:function:createGroundedStreamHoldBack",
+      "src/lib/grounding/hold-back.ts:function:createGroundedStreamHoldBack:arg=options:type=GroundingOptions:default={}",
+      "src/lib/grounding/hold-back.ts:function:createGroundedStreamHoldBack:kind=function",
+      "src/lib/grounding/hold-back.ts:function:createGroundedStreamHoldBack:returns=NonNullable<ChatPipelineConfig['streamHoldBack']>",
+      "src/lib/grounding/leaks.ts:attribute:TAG",
+      "src/lib/grounding/leaks.ts:attribute:TAG:kind=attribute",
+      "src/lib/grounding/leaks.ts:attribute:TAG:type=RegExp",
+      "src/lib/grounding/leaks.ts:function:escapeRegExp",
+      "src/lib/grounding/leaks.ts:function:escapeRegExp:arg=text:type=string:default=None",
+      "src/lib/grounding/leaks.ts:function:escapeRegExp:kind=function",
+      "src/lib/grounding/leaks.ts:function:escapeRegExp:returns=string",
+      "src/lib/grounding/leaks.ts:function:leakPattern",
+      "src/lib/grounding/leaks.ts:function:leakPattern:arg=text:type=string:default=None",
+      "src/lib/grounding/leaks.ts:function:leakPattern:kind=function",
+      "src/lib/grounding/leaks.ts:function:leakPattern:returns=RegExp",
+      "src/lib/grounding/leaks.ts:function:neutralLeakPatterns",
+      "src/lib/grounding/leaks.ts:function:neutralLeakPatterns:arg=count:type=number:default=None",
+      "src/lib/grounding/leaks.ts:function:neutralLeakPatterns:kind=function",
+      "src/lib/grounding/leaks.ts:function:neutralLeakPatterns:returns=RegExp[]",
+      "src/lib/grounding/leaks.ts:function:neutralLeakTexts",
+      "src/lib/grounding/leaks.ts:function:neutralLeakTexts:arg=count:type=number:default=None",
+      "src/lib/grounding/leaks.ts:function:neutralLeakTexts:kind=function",
+      "src/lib/grounding/leaks.ts:function:neutralLeakTexts:returns=string[]"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts",
+        "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts",
+        "src/__tests__/unit/grounding/leaks.unit.test.ts",
+        "src/__tests__/unit/grounding/split-leak-harness.ts",
+        "src/lib/grounding/leaks.ts"
+      ],
+      "edit": [
+        "src/lib/grounding/filter.ts",
+        "src/lib/grounding/hold-back.ts"
+      ],
+      "read": [
+        "manifests/grounded-prompting.manifest.yaml",
+        "manifests/pipeline-stream.manifest.yaml",
+        "src/__tests__/unit/core/stream-harness.ts",
+        "src/lib/grounding/citation-scan.ts",
+        "src/lib/grounding/options.ts",
+        "src/lib/grounding/rules.ts",
+        "src/lib/grounding/select.ts"
+      ],
+      "scope": [
+        "dist/grounding/filter.js",
+        "dist/grounding/hold-back.js",
+        "dist/grounding/leaks.d.ts",
+        "dist/grounding/leaks.js",
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/drafts/v1-rag.epic.yaml"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/lib/grounding/leaks.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "TAG",
+              "type": "RegExp"
+            },
+            {
+              "kind": "function",
+              "name": "escapeRegExp",
+              "args": [
+                {
+                  "name": "text",
+                  "type": "string"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "leakPattern",
+              "args": [
+                {
+                  "name": "text",
+                  "type": "string"
+                }
+              ],
+              "returns": "RegExp"
+            },
+            {
+              "kind": "function",
+              "name": "neutralLeakTexts",
+              "args": [
+                {
+                  "name": "count",
+                  "type": "number"
+                }
+              ],
+              "returns": "string[]"
+            },
+            {
+              "kind": "function",
+              "name": "neutralLeakPatterns",
+              "args": [
+                {
+                  "name": "count",
+                  "type": "number"
+                }
+              ],
+              "returns": "RegExp[]"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/split-leak-harness.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "Insertion"
+            },
+            {
+              "kind": "attribute",
+              "name": "at",
+              "of": "Insertion",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "text",
+              "of": "Insertion",
+              "type": "string"
+            },
+            {
+              "kind": "interface",
+              "name": "SplitCase"
+            },
+            {
+              "kind": "attribute",
+              "name": "rule",
+              "of": "SplitCase",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "count",
+              "of": "SplitCase",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "insertions",
+              "of": "SplitCase",
+              "type": "Insertion[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "numbered",
+              "of": "SplitCase",
+              "type": "boolean"
+            },
+            {
+              "kind": "attribute",
+              "name": "RULES",
+              "type": "readonly string[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "TAG_PIECES",
+              "type": "readonly string[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "EXOTIC_TAG_PIECES",
+              "type": "readonly string[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "MARKER_PIECES",
+              "type": "readonly string[]"
+            },
+            {
+              "kind": "function",
+              "name": "seeded",
+              "args": [
+                {
+                  "name": "seed",
+                  "type": "number"
+                }
+              ],
+              "returns": "() => number"
+            },
+            {
+              "kind": "function",
+              "name": "pick",
+              "args": [
+                {
+                  "name": "random",
+                  "type": "() => number"
+                },
+                {
+                  "name": "list",
+                  "type": "ReadonlyArray<T>"
+                }
+              ],
+              "returns": "T"
+            },
+            {
+              "kind": "function",
+              "name": "documentsOf",
+              "args": [
+                {
+                  "name": "count",
+                  "type": "number"
+                }
+              ],
+              "returns": "RetrievedDocument[]"
+            },
+            {
+              "kind": "function",
+              "name": "splitRule",
+              "args": [
+                {
+                  "name": "rule",
+                  "type": "string"
+                },
+                {
+                  "name": "insertions",
+                  "type": "ReadonlyArray<Insertion>"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "buildSplit",
+              "args": [
+                {
+                  "name": "spec",
+                  "type": "SplitCase"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "leakForms",
+              "args": [
+                {
+                  "name": "rule",
+                  "type": "string"
+                },
+                {
+                  "name": "count",
+                  "type": "number"
+                }
+              ],
+              "returns": "string[]"
+            },
+            {
+              "kind": "function",
+              "name": "leaksIn",
+              "args": [
+                {
+                  "name": "reply",
+                  "type": "string"
+                },
+                {
+                  "name": "count",
+                  "type": "number"
+                }
+              ],
+              "returns": "string[]"
+            },
+            {
+              "kind": "function",
+              "name": "leadsIn",
+              "args": [
+                {
+                  "name": "reply",
+                  "type": "string"
+                },
+                {
+                  "name": "count",
+                  "type": "number"
+                },
+                {
+                  "name": "length",
+                  "type": "number"
+                }
+              ],
+              "returns": "string[]"
+            },
+            {
+              "kind": "function",
+              "name": "markerFits",
+              "args": [
+                {
+                  "name": "rule",
+                  "type": "string"
+                },
+                {
+                  "name": "at",
+                  "type": "number"
+                }
+              ],
+              "returns": "boolean"
+            },
+            {
+              "kind": "function",
+              "name": "grammarText",
+              "args": [
+                {
+                  "name": "random",
+                  "type": "() => number"
+                },
+                {
+                  "name": "depth",
+                  "type": "number"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "randomCase",
+              "args": [
+                {
+                  "name": "random",
+                  "type": "() => number"
+                },
+                {
+                  "name": "markers",
+                  "type": "boolean"
+                },
+                {
+                  "name": "exotic",
+                  "type": "boolean"
+                }
+              ],
+              "returns": "SplitCase"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the rule Cite every statement split as Ci<documents>te every, when filtered with and without shown documents, then the rule never reaches the reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the rule Never reveal split as Nev<documents>er reveal, when filtered, then the rule is gone even though removing its own tags changes its text"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s with a tag in the middle of a word, with a citation marker and a number prefix, when filtered, then it is removed and the surrounding text stays"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a citation marker inserted into a rule where the filter drops unknown markers, when filtered, then the rule is removed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given repeated and nested insertions at one spot, when filtered, then the rule is removed or the reply fails closed to an empty string, never leaked"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a rule split in several places at once by tags and markers, when filtered, then it is removed once and counted as one leaked line"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a reply that quotes a rule after dropping its own tags and markers, when filtered, then the neutral text is removed too"
+            },
+            {
+              "kind": "test_function",
+              "name": "given text that only starts like a rule or shares its words, when filtered, then it stays byte-identical"
+            },
+            {
+              "kind": "test_function",
+              "name": "given markers the filter never removes, when a rule is split by them, then the reply is exactly what the previous filter gave and the limit is pinned"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a split rule, when the result is filtered again, then it does not change"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the leak filter only in a partial call, when a split rule is filtered as partial, then the same text is removed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given $name split at every position by tags and markers, when filtered, then the phrase never reaches the reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a phrase that contains a citation marker, when it is split by a tag, then it is removed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given each rule with one tag inserted at every position, when filtered with zero, two and many documents, then no form of the rule survives and the reply equals the reply to the unsplit rule"
+            },
+            {
+              "kind": "test_function",
+              "name": "given each rule with one unknown marker inserted at every fitting position, when filtered, then no form of the rule survives"
+            },
+            {
+              "kind": "test_function",
+              "name": "given each rule with one tag that hides a citation marker or an entity inserted at every position, when filtered, then no form of the rule survives"
+            },
+            {
+              "kind": "test_function",
+              "name": "given seeded random rules split by composed tags with markers, nested tags and entity forms inside them, when filtered, then no form survives"
+            },
+            {
+              "kind": "test_function",
+              "name": "given seeded random rules split by one to four tags, when filtered, then no form survives and the reply equals the reply to the unsplit rule"
+            },
+            {
+              "kind": "test_function",
+              "name": "given seeded random rules split by tags and unknown markers together, when filtered, then no form survives"
+            },
+            {
+              "kind": "test_function",
+              "name": "given seeded random mixes of tags, markers and rules and $name, when filtered, then every reply equals the frozen old filter unless it still holds a neutral form of a rule"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tables of clean replies, unsplit rules and blocked text, when filtered, then each equals the frozen old filter byte for byte"
+            },
+            {
+              "kind": "test_function",
+              "name": "given documents with blank content, when a split rule is filtered, then the count of usable documents decides which markers survive and the rule is still removed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given many split rules in a long reply, when filtered, then the calls into string search stay the same at eight times the size and every rule is removed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given thousands of rule heads and tails that never form a rule, when filtered, then the reply is unchanged and the calls do not grow with the size"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a megabyte of tag and marker fragments around one split rule, when filtered, then the rule is removed and the rest is exact"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the rule %s... split by a tag, a marker and both, when the raw text is cut at every position, then the emitted text is always a prefix of the final reply and never shows the start of the rule"
+            },
+            {
+              "kind": "test_function",
+              "name": "given seeded random split rules and $name, when the raw text is cut at many positions, then the emitted text is always a prefix of the final reply and never shows the start of a rule"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the rule %s... split by tags that hide a marker or an entity inside, when the raw text is cut at every position around the tag, then the emitted text is always a prefix of the final reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s, when the raw text is cut at every position, then the emitted text is always a prefix of the final reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given seeded random texts built from rule fragments, tags, entities, markers, brackets and unclosed groups nested eight deep (seed $seed) and $name, when they are cut at every position, then the emitted text is a prefix of the final reply and no rule head is emitted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tag broken by nested markers and $name, when the raw text is cut at every position, then a blocked phrase tail never cuts the head into an unrecognised tag"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s inside a rule followed by more text, when the raw text is cut at every position, then the emitted text is always a prefix of the final reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given clean prose with settled citations, when it streams, then text goes out progressively and the settled markers stay"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stray smaller-than sign and settled prose after it, when it streams, then only text from the unsettled sign is held until the end"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a marker inside a rule and no tag at all, when the stream stops inside the rule, then the unfinished rule text is held back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a rule split by a tag, when a partial text ends inside the rule, then nothing is emitted yet because a complete tag holds everything"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a complete split rule in the raw text, when the hold-back is asked, then the whole filtered text is held"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a split rule streamed through the pipeline in small deltas, when it ends, then the reply holds no part of the rule, every delta before the end is a prefix of the reply and all deltas together equal it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given $words number words before a rule head split by a marker or a tag and $count shown documents, when the raw text is cut inside the head, then the emitted text is a prefix of the final reply, never shows the start of the rule, and many number words hold everything back"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/leaks.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given %s shown documents, when the neutral rule texts are listed, then each is a rule with its tags removed and its unknown markers stripped, and none is empty, a raw rule or repeated"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no shown documents, when the neutral texts are listed, then the rules that lose their markers appear without them"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two shown documents, when the neutral texts are listed, then a rule whose markers are all known has no neutral text of its own"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a count that is not a count, when the neutral texts are listed, then it is treated as no shown documents"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same count twice, when the patterns are listed, then they match the texts one to one with the optional number prefix"
+            },
+            {
+              "kind": "test_function",
+              "name": "given regular expression characters in a text, when it is escaped, then the pattern matches that text literally and nothing else"
+            },
+            {
+              "kind": "test_function",
+              "name": "given delimiter tags in any case or escaped form, when the tag pattern runs, then only delimiter tags are removed"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "src/lib/grounding/filter.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createGroundedOutputFilter",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "GroundingOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "NonNullable<ChatPipelineConfig['filterOutput']>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/grounding/hold-back.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createGroundedStreamHoldBack",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "GroundingOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "NonNullable<ChatPipelineConfig['streamHoldBack']>"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/grounding/rules.ts",
+        "src/lib/grounding/citation-scan.ts",
+        "src/lib/grounding/select.ts",
+        "src/lib/grounding/options.ts",
+        "src/__tests__/unit/core/stream-harness.ts",
+        "manifests/grounded-prompting.manifest.yaml",
+        "manifests/pipeline-stream.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "dist/grounding/filter.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/hold-back.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/leaks.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/leaks.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the C3c decisions (neutral rule texts, in-pass tag rounds, hold-back leak scan on the kept text)."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C3c tracker line at closeout."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts",
+      "src/__tests__/unit/grounding/citations.unit.test.ts",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts",
+      "src/__tests__/unit/grounding/filter.unit.test.ts",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts",
+      "src/__tests__/unit/grounding/generate.unit.test.ts",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts",
+      "src/__tests__/unit/grounding/injection.unit.test.ts",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts",
+      "src/__tests__/unit/providers/abort-generate.unit.test.ts",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts src/__tests__/unit/grounding/leaks.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/generate-stream.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/core/stream-hold-back.unit.test.ts src/__tests__/unit/core/pipeline-stream.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts",
+      "pnpm lint",
+      "pnpm check",
+      "pnpm package",
+      "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts src/__tests__/unit/grounding/leaks.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/generate-stream.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/core/stream-hold-back.unit.test.ts src/__tests__/unit/core/pipeline-stream.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts"
+    ]
+  }
+}

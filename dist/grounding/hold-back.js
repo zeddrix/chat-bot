@@ -1,10 +1,13 @@
 import { createGroundedOutputFilter } from './filter.js';
+import { neutralLeakTexts } from './leaks.js';
 import { resolveGroundingOptions } from './options.js';
 import { LEAK_TEXTS } from './rules.js';
+import { selectWith } from './select.js';
 import { codePointLength } from './util.js';
 const TAG_WINDOW = 4096;
 const CITATION_WINDOW = 256;
 const REGEX_HOLD_BACK = 512;
+const MAX_ROUNDS = 16;
 const LEAK_WINDOW = Math.max(...LEAK_TEXTS.map((text) => text.length)) + 8;
 const TAG_NAMES = ['documents', 'document', 'question'];
 const NUMBER_PREFIX = /^\d{1,2}(?:\.(?: )?)?$/;
@@ -39,19 +42,19 @@ function unsettledTagStart(text) {
     const partial = /&(?:l|lt)?$/iu.exec(text);
     return partial ? partial.index : length;
 }
-function isLeakPrefix(suffix) {
+function isLeakPrefix(suffix, leaks) {
     if (NUMBER_PREFIX.test(suffix))
         return true;
     const lead = NUMBER_LEAD.exec(suffix);
     const rest = lead ? suffix.slice(lead[0].length) : suffix;
     if (rest === '')
         return false;
-    return LEAK_TEXTS.some((leak) => leak.startsWith(rest));
+    return leaks.some((leak) => leak.startsWith(rest));
 }
-function leakStart(text) {
+function leakStart(text, leaks) {
     const length = text.length;
     for (let start = Math.max(0, length - LEAK_WINDOW); start < length; start += 1) {
-        if (isLeakPrefix(text.slice(start)))
+        if (isLeakPrefix(text.slice(start), leaks))
             return start;
     }
     return length;
@@ -93,7 +96,7 @@ function extendBack(text, from) {
     return start;
 }
 export function createGroundedStreamHoldBack(options = {}) {
-    resolveGroundingOptions(options);
+    const o = resolveGroundingOptions(options);
     const filter = createGroundedOutputFilter(options);
     const seen = { last: undefined };
     const lastEvent = () => seen.last;
@@ -108,22 +111,47 @@ export function createGroundedStreamHoldBack(options = {}) {
     for (const pattern of patterns) {
         blocked = Math.max(blocked, typeof pattern === 'string' ? codePointLength(pattern) - 1 : REGEX_HOLD_BACK);
     }
-    function unsafeStart(base) {
-        const start = Math.min(whitespaceStart(base), citationStart(base), blocked > 0 ? lastPoints(base, blocked) : base.length);
-        return start < base.length ? extendBack(base, start) : start;
+    function tailStart(head) {
+        const start = Math.min(whitespaceStart(head), citationStart(head), blocked > 0 ? lastPoints(head, blocked) : head.length);
+        return start < head.length ? extendBack(head, start) : start;
+    }
+    function settledEnd(text) {
+        let end = text.length;
+        for (let round = 0; round < MAX_ROUNDS; round += 1) {
+            const head = text.slice(0, end);
+            const start = Math.min(whitespaceStart(head), citationStart(head));
+            if (start >= head.length)
+                return end;
+            end = extendBack(head, start);
+        }
+        return 0;
+    }
+    function unsafeStart(base, leaks) {
+        let end = base.length;
+        for (let round = 0; round < MAX_ROUNDS; round += 1) {
+            const head = base.slice(0, end);
+            const tail = settledEnd(head.slice(0, tailStart(head)));
+            const kept = head.slice(0, tail);
+            const next = Math.min(leakStart(kept, leaks), unsettledTagStart(kept));
+            if (next >= tail)
+                return tail;
+            end = next;
+        }
+        return 0;
     }
     return ({ text, raw, documents, ctx }) => {
         if (typeof text !== 'string')
             return 0;
         try {
             const source = typeof raw === 'string' ? raw : text;
+            const count = selectWith(documents, o).length;
             seen.last = undefined;
             counting({ text: source, documents, ctx });
             const tally = lastEvent();
             if (tally && tally.leakedLines + tally.delimiterTags + tally.blockedMatches > 0) {
                 return codePointLength(text);
             }
-            const leakRaw = leakStart(source);
+            const leakRaw = leakStart(source, LEAK_TEXTS);
             const rawStart = Math.min(leakRaw, unsettledTagStart(source.slice(0, leakRaw)));
             let base = text;
             if (rawStart < source.length) {
@@ -132,7 +160,7 @@ export function createGroundedStreamHoldBack(options = {}) {
                     return codePointLength(text);
                 base = safe;
             }
-            const kept = base.slice(0, unsafeStart(base));
+            const kept = base.slice(0, unsafeStart(base, [...LEAK_TEXTS, ...neutralLeakTexts(count)]));
             return codePointLength(text) - codePointLength(kept);
         }
         catch {
