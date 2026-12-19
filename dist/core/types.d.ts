@@ -111,6 +111,7 @@ export interface GenerateResult {
     text: string;
     inputTokens?: number;
     outputTokens?: number;
+    requests?: number;
 }
 export type ChatEventKind = 'completed' | 'rejected' | 'flagged' | 'suspicious' | 'budget' | 'unavailable';
 export interface ChatEvent {

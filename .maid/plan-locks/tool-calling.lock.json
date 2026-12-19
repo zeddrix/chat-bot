@@ -1,0 +1,2505 @@
+{
+  "manifest_path": "manifests/tool-calling.manifest.yaml",
+  "manifest_hash": "sha256-contract:65e9184285f3ad989eb94a1cb26c2304c62a0eec1155fcdc2bb519a15624873e",
+  "test_hashes": {
+    "src/__tests__/unit/tools/schema.unit.test.ts": "sha256:661923dde18ec94661b2d4af9287a059f835a1a33a8cd0b8b019a8aba88e42c8",
+    "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:149bb37bb7ebcafce98b6b41df08ab841012552a52381d6edf0596c373dcb835",
+    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+    "src/__tests__/unit/providers/tool-wire.unit.test.ts": "sha256:d9194631aac5d48a67ce25a8b5c68c9b74f2310db777a575284c907bab454dd7",
+    "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:f7fc284fdb90027ef1e0ba5ccf0d4d45079cc66f018e3fd9d28837df5415527f",
+    "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+    "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:1d649e16b97c540c1c00250a3f660bdf529261166867efece81bafd91b949870",
+    "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:b67ae4ca23cdae78c44b76753b28e92e9f88dde89bb5578fb1de0d496e81baf7",
+    "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+    "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+    "src/__tests__/unit/retrieval/chunker.unit.test.ts": "sha256:edd22acaa9e3482c5777498fe516ae7c359300e0be6076f1850c8fdbd9814c06",
+    "src/__tests__/unit/retrieval/bm25.unit.test.ts": "sha256:f81f4ae8357695868e78e279bf258bf9c0575fd6f928dfbd0c15a0d744ac703b",
+    "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts": "sha256:71ca2fdd5ff17f664197ee0e40195540312e2135bf320a15cb96d2e3510184fd",
+    "src/__tests__/unit/retrieval/budget.unit.test.ts": "sha256:a480f593d84d4d0651cd1d784a7d22d16e461761a444e6e880ab1d343ced2100",
+    "src/__tests__/unit/retrieval/version.unit.test.ts": "sha256:e814d378ff9ac55e2b10e9de76ce3aa9cbad10c5c6914983265ed86c02d07dee",
+    "src/__tests__/unit/retrieval/sources.unit.test.ts": "sha256:1b8cd77d7d66541332fe59058b9c22f9e381001644f7dffed915c22af6367d4c",
+    "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+    "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+    "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+    "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+    "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+    "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+    "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+    "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+    "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+    "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+    "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+    "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+    "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+    "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+    "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+    "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+    "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+    "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+    "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+    "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+    "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+    "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+    "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+    "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+  },
+  "created_at": "2026-12-19T02:42:59.038390+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:3b2dde341e602652ebabc041c1631b66290fa2a4b15fbea7630e5780394895a5",
+      "prior_test_hashes": {
+        "src/__tests__/unit/tools/schema.unit.test.ts": "sha256:661923dde18ec94661b2d4af9287a059f835a1a33a8cd0b8b019a8aba88e42c8",
+        "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:52f70382c3b0dc774a660ae57ce430a0d418f71e89664348538e98fcdbb6f2b5",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:92f77ce8a618b393f49a705cbe5cde0b825baf1974fa696c7cbe1538ec2429a9",
+        "src/__tests__/unit/providers/tool-wire.unit.test.ts": "sha256:d9194631aac5d48a67ce25a8b5c68c9b74f2310db777a575284c907bab454dd7",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:f7fc284fdb90027ef1e0ba5ccf0d4d45079cc66f018e3fd9d28837df5415527f",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:1d649e16b97c540c1c00250a3f660bdf529261166867efece81bafd91b949870",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:b67ae4ca23cdae78c44b76753b28e92e9f88dde89bb5578fb1de0d496e81baf7",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/retrieval/chunker.unit.test.ts": "sha256:edd22acaa9e3482c5777498fe516ae7c359300e0be6076f1850c8fdbd9814c06",
+        "src/__tests__/unit/retrieval/bm25.unit.test.ts": "sha256:f81f4ae8357695868e78e279bf258bf9c0575fd6f928dfbd0c15a0d744ac703b",
+        "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts": "sha256:71ca2fdd5ff17f664197ee0e40195540312e2135bf320a15cb96d2e3510184fd",
+        "src/__tests__/unit/retrieval/budget.unit.test.ts": "sha256:a480f593d84d4d0651cd1d784a7d22d16e461761a444e6e880ab1d343ced2100",
+        "src/__tests__/unit/retrieval/version.unit.test.ts": "sha256:e814d378ff9ac55e2b10e9de76ce3aa9cbad10c5c6914983265ed86c02d07dee",
+        "src/__tests__/unit/retrieval/sources.unit.test.ts": "sha256:1b8cd77d7d66541332fe59058b9c22f9e381001644f7dffed915c22af6367d4c",
+        "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+        "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+        "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+        "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+        "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+        "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-19T02:44:00.628996+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/tool-calling.manifest.yaml -> manifests/tool-calling.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:54d7784b43f99e5ba7720c591720531b0eb47a7103ea021156ac9162f0a6f3c7",
+      "prior_test_hashes": {
+        "src/__tests__/unit/tools/schema.unit.test.ts": "sha256:661923dde18ec94661b2d4af9287a059f835a1a33a8cd0b8b019a8aba88e42c8",
+        "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:52f70382c3b0dc774a660ae57ce430a0d418f71e89664348538e98fcdbb6f2b5",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:92f77ce8a618b393f49a705cbe5cde0b825baf1974fa696c7cbe1538ec2429a9",
+        "src/__tests__/unit/providers/tool-wire.unit.test.ts": "sha256:d9194631aac5d48a67ce25a8b5c68c9b74f2310db777a575284c907bab454dd7",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:f7fc284fdb90027ef1e0ba5ccf0d4d45079cc66f018e3fd9d28837df5415527f",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:1d649e16b97c540c1c00250a3f660bdf529261166867efece81bafd91b949870",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:b67ae4ca23cdae78c44b76753b28e92e9f88dde89bb5578fb1de0d496e81baf7",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/retrieval/chunker.unit.test.ts": "sha256:edd22acaa9e3482c5777498fe516ae7c359300e0be6076f1850c8fdbd9814c06",
+        "src/__tests__/unit/retrieval/bm25.unit.test.ts": "sha256:f81f4ae8357695868e78e279bf258bf9c0575fd6f928dfbd0c15a0d744ac703b",
+        "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts": "sha256:71ca2fdd5ff17f664197ee0e40195540312e2135bf320a15cb96d2e3510184fd",
+        "src/__tests__/unit/retrieval/budget.unit.test.ts": "sha256:a480f593d84d4d0651cd1d784a7d22d16e461761a444e6e880ab1d343ced2100",
+        "src/__tests__/unit/retrieval/version.unit.test.ts": "sha256:e814d378ff9ac55e2b10e9de76ce3aa9cbad10c5c6914983265ed86c02d07dee",
+        "src/__tests__/unit/retrieval/sources.unit.test.ts": "sha256:1b8cd77d7d66541332fe59058b9c22f9e381001644f7dffed915c22af6367d4c",
+        "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+        "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+        "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+        "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+        "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+        "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-19T03:20:54.358737+00:00",
+      "reason": "C5 review: strict tool id repair (Anthropic id pattern) and per-loop anonymous context; tests first",
+      "agent": {
+        "model": "claude-sonnet-5-5",
+        "client": "claude-code",
+        "skills": [
+          "maid-implement-draft"
+        ],
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [
+          "src/__tests__/unit/tools/loop.unit.test.ts:given a replacement id that collides with a later provider id, when run, then every id stays unique and strict",
+          "src/__tests__/unit/tools/loop.unit.test.ts:given a replacement id that collides with a later provider id, when run, then every id stays unique and strict:kind=test_function",
+          "src/__tests__/unit/tools/loop.unit.test.ts:given a tool that changes its context, when a later loop runs without a context, then that loop sees a fresh anonymous context",
+          "src/__tests__/unit/tools/loop.unit.test.ts:given a tool that changes its context, when a later loop runs without a context, then that loop sees a fresh anonymous context:kind=test_function",
+          "src/__tests__/unit/tools/loop.unit.test.ts:given provider ids with dots or colons, when run, then they are replaced by strict call ids on the wire",
+          "src/__tests__/unit/tools/loop.unit.test.ts:given provider ids with dots or colons, when run, then they are replaced by strict call ids on the wire:kind=test_function",
+          "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given an OpenAI-style provider that issued a dotted call id and then failed, when the chain falls back to Anthropic, then the tool ids on the Anthropic wire are strict and paired",
+          "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given an OpenAI-style provider that issued a dotted call id and then failed, when the chain falls back to Anthropic, then the tool ids on the Anthropic wire are strict and paired:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:caef91025e0b7d9aa08e69e38bb50e6527cd20b2fd6d6a9272ce5c3fa7a8ef86",
+      "prior_test_hashes": {
+        "src/__tests__/unit/tools/schema.unit.test.ts": "sha256:661923dde18ec94661b2d4af9287a059f835a1a33a8cd0b8b019a8aba88e42c8",
+        "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:d5c9646144473b952df49978c8f07803c4c5f0853656105a417d2a642e21be50",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/providers/tool-wire.unit.test.ts": "sha256:d9194631aac5d48a67ce25a8b5c68c9b74f2310db777a575284c907bab454dd7",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:f7fc284fdb90027ef1e0ba5ccf0d4d45079cc66f018e3fd9d28837df5415527f",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:1d649e16b97c540c1c00250a3f660bdf529261166867efece81bafd91b949870",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:b67ae4ca23cdae78c44b76753b28e92e9f88dde89bb5578fb1de0d496e81baf7",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/retrieval/chunker.unit.test.ts": "sha256:edd22acaa9e3482c5777498fe516ae7c359300e0be6076f1850c8fdbd9814c06",
+        "src/__tests__/unit/retrieval/bm25.unit.test.ts": "sha256:f81f4ae8357695868e78e279bf258bf9c0575fd6f928dfbd0c15a0d744ac703b",
+        "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts": "sha256:71ca2fdd5ff17f664197ee0e40195540312e2135bf320a15cb96d2e3510184fd",
+        "src/__tests__/unit/retrieval/budget.unit.test.ts": "sha256:a480f593d84d4d0651cd1d784a7d22d16e461761a444e6e880ab1d343ced2100",
+        "src/__tests__/unit/retrieval/version.unit.test.ts": "sha256:e814d378ff9ac55e2b10e9de76ce3aa9cbad10c5c6914983265ed86c02d07dee",
+        "src/__tests__/unit/retrieval/sources.unit.test.ts": "sha256:1b8cd77d7d66541332fe59058b9c22f9e381001644f7dffed915c22af6367d4c",
+        "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+        "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+        "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+        "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+        "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+        "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-19T03:25:51.303609+00:00",
+      "reason": "C5 review: mechanical fix of the id-collision test (earlier-id collision scenario) and its title",
+      "agent": {
+        "model": "claude-sonnet-5-5",
+        "client": "claude-code",
+        "skills": [
+          "maid-implement-draft"
+        ],
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [
+          "src/__tests__/unit/tools/loop.unit.test.ts:given a replacement id that collides with an earlier provider id, when run, then every id stays unique and strict",
+          "src/__tests__/unit/tools/loop.unit.test.ts:given a replacement id that collides with an earlier provider id, when run, then every id stays unique and strict:kind=test_function"
+        ],
+        "artifacts_removed": [
+          "src/__tests__/unit/tools/loop.unit.test.ts:given a replacement id that collides with a later provider id, when run, then every id stays unique and strict",
+          "src/__tests__/unit/tools/loop.unit.test.ts:given a replacement id that collides with a later provider id, when run, then every id stays unique and strict:kind=test_function"
+        ],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T03:21:52.813672+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/tools/schema.unit.test.ts src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/providers/tool-wire.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/retrieval/chunker.unit.test.ts src/__tests__/unit/retrieval/bm25.unit.test.ts src/__tests__/unit/retrieval/bm25-parity.unit.test.ts src/__tests__/unit/retrieval/budget.unit.test.ts src/__tests__/unit/retrieval/version.unit.test.ts src/__tests__/unit/retrieval/sources.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization",
+        "exit_code": 1,
+        "output_tail": "     75|  throw new Error('expected the provider to reject');\n       |        ^\n     76| }\n     77| \n \u276f src/__tests__/unit/providers/tool-wire.unit.test.ts:676:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[26/27]\u23af\n\n FAIL  src/__tests__/unit/providers/tool-wire.unit.test.ts > anthropic tool wire > given an anthropic strictTools value that is not a boolean, when created, then a TypeError is thrown\nAssertionError: expected function to throw an error, but it didn't\n \u276f src/__tests__/unit/providers/tool-wire.unit.test.ts:685:69\n    683| \n    684|  it('given an anthropic strictTools value that is not a boolean, when \u2026\n    685|   expect(() => anthropic({ strictTools: 1 as unknown as boolean })).to\u2026\n       |                                                                     ^\n    686|  });\n    687| });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[27/27]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatMessage.svelte\n  24:5  warning  Each block should have a key  svelte/require-each-key\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatWidget.svelte\n  27:4   warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n  27:34  warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n\n\u2716 3 problems (0 errors, 3 warnings)\n",
+        "classification": "not_red"
+      },
+      {
+        "command": "pnpm check",
+        "exit_code": 1,
+        "output_tail": "1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 29:24 \"Cannot find module '../../../lib/tools/index.js' or its corresponding type declarations.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 30:31 \"Cannot find module '../../../lib/tools/errors.js' or its corresponding type declarations.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 31:27 \"Cannot find module '../../../lib/tools/with-tools.js' or its corresponding type declarations.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 47:8 \"Cannot find module '../../../lib/tools/types.js' or its corresponding type declarations.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 77:3 \"Object literal may only specify known properties, and 'toolCalls' does not exist in type 'Partial<ProviderResult>'.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 169:4 \"Object literal may only specify known properties, and 'forContext' does not exist in type 'ChatProvider'.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 169:17 \"Parameter 'ctx' implicitly has an 'any' type.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 276:23 \"Property 'toolRounds' does not exist on type 'ProviderRequest'.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 448:25 \"Property 'toolRounds' does not exist on type 'ProviderRequest'.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 469:23 \"Property 'toolRounds' does not exist on type 'ProviderRequest'.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 521:34 \"Property 'toolRounds' does not exist on type 'ProviderRequest'.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 594:23 \"Namespace '\\\"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/server\\\"' has no exported member 'ChatTool'.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 595:23 \"Namespace '\\\"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/server\\\"' has no exported member 'ToolSchema'.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 596:50 \"Argument of type '\\\"tools\\\"' is not assignable to parameter of type 'keyof ProviderRequest'.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 597:32 \"Property 'toolChoice' does not exist on type 'ProviderRequest'.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 598:31 \"Property 'requests' does not exist on type 'ProviderResult'.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 599:31 \"Property 'requests' does not exist on type 'GenerateResult'.\"\n1797650502845 ERROR \"src/__tests__/unit/tools/tools-pipeline.unit.test.ts\" 600:23 \"Namespace '\\\"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/server\\\"' has no exported member 'ProviderToolRound'.\"\n1797650502845 COMPLETED 466 FILES 89 ERRORS 0 WARNINGS 4 FILES_WITH_PROBLEMS\n\u2009ELIFECYCLE\u2009 Command failed with exit code 1.",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm package",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 package /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-package\n\nsrc/lib -> dist",
+        "classification": "not_red"
+      },
+      {
+        "command": "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": {
+    "model": "claude-sonnet-5-5",
+    "client": "claude-code",
+    "skills": [
+      "maid-implement-draft"
+    ],
+    "source": "flags"
+  },
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a malformed round, when generating, then it fails BAD_REQUEST before any SDK call",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a malformed round, when generating, then it fails BAD_REQUEST before any SDK call:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a refusal, when tools were requested, then it is still REFUSED",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a refusal, when tools were requested, then it is still REFUSED:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a reply with neither text nor tool calls, when parsed, then it is unavailable with or without tools",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a reply with neither text nor tool calls, when parsed, then it is unavailable with or without tools:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a reply with tool calls and null content, when parsed, then the calls come back with empty text and usage",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a reply with tool calls and null content, when parsed, then the calls come back with empty text and usage:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a round whose results do not match its calls, or a malformed round, when generating, then it fails BAD_REQUEST before any request",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a round whose results do not match its calls, or a malformed round, when generating, then it fails BAD_REQUEST before any request:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a round without preamble text, when generating, then the assistant content is null",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a round without preamble text, when generating, then the assistant content is null:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a round without text and with unusable arguments, when generating, then there is no text block and the input is an empty object",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a round without text and with unusable arguments, when generating, then there is no text block and the input is an empty object:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a strictTools value that is not a boolean, when created, then a TypeError is thrown",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a strictTools value that is not a boolean, when created, then a TypeError is thrown:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a tool round, when generating, then the assistant tool calls and the tool results follow the turns in order",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a tool round, when generating, then the assistant tool calls and the tool results follow the turns in order:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a tool round, when generating, then the turns are followed by an assistant message with text and tool_use blocks and one user message with all tool_result blocks",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a tool round, when generating, then the turns are followed by an assistant message with text and tool_use blocks and one user message with all tool_result blocks:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a tool_use reply without text, when parsed, then empty text is accepted",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a tool_use reply without text, when parsed, then empty text is accepted:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a tool_use reply, when parsed, then the calls come back with text, stringified input and usage",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given a tool_use reply, when parsed, then the calls come back with text, stringified input and usage:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given an anthropic strictTools value that is not a boolean, when created, then a TypeError is thrown",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given an anthropic strictTools value that is not a boolean, when created, then a TypeError is thrown:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given events, when a tool run is attempted, then the provider events stay content-free",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given events, when a tool run is attempted, then the provider events stay content-free:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given forty tool calls, when parsed, then only sixteen are returned",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given forty tool calls, when parsed, then only sixteen are returned:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given no tool fields, when generating, then the body is exactly the pre-tools body",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given no tool fields, when generating, then the body is exactly the pre-tools body:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given no tool fields, when generating, then the params are exactly the pre-tools params",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given no tool fields, when generating, then the params are exactly the pre-tools params:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given odd tool call shapes, when parsed, then arguments objects are stringified and unusable entries are skipped",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given odd tool call shapes, when parsed, then arguments objects are stringified and unusable entries are skipped:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given only provider level tools, when generating, then the earlier behaviour is unchanged",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given only provider level tools, when generating, then the earlier behaviour is unchanged:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given provider level tools and request tools, when generating, then the provider tools come first",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given provider level tools and request tools, when generating, then the provider tools come first:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given strictTools, when generating with tools, then each tool carries strict true and only then",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given strictTools, when generating with tools, then each tool carries strict true and only then:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given strictTools, when generating with tools, then every function carries strict true and only then",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given strictTools, when generating with tools, then every function carries strict true and only then:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tool calls in a reply to a request without tools, when parsed, then they are ignored and a blank reply is unavailable",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tool calls in a reply to a request without tools, when parsed, then they are ignored and a blank reply is unavailable:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tool calls with text, when parsed, then both the text and the calls are returned",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tool calls with text, when parsed, then both the text and the calls are returned:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tool rounds but no tools, when generating, then the rounds are ignored",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tool rounds but no tools, when generating, then the rounds are ignored and no tool field is sent",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tool rounds but no tools, when generating, then the rounds are ignored and no tool field is sent:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tool rounds but no tools, when generating, then the rounds are ignored:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given toolChoice none, when generating, then tool_choice is none",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given toolChoice none, when generating, then tool_choice is none:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given toolChoice none, when generating, then tool_choice none is sent and auto stays implicit",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given toolChoice none, when generating, then tool_choice none is sent and auto stays implicit:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tool_use blocks in a reply to a request without request tools, when parsed, then they are ignored",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tool_use blocks in a reply to a request without request tools, when parsed, then they are ignored:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tool_use blocks with a stop reason other than tool_use, when parsed, then they are ignored",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tool_use blocks with a stop reason other than tool_use, when parsed, then they are ignored:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tools, when generating, then the body lists them as OpenAI functions after the standard keys and sends no tool_choice",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tools, when generating, then the body lists them as OpenAI functions after the standard keys and sends no tool_choice:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tools, when generating, then they are sent as Anthropic tools with input_schema and tool_choice auto",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given tools, when generating, then they are sent as Anthropic tools with input_schema and tool_choice auto:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given two rounds, when generating, then roles alternate in order",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given two rounds, when generating, then roles alternate in order:kind=test_function",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given unusual tool_use blocks, when parsed, then bad inputs become empty arguments and at most sixteen calls are kept",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts:given unusual tool_use blocks, when parsed, then bad inputs become empty arguments and at most sixteen calls are kept:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a bound provider, when inspected, then it has the same name, no further forContext and does not expose tools",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a bound provider, when inspected, then it has the same name, no further forContext and does not expose tools:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a call count above sixteen, when run, then only sixteen calls are considered",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a call count above sixteen, when run, then only sixteen calls are considered:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a fast tool, when it finishes, then its timeout timer is cleared and the caller abort listener is removed",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a fast tool, when it finishes, then its timeout timer is cleared and the caller abort listener is removed:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a hostile string inside valid arguments, when run, then it reaches execute as plain data and the request echo is canonical json",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a hostile string inside valid arguments, when run, then it reaches execute as plain data and the request echo is canonical json:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a hostile tool result, when rendered, then it cannot close the delimiter, forge tags or smuggle control characters",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a hostile tool result, when rendered, then it cannot close the delimiter, forge tags or smuggle control characters:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a keyIndex on the last step, when generated, then it is kept on the result",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a keyIndex on the last step, when generated, then it is kept on the result:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a loop, when it runs, then the caller request and message array are never mutated",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a loop, when it runs, then the caller request and message array are never mutated:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a million character arguments string, when run, then it is refused quickly without parsing",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a million character arguments string, when run, then it is refused quickly without parsing:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a model that still asks for a tool on step three, when generated, then the loop refuses with STEP_LIMIT, runs nothing more and makes no fourth call",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a model that still asks for a tool on step three, when generated, then the loop refuses with STEP_LIMIT, runs nothing more and makes no fourth call:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a one million character result, when run, then it completes within a generous time bound and the content stays small",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a one million character result, when run, then it completes within a generous time bound and the content stays small:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a provider chain whose first provider fails on step two, when generated, then the second provider receives the full tool round and answers",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a provider chain whose first provider fails on step two, when generated, then the second provider receives the full tool round and answers:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a provider failure on step two, when generated, then the same error is thrown, the tool ran once and a retry sends an identical request sequence",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a provider failure on step two, when generated, then the same error is thrown, the tool ran once and a retry sends an identical request sequence:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a provider that is not a provider, when wrapped, then a TypeError is thrown",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a provider that is not a provider, when wrapped, then a TypeError is thrown:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a provider that mutates the tools array it receives, when the next step runs, then the registry is unaffected",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a provider that mutates the tools array it receives, when the next step runs, then the registry is unaffected:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a provider that returns calls when tools are forbidden, when it is the last step, then the loop throws STEP_LIMIT without executing them",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a provider that returns calls when tools are forbidden, when it is the last step, then the loop throws STEP_LIMIT without executing them:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a provider, a request, tools and options, when run directly, then it behaves like the wrapped provider",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a provider, a request, tools and options, when run directly, then it behaves like the wrapped provider:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a replacement id that collides with an earlier provider id, when run, then every id stays unique and strict",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a replacement id that collides with an earlier provider id, when run, then every id stays unique and strict:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a request without a system prompt, when generated, then the system is exactly the tool rules",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a request without a system prompt, when generated, then the system is exactly the tool rules:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a result longer than maxResultChars, when run, then it is cut by code points, marked truncated and an exact fit is not cut",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a result longer than maxResultChars, when run, then it is cut by code points, marked truncated and an exact fit is not cut:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a result nested one hundred thousand levels deep, when run, then it is capped like any other result within a generous time bound",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a result nested one hundred thousand levels deep, when run, then it is capped like any other result within a generous time bound:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a run with a tool, when events are collected, then they are content-free and carry the step, tool name, duration and outcome",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a run with a tool, when events are collected, then they are content-free and carry the step, tool name, duration and outcome:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a signal, when the provider is called, then the very same signal is passed on every step",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a signal, when the provider is called, then the very same signal is passed on every step:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a sink that starts another generation from inside an event, when events fire, then both runs complete independently",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a sink that starts another generation from inside an event, when events fire, then both runs complete independently:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a sink that throws or rejects, when events fire, then the loop is unaffected",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a sink that throws or rejects, when events fire, then the loop is unaffected:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool call, when generated, then the tool runs with the validated arguments and the next request carries the exact round",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool call, when generated, then the tool runs with the validated arguments and the next request carries the exact round:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool defined as an object method, when it runs, then it keeps its own this",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool defined as an object method, when it runs, then it keeps its own this:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool result, when rendered, then the exact delimited and escaped string is fed back",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool result, when rendered, then the exact delimited and escaped string is fed back:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool that changes its context, when a later loop runs without a context, then that loop sees a fresh anonymous context",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool that changes its context, when a later loop runs without a context, then that loop sees a fresh anonymous context:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool that never finishes, when its timeout passes, then a TIMEOUT result is fed back, its signal is aborted and no timer is left",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool that never finishes, when its timeout passes, then a TIMEOUT result is fed back, its signal is aborted and no timer is left:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool that returns null, zero, false, an empty string and an empty list, when run, then they are valid results",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool that returns null, zero, false, an empty string and an empty list, when run, then they are valid results:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool that settles late after its timeout, when it resolves or rejects, then the late outcome is ignored without an unhandled rejection",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool that settles late after its timeout, when it resolves or rejects, then the late outcome is ignored without an unhandled rejection:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool that throws, rejects, returns nothing or returns unserializable values, when run, then each becomes a content-free error and no secret leaks",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool that throws, rejects, returns nothing or returns unserializable values, when run, then each becomes a content-free error and no secret leaks:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool whose fields change after wrapping, when called, then the wrapped snapshot is used",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool whose fields change after wrapping, when called, then the wrapped snapshot is used:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool with per-tool limits, when the defaults apply, then the timeout defaults to five seconds",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a tool with per-tool limits, when the defaults apply, then the timeout defaults to five seconds:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a wrapped provider, when generate is called without a context, then tools see the default anonymous context and forContext gives the app context",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given a wrapped provider, when generate is called without a context, then tools see the default anonymous context and forContext gives the app context:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given an abort after step one, when step two starts, then the loop rejects without calling the provider again",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given an abort after step one, when step two starts, then the loop rejects without calling the provider again:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given an abort between two calls of one step, when it fires, then the second call never runs",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given an abort between two calls of one step, when it fires, then the second call never runs:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given an abort fired from an event sink between two calls, when the next call is due, then it never runs",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given an abort fired from an event sink between two calls, when the next call is due, then it never runs:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given an abort while a tool runs, when it fires, then the tool signal aborts, the loop rejects with ABORTED and no further model step happens",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given an abort while a tool runs, when it fires, then the tool signal aborts, the loop rejects with ABORTED and no further model step happens:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given an already aborted signal, when generated, then it rejects with ABORTED before any provider call",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given an already aborted signal, when generated, then it rejects with ABORTED before any provider call:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given blank arguments for a tool without required properties, when run, then they count as an empty object",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given blank arguments for a tool without required properties, when run, then they count as an empty object:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given calls that differ only in arguments, when run, then each one executes",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given calls that differ only in arguments, when run, then each one executes:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given duplicate names, too many tools and a non-array, when wrapped, then each throws a TypeError",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given duplicate names, too many tools and a non-array, when wrapped, then each throws a TypeError:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given empty, repeated and unsafe call ids across steps, when run, then every id on the wire is unique and well formed",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given empty, repeated and unsafe call ids across steps, when run, then every id on the wire is unique and well formed:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given forContext with something that is not a context, when called, then the default context of the wrapper is used",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given forContext with something that is not a context, when called, then the default context of the wrapper is used:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given hostile runs, when everything is done, then Object.prototype is untouched",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given hostile runs, when everything is done, then Object.prototype is untouched:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given invalid tools or options, when run directly, then it rejects synchronously with a TypeError",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given invalid tools or options, when run directly, then it rejects synchronously with a TypeError:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given malformed tool call entries from a provider, when run, then they are normalized and each valid slot still gets a result",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given malformed tool call entries from a provider, when run, then they are normalized and each valid slot still gets a result:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given maxSteps two and five, when configured, then the loop runs exactly that many model steps",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given maxSteps two and five, when configured, then the loop runs exactly that many model steps:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given maxToolCalls one, when two calls come, then only the first runs",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given maxToolCalls one, when two calls come, then only the first runs:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given more calls than maxToolCalls across steps, when run, then the extra calls get TOOL_LIMIT results and never execute",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given more calls than maxToolCalls across steps, when run, then the extra calls get TOOL_LIMIT results and never execute:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given no tools, an empty list or undefined, when wrapped, then the provider itself comes back and the request is untouched",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given no tools, an empty list or undefined, when wrapped, then the provider itself comes back and the request is untouched:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given provider ids with dots or colons, when run, then they are replaced by strict call ids on the wire",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given provider ids with dots or colons, when run, then they are replaced by strict call ids on the wire:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given the same call repeated with the keys in another order, when run, then it is a DUPLICATE_CALL and does not execute again",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given the same call repeated with the keys in another order, when run, then it is a DUPLICATE_CALL and does not execute again:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given the same script run twice, when compared, then the requests and results are identical",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given the same script run twice, when compared, then the requests and results are identical:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given the tool list a provider receives, when it tries to change it, then the wire tools and their schemas are frozen",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given the tool list a provider receives, when it tries to change it, then the wire tools and their schemas are frozen:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given tokens missing on some steps, when summed, then only reported counts are added and absent ones stay absent",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given tokens missing on some steps, when summed, then only reported counts are added and absent ones stay absent:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given tool calls on steps one and two and an answer on step three, when generated, then three model steps are allowed and only the last one forbids tools",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given tool calls on steps one and two and an answer on step three, when generated, then three model steps are allowed and only the last one forbids tools:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given tool calls that is not an array, when run, then the step counts as an answer",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given tool calls that is not an array, when run, then the step counts as an answer:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given tool names that are inherited object names, when registered and called, then they are ordinary tools",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given tool names that are inherited object names, when registered and called, then they are ordinary tools:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given tools and a model that answers at once, when generated, then the provider is called once with the tool wire, the rules appended and the counts of one request",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given tools and a model that answers at once, when generated, then the provider is called once with the tool wire, the rules appended and the counts of one request:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given two calls in one step, when run, then they run one after the other in the model order and the results keep that order",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given two calls in one step, when run, then they run one after the other in the model order and the results keep that order:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given two concurrent loops on one wrapper with different contexts, when they interleave, then each tool call sees its own context and results never cross",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given two concurrent loops on one wrapper with different contexts, when they interleave, then each tool call sees its own context and results never cross:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a 10 million character string and a million item array, when validated, then both are rejected without scanning them within a generous time bound",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a 10 million character string and a million item array, when validated, then both are rejected without scanning them within a generous time bound:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a 100000 level deep array, when validated, then it is a type error found without recursion",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a 100000 level deep array, when validated, then it is a type error found without recursion:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a hostile property name, when reported, then the issue never echoes the name",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a hostile property name, when reported, then the issue never echoes the name:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a million characters and a deeply nested payload, when parsed, then both are rejected within a generous time bound",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a million characters and a deeply nested payload, when parsed, then both are rejected within a generous time bound:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a non-string input, when parsed, then it is rejected as size and never throws",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a non-string input, when parsed, then it is rejected as size and never throws:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a number outside JSON, when validated, then NaN and Infinity are rejected as types",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a number outside JSON, when validated, then NaN and Infinity are rejected as types:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a schema nested seven levels deep, when compiled, then it throws and six levels still compile",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a schema nested seven levels deep, when compiled, then it throws and six levels still compile:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a schema that was not normalized, when arguments are validated, then the default string and array limits still apply",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a schema that was not normalized, when arguments are validated, then the default string and array limits still apply:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a schema with more than 256 nodes, when compiled, then it throws",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a schema with more than 256 nodes, when compiled, then it throws:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a schema, when compiled and the input is mutated afterwards, then the compiled copy does not change",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a schema, when compiled and the input is mutated afterwards, then the compiled copy does not change:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a valid schema, when compiled, then it returns a normalized copy with defaults and a fixed key order",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given a valid schema, when compiled, then it returns a normalized copy with defaults and a fixed key order:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given an array below its minimum item count, when validated, then it reports items",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given an array below its minimum item count, when validated, then it reports items:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given an array item that carries a forbidden key, when validated, then the item is rejected",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given an array item that carries a forbidden key, when validated, then the item is rejected:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given an escaped quote that would end a string early, when parsed, then the brackets after it stay inside the string",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given an escaped quote that would end a string early, when parsed, then the brackets after it stay inside the string:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given an inherited property name only, when validated, then inherited names do not satisfy required",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given an inherited property name only, when validated, then inherited names do not satisfy required:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given an object without a prototype, when validated, then it is accepted like a plain object",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given an object without a prototype, when validated, then it is accepted like a plain object:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given an own __proto__ key, when parsed, then it stays a plain data property and nothing is polluted",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given an own __proto__ key, when parsed, then it stays a plain data property and nothing is polluted:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given astral characters, when the length is counted, then it counts code points not UTF-16 units",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given astral characters, when the length is counted, then it counts code points not UTF-16 units:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given brackets and escaped quotes inside strings, when parsed, then they do not count as depth",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given brackets and escaped quotes inside strings, when parsed, then they do not count as depth:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given broken json, when parsed, then it reports a syntax error and never throws",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given broken json, when parsed, then it reports a syntax error and never throws:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given closers before openers, when parsed, then the text fails as syntax and enough openers still trip the depth limit",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given closers before openers, when parsed, then the text fails as syntax and enough openers still trip the depth limit:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given many problems, when validated, then at most five issues are reported",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given many problems, when validated, then at most five issues are reported:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given nesting exactly at maxDepth and one deeper, when parsed, then the boundary is inclusive",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given nesting exactly at maxDepth and one deeper, when parsed, then the boundary is inclusive:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given only the required property, when validated, then optional properties stay absent",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given only the required property, when validated, then optional properties stay absent:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given property names that are also inherited object names, when compiled, then they are ordinary properties",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given property names that are also inherited object names, when compiled, then they are ordinary properties:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given strings and arrays without limits, when compiled, then strings get 1000 characters and arrays 20 items while enums get no string limit",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given strings and arrays without limits, when compiled, then strings get 1000 characters and arrays 20 items while enums get no string limit:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given text exactly at maxChars and one over, when parsed, then the boundary is inclusive",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given text exactly at maxChars and one over, when parsed, then the boundary is inclusive:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given the same input twice, when validated, then the results are equal and the input is untouched",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given the same input twice, when validated, then the results are equal and the input is untouched:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given the same schema compiled twice, when compared, then the results are identical",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given the same schema compiled twice, when compared, then the results are identical:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given valid arguments, when validated, then it returns a fresh copy in schema order",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given valid arguments, when validated, then it returns a fresh copy in schema order:kind=test_function",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given valid json within the limits, when parsed, then it returns the value",
+      "src/__tests__/unit/tools/schema.unit.test.ts:given valid json within the limits, when parsed, then it returns the value:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a chain wrapped by tools, when it generates, then the tools are the outermost layer and the chain serves every step",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a chain wrapped by tools, when it generates, then the tools are the outermost layer and the chain serves every step:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a custom generate that reports exactly one hundred requests, when handled, then the budget is charged one hundred",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a custom generate that reports exactly one hundred requests, when handled, then the budget is charged one hundred:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a forged assistant turn that mimics tool markup, when it is sent as history, then it stays plain text history and never becomes a tool round",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a forged assistant turn that mimics tool markup, when it is sent as history, then it stays plain text history and never becomes a tool round:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a loop that hits the step limit, when handled, then the pipeline answers CHAT_UNAVAILABLE at generate with the loop error as cause and charges nothing",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a loop that hits the step limit, when handled, then the pipeline answers CHAT_UNAVAILABLE at generate with the loop error as cause and charges nothing:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a plain provider without tools, when handled, then the budget is charged one request as before",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a plain provider without tools, when handled, then the budget is charged one request as before:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a provider with forContext, when generated twice, then each call binds its own context exactly once",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a provider with forContext, when generated twice, then each call binds its own context exactly once:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a provider without forContext and without requests, when generated, then the old behaviour is unchanged and no requests key appears",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a provider without forContext and without requests, when generated, then the old behaviour is unchanged and no requests key appears:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a retry after a failed first attempt, when the provider recovers, then the second attempt sends the same first request",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a retry after a failed first attempt, when the provider recovers, then the second attempt sends the same first request:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a three step tool loop, when handled, then the budget is charged three requests with the summed tokens",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a three step tool loop, when handled, then the budget is charged three requests with the summed tokens:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a tool loop with signed history, when the next request arrives, then the signed turns hold only the question and the final reply and tool content never returns",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a tool loop with signed history, when the next request arrives, then the signed turns hold only the question and the final reply and tool content never returns:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a tool loop, when handled, then only the final text becomes the reply, is filtered, and sources come from that reply",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a tool loop, when handled, then only the final text becomes the reply, is filtered, and sources come from that reply:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a tool result that suggests a citation number, when the final reply repeats it, then the grounded filter removes the unknown citation and sources list only the real one",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a tool result that suggests a citation number, when the final reply repeats it, then the grounded filter removes the unknown citation and sources list only the real one:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a wrapped provider, when generated, then the app context reaches the tool and the model step count is reported as requests",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given a wrapped provider, when generated, then the app context reaches the tool and the model step count is reported as requests:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given an OpenAI-style provider that issued a dotted call id and then failed, when the chain falls back to Anthropic, then the tool ids on the Anthropic wire are strict and paired",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given an OpenAI-style provider that issued a dotted call id and then failed, when the chain falls back to Anthropic, then the tool ids on the Anthropic wire are strict and paired:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given createGroundedGenerate over a tools provider, when generated, then the system carries the grounded prompt and the tool rules and the message carries the escaped documents",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given createGroundedGenerate over a tools provider, when generated, then the system carries the grounded prompt and the tool rules and the message carries the escaped documents:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given package.json, when its exports map is read, then ./tools points at the packaged files and the earlier entries stay",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given package.json, when its exports map is read, then ./tools points at the packaged files and the earlier entries stay:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given the legacy prompt builder, when it is still imported from the server entry, then it is untouched by the tools additions",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given the legacy prompt builder, when it is still imported from the server entry, then it is untouched by the tools additions:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given the public types, when imported, then the tool and provider additions have their documented shapes",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given the public types, when imported, then the tool and provider additions have their documented shapes:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given the server entry, when its exports are listed, then every tools name is the same value and the earlier names stay",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given the server entry, when its exports are listed, then every tools name is the same value and the earlier names stay:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given the tool helper types, when composed, then they have their documented shapes",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given the tool helper types, when composed, then they have their documented shapes:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given the tools entry, when its runtime exports are listed, then exactly the documented names are exported",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given the tools entry, when its runtime exports are listed, then exactly the documented names are exported:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given two pipelines running at once, when they share one tool set, then each answer uses only its own context and script",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given two pipelines running at once, when they share one tool set, then each answer uses only its own context and script:kind=test_function",
+      "src/lib/core/pipeline.ts:function:createChatPipeline",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:arg=config:type=ChatPipelineConfig:default=None",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:kind=function",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:returns=ChatPipeline",
+      "src/lib/core/types.ts:attribute:GenerateResult.requests",
+      "src/lib/core/types.ts:attribute:GenerateResult.requests:kind=attribute",
+      "src/lib/core/types.ts:attribute:GenerateResult.requests:of=GenerateResult",
+      "src/lib/core/types.ts:interface:GenerateResult",
+      "src/lib/core/types.ts:interface:GenerateResult:kind=interface",
+      "src/lib/providers/anthropic.ts:function:anthropic",
+      "src/lib/providers/anthropic.ts:function:anthropic:arg=options:type=AnthropicOptions:default={}",
+      "src/lib/providers/anthropic.ts:function:anthropic:kind=function",
+      "src/lib/providers/anthropic.ts:function:anthropic:returns=ChatProvider",
+      "src/lib/providers/generate.ts:function:generateWithProvider",
+      "src/lib/providers/generate.ts:function:generateWithProvider:arg=options:type=ProviderGenerateOptions:default={}",
+      "src/lib/providers/generate.ts:function:generateWithProvider:arg=provider:type=ChatProvider:default=None",
+      "src/lib/providers/generate.ts:function:generateWithProvider:kind=function",
+      "src/lib/providers/generate.ts:function:generateWithProvider:returns=(input: GenerateInput) => Promise<GenerateResult>",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible:arg=options:type=OpenAICompatibleOptions:default={}",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible:kind=function",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible:returns=ChatProvider",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.strictTools",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.strictTools:kind=attribute",
+      "src/lib/providers/types.ts:attribute:AnthropicOptions.strictTools:of=AnthropicOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.strictTools",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.strictTools:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.strictTools:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.toolChoice",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.toolChoice:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.toolChoice:of=ProviderRequest",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.toolRounds",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.toolRounds:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.toolRounds:of=ProviderRequest",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.tools",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.tools:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderRequest.tools:of=ProviderRequest",
+      "src/lib/providers/types.ts:attribute:ProviderResult.requests",
+      "src/lib/providers/types.ts:attribute:ProviderResult.requests:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderResult.requests:of=ProviderResult",
+      "src/lib/providers/types.ts:attribute:ProviderResult.toolCalls",
+      "src/lib/providers/types.ts:attribute:ProviderResult.toolCalls:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderResult.toolCalls:of=ProviderResult",
+      "src/lib/providers/types.ts:attribute:ProviderTool.description",
+      "src/lib/providers/types.ts:attribute:ProviderTool.description:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderTool.description:of=ProviderTool",
+      "src/lib/providers/types.ts:attribute:ProviderTool.name",
+      "src/lib/providers/types.ts:attribute:ProviderTool.name:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderTool.name:of=ProviderTool",
+      "src/lib/providers/types.ts:attribute:ProviderTool.parameters",
+      "src/lib/providers/types.ts:attribute:ProviderTool.parameters:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderTool.parameters:of=ProviderTool",
+      "src/lib/providers/types.ts:attribute:ProviderToolCall.arguments",
+      "src/lib/providers/types.ts:attribute:ProviderToolCall.arguments:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderToolCall.arguments:of=ProviderToolCall",
+      "src/lib/providers/types.ts:attribute:ProviderToolCall.id",
+      "src/lib/providers/types.ts:attribute:ProviderToolCall.id:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderToolCall.id:of=ProviderToolCall",
+      "src/lib/providers/types.ts:attribute:ProviderToolCall.name",
+      "src/lib/providers/types.ts:attribute:ProviderToolCall.name:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderToolCall.name:of=ProviderToolCall",
+      "src/lib/providers/types.ts:attribute:ProviderToolResult.content",
+      "src/lib/providers/types.ts:attribute:ProviderToolResult.content:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderToolResult.content:of=ProviderToolResult",
+      "src/lib/providers/types.ts:attribute:ProviderToolResult.isError",
+      "src/lib/providers/types.ts:attribute:ProviderToolResult.isError:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderToolResult.isError:of=ProviderToolResult",
+      "src/lib/providers/types.ts:attribute:ProviderToolRound.calls",
+      "src/lib/providers/types.ts:attribute:ProviderToolRound.calls:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderToolRound.calls:of=ProviderToolRound",
+      "src/lib/providers/types.ts:attribute:ProviderToolRound.results",
+      "src/lib/providers/types.ts:attribute:ProviderToolRound.results:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderToolRound.results:of=ProviderToolRound",
+      "src/lib/providers/types.ts:attribute:ProviderToolRound.text",
+      "src/lib/providers/types.ts:attribute:ProviderToolRound.text:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderToolRound.text:of=ProviderToolRound",
+      "src/lib/providers/types.ts:interface:AnthropicOptions",
+      "src/lib/providers/types.ts:interface:AnthropicOptions:kind=interface",
+      "src/lib/providers/types.ts:interface:ChatProvider",
+      "src/lib/providers/types.ts:interface:ChatProvider:kind=interface",
+      "src/lib/providers/types.ts:interface:OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:interface:OpenAICompatibleOptions:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderRequest",
+      "src/lib/providers/types.ts:interface:ProviderRequest:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderResult",
+      "src/lib/providers/types.ts:interface:ProviderResult:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderTool",
+      "src/lib/providers/types.ts:interface:ProviderTool:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderToolCall",
+      "src/lib/providers/types.ts:interface:ProviderToolCall:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderToolResult",
+      "src/lib/providers/types.ts:interface:ProviderToolResult:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderToolRound",
+      "src/lib/providers/types.ts:interface:ProviderToolRound:kind=interface",
+      "src/lib/providers/types.ts:method:ChatProvider.forContext",
+      "src/lib/providers/types.ts:method:ChatProvider.forContext:kind=method",
+      "src/lib/providers/types.ts:method:ChatProvider.forContext:of=ChatProvider",
+      "src/lib/providers/types.ts:type:ProviderToolChoice",
+      "src/lib/providers/types.ts:type:ProviderToolChoice:kind=type",
+      "src/lib/tools/errors.ts:attribute:ToolLoopError.code",
+      "src/lib/tools/errors.ts:attribute:ToolLoopError.code:kind=attribute",
+      "src/lib/tools/errors.ts:attribute:ToolLoopError.code:of=ToolLoopError",
+      "src/lib/tools/errors.ts:class:ToolLoopError",
+      "src/lib/tools/errors.ts:class:ToolLoopError:kind=class",
+      "src/lib/tools/json.ts:function:parseBoundedJson",
+      "src/lib/tools/json.ts:function:parseBoundedJson:arg=limits:type=BoundedJsonLimits:default=None",
+      "src/lib/tools/json.ts:function:parseBoundedJson:arg=text:type=string:default=None",
+      "src/lib/tools/json.ts:function:parseBoundedJson:kind=function",
+      "src/lib/tools/json.ts:function:parseBoundedJson:returns=BoundedJsonResult",
+      "src/lib/tools/loop.ts:function:runToolLoop",
+      "src/lib/tools/loop.ts:function:runToolLoop:arg=options:type=ToolLoopOptions:default={}",
+      "src/lib/tools/loop.ts:function:runToolLoop:arg=provider:type=ChatProvider:default=None",
+      "src/lib/tools/loop.ts:function:runToolLoop:arg=request:type=ProviderRequest:default=None",
+      "src/lib/tools/loop.ts:function:runToolLoop:arg=tools:type=unknown:default=None",
+      "src/lib/tools/loop.ts:function:runToolLoop:kind=function",
+      "src/lib/tools/loop.ts:function:runToolLoop:returns=Promise<ProviderResult>",
+      "src/lib/tools/schema.ts:function:validateToolArguments",
+      "src/lib/tools/schema.ts:function:validateToolArguments:arg=schema:type=ToolObjectSchema:default=None",
+      "src/lib/tools/schema.ts:function:validateToolArguments:arg=value:type=unknown:default=None",
+      "src/lib/tools/schema.ts:function:validateToolArguments:kind=function",
+      "src/lib/tools/schema.ts:function:validateToolArguments:returns=ToolArgumentsResult",
+      "src/lib/tools/schema.ts:function:validateToolSchema",
+      "src/lib/tools/schema.ts:function:validateToolSchema:arg=schema:type=unknown:default=None",
+      "src/lib/tools/schema.ts:function:validateToolSchema:kind=function",
+      "src/lib/tools/schema.ts:function:validateToolSchema:returns=ToolObjectSchema",
+      "src/lib/tools/types.ts:attribute:BoundedJsonLimits.maxChars",
+      "src/lib/tools/types.ts:attribute:BoundedJsonLimits.maxChars:kind=attribute",
+      "src/lib/tools/types.ts:attribute:BoundedJsonLimits.maxChars:of=BoundedJsonLimits",
+      "src/lib/tools/types.ts:attribute:BoundedJsonLimits.maxDepth",
+      "src/lib/tools/types.ts:attribute:BoundedJsonLimits.maxDepth:kind=attribute",
+      "src/lib/tools/types.ts:attribute:BoundedJsonLimits.maxDepth:of=BoundedJsonLimits",
+      "src/lib/tools/types.ts:attribute:ChatTool.description",
+      "src/lib/tools/types.ts:attribute:ChatTool.description:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ChatTool.description:of=ChatTool",
+      "src/lib/tools/types.ts:attribute:ChatTool.inputSchema",
+      "src/lib/tools/types.ts:attribute:ChatTool.inputSchema:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ChatTool.inputSchema:of=ChatTool",
+      "src/lib/tools/types.ts:attribute:ChatTool.maxResultChars",
+      "src/lib/tools/types.ts:attribute:ChatTool.maxResultChars:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ChatTool.maxResultChars:of=ChatTool",
+      "src/lib/tools/types.ts:attribute:ChatTool.name",
+      "src/lib/tools/types.ts:attribute:ChatTool.name:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ChatTool.name:of=ChatTool",
+      "src/lib/tools/types.ts:attribute:ChatTool.readOnly",
+      "src/lib/tools/types.ts:attribute:ChatTool.readOnly:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ChatTool.readOnly:of=ChatTool",
+      "src/lib/tools/types.ts:attribute:ChatTool.timeoutMs",
+      "src/lib/tools/types.ts:attribute:ChatTool.timeoutMs:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ChatTool.timeoutMs:of=ChatTool",
+      "src/lib/tools/types.ts:attribute:ToolArgumentIssue.path",
+      "src/lib/tools/types.ts:attribute:ToolArgumentIssue.path:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolArgumentIssue.path:of=ToolArgumentIssue",
+      "src/lib/tools/types.ts:attribute:ToolArgumentIssue.reason",
+      "src/lib/tools/types.ts:attribute:ToolArgumentIssue.reason:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolArgumentIssue.reason:of=ToolArgumentIssue",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.description",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.description:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.description:of=ToolArraySchema",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.items",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.items:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.items:of=ToolArraySchema",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.maxItems",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.maxItems:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.maxItems:of=ToolArraySchema",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.minItems",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.minItems:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.minItems:of=ToolArraySchema",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.type",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.type:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolArraySchema.type:of=ToolArraySchema",
+      "src/lib/tools/types.ts:attribute:ToolBooleanSchema.description",
+      "src/lib/tools/types.ts:attribute:ToolBooleanSchema.description:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolBooleanSchema.description:of=ToolBooleanSchema",
+      "src/lib/tools/types.ts:attribute:ToolBooleanSchema.type",
+      "src/lib/tools/types.ts:attribute:ToolBooleanSchema.type:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolBooleanSchema.type:of=ToolBooleanSchema",
+      "src/lib/tools/types.ts:attribute:ToolContext.ctx",
+      "src/lib/tools/types.ts:attribute:ToolContext.ctx:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolContext.ctx:of=ToolContext",
+      "src/lib/tools/types.ts:attribute:ToolContext.signal",
+      "src/lib/tools/types.ts:attribute:ToolContext.signal:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolContext.signal:of=ToolContext",
+      "src/lib/tools/types.ts:attribute:ToolEvent.calls",
+      "src/lib/tools/types.ts:attribute:ToolEvent.calls:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolEvent.calls:of=ToolEvent",
+      "src/lib/tools/types.ts:attribute:ToolEvent.code",
+      "src/lib/tools/types.ts:attribute:ToolEvent.code:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolEvent.code:of=ToolEvent",
+      "src/lib/tools/types.ts:attribute:ToolEvent.durationMs",
+      "src/lib/tools/types.ts:attribute:ToolEvent.durationMs:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolEvent.durationMs:of=ToolEvent",
+      "src/lib/tools/types.ts:attribute:ToolEvent.final",
+      "src/lib/tools/types.ts:attribute:ToolEvent.final:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolEvent.final:of=ToolEvent",
+      "src/lib/tools/types.ts:attribute:ToolEvent.kind",
+      "src/lib/tools/types.ts:attribute:ToolEvent.kind:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolEvent.kind:of=ToolEvent",
+      "src/lib/tools/types.ts:attribute:ToolEvent.ok",
+      "src/lib/tools/types.ts:attribute:ToolEvent.ok:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolEvent.ok:of=ToolEvent",
+      "src/lib/tools/types.ts:attribute:ToolEvent.step",
+      "src/lib/tools/types.ts:attribute:ToolEvent.step:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolEvent.step:of=ToolEvent",
+      "src/lib/tools/types.ts:attribute:ToolEvent.tool",
+      "src/lib/tools/types.ts:attribute:ToolEvent.tool:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolEvent.tool:of=ToolEvent",
+      "src/lib/tools/types.ts:attribute:ToolLoopOptions.ctx",
+      "src/lib/tools/types.ts:attribute:ToolLoopOptions.ctx:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolLoopOptions.ctx:of=ToolLoopOptions",
+      "src/lib/tools/types.ts:attribute:ToolLoopOptions.maxArgumentChars",
+      "src/lib/tools/types.ts:attribute:ToolLoopOptions.maxArgumentChars:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolLoopOptions.maxArgumentChars:of=ToolLoopOptions",
+      "src/lib/tools/types.ts:attribute:ToolLoopOptions.maxSteps",
+      "src/lib/tools/types.ts:attribute:ToolLoopOptions.maxSteps:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolLoopOptions.maxSteps:of=ToolLoopOptions",
+      "src/lib/tools/types.ts:attribute:ToolLoopOptions.maxToolCalls",
+      "src/lib/tools/types.ts:attribute:ToolLoopOptions.maxToolCalls:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolLoopOptions.maxToolCalls:of=ToolLoopOptions",
+      "src/lib/tools/types.ts:attribute:ToolNumberSchema.description",
+      "src/lib/tools/types.ts:attribute:ToolNumberSchema.description:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolNumberSchema.description:of=ToolNumberSchema",
+      "src/lib/tools/types.ts:attribute:ToolNumberSchema.maximum",
+      "src/lib/tools/types.ts:attribute:ToolNumberSchema.maximum:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolNumberSchema.maximum:of=ToolNumberSchema",
+      "src/lib/tools/types.ts:attribute:ToolNumberSchema.minimum",
+      "src/lib/tools/types.ts:attribute:ToolNumberSchema.minimum:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolNumberSchema.minimum:of=ToolNumberSchema",
+      "src/lib/tools/types.ts:attribute:ToolNumberSchema.type",
+      "src/lib/tools/types.ts:attribute:ToolNumberSchema.type:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolNumberSchema.type:of=ToolNumberSchema",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.additionalProperties",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.additionalProperties:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.additionalProperties:of=ToolObjectSchema",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.description",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.description:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.description:of=ToolObjectSchema",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.properties",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.properties:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.properties:of=ToolObjectSchema",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.required",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.required:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.required:of=ToolObjectSchema",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.type",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.type:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolObjectSchema.type:of=ToolObjectSchema",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.description",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.description:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.description:of=ToolStringSchema",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.enum",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.enum:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.enum:of=ToolStringSchema",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.maxLength",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.maxLength:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.maxLength:of=ToolStringSchema",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.minLength",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.minLength:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.minLength:of=ToolStringSchema",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.type",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.type:kind=attribute",
+      "src/lib/tools/types.ts:attribute:ToolStringSchema.type:of=ToolStringSchema",
+      "src/lib/tools/types.ts:interface:BoundedJsonLimits",
+      "src/lib/tools/types.ts:interface:BoundedJsonLimits:kind=interface",
+      "src/lib/tools/types.ts:interface:ChatTool",
+      "src/lib/tools/types.ts:interface:ChatTool:kind=interface",
+      "src/lib/tools/types.ts:interface:ToolArgumentIssue",
+      "src/lib/tools/types.ts:interface:ToolArgumentIssue:kind=interface",
+      "src/lib/tools/types.ts:interface:ToolArraySchema",
+      "src/lib/tools/types.ts:interface:ToolArraySchema:kind=interface",
+      "src/lib/tools/types.ts:interface:ToolBooleanSchema",
+      "src/lib/tools/types.ts:interface:ToolBooleanSchema:kind=interface",
+      "src/lib/tools/types.ts:interface:ToolContext",
+      "src/lib/tools/types.ts:interface:ToolContext:kind=interface",
+      "src/lib/tools/types.ts:interface:ToolEvent",
+      "src/lib/tools/types.ts:interface:ToolEvent:kind=interface",
+      "src/lib/tools/types.ts:interface:ToolLoopOptions",
+      "src/lib/tools/types.ts:interface:ToolLoopOptions:kind=interface",
+      "src/lib/tools/types.ts:interface:ToolNumberSchema",
+      "src/lib/tools/types.ts:interface:ToolNumberSchema:kind=interface",
+      "src/lib/tools/types.ts:interface:ToolObjectSchema",
+      "src/lib/tools/types.ts:interface:ToolObjectSchema:kind=interface",
+      "src/lib/tools/types.ts:interface:ToolStringSchema",
+      "src/lib/tools/types.ts:interface:ToolStringSchema:kind=interface",
+      "src/lib/tools/types.ts:method:ChatTool.execute",
+      "src/lib/tools/types.ts:method:ChatTool.execute:kind=method",
+      "src/lib/tools/types.ts:method:ChatTool.execute:of=ChatTool",
+      "src/lib/tools/types.ts:method:ToolLoopOptions.now",
+      "src/lib/tools/types.ts:method:ToolLoopOptions.now:kind=method",
+      "src/lib/tools/types.ts:method:ToolLoopOptions.now:of=ToolLoopOptions",
+      "src/lib/tools/types.ts:method:ToolLoopOptions.onEvent",
+      "src/lib/tools/types.ts:method:ToolLoopOptions.onEvent:kind=method",
+      "src/lib/tools/types.ts:method:ToolLoopOptions.onEvent:of=ToolLoopOptions",
+      "src/lib/tools/types.ts:type:BoundedJsonResult",
+      "src/lib/tools/types.ts:type:BoundedJsonResult:kind=type",
+      "src/lib/tools/types.ts:type:ToolArgumentsResult",
+      "src/lib/tools/types.ts:type:ToolArgumentsResult:kind=type",
+      "src/lib/tools/types.ts:type:ToolErrorCode",
+      "src/lib/tools/types.ts:type:ToolErrorCode:kind=type",
+      "src/lib/tools/types.ts:type:ToolIssueReason",
+      "src/lib/tools/types.ts:type:ToolIssueReason:kind=type",
+      "src/lib/tools/types.ts:type:ToolSchema",
+      "src/lib/tools/types.ts:type:ToolSchema:kind=type",
+      "src/lib/tools/with-tools.ts:function:withTools",
+      "src/lib/tools/with-tools.ts:function:withTools:arg=options:type=ToolLoopOptions:default={}",
+      "src/lib/tools/with-tools.ts:function:withTools:arg=provider:type=ChatProvider:default=None",
+      "src/lib/tools/with-tools.ts:function:withTools:arg=tools:type=ReadonlyArray<ChatTool>:default=undefined",
+      "src/lib/tools/with-tools.ts:function:withTools:kind=function",
+      "src/lib/tools/with-tools.ts:function:withTools:returns=ChatProvider"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/providers/tool-wire.unit.test.ts",
+        "src/__tests__/unit/tools/loop.unit.test.ts",
+        "src/__tests__/unit/tools/schema.unit.test.ts",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts",
+        "src/lib/tools/errors.ts",
+        "src/lib/tools/json.ts",
+        "src/lib/tools/loop.ts",
+        "src/lib/tools/schema.ts",
+        "src/lib/tools/types.ts",
+        "src/lib/tools/with-tools.ts"
+      ],
+      "edit": [
+        "src/lib/core/pipeline.ts",
+        "src/lib/core/types.ts",
+        "src/lib/providers/anthropic.ts",
+        "src/lib/providers/generate.ts",
+        "src/lib/providers/openai-compatible.ts",
+        "src/lib/providers/types.ts"
+      ],
+      "read": [
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/grounded-prompting.manifest.yaml",
+        "manifests/provider-health-busy-skip.manifest.yaml",
+        "src/lib/core/pipeline.ts",
+        "src/lib/core/types.ts",
+        "src/lib/grounding/generate.ts",
+        "src/lib/grounding/util.ts",
+        "src/lib/providers/chain.ts",
+        "src/lib/providers/generate.ts"
+      ],
+      "scope": [
+        "dist/core/pipeline.js",
+        "dist/core/types.d.ts",
+        "dist/providers/anthropic.js",
+        "dist/providers/generate.js",
+        "dist/providers/index.d.ts",
+        "dist/providers/openai-compatible.js",
+        "dist/providers/tool-wire.d.ts",
+        "dist/providers/tool-wire.js",
+        "dist/providers/types.d.ts",
+        "dist/server.d.ts",
+        "dist/server.js",
+        "dist/tools/constants.d.ts",
+        "dist/tools/constants.js",
+        "dist/tools/engine.d.ts",
+        "dist/tools/engine.js",
+        "dist/tools/errors.d.ts",
+        "dist/tools/errors.js",
+        "dist/tools/index.d.ts",
+        "dist/tools/index.js",
+        "dist/tools/json.d.ts",
+        "dist/tools/json.js",
+        "dist/tools/loop.d.ts",
+        "dist/tools/loop.js",
+        "dist/tools/registry.d.ts",
+        "dist/tools/registry.js",
+        "dist/tools/render.d.ts",
+        "dist/tools/render.js",
+        "dist/tools/schema.d.ts",
+        "dist/tools/schema.js",
+        "dist/tools/types.d.ts",
+        "dist/tools/types.js",
+        "dist/tools/with-tools.d.ts",
+        "dist/tools/with-tools.js",
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "package.json",
+        "src/lib/providers/index.ts",
+        "src/lib/providers/tool-wire.ts",
+        "src/lib/server.ts",
+        "src/lib/tools/constants.ts",
+        "src/lib/tools/engine.ts",
+        "src/lib/tools/index.ts",
+        "src/lib/tools/registry.ts",
+        "src/lib/tools/render.ts"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/lib/tools/types.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "ToolStringSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "type",
+              "of": "ToolStringSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "description",
+              "of": "ToolStringSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "enum",
+              "of": "ToolStringSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "minLength",
+              "of": "ToolStringSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxLength",
+              "of": "ToolStringSchema"
+            },
+            {
+              "kind": "interface",
+              "name": "ToolNumberSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "type",
+              "of": "ToolNumberSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "description",
+              "of": "ToolNumberSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "minimum",
+              "of": "ToolNumberSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "maximum",
+              "of": "ToolNumberSchema"
+            },
+            {
+              "kind": "interface",
+              "name": "ToolBooleanSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "type",
+              "of": "ToolBooleanSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "description",
+              "of": "ToolBooleanSchema"
+            },
+            {
+              "kind": "interface",
+              "name": "ToolArraySchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "type",
+              "of": "ToolArraySchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "description",
+              "of": "ToolArraySchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "items",
+              "of": "ToolArraySchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "minItems",
+              "of": "ToolArraySchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxItems",
+              "of": "ToolArraySchema"
+            },
+            {
+              "kind": "interface",
+              "name": "ToolObjectSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "type",
+              "of": "ToolObjectSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "description",
+              "of": "ToolObjectSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "properties",
+              "of": "ToolObjectSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "required",
+              "of": "ToolObjectSchema"
+            },
+            {
+              "kind": "attribute",
+              "name": "additionalProperties",
+              "of": "ToolObjectSchema"
+            },
+            {
+              "kind": "type",
+              "name": "ToolSchema"
+            },
+            {
+              "kind": "interface",
+              "name": "ToolContext"
+            },
+            {
+              "kind": "attribute",
+              "name": "ctx",
+              "of": "ToolContext"
+            },
+            {
+              "kind": "attribute",
+              "name": "signal",
+              "of": "ToolContext"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatTool"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "ChatTool"
+            },
+            {
+              "kind": "attribute",
+              "name": "description",
+              "of": "ChatTool"
+            },
+            {
+              "kind": "attribute",
+              "name": "readOnly",
+              "of": "ChatTool"
+            },
+            {
+              "kind": "attribute",
+              "name": "inputSchema",
+              "of": "ChatTool"
+            },
+            {
+              "kind": "method",
+              "name": "execute",
+              "of": "ChatTool"
+            },
+            {
+              "kind": "attribute",
+              "name": "timeoutMs",
+              "of": "ChatTool"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxResultChars",
+              "of": "ChatTool"
+            },
+            {
+              "kind": "type",
+              "name": "ToolErrorCode"
+            },
+            {
+              "kind": "type",
+              "name": "ToolIssueReason"
+            },
+            {
+              "kind": "interface",
+              "name": "ToolArgumentIssue"
+            },
+            {
+              "kind": "attribute",
+              "name": "path",
+              "of": "ToolArgumentIssue"
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "of": "ToolArgumentIssue"
+            },
+            {
+              "kind": "type",
+              "name": "ToolArgumentsResult"
+            },
+            {
+              "kind": "interface",
+              "name": "BoundedJsonLimits"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxChars",
+              "of": "BoundedJsonLimits"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxDepth",
+              "of": "BoundedJsonLimits"
+            },
+            {
+              "kind": "type",
+              "name": "BoundedJsonResult"
+            },
+            {
+              "kind": "interface",
+              "name": "ToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "kind",
+              "of": "ToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "step",
+              "of": "ToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "durationMs",
+              "of": "ToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "calls",
+              "of": "ToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "final",
+              "of": "ToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "tool",
+              "of": "ToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "ok",
+              "of": "ToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "code",
+              "of": "ToolEvent"
+            },
+            {
+              "kind": "interface",
+              "name": "ToolLoopOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxSteps",
+              "of": "ToolLoopOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxToolCalls",
+              "of": "ToolLoopOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxArgumentChars",
+              "of": "ToolLoopOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "ctx",
+              "of": "ToolLoopOptions"
+            },
+            {
+              "kind": "method",
+              "name": "onEvent",
+              "of": "ToolLoopOptions"
+            },
+            {
+              "kind": "method",
+              "name": "now",
+              "of": "ToolLoopOptions"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/tools/json.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "parseBoundedJson",
+              "args": [
+                {
+                  "name": "text",
+                  "type": "string"
+                },
+                {
+                  "name": "limits",
+                  "type": "BoundedJsonLimits"
+                }
+              ],
+              "returns": "BoundedJsonResult"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/tools/schema.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "validateToolSchema",
+              "args": [
+                {
+                  "name": "schema",
+                  "type": "unknown"
+                }
+              ],
+              "returns": "ToolObjectSchema"
+            },
+            {
+              "kind": "function",
+              "name": "validateToolArguments",
+              "args": [
+                {
+                  "name": "schema",
+                  "type": "ToolObjectSchema"
+                },
+                {
+                  "name": "value",
+                  "type": "unknown"
+                }
+              ],
+              "returns": "ToolArgumentsResult"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/tools/errors.ts",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "ToolLoopError"
+            },
+            {
+              "kind": "attribute",
+              "name": "code",
+              "of": "ToolLoopError"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/tools/loop.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "runToolLoop",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "request",
+                  "type": "ProviderRequest"
+                },
+                {
+                  "name": "tools",
+                  "type": "unknown"
+                },
+                {
+                  "name": "options",
+                  "type": "ToolLoopOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "Promise<ProviderResult>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/tools/with-tools.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "withTools",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "tools",
+                  "type": "ReadonlyArray<ChatTool>",
+                  "default": "undefined"
+                },
+                {
+                  "name": "options",
+                  "type": "ToolLoopOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ChatProvider"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/tools/schema.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a valid schema, when compiled, then it returns a normalized copy with defaults and a fixed key order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given strings and arrays without limits, when compiled, then strings get 1000 characters and arrays 20 items while enums get no string limit"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a schema, when compiled and the input is mutated afterwards, then the compiled copy does not change"
+            },
+            {
+              "kind": "test_function",
+              "name": "given property names that are also inherited object names, when compiled, then they are ordinary properties"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a schema nested seven levels deep, when compiled, then it throws and six levels still compile"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a schema with more than 256 nodes, when compiled, then it throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same schema compiled twice, when compared, then the results are identical"
+            },
+            {
+              "kind": "test_function",
+              "name": "given valid arguments, when validated, then it returns a fresh copy in schema order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given only the required property, when validated, then optional properties stay absent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a schema that was not normalized, when arguments are validated, then the default string and array limits still apply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an array below its minimum item count, when validated, then it reports items"
+            },
+            {
+              "kind": "test_function",
+              "name": "given astral characters, when the length is counted, then it counts code points not UTF-16 units"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a number outside JSON, when validated, then NaN and Infinity are rejected as types"
+            },
+            {
+              "kind": "test_function",
+              "name": "given many problems, when validated, then at most five issues are reported"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hostile property name, when reported, then the issue never echoes the name"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an array item that carries a forbidden key, when validated, then the item is rejected"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an object without a prototype, when validated, then it is accepted like a plain object"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an inherited property name only, when validated, then inherited names do not satisfy required"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same input twice, when validated, then the results are equal and the input is untouched"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a 10 million character string and a million item array, when validated, then both are rejected without scanning them within a generous time bound"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a 100000 level deep array, when validated, then it is a type error found without recursion"
+            },
+            {
+              "kind": "test_function",
+              "name": "given valid json within the limits, when parsed, then it returns the value"
+            },
+            {
+              "kind": "test_function",
+              "name": "given text exactly at maxChars and one over, when parsed, then the boundary is inclusive"
+            },
+            {
+              "kind": "test_function",
+              "name": "given nesting exactly at maxDepth and one deeper, when parsed, then the boundary is inclusive"
+            },
+            {
+              "kind": "test_function",
+              "name": "given brackets and escaped quotes inside strings, when parsed, then they do not count as depth"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an escaped quote that would end a string early, when parsed, then the brackets after it stay inside the string"
+            },
+            {
+              "kind": "test_function",
+              "name": "given broken json, when parsed, then it reports a syntax error and never throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a non-string input, when parsed, then it is rejected as size and never throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an own __proto__ key, when parsed, then it stays a plain data property and nothing is polluted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a million characters and a deeply nested payload, when parsed, then both are rejected within a generous time bound"
+            },
+            {
+              "kind": "test_function",
+              "name": "given closers before openers, when parsed, then the text fails as syntax and enough openers still trip the depth limit"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/tools/loop.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given no tools, an empty list or undefined, when wrapped, then the provider itself comes back and the request is untouched"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tools and a model that answers at once, when generated, then the provider is called once with the tool wire, the rules appended and the counts of one request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a request without a system prompt, when generated, then the system is exactly the tool rules"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool call, when generated, then the tool runs with the validated arguments and the next request carries the exact round"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool result, when rendered, then the exact delimited and escaped string is fed back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tokens missing on some steps, when summed, then only reported counts are added and absent ones stay absent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a keyIndex on the last step, when generated, then it is kept on the result"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool calls on steps one and two and an answer on step three, when generated, then three model steps are allowed and only the last one forbids tools"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a model that still asks for a tool on step three, when generated, then the loop refuses with STEP_LIMIT, runs nothing more and makes no fourth call"
+            },
+            {
+              "kind": "test_function",
+              "name": "given maxSteps two and five, when configured, then the loop runs exactly that many model steps"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider that is not a provider, when wrapped, then a TypeError is thrown"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two calls in one step, when run, then they run one after the other in the model order and the results keep that order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given more calls than maxToolCalls across steps, when run, then the extra calls get TOOL_LIMIT results and never execute"
+            },
+            {
+              "kind": "test_function",
+              "name": "given maxToolCalls one, when two calls come, then only the first runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same call repeated with the keys in another order, when run, then it is a DUPLICATE_CALL and does not execute again"
+            },
+            {
+              "kind": "test_function",
+              "name": "given calls that differ only in arguments, when run, then each one executes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given blank arguments for a tool without required properties, when run, then they count as an empty object"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hostile string inside valid arguments, when run, then it reaches execute as plain data and the request echo is canonical json"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a million character arguments string, when run, then it is refused quickly without parsing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a call count above sixteen, when run, then only sixteen calls are considered"
+            },
+            {
+              "kind": "test_function",
+              "name": "given malformed tool call entries from a provider, when run, then they are normalized and each valid slot still gets a result"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool calls that is not an array, when run, then the step counts as an answer"
+            },
+            {
+              "kind": "test_function",
+              "name": "given empty, repeated and unsafe call ids across steps, when run, then every id on the wire is unique and well formed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool that throws, rejects, returns nothing or returns unserializable values, when run, then each becomes a content-free error and no secret leaks"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool that returns null, zero, false, an empty string and an empty list, when run, then they are valid results"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a result longer than maxResultChars, when run, then it is cut by code points, marked truncated and an exact fit is not cut"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a one million character result, when run, then it completes within a generous time bound and the content stays small"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a result nested one hundred thousand levels deep, when run, then it is capped like any other result within a generous time bound"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hostile tool result, when rendered, then it cannot close the delimiter, forge tags or smuggle control characters"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool that never finishes, when its timeout passes, then a TIMEOUT result is fed back, its signal is aborted and no timer is left"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool that settles late after its timeout, when it resolves or rejects, then the late outcome is ignored without an unhandled rejection"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a fast tool, when it finishes, then its timeout timer is cleared and the caller abort listener is removed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool with per-tool limits, when the defaults apply, then the timeout defaults to five seconds"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an already aborted signal, when generated, then it rejects with ABORTED before any provider call"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while a tool runs, when it fires, then the tool signal aborts, the loop rejects with ABORTED and no further model step happens"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort between two calls of one step, when it fires, then the second call never runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort fired from an event sink between two calls, when the next call is due, then it never runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort after step one, when step two starts, then the loop rejects without calling the provider again"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a signal, when the provider is called, then the very same signal is passed on every step"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider failure on step two, when generated, then the same error is thrown, the tool ran once and a retry sends an identical request sequence"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider chain whose first provider fails on step two, when generated, then the second provider receives the full tool round and answers"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider that returns calls when tools are forbidden, when it is the last step, then the loop throws STEP_LIMIT without executing them"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a run with a tool, when events are collected, then they are content-free and carry the step, tool name, duration and outcome"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a sink that throws or rejects, when events fire, then the loop is unaffected"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a sink that starts another generation from inside an event, when events fire, then both runs complete independently"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two concurrent loops on one wrapper with different contexts, when they interleave, then each tool call sees its own context and results never cross"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a wrapped provider, when generate is called without a context, then tools see the default anonymous context and forContext gives the app context"
+            },
+            {
+              "kind": "test_function",
+              "name": "given forContext with something that is not a context, when called, then the default context of the wrapper is used"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a bound provider, when inspected, then it has the same name, no further forContext and does not expose tools"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a loop, when it runs, then the caller request and message array are never mutated"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider that mutates the tools array it receives, when the next step runs, then the registry is unaffected"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the tool list a provider receives, when it tries to change it, then the wire tools and their schemas are frozen"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same script run twice, when compared, then the requests and results are identical"
+            },
+            {
+              "kind": "test_function",
+              "name": "given duplicate names, too many tools and a non-array, when wrapped, then each throws a TypeError"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool whose fields change after wrapping, when called, then the wrapped snapshot is used"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool defined as an object method, when it runs, then it keeps its own this"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool names that are inherited object names, when registered and called, then they are ordinary tools"
+            },
+            {
+              "kind": "test_function",
+              "name": "given hostile runs, when everything is done, then Object.prototype is untouched"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider, a request, tools and options, when run directly, then it behaves like the wrapped provider"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid tools or options, when run directly, then it rejects synchronously with a TypeError"
+            },
+            {
+              "kind": "test_function",
+              "name": "given provider ids with dots or colons, when run, then they are replaced by strict call ids on the wire"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a replacement id that collides with an earlier provider id, when run, then every id stays unique and strict"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool that changes its context, when a later loop runs without a context, then that loop sees a fresh anonymous context"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/tools/tools-pipeline.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a wrapped provider, when generated, then the app context reaches the tool and the model step count is reported as requests"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider without forContext and without requests, when generated, then the old behaviour is unchanged and no requests key appears"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider with forContext, when generated twice, then each call binds its own context exactly once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a chain wrapped by tools, when it generates, then the tools are the outermost layer and the chain serves every step"
+            },
+            {
+              "kind": "test_function",
+              "name": "given createGroundedGenerate over a tools provider, when generated, then the system carries the grounded prompt and the tool rules and the message carries the escaped documents"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a three step tool loop, when handled, then the budget is charged three requests with the summed tokens"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a plain provider without tools, when handled, then the budget is charged one request as before"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a custom generate that reports exactly one hundred requests, when handled, then the budget is charged one hundred"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool result that suggests a citation number, when the final reply repeats it, then the grounded filter removes the unknown citation and sources list only the real one"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool loop, when handled, then only the final text becomes the reply, is filtered, and sources come from that reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool loop with signed history, when the next request arrives, then the signed turns hold only the question and the final reply and tool content never returns"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a forged assistant turn that mimics tool markup, when it is sent as history, then it stays plain text history and never becomes a tool round"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a loop that hits the step limit, when handled, then the pipeline answers CHAT_UNAVAILABLE at generate with the loop error as cause and charges nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a retry after a failed first attempt, when the provider recovers, then the second attempt sends the same first request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two pipelines running at once, when they share one tool set, then each answer uses only its own context and script"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the tools entry, when its runtime exports are listed, then exactly the documented names are exported"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the server entry, when its exports are listed, then every tools name is the same value and the earlier names stay"
+            },
+            {
+              "kind": "test_function",
+              "name": "given package.json, when its exports map is read, then ./tools points at the packaged files and the earlier entries stay"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the public types, when imported, then the tool and provider additions have their documented shapes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the tool helper types, when composed, then they have their documented shapes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the legacy prompt builder, when it is still imported from the server entry, then it is untouched by the tools additions"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an OpenAI-style provider that issued a dotted call id and then failed, when the chain falls back to Anthropic, then the tool ids on the Anthropic wire are strict and paired"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/tool-wire.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given no tool fields, when generating, then the body is exactly the pre-tools body"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool rounds but no tools, when generating, then the rounds are ignored and no tool field is sent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tools, when generating, then the body lists them as OpenAI functions after the standard keys and sends no tool_choice"
+            },
+            {
+              "kind": "test_function",
+              "name": "given strictTools, when generating with tools, then every function carries strict true and only then"
+            },
+            {
+              "kind": "test_function",
+              "name": "given toolChoice none, when generating, then tool_choice none is sent and auto stays implicit"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool round, when generating, then the assistant tool calls and the tool results follow the turns in order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a round without preamble text, when generating, then the assistant content is null"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a reply with tool calls and null content, when parsed, then the calls come back with empty text and usage"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool calls with text, when parsed, then both the text and the calls are returned"
+            },
+            {
+              "kind": "test_function",
+              "name": "given odd tool call shapes, when parsed, then arguments objects are stringified and unusable entries are skipped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given forty tool calls, when parsed, then only sixteen are returned"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool calls in a reply to a request without tools, when parsed, then they are ignored and a blank reply is unavailable"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a reply with neither text nor tool calls, when parsed, then it is unavailable with or without tools"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a round whose results do not match its calls, or a malformed round, when generating, then it fails BAD_REQUEST before any request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given events, when a tool run is attempted, then the provider events stay content-free"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a strictTools value that is not a boolean, when created, then a TypeError is thrown"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no tool fields, when generating, then the params are exactly the pre-tools params"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool rounds but no tools, when generating, then the rounds are ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tools, when generating, then they are sent as Anthropic tools with input_schema and tool_choice auto"
+            },
+            {
+              "kind": "test_function",
+              "name": "given strictTools, when generating with tools, then each tool carries strict true and only then"
+            },
+            {
+              "kind": "test_function",
+              "name": "given toolChoice none, when generating, then tool_choice is none"
+            },
+            {
+              "kind": "test_function",
+              "name": "given provider level tools and request tools, when generating, then the provider tools come first"
+            },
+            {
+              "kind": "test_function",
+              "name": "given only provider level tools, when generating, then the earlier behaviour is unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool round, when generating, then the turns are followed by an assistant message with text and tool_use blocks and one user message with all tool_result blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a round without text and with unusable arguments, when generating, then there is no text block and the input is an empty object"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two rounds, when generating, then roles alternate in order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool_use reply, when parsed, then the calls come back with text, stringified input and usage"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool_use reply without text, when parsed, then empty text is accepted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool_use blocks with a stop reason other than tool_use, when parsed, then they are ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool_use blocks in a reply to a request without request tools, when parsed, then they are ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given unusual tool_use blocks, when parsed, then bad inputs become empty arguments and at most sixteen calls are kept"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a refusal, when tools were requested, then it is still REFUSED"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a malformed round, when generating, then it fails BAD_REQUEST before any SDK call"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an anthropic strictTools value that is not a boolean, when created, then a TypeError is thrown"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "src/lib/providers/types.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "ProviderTool"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "ProviderTool"
+            },
+            {
+              "kind": "attribute",
+              "name": "description",
+              "of": "ProviderTool"
+            },
+            {
+              "kind": "attribute",
+              "name": "parameters",
+              "of": "ProviderTool"
+            },
+            {
+              "kind": "interface",
+              "name": "ProviderToolCall"
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "ProviderToolCall"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "ProviderToolCall"
+            },
+            {
+              "kind": "attribute",
+              "name": "arguments",
+              "of": "ProviderToolCall"
+            },
+            {
+              "kind": "interface",
+              "name": "ProviderToolResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "content",
+              "of": "ProviderToolResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "isError",
+              "of": "ProviderToolResult"
+            },
+            {
+              "kind": "interface",
+              "name": "ProviderToolRound"
+            },
+            {
+              "kind": "attribute",
+              "name": "text",
+              "of": "ProviderToolRound"
+            },
+            {
+              "kind": "attribute",
+              "name": "calls",
+              "of": "ProviderToolRound"
+            },
+            {
+              "kind": "attribute",
+              "name": "results",
+              "of": "ProviderToolRound"
+            },
+            {
+              "kind": "type",
+              "name": "ProviderToolChoice"
+            },
+            {
+              "kind": "interface",
+              "name": "ProviderRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "tools",
+              "of": "ProviderRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "toolChoice",
+              "of": "ProviderRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "toolRounds",
+              "of": "ProviderRequest"
+            },
+            {
+              "kind": "interface",
+              "name": "ProviderResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "toolCalls",
+              "of": "ProviderResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "requests",
+              "of": "ProviderResult"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatProvider"
+            },
+            {
+              "kind": "method",
+              "name": "forContext",
+              "of": "ChatProvider"
+            },
+            {
+              "kind": "interface",
+              "name": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "strictTools",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "AnthropicOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "strictTools",
+              "of": "AnthropicOptions"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/openai-compatible.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "openAICompatible",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "OpenAICompatibleOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ChatProvider"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/anthropic.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "anthropic",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "AnthropicOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ChatProvider"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/generate.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "generateWithProvider",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "options",
+                  "type": "ProviderGenerateOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "(input: GenerateInput) => Promise<GenerateResult>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/core/types.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "GenerateResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "requests",
+              "of": "GenerateResult"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/core/pipeline.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createChatPipeline",
+              "args": [
+                {
+                  "name": "config",
+                  "type": "ChatPipelineConfig"
+                }
+              ],
+              "returns": "ChatPipeline"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/core/types.ts",
+        "src/lib/core/pipeline.ts",
+        "src/lib/providers/generate.ts",
+        "src/lib/providers/chain.ts",
+        "src/lib/grounding/generate.ts",
+        "src/lib/grounding/util.ts",
+        "manifests/provider-health-busy-skip.manifest.yaml",
+        "manifests/grounded-prompting.manifest.yaml",
+        "docs/plans/v1-rag/decisions-log.md"
+      ],
+      "scope": [
+        {
+          "path": "src/lib/tools/constants.ts",
+          "reason": "Public default constants and the fixed tool rule text; pinned by the exact default and rule assertions in loop.unit.test.ts and tools-pipeline.unit.test.ts."
+        },
+        {
+          "path": "src/lib/tools/engine.ts",
+          "reason": "Internal tool loop engine: option resolution, sequential execution, timeout and abort, id repair and result rendering calls (no new public artifact); exercised by every loop test in loop.unit.test.ts."
+        },
+        {
+          "path": "src/lib/tools/registry.ts",
+          "reason": "Internal tool snapshot, validation and freezing (no public artifact); exercised through every tool definition test in loop.unit.test.ts."
+        },
+        {
+          "path": "src/lib/tools/render.ts",
+          "reason": "Internal tool result escaping, capping and error rendering; pinned by the exact tool_result string and hostile result tests in loop.unit.test.ts."
+        },
+        {
+          "path": "src/lib/tools/index.ts",
+          "reason": "Re-export barrel for the ./tools entry; proven by the exact runtime-name and server-identity tests in tools-pipeline.unit.test.ts."
+        },
+        {
+          "path": "src/lib/providers/tool-wire.ts",
+          "reason": "Internal shared tool wire helpers (round validation, argument stringify); proven through the OpenAI and Anthropic wire tests in tool-wire.unit.test.ts."
+        },
+        {
+          "path": "src/lib/providers/index.ts",
+          "reason": "Re-export barrel: adds the ProviderTool, ProviderToolCall, ProviderToolChoice, ProviderToolResult and ProviderToolRound type exports; proven by the type assertions in tools-pipeline.unit.test.ts."
+        },
+        {
+          "path": "src/lib/server.ts",
+          "reason": "Adds export * from ./tools/index.js beside core, providers, retrieval and grounding; proven by the server identity test in tools-pipeline.unit.test.ts."
+        },
+        {
+          "path": "package.json",
+          "reason": "Adds the ./tools exports entry (types and default under dist/tools); proven by the package.json exports test in tools-pipeline.unit.test.ts."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the C5 decisions (sequential execution, forContext binding, GenerateResult.requests, tool result escaping, strictTools opt-in, step-limit refusal)."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C5 tracker line at closeout."
+        },
+        {
+          "path": "dist/core/pipeline.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/types.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/anthropic.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/generate.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/index.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/openai-compatible.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/tool-wire.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/tool-wire.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/types.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/server.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/server.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/constants.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/constants.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/engine.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/engine.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/errors.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/errors.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/index.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/index.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/json.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/json.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/loop.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/loop.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/registry.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/registry.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/render.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/render.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/schema.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/schema.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/types.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/types.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/with-tools.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/with-tools.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/characterization/client.unit.test.ts",
+      "src/__tests__/unit/characterization/exports.unit.test.ts",
+      "src/__tests__/unit/characterization/handler.unit.test.ts",
+      "src/__tests__/unit/characterization/prompt-builder.unit.test.ts",
+      "src/__tests__/unit/characterization/security.unit.test.ts",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts",
+      "src/__tests__/unit/core/client-history.unit.test.ts",
+      "src/__tests__/unit/core/history-caps.unit.test.ts",
+      "src/__tests__/unit/core/hmac.unit.test.ts",
+      "src/__tests__/unit/core/public-exports.unit.test.ts",
+      "src/__tests__/unit/core/signed-history.unit.test.ts",
+      "src/__tests__/unit/grounding/citations.unit.test.ts",
+      "src/__tests__/unit/grounding/filter.unit.test.ts",
+      "src/__tests__/unit/grounding/generate.unit.test.ts",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts",
+      "src/__tests__/unit/grounding/injection.unit.test.ts",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts",
+      "src/__tests__/unit/providers/health.unit.test.ts",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts",
+      "src/__tests__/unit/providers/keyring.unit.test.ts",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts",
+      "src/__tests__/unit/retrieval/answer-cache.unit.test.ts",
+      "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts",
+      "src/__tests__/unit/retrieval/bm25.unit.test.ts",
+      "src/__tests__/unit/retrieval/budget.unit.test.ts",
+      "src/__tests__/unit/retrieval/chunker.unit.test.ts",
+      "src/__tests__/unit/retrieval/faq.unit.test.ts",
+      "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts",
+      "src/__tests__/unit/retrieval/sources.unit.test.ts",
+      "src/__tests__/unit/retrieval/version.unit.test.ts",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts",
+      "src/__tests__/unit/tools/loop.unit.test.ts",
+      "src/__tests__/unit/tools/schema.unit.test.ts",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/tools/schema.unit.test.ts src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/providers/tool-wire.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/retrieval/chunker.unit.test.ts src/__tests__/unit/retrieval/bm25.unit.test.ts src/__tests__/unit/retrieval/bm25-parity.unit.test.ts src/__tests__/unit/retrieval/budget.unit.test.ts src/__tests__/unit/retrieval/version.unit.test.ts src/__tests__/unit/retrieval/sources.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization",
+      "pnpm lint",
+      "pnpm check",
+      "pnpm package",
+      "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/tools/schema.unit.test.ts src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/providers/tool-wire.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/retrieval/chunker.unit.test.ts src/__tests__/unit/retrieval/bm25.unit.test.ts src/__tests__/unit/retrieval/bm25-parity.unit.test.ts src/__tests__/unit/retrieval/budget.unit.test.ts src/__tests__/unit/retrieval/version.unit.test.ts src/__tests__/unit/retrieval/sources.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization"
+    ]
+  }
+}

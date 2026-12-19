@@ -1,5 +1,6 @@
 import { ProviderError } from './errors.js';
 import { createKeyring } from './keyring.js';
+import { MAX_WIRE_TOOL_CALLS, readToolRequest, wireArguments } from './tool-wire.js';
 import type {
 	ChatProvider,
 	KeyHeadroom,
@@ -11,7 +12,10 @@ import type {
 	ProviderEvent,
 	ProviderRequest,
 	ProviderResult,
-	ProviderTimeoutPhase
+	ProviderTimeoutPhase,
+	ProviderTool,
+	ProviderToolCall,
+	ProviderToolRound
 } from './types.js';
 
 export const GROQ_BASE_URL = 'https://api.groq.com/openai/v1';
@@ -43,22 +47,81 @@ function isCount(value: unknown): value is number {
 	return typeof value === 'number' && Number.isFinite(value);
 }
 
+function readToolCalls(value: unknown): ProviderToolCall[] {
+	if (!Array.isArray(value)) return [];
+	const calls: ProviderToolCall[] = [];
+	for (const entry of value.slice(0, MAX_WIRE_TOOL_CALLS)) {
+		if (typeof entry !== 'object' || entry === null) continue;
+		const candidate = entry as { id?: unknown; function?: unknown };
+		const fn = candidate.function;
+		if (typeof fn !== 'object' || fn === null) continue;
+		const detail = fn as { name?: unknown; arguments?: unknown };
+		calls.push({
+			id: typeof candidate.id === 'string' ? candidate.id : '',
+			name: typeof detail.name === 'string' ? detail.name : '',
+			arguments: wireArguments(detail.arguments)
+		});
+	}
+	return calls;
+}
+
 function parseCompletion(
-	body: unknown
-): { text: string; inputTokens?: number; outputTokens?: number } | null {
+	body: unknown,
+	withTools: boolean
+): {
+	text: string;
+	toolCalls: ProviderToolCall[];
+	inputTokens?: number;
+	outputTokens?: number;
+} | null {
 	if (typeof body !== 'object' || body === null) return null;
 	const choices = (body as { choices?: unknown }).choices;
 	if (!Array.isArray(choices) || choices.length === 0) return null;
-	const message = (choices[0] as { message?: { content?: unknown } } | null)?.message;
-	const text = message?.content;
-	if (typeof text !== 'string' || text.trim() === '') return null;
+	const message = (choices[0] as { message?: { content?: unknown; tool_calls?: unknown } } | null)
+		?.message;
+	const content = message?.content;
+	const toolCalls = withTools ? readToolCalls(message?.tool_calls) : [];
+	const text = typeof content === 'string' ? content : '';
+	if (toolCalls.length === 0 && text.trim() === '') return null;
 	const usage = (body as { usage?: { prompt_tokens?: unknown; completion_tokens?: unknown } })
 		.usage;
 	return {
 		text,
+		toolCalls,
 		...(isCount(usage?.prompt_tokens) ? { inputTokens: usage.prompt_tokens } : {}),
 		...(isCount(usage?.completion_tokens) ? { outputTokens: usage.completion_tokens } : {})
 	};
+}
+
+function wireTools(tools: ReadonlyArray<ProviderTool>, strict: boolean): unknown[] {
+	return tools.map((tool) => ({
+		type: 'function',
+		function: {
+			name: tool.name,
+			description: tool.description,
+			parameters: tool.parameters,
+			...(strict ? { strict: true } : {})
+		}
+	}));
+}
+
+function wireRounds(rounds: ReadonlyArray<ProviderToolRound>): unknown[] {
+	return rounds.flatMap((round) => [
+		{
+			role: 'assistant',
+			content: round.text === '' ? null : round.text,
+			tool_calls: round.calls.map((call) => ({
+				id: call.id,
+				type: 'function',
+				function: { name: call.name, arguments: call.arguments }
+			}))
+		},
+		...round.results.map((result, index) => ({
+			role: 'tool',
+			tool_call_id: round.calls[index].id,
+			content: result.content
+		}))
+	]);
 }
 
 function cloneJson(value: unknown, active: Set<object>): unknown {
@@ -133,6 +196,8 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 		throw new TypeError('firstByteTimeoutMs must be a positive number');
 	}
 	const extraBody = options.extraBody === undefined ? {} : copyExtraBody(options.extraBody);
+	const strictTools = options.strictTools ?? false;
+	if (typeof strictTools !== 'boolean') throw new TypeError('strictTools must be a boolean');
 	const keyCount = Math.max(keys.length, 1);
 	const maxAttempts = options.maxAttempts ?? keyCount * models.length;
 	if (!Number.isSafeInteger(maxAttempts) || maxAttempts <= 0) {
@@ -227,6 +292,7 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 	async function attempt(
 		model: string,
 		body: string,
+		withTools: boolean,
 		lease: KeyLease | null,
 		signal: AbortSignal | undefined
 	): Promise<AttemptResult> {
@@ -306,7 +372,7 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 		if (status >= 200 && status < 300) {
 			let parsed: ReturnType<typeof parseCompletion> = null;
 			try {
-				parsed = parseCompletion(JSON.parse(text));
+				parsed = parseCompletion(JSON.parse(text), withTools);
 			} catch {
 				parsed = null;
 			}
@@ -322,6 +388,7 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 					provider: name,
 					model,
 					...(lease ? { keyIndex: lease.index } : {}),
+					...(parsed.toolCalls.length > 0 ? { toolCalls: parsed.toolCalls } : {}),
 					...(parsed.inputTokens !== undefined ? { inputTokens: parsed.inputTokens } : {}),
 					...(parsed.outputTokens !== undefined ? { outputTokens: parsed.outputTokens } : {})
 				}
@@ -353,6 +420,10 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 	async function generate(request: ProviderRequest): Promise<ProviderResult> {
 		const signal = request.signal;
 		if (signal?.aborted) throw abortedError();
+		const toolRequest = readToolRequest(request);
+		if (toolRequest === 'invalid') throw new ProviderError('BAD_REQUEST', name);
+		const tools = toolRequest?.tools ?? null;
+		const rounds = toolRequest?.rounds ?? [];
 		const waits: number[] = [];
 		let attempts = 0;
 		let last: Failure | null = null;
@@ -363,11 +434,18 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 				model,
 				messages: [
 					...(request.system ? [{ role: 'system', content: request.system }] : []),
-					...request.messages
+					...request.messages,
+					...wireRounds(rounds)
 				],
 				temperature,
 				max_tokens: request.maxTokens ?? maxTokens,
-				stream: false
+				stream: false,
+				...(tools
+					? {
+							tools: wireTools(tools, strictTools),
+							...(request.toolChoice === 'none' ? { tool_choice: 'none' } : {})
+						}
+					: {})
 			});
 			const exclude = new Set<number>();
 			for (;;) {
@@ -389,7 +467,7 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 				attempts += 1;
 				const lease = taken.lease;
 				if (lease) exclude.add(lease.index);
-				const outcome = await attempt(model, body, lease, signal);
+				const outcome = await attempt(model, body, tools !== null, lease, signal);
 				if (outcome.kind === 'ok') return outcome.result;
 				last = outcome.failure;
 				if (outcome.failure.retryAfterMs !== undefined) waits.push(outcome.failure.retryAfterMs);

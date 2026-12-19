@@ -92,6 +92,11 @@ function checkGenerated(value) {
     }
     return value;
 }
+function modelRequests(value) {
+    return typeof value === 'number' && Number.isSafeInteger(value) && value >= 1 && value <= 100
+        ? value
+        : 1;
+}
 function checkSources(value) {
     if (!Array.isArray(value) ||
         !value.every((source) => isPlainObject(source) &&
@@ -424,7 +429,7 @@ export function createChatPipeline(config) {
                 : undefined;
             if (budget) {
                 const usage = {
-                    requests: 1,
+                    requests: modelRequests(generated.requests),
                     ...(generated.inputTokens !== undefined ? { inputTokens: generated.inputTokens } : {}),
                     ...(generated.outputTokens !== undefined ? { outputTokens: generated.outputTokens } : {})
                 };

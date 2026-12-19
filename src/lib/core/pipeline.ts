@@ -146,6 +146,12 @@ function checkGenerated(value: unknown): GenerateResult {
 	return value as unknown as GenerateResult;
 }
 
+function modelRequests(value: unknown): number {
+	return typeof value === 'number' && Number.isSafeInteger(value) && value >= 1 && value <= 100
+		? value
+		: 1;
+}
+
 function checkSources(value: unknown): ChatSource[] {
 	if (
 		!Array.isArray(value) ||
@@ -534,7 +540,7 @@ export function createChatPipeline(config: ChatPipelineConfig): ChatPipeline {
 
 			if (budget) {
 				const usage: ChatUsage = {
-					requests: 1,
+					requests: modelRequests(generated.requests),
 					...(generated.inputTokens !== undefined ? { inputTokens: generated.inputTokens } : {}),
 					...(generated.outputTokens !== undefined ? { outputTokens: generated.outputTokens } : {})
 				};

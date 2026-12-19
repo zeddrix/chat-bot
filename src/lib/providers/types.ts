@@ -1,10 +1,38 @@
-import type { GenerateInput } from '../core/types.js';
+import type { ChatContext, GenerateInput } from '../core/types.js';
+
+export interface ProviderTool {
+	name: string;
+	description: string;
+	parameters: Record<string, unknown>;
+}
+
+export interface ProviderToolCall {
+	id: string;
+	name: string;
+	arguments: string;
+}
+
+export interface ProviderToolResult {
+	content: string;
+	isError?: boolean;
+}
+
+export interface ProviderToolRound {
+	text: string;
+	calls: ProviderToolCall[];
+	results: ProviderToolResult[];
+}
+
+export type ProviderToolChoice = 'auto' | 'none';
 
 export interface ProviderRequest {
 	messages: Array<{ role: 'user' | 'assistant'; content: string }>;
 	system?: string;
 	maxTokens?: number;
 	signal?: AbortSignal;
+	tools?: ProviderTool[];
+	toolChoice?: ProviderToolChoice;
+	toolRounds?: ProviderToolRound[];
 }
 
 export interface ProviderResult {
@@ -14,11 +42,14 @@ export interface ProviderResult {
 	keyIndex?: number;
 	inputTokens?: number;
 	outputTokens?: number;
+	toolCalls?: ProviderToolCall[];
+	requests?: number;
 }
 
 export interface ChatProvider {
 	name: string;
 	generate(request: ProviderRequest): Promise<ProviderResult>;
+	forContext?(ctx: ChatContext): ChatProvider;
 }
 
 export type ProviderErrorCode =
@@ -163,6 +194,7 @@ export interface OpenAICompatibleOptions {
 	maxAttempts?: number;
 	headers?: Record<string, string>;
 	extraBody?: Record<string, unknown>;
+	strictTools?: boolean;
 	fetch?: typeof fetch;
 	keyring?: KeyringOptions;
 	onEvent?(event: ProviderEvent): void | Promise<void>;
@@ -195,6 +227,7 @@ export interface AnthropicOptions {
 	fallbacks?: AnthropicFallbacks;
 	cacheSystem?: boolean;
 	tools?: ReadonlyArray<Record<string, unknown>>;
+	strictTools?: boolean;
 	timeoutMs?: number;
 	onEvent?(event: ProviderEvent): void | Promise<void>;
 	now?(): number;

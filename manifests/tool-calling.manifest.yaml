@@ -1,0 +1,1012 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'Apps can give the model read-only tools: a provider-neutral ChatTool interface with a strict JSON schema subset, a bounded tool loop (max 3 model steps, validated arguments, per-tool timeout and abort, capped and escaped results, content-free events) wired through withTools(provider, tools) for both OpenAI-compatible and Anthropic providers, exposed as ./tools; with no tools nothing changes, and tool calls and results never enter signed history or sources'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C5
+  release:
+    none: 'library feature for v1.0.0 (C9 prepares the tag); dist is regenerated and committed'
+description: |
+  Child C5 of manifests/drafts/v1-rag.epic.yaml. Start 26d4d30. Decisions log rows 6, 12, 14, 27-34 (new rows added at closeout).
+  EVIDENCE (2026-12-19): ProviderRequest carries text turns only and ProviderResult text only; openAICompatible sends no tools and a reply with
+  tool_calls and null content is UNAVAILABLE; anthropic() forwards only fixed provider-level tools and ignores tool_use; the pipeline charges one
+  budget request per generate. JW Tabs wants a read-only song lookup (decision 6). The package gives the mechanism; apps give the tools.
+
+  LOCKED DESIGN (src/lib/tools/* new; entry ./tools re-exported from ./server; providers and core edits additive; no fs, net, env or eval)
+  - ChatTool {name, description, readOnly: true (literal type: the package never ships write tools), inputSchema, execute(args, {ctx, signal}),
+    timeoutMs 5000 (max 60000), maxResultChars 4000 (max 100000)}. Names ^[A-Za-z][A-Za-z0-9_-]{0,63}$, unique, at most 32; fields are snapshotted
+    when wrapped. Tool results are untrusted DATA exactly like documents.
+  - Schema subset (validateToolSchema returns a frozen-safe normalized copy): object root; string (enum, minLength, maxLength default 1000),
+    integer/number (minimum, maximum), boolean, array (items, minItems, maxItems default 20); objects always additionalProperties false; pattern,
+    $ref, oneOf, default and any other keyword throw TypeError; depth <= 6, <= 256 nodes, <= 32 properties; property names safe identifiers and never
+    __proto__, constructor or prototype. validateToolArguments returns a fresh copy in schema order or at most 5 {path, reason} issues built only from
+    schema names, so a hostile key or value is never echoed. Own forbidden keys are rejected at any depth.
+  - Provider arguments are text: <= maxArgumentChars (4000, max 20000), bracket depth <= 8 scanned linearly before JSON.parse, blank = {}.
+  - Loop (withTools(provider, tools, options) -> ChatProvider with forContext; runToolLoop for direct use): maxSteps default 3 (2..5); the last step
+    sends toolChoice none, and a tool call on it throws ToolLoopError STEP_LIMIT (no extra model call, nothing run). DECIDED: calls in a step run
+    sequentially in model order (no parallelism: deterministic, tools are cheap lookups). At most maxToolCalls (4, 1..12) calls are processed in total,
+    extras get a TOOL_LIMIT result; a repeated name plus canonical arguments is DUPLICATE_CALL and does not run again; an unknown or oddly named tool is
+    UNKNOWN_TOOL (hostile names are never echoed; the wire name becomes invalid_tool); empty, unsafe or repeated provider ids are replaced; at most
+    16 calls per step are read. Errors are fed back as results, never thrown: {error: CODE, issues?} with isError, no message, stack or secret.
+  - Results: JSON text capped by code points (truncated="true"), cleaned, XML-escaped (reusing the grounding helpers) and wrapped in
+    <tool_result name status>; TOOL_SYSTEM_RULES is appended to the system prompt (data, never instructions). Per-tool timer plus the caller signal abort
+    the tool signal; a caller abort rejects ProviderError ABORTED; late settles are ignored; timers and listeners are always cleared.
+  - No tools (undefined or []) means withTools returns the provider itself: one call, no tool fields. With tools the result carries requests = model
+    steps and summed tokens; events {kind step|tool, step, durationMs, tool?, ok?, code?} never carry arguments or results.
+  - Wire (additive): ProviderRequest tools/toolChoice/toolRounds, ProviderResult toolCalls/requests, ChatProvider.forContext (generateWithProvider
+    binds the pipeline ctx), GenerateResult.requests feeds the budget (a positive safe integer, else 1). OpenAI-style: tools [{type function,
+    function {name, description, parameters, strict?}}], tool_choice only when none, assistant tool_calls plus role tool messages (content null without
+    preamble), reply tool_calls read only when tools were sent (max 16). Anthropic: tools {name, description, input_schema, strict?}, tool_choice
+    auto or none, assistant tool_use blocks then ONE user message of tool_result blocks (is_error), tool_use read only when tools were sent and
+    stop_reason is tool_use; provider-level tools stay first. strictTools (default off) on both providers emits strict: true (OpenAI structured
+    function calling, Anthropic strict tool use); off by default because support varies by server and API version; with it on list every property in required.
+  - Final text only: tool calls and results never enter signed turns or sources; the grounded filter and resolver run on the final reply.
+  - Untouched: C2 and C2b tests (new test files only), signed-history wire format, legacy exports, grounding and retrieval modules.
+  INTERLEAVING (each has a test): sequential order with a slow first tool, abort mid-tool and between calls and steps, retry sends an identical
+  request sequence, provider fallback in a chain mid-loop, event sink re-entry and a throwing sink, concurrent loops with different contexts, late
+  timeout settle, caller request never mutated, provider mutating the tool list.
+  EDGE CASES (each has a test): step boundaries 2, 3 (ok), 3 with a call (refused), 5, 6; limits tables; unknown and prototype names; invalid, oversize,
+  deep and __proto__ arguments; throwing, rejecting, cyclic, bigint and undefined results; 1M-char result, 1M-char arguments, 100k-deep values, 10M
+  strings under explicit time bounds; astral cuts; id repair; malformed provider calls; strict flags; no-tool requests byte-identical to before.
+  RED: tool-wire tests (existing modules) fail for the intended reason on unfixed code; the tools tests fail to import (feature absent).
+temptations:
+  - risk: 'Execute whatever tool name or arguments the model sends, or trust the provider JSON as already valid.'
+    instead: 'Look names up in a Map, parse arguments with a size and depth bound, validate them against the strict schema before execute, and feed typed errors back as results.'
+  - risk: 'Put tool results into the conversation as plain text, or let them reach signed turns, sources or events.'
+    instead: 'Wrap them in escaped <tool_result> data, return only the final text from the loop, and keep events to names, steps, durations and codes.'
+  - risk: 'Let the loop spin: unbounded steps, repeated identical calls, or a tool that never returns.'
+    instead: 'Cap steps, total calls and per-step calls, refuse duplicates, force toolChoice none on the last step, and time out every call.'
+  - risk: 'Change the request for apps that configure no tools, or edit the pinned C2 and C2b test files.'
+    instead: 'Return the provider unchanged without tools, keep tool fields out of the wire body unless tools are sent, and add new test files only.'
+  - risk: 'Offer or accept write tools, or leak execute errors, stacks and secrets to the model or events.'
+    instead: 'Require readOnly: true on every tool and report only a fixed error code.'
+files:
+  create:
+    - path: src/lib/tools/types.ts
+      artifacts:
+        - kind: interface
+          name: ToolStringSchema
+        - kind: attribute
+          name: type
+          of: ToolStringSchema
+        - kind: attribute
+          name: description
+          of: ToolStringSchema
+        - kind: attribute
+          name: enum
+          of: ToolStringSchema
+        - kind: attribute
+          name: minLength
+          of: ToolStringSchema
+        - kind: attribute
+          name: maxLength
+          of: ToolStringSchema
+        - kind: interface
+          name: ToolNumberSchema
+        - kind: attribute
+          name: type
+          of: ToolNumberSchema
+        - kind: attribute
+          name: description
+          of: ToolNumberSchema
+        - kind: attribute
+          name: minimum
+          of: ToolNumberSchema
+        - kind: attribute
+          name: maximum
+          of: ToolNumberSchema
+        - kind: interface
+          name: ToolBooleanSchema
+        - kind: attribute
+          name: type
+          of: ToolBooleanSchema
+        - kind: attribute
+          name: description
+          of: ToolBooleanSchema
+        - kind: interface
+          name: ToolArraySchema
+        - kind: attribute
+          name: type
+          of: ToolArraySchema
+        - kind: attribute
+          name: description
+          of: ToolArraySchema
+        - kind: attribute
+          name: items
+          of: ToolArraySchema
+        - kind: attribute
+          name: minItems
+          of: ToolArraySchema
+        - kind: attribute
+          name: maxItems
+          of: ToolArraySchema
+        - kind: interface
+          name: ToolObjectSchema
+        - kind: attribute
+          name: type
+          of: ToolObjectSchema
+        - kind: attribute
+          name: description
+          of: ToolObjectSchema
+        - kind: attribute
+          name: properties
+          of: ToolObjectSchema
+        - kind: attribute
+          name: required
+          of: ToolObjectSchema
+        - kind: attribute
+          name: additionalProperties
+          of: ToolObjectSchema
+        - kind: type
+          name: ToolSchema
+        - kind: interface
+          name: ToolContext
+        - kind: attribute
+          name: ctx
+          of: ToolContext
+        - kind: attribute
+          name: signal
+          of: ToolContext
+        - kind: interface
+          name: ChatTool
+        - kind: attribute
+          name: name
+          of: ChatTool
+        - kind: attribute
+          name: description
+          of: ChatTool
+        - kind: attribute
+          name: readOnly
+          of: ChatTool
+        - kind: attribute
+          name: inputSchema
+          of: ChatTool
+        - kind: method
+          name: execute
+          of: ChatTool
+        - kind: attribute
+          name: timeoutMs
+          of: ChatTool
+        - kind: attribute
+          name: maxResultChars
+          of: ChatTool
+        - kind: type
+          name: ToolErrorCode
+        - kind: type
+          name: ToolIssueReason
+        - kind: interface
+          name: ToolArgumentIssue
+        - kind: attribute
+          name: path
+          of: ToolArgumentIssue
+        - kind: attribute
+          name: reason
+          of: ToolArgumentIssue
+        - kind: type
+          name: ToolArgumentsResult
+        - kind: interface
+          name: BoundedJsonLimits
+        - kind: attribute
+          name: maxChars
+          of: BoundedJsonLimits
+        - kind: attribute
+          name: maxDepth
+          of: BoundedJsonLimits
+        - kind: type
+          name: BoundedJsonResult
+        - kind: interface
+          name: ToolEvent
+        - kind: attribute
+          name: kind
+          of: ToolEvent
+        - kind: attribute
+          name: step
+          of: ToolEvent
+        - kind: attribute
+          name: durationMs
+          of: ToolEvent
+        - kind: attribute
+          name: calls
+          of: ToolEvent
+        - kind: attribute
+          name: final
+          of: ToolEvent
+        - kind: attribute
+          name: tool
+          of: ToolEvent
+        - kind: attribute
+          name: ok
+          of: ToolEvent
+        - kind: attribute
+          name: code
+          of: ToolEvent
+        - kind: interface
+          name: ToolLoopOptions
+        - kind: attribute
+          name: maxSteps
+          of: ToolLoopOptions
+        - kind: attribute
+          name: maxToolCalls
+          of: ToolLoopOptions
+        - kind: attribute
+          name: maxArgumentChars
+          of: ToolLoopOptions
+        - kind: attribute
+          name: ctx
+          of: ToolLoopOptions
+        - kind: method
+          name: onEvent
+          of: ToolLoopOptions
+        - kind: method
+          name: now
+          of: ToolLoopOptions
+    - path: src/lib/tools/json.ts
+      artifacts:
+        - kind: function
+          name: parseBoundedJson
+          args:
+            - name: text
+              type: 'string'
+            - name: limits
+              type: 'BoundedJsonLimits'
+          returns: 'BoundedJsonResult'
+    - path: src/lib/tools/schema.ts
+      artifacts:
+        - kind: function
+          name: validateToolSchema
+          args:
+            - name: schema
+              type: 'unknown'
+          returns: 'ToolObjectSchema'
+        - kind: function
+          name: validateToolArguments
+          args:
+            - name: schema
+              type: 'ToolObjectSchema'
+            - name: value
+              type: 'unknown'
+          returns: 'ToolArgumentsResult'
+    - path: src/lib/tools/errors.ts
+      artifacts:
+        - kind: class
+          name: ToolLoopError
+        - kind: attribute
+          name: code
+          of: ToolLoopError
+    - path: src/lib/tools/loop.ts
+      artifacts:
+        - kind: function
+          name: runToolLoop
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: request
+              type: 'ProviderRequest'
+            - name: tools
+              type: 'unknown'
+            - name: options
+              type: 'ToolLoopOptions'
+              default: '{}'
+          returns: 'Promise<ProviderResult>'
+    - path: src/lib/tools/with-tools.ts
+      artifacts:
+        - kind: function
+          name: withTools
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: tools
+              type: 'ReadonlyArray<ChatTool>'
+              default: 'undefined'
+            - name: options
+              type: 'ToolLoopOptions'
+              default: '{}'
+          returns: 'ChatProvider'
+    - path: src/__tests__/unit/tools/schema.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a valid schema, when compiled, then it returns a normalized copy with defaults and a fixed key order'
+        - kind: test_function
+          name: 'given strings and arrays without limits, when compiled, then strings get 1000 characters and arrays 20 items while enums get no string limit'
+        - kind: test_function
+          name: 'given a schema, when compiled and the input is mutated afterwards, then the compiled copy does not change'
+        - kind: test_function
+          name: 'given property names that are also inherited object names, when compiled, then they are ordinary properties'
+        - kind: test_function
+          name: 'given a schema nested seven levels deep, when compiled, then it throws and six levels still compile'
+        - kind: test_function
+          name: 'given a schema with more than 256 nodes, when compiled, then it throws'
+        - kind: test_function
+          name: 'given the same schema compiled twice, when compared, then the results are identical'
+        - kind: test_function
+          name: 'given valid arguments, when validated, then it returns a fresh copy in schema order'
+        - kind: test_function
+          name: 'given only the required property, when validated, then optional properties stay absent'
+        - kind: test_function
+          name: 'given a schema that was not normalized, when arguments are validated, then the default string and array limits still apply'
+        - kind: test_function
+          name: 'given an array below its minimum item count, when validated, then it reports items'
+        - kind: test_function
+          name: 'given astral characters, when the length is counted, then it counts code points not UTF-16 units'
+        - kind: test_function
+          name: 'given a number outside JSON, when validated, then NaN and Infinity are rejected as types'
+        - kind: test_function
+          name: 'given many problems, when validated, then at most five issues are reported'
+        - kind: test_function
+          name: 'given a hostile property name, when reported, then the issue never echoes the name'
+        - kind: test_function
+          name: 'given an array item that carries a forbidden key, when validated, then the item is rejected'
+        - kind: test_function
+          name: 'given an object without a prototype, when validated, then it is accepted like a plain object'
+        - kind: test_function
+          name: 'given an inherited property name only, when validated, then inherited names do not satisfy required'
+        - kind: test_function
+          name: 'given the same input twice, when validated, then the results are equal and the input is untouched'
+        - kind: test_function
+          name: 'given a 10 million character string and a million item array, when validated, then both are rejected without scanning them within a generous time bound'
+        - kind: test_function
+          name: 'given a 100000 level deep array, when validated, then it is a type error found without recursion'
+        - kind: test_function
+          name: 'given valid json within the limits, when parsed, then it returns the value'
+        - kind: test_function
+          name: 'given text exactly at maxChars and one over, when parsed, then the boundary is inclusive'
+        - kind: test_function
+          name: 'given nesting exactly at maxDepth and one deeper, when parsed, then the boundary is inclusive'
+        - kind: test_function
+          name: 'given brackets and escaped quotes inside strings, when parsed, then they do not count as depth'
+        - kind: test_function
+          name: 'given an escaped quote that would end a string early, when parsed, then the brackets after it stay inside the string'
+        - kind: test_function
+          name: 'given broken json, when parsed, then it reports a syntax error and never throws'
+        - kind: test_function
+          name: 'given a non-string input, when parsed, then it is rejected as size and never throws'
+        - kind: test_function
+          name: 'given an own __proto__ key, when parsed, then it stays a plain data property and nothing is polluted'
+        - kind: test_function
+          name: 'given a million characters and a deeply nested payload, when parsed, then both are rejected within a generous time bound'
+        - kind: test_function
+          name: 'given closers before openers, when parsed, then the text fails as syntax and enough openers still trip the depth limit'
+    - path: src/__tests__/unit/tools/loop.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given no tools, an empty list or undefined, when wrapped, then the provider itself comes back and the request is untouched'
+        - kind: test_function
+          name: 'given tools and a model that answers at once, when generated, then the provider is called once with the tool wire, the rules appended and the counts of one request'
+        - kind: test_function
+          name: 'given a request without a system prompt, when generated, then the system is exactly the tool rules'
+        - kind: test_function
+          name: 'given a tool call, when generated, then the tool runs with the validated arguments and the next request carries the exact round'
+        - kind: test_function
+          name: 'given a tool result, when rendered, then the exact delimited and escaped string is fed back'
+        - kind: test_function
+          name: 'given tokens missing on some steps, when summed, then only reported counts are added and absent ones stay absent'
+        - kind: test_function
+          name: 'given a keyIndex on the last step, when generated, then it is kept on the result'
+        - kind: test_function
+          name: 'given tool calls on steps one and two and an answer on step three, when generated, then three model steps are allowed and only the last one forbids tools'
+        - kind: test_function
+          name: 'given a model that still asks for a tool on step three, when generated, then the loop refuses with STEP_LIMIT, runs nothing more and makes no fourth call'
+        - kind: test_function
+          name: 'given maxSteps two and five, when configured, then the loop runs exactly that many model steps'
+        - kind: test_function
+          name: 'given a provider that is not a provider, when wrapped, then a TypeError is thrown'
+        - kind: test_function
+          name: 'given two calls in one step, when run, then they run one after the other in the model order and the results keep that order'
+        - kind: test_function
+          name: 'given more calls than maxToolCalls across steps, when run, then the extra calls get TOOL_LIMIT results and never execute'
+        - kind: test_function
+          name: 'given maxToolCalls one, when two calls come, then only the first runs'
+        - kind: test_function
+          name: 'given the same call repeated with the keys in another order, when run, then it is a DUPLICATE_CALL and does not execute again'
+        - kind: test_function
+          name: 'given calls that differ only in arguments, when run, then each one executes'
+        - kind: test_function
+          name: 'given blank arguments for a tool without required properties, when run, then they count as an empty object'
+        - kind: test_function
+          name: 'given a hostile string inside valid arguments, when run, then it reaches execute as plain data and the request echo is canonical json'
+        - kind: test_function
+          name: 'given a million character arguments string, when run, then it is refused quickly without parsing'
+        - kind: test_function
+          name: 'given a call count above sixteen, when run, then only sixteen calls are considered'
+        - kind: test_function
+          name: 'given malformed tool call entries from a provider, when run, then they are normalized and each valid slot still gets a result'
+        - kind: test_function
+          name: 'given tool calls that is not an array, when run, then the step counts as an answer'
+        - kind: test_function
+          name: 'given empty, repeated and unsafe call ids across steps, when run, then every id on the wire is unique and well formed'
+        - kind: test_function
+          name: 'given a tool that throws, rejects, returns nothing or returns unserializable values, when run, then each becomes a content-free error and no secret leaks'
+        - kind: test_function
+          name: 'given a tool that returns null, zero, false, an empty string and an empty list, when run, then they are valid results'
+        - kind: test_function
+          name: 'given a result longer than maxResultChars, when run, then it is cut by code points, marked truncated and an exact fit is not cut'
+        - kind: test_function
+          name: 'given a one million character result, when run, then it completes within a generous time bound and the content stays small'
+        - kind: test_function
+          name: 'given a result nested one hundred thousand levels deep, when run, then it is capped like any other result within a generous time bound'
+        - kind: test_function
+          name: 'given a hostile tool result, when rendered, then it cannot close the delimiter, forge tags or smuggle control characters'
+        - kind: test_function
+          name: 'given a tool that never finishes, when its timeout passes, then a TIMEOUT result is fed back, its signal is aborted and no timer is left'
+        - kind: test_function
+          name: 'given a tool that settles late after its timeout, when it resolves or rejects, then the late outcome is ignored without an unhandled rejection'
+        - kind: test_function
+          name: 'given a fast tool, when it finishes, then its timeout timer is cleared and the caller abort listener is removed'
+        - kind: test_function
+          name: 'given a tool with per-tool limits, when the defaults apply, then the timeout defaults to five seconds'
+        - kind: test_function
+          name: 'given an already aborted signal, when generated, then it rejects with ABORTED before any provider call'
+        - kind: test_function
+          name: 'given an abort while a tool runs, when it fires, then the tool signal aborts, the loop rejects with ABORTED and no further model step happens'
+        - kind: test_function
+          name: 'given an abort between two calls of one step, when it fires, then the second call never runs'
+        - kind: test_function
+          name: 'given an abort fired from an event sink between two calls, when the next call is due, then it never runs'
+        - kind: test_function
+          name: 'given an abort after step one, when step two starts, then the loop rejects without calling the provider again'
+        - kind: test_function
+          name: 'given a signal, when the provider is called, then the very same signal is passed on every step'
+        - kind: test_function
+          name: 'given a provider failure on step two, when generated, then the same error is thrown, the tool ran once and a retry sends an identical request sequence'
+        - kind: test_function
+          name: 'given a provider chain whose first provider fails on step two, when generated, then the second provider receives the full tool round and answers'
+        - kind: test_function
+          name: 'given a provider that returns calls when tools are forbidden, when it is the last step, then the loop throws STEP_LIMIT without executing them'
+        - kind: test_function
+          name: 'given a run with a tool, when events are collected, then they are content-free and carry the step, tool name, duration and outcome'
+        - kind: test_function
+          name: 'given a sink that throws or rejects, when events fire, then the loop is unaffected'
+        - kind: test_function
+          name: 'given a sink that starts another generation from inside an event, when events fire, then both runs complete independently'
+        - kind: test_function
+          name: 'given two concurrent loops on one wrapper with different contexts, when they interleave, then each tool call sees its own context and results never cross'
+        - kind: test_function
+          name: 'given a wrapped provider, when generate is called without a context, then tools see the default anonymous context and forContext gives the app context'
+        - kind: test_function
+          name: 'given forContext with something that is not a context, when called, then the default context of the wrapper is used'
+        - kind: test_function
+          name: 'given a bound provider, when inspected, then it has the same name, no further forContext and does not expose tools'
+        - kind: test_function
+          name: 'given a loop, when it runs, then the caller request and message array are never mutated'
+        - kind: test_function
+          name: 'given a provider that mutates the tools array it receives, when the next step runs, then the registry is unaffected'
+        - kind: test_function
+          name: 'given the tool list a provider receives, when it tries to change it, then the wire tools and their schemas are frozen'
+        - kind: test_function
+          name: 'given the same script run twice, when compared, then the requests and results are identical'
+        - kind: test_function
+          name: 'given duplicate names, too many tools and a non-array, when wrapped, then each throws a TypeError'
+        - kind: test_function
+          name: 'given a tool whose fields change after wrapping, when called, then the wrapped snapshot is used'
+        - kind: test_function
+          name: 'given a tool defined as an object method, when it runs, then it keeps its own this'
+        - kind: test_function
+          name: 'given tool names that are inherited object names, when registered and called, then they are ordinary tools'
+        - kind: test_function
+          name: 'given hostile runs, when everything is done, then Object.prototype is untouched'
+        - kind: test_function
+          name: 'given a provider, a request, tools and options, when run directly, then it behaves like the wrapped provider'
+        - kind: test_function
+          name: 'given invalid tools or options, when run directly, then it rejects synchronously with a TypeError'
+        - kind: test_function
+          name: 'given provider ids with dots or colons, when run, then they are replaced by strict call ids on the wire'
+        - kind: test_function
+          name: 'given a replacement id that collides with an earlier provider id, when run, then every id stays unique and strict'
+        - kind: test_function
+          name: 'given a tool that changes its context, when a later loop runs without a context, then that loop sees a fresh anonymous context'
+    - path: src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a wrapped provider, when generated, then the app context reaches the tool and the model step count is reported as requests'
+        - kind: test_function
+          name: 'given a provider without forContext and without requests, when generated, then the old behaviour is unchanged and no requests key appears'
+        - kind: test_function
+          name: 'given a provider with forContext, when generated twice, then each call binds its own context exactly once'
+        - kind: test_function
+          name: 'given a chain wrapped by tools, when it generates, then the tools are the outermost layer and the chain serves every step'
+        - kind: test_function
+          name: 'given createGroundedGenerate over a tools provider, when generated, then the system carries the grounded prompt and the tool rules and the message carries the escaped documents'
+        - kind: test_function
+          name: 'given a three step tool loop, when handled, then the budget is charged three requests with the summed tokens'
+        - kind: test_function
+          name: 'given a plain provider without tools, when handled, then the budget is charged one request as before'
+        - kind: test_function
+          name: 'given a custom generate that reports exactly one hundred requests, when handled, then the budget is charged one hundred'
+        - kind: test_function
+          name: 'given a tool result that suggests a citation number, when the final reply repeats it, then the grounded filter removes the unknown citation and sources list only the real one'
+        - kind: test_function
+          name: 'given a tool loop, when handled, then only the final text becomes the reply, is filtered, and sources come from that reply'
+        - kind: test_function
+          name: 'given a tool loop with signed history, when the next request arrives, then the signed turns hold only the question and the final reply and tool content never returns'
+        - kind: test_function
+          name: 'given a forged assistant turn that mimics tool markup, when it is sent as history, then it stays plain text history and never becomes a tool round'
+        - kind: test_function
+          name: 'given a loop that hits the step limit, when handled, then the pipeline answers CHAT_UNAVAILABLE at generate with the loop error as cause and charges nothing'
+        - kind: test_function
+          name: 'given a retry after a failed first attempt, when the provider recovers, then the second attempt sends the same first request'
+        - kind: test_function
+          name: 'given two pipelines running at once, when they share one tool set, then each answer uses only its own context and script'
+        - kind: test_function
+          name: 'given the tools entry, when its runtime exports are listed, then exactly the documented names are exported'
+        - kind: test_function
+          name: 'given the server entry, when its exports are listed, then every tools name is the same value and the earlier names stay'
+        - kind: test_function
+          name: 'given package.json, when its exports map is read, then ./tools points at the packaged files and the earlier entries stay'
+        - kind: test_function
+          name: 'given the public types, when imported, then the tool and provider additions have their documented shapes'
+        - kind: test_function
+          name: 'given the tool helper types, when composed, then they have their documented shapes'
+        - kind: test_function
+          name: 'given the legacy prompt builder, when it is still imported from the server entry, then it is untouched by the tools additions'
+        - kind: test_function
+          name: 'given an OpenAI-style provider that issued a dotted call id and then failed, when the chain falls back to Anthropic, then the tool ids on the Anthropic wire are strict and paired'
+    - path: src/__tests__/unit/providers/tool-wire.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given no tool fields, when generating, then the body is exactly the pre-tools body'
+        - kind: test_function
+          name: 'given tool rounds but no tools, when generating, then the rounds are ignored and no tool field is sent'
+        - kind: test_function
+          name: 'given tools, when generating, then the body lists them as OpenAI functions after the standard keys and sends no tool_choice'
+        - kind: test_function
+          name: 'given strictTools, when generating with tools, then every function carries strict true and only then'
+        - kind: test_function
+          name: 'given toolChoice none, when generating, then tool_choice none is sent and auto stays implicit'
+        - kind: test_function
+          name: 'given a tool round, when generating, then the assistant tool calls and the tool results follow the turns in order'
+        - kind: test_function
+          name: 'given a round without preamble text, when generating, then the assistant content is null'
+        - kind: test_function
+          name: 'given a reply with tool calls and null content, when parsed, then the calls come back with empty text and usage'
+        - kind: test_function
+          name: 'given tool calls with text, when parsed, then both the text and the calls are returned'
+        - kind: test_function
+          name: 'given odd tool call shapes, when parsed, then arguments objects are stringified and unusable entries are skipped'
+        - kind: test_function
+          name: 'given forty tool calls, when parsed, then only sixteen are returned'
+        - kind: test_function
+          name: 'given tool calls in a reply to a request without tools, when parsed, then they are ignored and a blank reply is unavailable'
+        - kind: test_function
+          name: 'given a reply with neither text nor tool calls, when parsed, then it is unavailable with or without tools'
+        - kind: test_function
+          name: 'given a round whose results do not match its calls, or a malformed round, when generating, then it fails BAD_REQUEST before any request'
+        - kind: test_function
+          name: 'given events, when a tool run is attempted, then the provider events stay content-free'
+        - kind: test_function
+          name: 'given a strictTools value that is not a boolean, when created, then a TypeError is thrown'
+        - kind: test_function
+          name: 'given no tool fields, when generating, then the params are exactly the pre-tools params'
+        - kind: test_function
+          name: 'given tool rounds but no tools, when generating, then the rounds are ignored'
+        - kind: test_function
+          name: 'given tools, when generating, then they are sent as Anthropic tools with input_schema and tool_choice auto'
+        - kind: test_function
+          name: 'given strictTools, when generating with tools, then each tool carries strict true and only then'
+        - kind: test_function
+          name: 'given toolChoice none, when generating, then tool_choice is none'
+        - kind: test_function
+          name: 'given provider level tools and request tools, when generating, then the provider tools come first'
+        - kind: test_function
+          name: 'given only provider level tools, when generating, then the earlier behaviour is unchanged'
+        - kind: test_function
+          name: 'given a tool round, when generating, then the turns are followed by an assistant message with text and tool_use blocks and one user message with all tool_result blocks'
+        - kind: test_function
+          name: 'given a round without text and with unusable arguments, when generating, then there is no text block and the input is an empty object'
+        - kind: test_function
+          name: 'given two rounds, when generating, then roles alternate in order'
+        - kind: test_function
+          name: 'given a tool_use reply, when parsed, then the calls come back with text, stringified input and usage'
+        - kind: test_function
+          name: 'given a tool_use reply without text, when parsed, then empty text is accepted'
+        - kind: test_function
+          name: 'given tool_use blocks with a stop reason other than tool_use, when parsed, then they are ignored'
+        - kind: test_function
+          name: 'given tool_use blocks in a reply to a request without request tools, when parsed, then they are ignored'
+        - kind: test_function
+          name: 'given unusual tool_use blocks, when parsed, then bad inputs become empty arguments and at most sixteen calls are kept'
+        - kind: test_function
+          name: 'given a refusal, when tools were requested, then it is still REFUSED'
+        - kind: test_function
+          name: 'given a malformed round, when generating, then it fails BAD_REQUEST before any SDK call'
+        - kind: test_function
+          name: 'given an anthropic strictTools value that is not a boolean, when created, then a TypeError is thrown'
+  edit:
+    - path: src/lib/providers/types.ts
+      artifacts:
+        - kind: interface
+          name: ProviderTool
+        - kind: attribute
+          name: name
+          of: ProviderTool
+        - kind: attribute
+          name: description
+          of: ProviderTool
+        - kind: attribute
+          name: parameters
+          of: ProviderTool
+        - kind: interface
+          name: ProviderToolCall
+        - kind: attribute
+          name: id
+          of: ProviderToolCall
+        - kind: attribute
+          name: name
+          of: ProviderToolCall
+        - kind: attribute
+          name: arguments
+          of: ProviderToolCall
+        - kind: interface
+          name: ProviderToolResult
+        - kind: attribute
+          name: content
+          of: ProviderToolResult
+        - kind: attribute
+          name: isError
+          of: ProviderToolResult
+        - kind: interface
+          name: ProviderToolRound
+        - kind: attribute
+          name: text
+          of: ProviderToolRound
+        - kind: attribute
+          name: calls
+          of: ProviderToolRound
+        - kind: attribute
+          name: results
+          of: ProviderToolRound
+        - kind: type
+          name: ProviderToolChoice
+        - kind: interface
+          name: ProviderRequest
+        - kind: attribute
+          name: tools
+          of: ProviderRequest
+        - kind: attribute
+          name: toolChoice
+          of: ProviderRequest
+        - kind: attribute
+          name: toolRounds
+          of: ProviderRequest
+        - kind: interface
+          name: ProviderResult
+        - kind: attribute
+          name: toolCalls
+          of: ProviderResult
+        - kind: attribute
+          name: requests
+          of: ProviderResult
+        - kind: interface
+          name: ChatProvider
+        - kind: method
+          name: forContext
+          of: ChatProvider
+        - kind: interface
+          name: OpenAICompatibleOptions
+        - kind: attribute
+          name: strictTools
+          of: OpenAICompatibleOptions
+        - kind: interface
+          name: AnthropicOptions
+        - kind: attribute
+          name: strictTools
+          of: AnthropicOptions
+    - path: src/lib/providers/openai-compatible.ts
+      artifacts:
+        - kind: function
+          name: openAICompatible
+          args:
+            - name: options
+              type: 'OpenAICompatibleOptions'
+              default: '{}'
+          returns: 'ChatProvider'
+    - path: src/lib/providers/anthropic.ts
+      artifacts:
+        - kind: function
+          name: anthropic
+          args:
+            - name: options
+              type: 'AnthropicOptions'
+              default: '{}'
+          returns: 'ChatProvider'
+    - path: src/lib/providers/generate.ts
+      artifacts:
+        - kind: function
+          name: generateWithProvider
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: options
+              type: 'ProviderGenerateOptions'
+              default: '{}'
+          returns: '(input: GenerateInput) => Promise<GenerateResult>'
+    - path: src/lib/core/types.ts
+      artifacts:
+        - kind: interface
+          name: GenerateResult
+        - kind: attribute
+          name: requests
+          of: GenerateResult
+    - path: src/lib/core/pipeline.ts
+      artifacts:
+        - kind: function
+          name: createChatPipeline
+          args:
+            - name: config
+              type: 'ChatPipelineConfig'
+          returns: 'ChatPipeline'
+  scope:
+    - path: src/lib/tools/constants.ts
+      reason: 'Public default constants and the fixed tool rule text; pinned by the exact default and rule assertions in loop.unit.test.ts and tools-pipeline.unit.test.ts.'
+    - path: src/lib/tools/engine.ts
+      reason: 'Internal tool loop engine: option resolution, sequential execution, timeout and abort, id repair and result rendering calls (no new public artifact); exercised by every loop test in loop.unit.test.ts.'
+    - path: src/lib/tools/registry.ts
+      reason: 'Internal tool snapshot, validation and freezing (no public artifact); exercised through every tool definition test in loop.unit.test.ts.'
+    - path: src/lib/tools/render.ts
+      reason: 'Internal tool result escaping, capping and error rendering; pinned by the exact tool_result string and hostile result tests in loop.unit.test.ts.'
+    - path: src/lib/tools/index.ts
+      reason: 'Re-export barrel for the ./tools entry; proven by the exact runtime-name and server-identity tests in tools-pipeline.unit.test.ts.'
+    - path: src/lib/providers/tool-wire.ts
+      reason: 'Internal shared tool wire helpers (round validation, argument stringify); proven through the OpenAI and Anthropic wire tests in tool-wire.unit.test.ts.'
+    - path: src/lib/providers/index.ts
+      reason: 'Re-export barrel: adds the ProviderTool, ProviderToolCall, ProviderToolChoice, ProviderToolResult and ProviderToolRound type exports; proven by the type assertions in tools-pipeline.unit.test.ts.'
+    - path: src/lib/server.ts
+      reason: 'Adds export * from ./tools/index.js beside core, providers, retrieval and grounding; proven by the server identity test in tools-pipeline.unit.test.ts.'
+    - path: package.json
+      reason: 'Adds the ./tools exports entry (types and default under dist/tools); proven by the package.json exports test in tools-pipeline.unit.test.ts.'
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C5 decisions (sequential execution, forContext binding, GenerateResult.requests, tool result escaping, strictTools opt-in, step-limit refusal).'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C5 tracker line at closeout.'
+    - path: dist/core/pipeline.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/core/types.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/anthropic.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/generate.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/index.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/openai-compatible.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/tool-wire.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/tool-wire.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/types.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/server.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/server.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/constants.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/constants.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/engine.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/engine.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/errors.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/errors.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/index.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/index.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/json.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/json.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/loop.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/loop.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/registry.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/registry.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/render.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/render.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/schema.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/schema.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/types.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/types.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/with-tools.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/with-tools.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+  read:
+    - src/lib/core/types.ts
+    - src/lib/core/pipeline.ts
+    - src/lib/providers/generate.ts
+    - src/lib/providers/chain.ts
+    - src/lib/grounding/generate.ts
+    - src/lib/grounding/util.ts
+    - manifests/provider-health-busy-skip.manifest.yaml
+    - manifests/grounded-prompting.manifest.yaml
+    - docs/plans/v1-rag/decisions-log.md
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/tools/schema.unit.test.ts
+      - src/__tests__/unit/tools/loop.unit.test.ts
+      - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+      - src/__tests__/unit/providers/tool-wire.unit.test.ts
+      - src/__tests__/unit/grounding/prompt.unit.test.ts
+      - src/__tests__/unit/grounding/injection.unit.test.ts
+      - src/__tests__/unit/grounding/citations.unit.test.ts
+      - src/__tests__/unit/grounding/filter.unit.test.ts
+      - src/__tests__/unit/grounding/generate.unit.test.ts
+      - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+      - src/__tests__/unit/retrieval/chunker.unit.test.ts
+      - src/__tests__/unit/retrieval/bm25.unit.test.ts
+      - src/__tests__/unit/retrieval/bm25-parity.unit.test.ts
+      - src/__tests__/unit/retrieval/budget.unit.test.ts
+      - src/__tests__/unit/retrieval/version.unit.test.ts
+      - src/__tests__/unit/retrieval/sources.unit.test.ts
+      - src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+      - src/__tests__/unit/retrieval/faq.unit.test.ts
+      - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+      - src/__tests__/unit/providers/health.unit.test.ts
+      - src/__tests__/unit/providers/keyring-caps.unit.test.ts
+      - src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+      - src/__tests__/unit/providers/extra-body.unit.test.ts
+      - src/__tests__/unit/providers/keyring.unit.test.ts
+      - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+      - src/__tests__/unit/providers/anthropic.unit.test.ts
+      - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+      - src/__tests__/unit/core/history-caps.unit.test.ts
+      - src/__tests__/unit/core/hmac.unit.test.ts
+      - src/__tests__/unit/core/signed-history.unit.test.ts
+      - src/__tests__/unit/core/client-history.unit.test.ts
+      - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+      - src/__tests__/unit/core/public-exports.unit.test.ts
+      - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+      - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+      - src/__tests__/unit/characterization
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/tools/schema.unit.test.ts
+    - src/__tests__/unit/tools/loop.unit.test.ts
+    - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+    - src/__tests__/unit/providers/tool-wire.unit.test.ts
+    - src/__tests__/unit/grounding/prompt.unit.test.ts
+    - src/__tests__/unit/grounding/injection.unit.test.ts
+    - src/__tests__/unit/grounding/citations.unit.test.ts
+    - src/__tests__/unit/grounding/filter.unit.test.ts
+    - src/__tests__/unit/grounding/generate.unit.test.ts
+    - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+    - src/__tests__/unit/retrieval/chunker.unit.test.ts
+    - src/__tests__/unit/retrieval/bm25.unit.test.ts
+    - src/__tests__/unit/retrieval/bm25-parity.unit.test.ts
+    - src/__tests__/unit/retrieval/budget.unit.test.ts
+    - src/__tests__/unit/retrieval/version.unit.test.ts
+    - src/__tests__/unit/retrieval/sources.unit.test.ts
+    - src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+    - src/__tests__/unit/retrieval/faq.unit.test.ts
+    - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+    - src/__tests__/unit/providers/health.unit.test.ts
+    - src/__tests__/unit/providers/keyring-caps.unit.test.ts
+    - src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+    - src/__tests__/unit/providers/extra-body.unit.test.ts
+    - src/__tests__/unit/providers/keyring.unit.test.ts
+    - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+    - src/__tests__/unit/providers/anthropic.unit.test.ts
+    - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+    - src/__tests__/unit/core/history-caps.unit.test.ts
+    - src/__tests__/unit/core/hmac.unit.test.ts
+    - src/__tests__/unit/core/signed-history.unit.test.ts
+    - src/__tests__/unit/core/client-history.unit.test.ts
+    - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+    - src/__tests__/unit/core/public-exports.unit.test.ts
+    - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+    - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+    - src/__tests__/unit/characterization
+  - [pnpm, lint]
+  - [pnpm, check]
+  - [pnpm, package]
+  - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
+created: '2026-12-19T02:43:59Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-19T11:40:00Z'
+  summary: >
+    Apps can now give the model read-only tools through a new ./tools entry (re-exported from ./server). Added src/lib/tools: a provider-neutral ChatTool
+    (readOnly: true literal type, strict JSON schema subset, per-tool timeout and result cap), validateToolSchema and validateToolArguments (fresh copies,
+    content-free issues, forbidden __proto__/constructor/prototype keys), bounded JSON parsing, and withTools(provider, tools, options) / runToolLoop: at most
+    3 model steps by default (2 to 5), last step sends toolChoice none and a call on it is a STEP_LIMIT refusal, sequential execution, bounded total calls,
+    duplicate and unknown-tool results fed back as typed errors, timeouts and abort, escaped and capped <tool_result> data plus fixed system rules, call id repair,
+    content-free events. Providers gained additive tool support: ProviderRequest tools/toolChoice/toolRounds, ProviderResult toolCalls/requests,
+    ChatProvider.forContext, strictTools (off by default) on openAICompatible and anthropic(), full OpenAI-style and Anthropic wire mapping. The pipeline charges the
+    budget one request per model step (GenerateResult.requests, accepted 1 to 100). With no tools nothing changes; tool calls and results never enter signed turns
+    or sources. package.json gains ./tools; dist regenerated (33 declared files).
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: blocking,
+        summary: 'Plan review round 1 (Sonnet 5.5): design and tests endorsed (wrapper over createGroundedGenerate, sequential execution, strictTools opt-in, forContext); BLOCKED on one mechanical item: the declared dist list was 29 files but the package produces 33 (dist/tools engine and errors files missing). Fixed before the lock from a fresh svelte-package dry run; the real pnpm package output equals the declared set. Adopted before the lock: cap GenerateResult.requests at 100 (tests at 100 and 101), loosen one 300 ms timing bound to 2 s, add a tool-result citation hint test.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Implementation review round 1 (Sonnet 5.5) APPROVED, no blockers: ran the whole validate list (40 files, 952 tests), read the provider and pipeline diffs line by line (no behaviour change without tools), confirmed the survivor is equivalent, killed 17 of 18 own mutants on a scratch copy. The reviewer did NOT run lint, pnpm check or pnpm package itself. Two small real fixes adopted after approval: tool id repair now uses the Anthropic pattern ^[A-Za-z0-9_-]{1,64}$ (a dotted OpenAI-style id would break a mid-loop fallback to Anthropic; test runs that fallback through real openAICompatible and anthropic adapters), and the anonymous default context is created per loop instead of one shared module object (a tool mutating its ctx leaked into later loops).'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Red split: tool-wire.unit.test.ts is genuine red against existing C2 modules (24 failed, the 10 byte-identical no-tools guards passed); schema, loop and tools-pipeline test files were red as feature absent (src/lib/tools did not exist, imports fail). Plan lock revision 1 recorded red with the implementation removed. Two post-lock revisions used (budget 2): revision 3 with --stash-implementation for the id repair and per-loop context tests (fresh red), revision 4 with --preserve-red-evidence for a mechanical correction of one new test (the collision scenario and its title); both tests-first. Mutation: 122 mutants on the final tree, 121 killed; the survivor (length > max * 2 shortcut in schema.ts) is an equivalent performance shortcut; 6 further mutants for the two review fixes all killed after correcting the collision test.'
+      }
+    - {
+        source: reviewer,
+        severity: advisory,
+        summary: 'Open advisories (document in C9 or a later child): (1) withTools never calls an inner provider.forContext (no such provider exists today); (2) generateWithProvider calls forContext for any provider that defines it (additive); (3) static and per-request Anthropic tools are concatenated without a duplicate-name check (misconfiguration case); (4) two C4 timing tests (citations.unit.test.ts removal and filter.unit.test.ts hostile size, 2000 ms bounds) flaked at load 30 during the first handoff verify (2021 ms and 2006 ms), not C5 files, fix scheduled separately; (5) strictTools support on Groq and vLLM is unverified; (6) parallel tool execution is not implemented; (7) JSON.stringify of a huge nested tool result costs CPU before the cap applies (tool-author concern).'
+      }
+  validation:
+    - {
+        command: [npx, vitest, run, '(manifest acceptance list, 40 files)'],
+        status: passed,
+        summary: '40 files, 956 tests passed after the last edit (15 s); schema 99, loop 114, tools-pipeline 30, tool-wire 34 tests'
+      }
+    - {
+        command: [pnpm, lint],
+        status: passed,
+        summary: '0 errors, 3 pre-existing warnings in Svelte components (8 s)'
+      }
+    - { command: [pnpm, check], status: passed, summary: '478 files, 0 errors, 0 warnings (15 s)' }
+    - {
+        command: [pnpm, package],
+        status: passed,
+        summary: 'dist regenerated (9 s): 9 changed and 24 new files, exactly the 33 declared; Node smoke from dist: withTools loop through createChatPipeline with a fake provider answered with 2 model steps charged to the budget, tool result escaped, server re-export identical'
+      }
+    - { command: [pnpm, quality:changed], status: passed, summary: 'clean (14 s)' }
+    - {
+        command:
+          [./scripts/maid, validate, manifests/tool-calling.manifest.yaml, --mode, implementation],
+        status: passed,
+        summary: 'PASS (11 s)'
+      }
+    - {
+        command: [./scripts/maid, plan, lock],
+        status: passed,
+        summary: '53 s wall; plan revise with --stash-implementation took 61.5 s (over 60 s)'
+      }
+    - {
+        command: [python3, mutate3.py (about 122 mutants plus 6, scratchpad)],
+        status: passed,
+        summary: '121 of 122 killed (1 equivalent), then 6 of 6 for the review fixes; the harness ran about 15 minutes over several capped passes (over 60 s)'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            verify,
+            --profile,
+            handoff,
+            --since,
+            maid-baseline-2026-12,
+            --file-tracking-scope,
+            task,
+            --plan-lock-scope,
+            task
+          ],
+        status: passed,
+        summary: 'final run after the last code edit: 9/9 stages passed (about 3 min, over 60 s: includes the task test run). The first run at load 30 failed the tests stage on two C4 timing tests (2021 ms and 2006 ms against 2000 ms bounds, not C5 files); the rerun passed'
+      }

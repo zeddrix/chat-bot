@@ -1,5 +1,6 @@
 import { ProviderError } from './errors.js';
 import { createKeyring } from './keyring.js';
+import { MAX_WIRE_TOOL_CALLS, readToolRequest, wireArguments } from './tool-wire.js';
 export const GROQ_BASE_URL = 'https://api.groq.com/openai/v1';
 export const DEFAULT_OPENAI_COMPATIBLE_TEMPERATURE = 0.2;
 const DEFAULT_MODEL = 'llama-3.3-70b-versatile';
@@ -12,23 +13,76 @@ function positive(value) {
 function isCount(value) {
     return typeof value === 'number' && Number.isFinite(value);
 }
-function parseCompletion(body) {
+function readToolCalls(value) {
+    if (!Array.isArray(value))
+        return [];
+    const calls = [];
+    for (const entry of value.slice(0, MAX_WIRE_TOOL_CALLS)) {
+        if (typeof entry !== 'object' || entry === null)
+            continue;
+        const candidate = entry;
+        const fn = candidate.function;
+        if (typeof fn !== 'object' || fn === null)
+            continue;
+        const detail = fn;
+        calls.push({
+            id: typeof candidate.id === 'string' ? candidate.id : '',
+            name: typeof detail.name === 'string' ? detail.name : '',
+            arguments: wireArguments(detail.arguments)
+        });
+    }
+    return calls;
+}
+function parseCompletion(body, withTools) {
     if (typeof body !== 'object' || body === null)
         return null;
     const choices = body.choices;
     if (!Array.isArray(choices) || choices.length === 0)
         return null;
-    const message = choices[0]?.message;
-    const text = message?.content;
-    if (typeof text !== 'string' || text.trim() === '')
+    const message = choices[0]
+        ?.message;
+    const content = message?.content;
+    const toolCalls = withTools ? readToolCalls(message?.tool_calls) : [];
+    const text = typeof content === 'string' ? content : '';
+    if (toolCalls.length === 0 && text.trim() === '')
         return null;
     const usage = body
         .usage;
     return {
         text,
+        toolCalls,
         ...(isCount(usage?.prompt_tokens) ? { inputTokens: usage.prompt_tokens } : {}),
         ...(isCount(usage?.completion_tokens) ? { outputTokens: usage.completion_tokens } : {})
     };
+}
+function wireTools(tools, strict) {
+    return tools.map((tool) => ({
+        type: 'function',
+        function: {
+            name: tool.name,
+            description: tool.description,
+            parameters: tool.parameters,
+            ...(strict ? { strict: true } : {})
+        }
+    }));
+}
+function wireRounds(rounds) {
+    return rounds.flatMap((round) => [
+        {
+            role: 'assistant',
+            content: round.text === '' ? null : round.text,
+            tool_calls: round.calls.map((call) => ({
+                id: call.id,
+                type: 'function',
+                function: { name: call.name, arguments: call.arguments }
+            }))
+        },
+        ...round.results.map((result, index) => ({
+            role: 'tool',
+            tool_call_id: round.calls[index].id,
+            content: result.content
+        }))
+    ]);
 }
 function cloneJson(value, active) {
     if (value === null || typeof value === 'string' || typeof value === 'boolean')
@@ -111,6 +165,9 @@ export function openAICompatible(options = {}) {
         throw new TypeError('firstByteTimeoutMs must be a positive number');
     }
     const extraBody = options.extraBody === undefined ? {} : copyExtraBody(options.extraBody);
+    const strictTools = options.strictTools ?? false;
+    if (typeof strictTools !== 'boolean')
+        throw new TypeError('strictTools must be a boolean');
     const keyCount = Math.max(keys.length, 1);
     const maxAttempts = options.maxAttempts ?? keyCount * models.length;
     if (!Number.isSafeInteger(maxAttempts) || maxAttempts <= 0) {
@@ -192,7 +249,7 @@ export function openAICompatible(options = {}) {
             signal.removeEventListener('abort', onAbort);
         }
     }
-    async function attempt(model, body, lease, signal) {
+    async function attempt(model, body, withTools, lease, signal) {
         const started = now();
         const controller = new AbortController();
         let timedOut = false;
@@ -262,7 +319,7 @@ export function openAICompatible(options = {}) {
         if (status >= 200 && status < 300) {
             let parsed = null;
             try {
-                parsed = parseCompletion(JSON.parse(text));
+                parsed = parseCompletion(JSON.parse(text), withTools);
             }
             catch {
                 parsed = null;
@@ -279,6 +336,7 @@ export function openAICompatible(options = {}) {
                     provider: name,
                     model,
                     ...(lease ? { keyIndex: lease.index } : {}),
+                    ...(parsed.toolCalls.length > 0 ? { toolCalls: parsed.toolCalls } : {}),
                     ...(parsed.inputTokens !== undefined ? { inputTokens: parsed.inputTokens } : {}),
                     ...(parsed.outputTokens !== undefined ? { outputTokens: parsed.outputTokens } : {})
                 }
@@ -310,6 +368,11 @@ export function openAICompatible(options = {}) {
         const signal = request.signal;
         if (signal?.aborted)
             throw abortedError();
+        const toolRequest = readToolRequest(request);
+        if (toolRequest === 'invalid')
+            throw new ProviderError('BAD_REQUEST', name);
+        const tools = toolRequest?.tools ?? null;
+        const rounds = toolRequest?.rounds ?? [];
         const waits = [];
         let attempts = 0;
         let last = null;
@@ -319,11 +382,18 @@ export function openAICompatible(options = {}) {
                 model,
                 messages: [
                     ...(request.system ? [{ role: 'system', content: request.system }] : []),
-                    ...request.messages
+                    ...request.messages,
+                    ...wireRounds(rounds)
                 ],
                 temperature,
                 max_tokens: request.maxTokens ?? maxTokens,
-                stream: false
+                stream: false,
+                ...(tools
+                    ? {
+                        tools: wireTools(tools, strictTools),
+                        ...(request.toolChoice === 'none' ? { tool_choice: 'none' } : {})
+                    }
+                    : {})
             });
             const exclude = new Set();
             for (;;) {
@@ -347,7 +417,7 @@ export function openAICompatible(options = {}) {
                 const lease = taken.lease;
                 if (lease)
                     exclude.add(lease.index);
-                const outcome = await attempt(model, body, lease, signal);
+                const outcome = await attempt(model, body, tools !== null, lease, signal);
                 if (outcome.kind === 'ok')
                     return outcome.result;
                 last = outcome.failure;

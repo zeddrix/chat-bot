@@ -6,11 +6,13 @@ export function generateWithProvider(provider, options = {}) {
             ...(system ? { system } : {}),
             ...(options.maxTokens !== undefined ? { maxTokens: options.maxTokens } : {})
         };
-        const result = await provider.generate(request);
+        const target = typeof provider.forContext === 'function' ? provider.forContext(input.ctx) : provider;
+        const result = await target.generate(request);
         return {
             text: result.text,
             ...(result.inputTokens !== undefined ? { inputTokens: result.inputTokens } : {}),
-            ...(result.outputTokens !== undefined ? { outputTokens: result.outputTokens } : {})
+            ...(result.outputTokens !== undefined ? { outputTokens: result.outputTokens } : {}),
+            ...(result.requests !== undefined ? { requests: result.requests } : {})
         };
     };
 }

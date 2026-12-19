@@ -29,6 +29,10 @@
 			"types": "./dist/grounding/index.d.ts",
 			"default": "./dist/grounding/index.js"
 		},
+		"./tools": {
+			"types": "./dist/tools/index.d.ts",
+			"default": "./dist/tools/index.js"
+		},
 		"./sveltekit": {
 			"types": "./dist/sveltekit/index.d.ts",
 			"default": "./dist/sveltekit/index.js"

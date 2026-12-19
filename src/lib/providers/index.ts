@@ -40,5 +40,10 @@ export type {
 	ProviderResult,
 	ProviderSkipReason,
 	ProviderTimeoutPhase,
+	ProviderTool,
+	ProviderToolCall,
+	ProviderToolChoice,
+	ProviderToolResult,
+	ProviderToolRound,
 	RateLimitObservation
 } from './types.js';

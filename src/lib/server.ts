@@ -21,6 +21,7 @@ export * from './core/index.js';
 export * from './providers/index.js';
 export * from './retrieval/index.js';
 export * from './grounding/index.js';
+export * from './tools/index.js';
 export {
 	createSvelteKitChatHandler,
 	chatErrorStatus,

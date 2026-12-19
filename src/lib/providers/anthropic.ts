@@ -1,5 +1,11 @@
 import { ProviderError } from './errors.js';
 import { parseRateLimitHeaders } from './keyring.js';
+import {
+	MAX_WIRE_TOOL_CALLS,
+	parseArgumentsObject,
+	readToolRequest,
+	wireArguments
+} from './tool-wire.js';
 import type {
 	AnthropicClientLike,
 	AnthropicOptions,
@@ -9,7 +15,10 @@ import type {
 	ProviderErrorCode,
 	ProviderEvent,
 	ProviderRequest,
-	ProviderResult
+	ProviderResult,
+	ProviderTool,
+	ProviderToolCall,
+	ProviderToolRound
 } from './types.js';
 
 export const DEFAULT_ANTHROPIC_MODEL = 'claude-opus-5-5';
@@ -42,6 +51,56 @@ function headersOf(value: unknown): HeadersLike | null {
 	return { get: (name) => lower.get(name.toLowerCase()) ?? null };
 }
 
+function wireTools(tools: ReadonlyArray<ProviderTool>, strict: boolean): Record<string, unknown>[] {
+	return tools.map((tool) => ({
+		name: tool.name,
+		description: tool.description,
+		input_schema: tool.parameters,
+		...(strict ? { strict: true } : {})
+	}));
+}
+
+function wireRounds(rounds: ReadonlyArray<ProviderToolRound>): Record<string, unknown>[] {
+	return rounds.flatMap((round) => [
+		{
+			role: 'assistant',
+			content: [
+				...(round.text.trim() === '' ? [] : [{ type: 'text', text: round.text }]),
+				...round.calls.map((call) => ({
+					type: 'tool_use',
+					id: call.id,
+					name: call.name,
+					input: parseArgumentsObject(call.arguments)
+				}))
+			]
+		},
+		{
+			role: 'user',
+			content: round.results.map((result, index) => ({
+				type: 'tool_result',
+				tool_use_id: round.calls[index].id,
+				content: result.content,
+				...(result.isError === true ? { is_error: true } : {})
+			}))
+		}
+	]);
+}
+
+function readToolUses(blocks: unknown[]): ProviderToolCall[] {
+	const calls: ProviderToolCall[] = [];
+	for (const block of blocks) {
+		if (calls.length >= MAX_WIRE_TOOL_CALLS) break;
+		const part = block as { type?: unknown; id?: unknown; name?: unknown; input?: unknown } | null;
+		if (part?.type !== 'tool_use') continue;
+		calls.push({
+			id: typeof part.id === 'string' ? part.id : '',
+			name: typeof part.name === 'string' ? part.name : '',
+			arguments: typeof part.input === 'object' ? wireArguments(part.input) : ''
+		});
+	}
+	return calls;
+}
+
 export function anthropic(options: AnthropicOptions = {}): ChatProvider {
 	const name = options.name ?? 'anthropic';
 	const model = options.model ?? DEFAULT_ANTHROPIC_MODEL;
@@ -51,7 +110,9 @@ export function anthropic(options: AnthropicOptions = {}): ChatProvider {
 	const cacheSystem = options.cacheSystem ?? true;
 	const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
 	const now = options.now ?? Date.now;
-	const tools = options.tools && options.tools.length > 0 ? options.tools : null;
+	const staticTools = options.tools && options.tools.length > 0 ? options.tools : null;
+	const strictTools = options.strictTools ?? false;
+	if (typeof strictTools !== 'boolean') throw new TypeError('strictTools must be a boolean');
 	if (typeof name !== 'string' || !name) throw new TypeError('name must be a non-empty string');
 	if (typeof model !== 'string' || !model) throw new TypeError('model must be a non-empty string');
 	if (!Number.isSafeInteger(maxTokens) || maxTokens <= 0) {
@@ -139,6 +200,14 @@ export function anthropic(options: AnthropicOptions = {}): ChatProvider {
 	async function generate(request: ProviderRequest): Promise<ProviderResult> {
 		const signal = request.signal;
 		if (signal?.aborted) throw new ProviderError('ABORTED', name);
+		const toolRequest = readToolRequest(request);
+		if (toolRequest === 'invalid') throw new ProviderError('BAD_REQUEST', name);
+		const requested = toolRequest?.tools ?? null;
+		const rounds = toolRequest?.rounds ?? [];
+		const tools =
+			staticTools || requested
+				? [...(staticTools ?? []), ...(requested ? wireTools(requested, strictTools) : [])]
+				: null;
 		const client = await getClient();
 		const params: Record<string, unknown> = {
 			model,
@@ -156,8 +225,10 @@ export function anthropic(options: AnthropicOptions = {}): ChatProvider {
 						]
 					}
 				: {}),
-			...(tools ? { tools, tool_choice: { type: 'auto' } } : {}),
-			messages: request.messages
+			...(tools
+				? { tools, tool_choice: { type: request.toolChoice === 'none' ? 'none' : 'auto' } }
+				: {}),
+			messages: rounds.length > 0 ? [...request.messages, ...wireRounds(rounds)] : request.messages
 		};
 		const started = now();
 		let message: Record<string, unknown>;
@@ -207,8 +278,9 @@ export function anthropic(options: AnthropicOptions = {}): ChatProvider {
 				return part?.type === 'text' && typeof part.text === 'string' ? part.text : '';
 			})
 			.join('');
+		const toolCalls = requested && message.stop_reason === 'tool_use' ? readToolUses(blocks) : [];
 		const served = typeof message.model === 'string' && message.model ? message.model : model;
-		if (text.trim() === '') {
+		if (text.trim() === '' && toolCalls.length === 0) {
 			emit({ kind: 'attempt', provider: name, model, outcome: 'unavailable', durationMs });
 			throw new ProviderError('UNAVAILABLE', name);
 		}
@@ -226,6 +298,7 @@ export function anthropic(options: AnthropicOptions = {}): ChatProvider {
 			text,
 			provider: name,
 			model: served,
+			...(toolCalls.length > 0 ? { toolCalls } : {}),
 			...(inputTokens !== undefined ? { inputTokens } : {}),
 			...(outputTokens !== undefined ? { outputTokens } : {})
 		};
