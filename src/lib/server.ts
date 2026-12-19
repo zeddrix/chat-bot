@@ -33,7 +33,11 @@ export {
 	chatErrorStatus,
 	DEFAULT_CHAT_ERROR_MESSAGES
 } from './sveltekit/index.js';
-export type { SvelteKitChatHandlerConfig } from './sveltekit/index.js';
+export type {
+	SseTimers,
+	SvelteKitChatHandlerConfig,
+	SvelteKitSseOptions
+} from './sveltekit/index.js';
 
 // Types
 export type {

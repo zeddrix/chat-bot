@@ -1,4 +1,5 @@
 import { createChatPipeline } from '../core/pipeline.js';
+import { MAX_SSE_HEARTBEAT_MS, SSE_RESPONSE_HEADERS, acceptsEventStream, createSseStream } from './sse.js';
 export const DEFAULT_CHAT_ERROR_MESSAGES = {
     INVALID_BODY: 'Invalid request body.',
     INVALID_MESSAGE: 'Please enter a message.',
@@ -50,24 +51,133 @@ function defaultContext(event) {
     }
     return { userId: typeof id === 'string' ? id : null, clientId, locals: event.locals };
 }
+function checkSseOptions(sse) {
+    if (sse === undefined)
+        return;
+    if (typeof sse !== 'object' || sse === null || Array.isArray(sse)) {
+        throw new TypeError('sse must be an object');
+    }
+    const { heartbeatMs, timers } = sse;
+    if (heartbeatMs !== undefined &&
+        (!Number.isSafeInteger(heartbeatMs) || heartbeatMs < 0 || heartbeatMs > MAX_SSE_HEARTBEAT_MS)) {
+        throw new TypeError('sse.heartbeatMs must be an integer from 0 to 2147483647');
+    }
+    if (timers !== undefined &&
+        (typeof timers?.setInterval !== 'function' || typeof timers.clearInterval !== 'function')) {
+        throw new TypeError('sse.timers needs setInterval and clearInterval functions');
+    }
+}
+function successBody(result) {
+    return {
+        success: true,
+        message: result.reply,
+        ...(result.sources ? { sources: result.sources } : {}),
+        ...(result.remaining !== undefined ? { remaining: result.remaining } : {}),
+        ...(result.sessionToken ? { sessionToken: result.sessionToken } : {}),
+        ...(result.turns ? { turns: result.turns } : {})
+    };
+}
 export function createSvelteKitChatHandler(config) {
+    checkSseOptions(config.sse);
     const pipeline = createChatPipeline(config);
     const messages = { ...DEFAULT_CHAT_ERROR_MESSAGES, ...config.errorMessages };
-    function failureResponse(failure) {
-        const status = config.statusFor?.(failure) ?? chatErrorStatus(failure.code, failure.reason);
-        const body = {
+    function statusOf(failure) {
+        return config.statusFor?.(failure) ?? chatErrorStatus(failure.code, failure.reason);
+    }
+    function failureBody(failure, withDetail) {
+        return {
             success: false,
             code: failure.code,
             error: messages[failure.code],
             ...(failure.reason ? { reason: failure.reason } : {}),
-            ...(failure.detail !== undefined ? { detail: failure.detail } : {}),
+            ...(withDetail && failure.detail !== undefined ? { detail: failure.detail } : {}),
             ...(failure.limiter ? { limiter: failure.limiter } : {}),
             ...(failure.remaining !== undefined ? { remaining: failure.remaining } : {}),
             ...(failure.retryAfterMs !== undefined ? { retryAfterMs: failure.retryAfterMs } : {}),
             ...(failure.code === 'FLAGGED' ? { flagged: true } : {}),
             ...(failure.sessionToken ? { sessionToken: failure.sessionToken } : {})
         };
-        return jsonResponse(body, status, failure.retryAfterMs);
+    }
+    function failureResponse(failure) {
+        return jsonResponse(failureBody(failure, true), statusOf(failure), failure.retryAfterMs);
+    }
+    const unavailableFailure = {
+        ok: false,
+        code: 'CHAT_UNAVAILABLE',
+        stage: 'generate'
+    };
+    const unavailableFrame = {
+        name: 'error',
+        data: {
+            ...failureBody(unavailableFailure, false),
+            status: chatErrorStatus('CHAT_UNAVAILABLE')
+        },
+        last: true
+    };
+    function wire(event) {
+        switch (event.type) {
+            case 'meta':
+                return {
+                    name: 'meta',
+                    data: {
+                        ...(event.sessionToken ? { sessionToken: event.sessionToken } : {}),
+                        ...(event.remaining !== undefined ? { remaining: event.remaining } : {})
+                    },
+                    last: false
+                };
+            case 'delta':
+                return { name: 'delta', data: { text: event.text }, last: false };
+            case 'tool':
+                return {
+                    name: 'tool',
+                    data: {
+                        name: event.name,
+                        ok: event.ok,
+                        ...(event.code !== undefined ? { code: event.code } : {})
+                    },
+                    last: false
+                };
+            case 'sources':
+                return { name: 'sources', data: { sources: event.sources }, last: false };
+            case 'done':
+                return { name: 'done', data: successBody(event), last: true };
+            case 'error': {
+                const failure = { ...event, ok: false };
+                return {
+                    name: 'error',
+                    data: { ...failureBody(failure, false), status: statusOf(failure) },
+                    last: true
+                };
+            }
+            default:
+                return undefined;
+        }
+    }
+    async function eventStreamResponse(request, ctx) {
+        const iterator = pipeline.stream(request, ctx);
+        let first;
+        try {
+            first = await iterator.next();
+        }
+        catch {
+            return failureResponse(unavailableFailure);
+        }
+        if (first.done)
+            return failureResponse(unavailableFailure);
+        if (first.value.type === 'error') {
+            void iterator.return?.();
+            return failureResponse({ ...first.value, ok: false });
+        }
+        const body = createSseStream({
+            first: first.value,
+            iterator,
+            wire,
+            unavailable: unavailableFrame,
+            ...(config.sse?.heartbeatMs !== undefined ? { heartbeatMs: config.sse.heartbeatMs } : {}),
+            ...(config.sse?.timers ? { timers: config.sse.timers } : {}),
+            ...(request.signal ? { signal: request.signal } : {})
+        });
+        return new Response(body, { status: 200, headers: SSE_RESPONSE_HEADERS });
     }
     return async (event) => {
         let body;
@@ -85,16 +195,12 @@ export function createSvelteKitChatHandler(config) {
             return failureResponse({ ok: false, code: 'CHAT_UNAVAILABLE', stage: 'parse' });
         }
         const signal = event.request.signal;
-        const result = await pipeline.handle({ body, ...(signal ? { signal } : {}) }, ctx);
+        const request = { body, ...(signal ? { signal } : {}) };
+        if (acceptsEventStream(event.request))
+            return eventStreamResponse(request, ctx);
+        const result = await pipeline.handle(request, ctx);
         if (!result.ok)
             return failureResponse(result);
-        return jsonResponse({
-            success: true,
-            message: result.reply,
-            ...(result.sources ? { sources: result.sources } : {}),
-            ...(result.remaining !== undefined ? { remaining: result.remaining } : {}),
-            ...(result.sessionToken ? { sessionToken: result.sessionToken } : {}),
-            ...(result.turns ? { turns: result.turns } : {})
-        }, 200);
+        return jsonResponse(successBody(result), 200);
     };
 }

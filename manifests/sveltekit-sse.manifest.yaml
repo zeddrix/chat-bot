@@ -1,0 +1,785 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'The SvelteKit handler can answer a chat request as Server-Sent Events: a request with Accept text/event-stream gets 200 text/event-stream with one event per pipeline event (meta, delta, tool, sources, done, error) as `event:` plus a one-line JSON `data:`, heartbeat comments on an injectable interval, a pull-based stream that releases the pipeline and the provider exactly once on cancel, abort or end, and a content-free error event; a failure before the first event is the normal JSON failure response; every other request is byte-identical to today'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C6-5
+  release:
+    none: 'library feature for v1.0.0 (C9 prepares the tag); dist is regenerated and committed'
+description: |
+  Child C6-5 of manifests/drafts/v1-rag.epic.yaml. Start 639d47e (C6-4 376cef9, C6-4b 18a8be3). Decisions log rows 12-81 (new rows from 82 at closeout). Prerequisites C6-4, C6-3, C6-4b done. SvelteKit adapter only: no UI, no core, provider or retrieval change; the pipeline handle() path is untouched.
+  EVIDENCE (2026-12-19): handler.ts answers JSON through pipeline.handle() only, although ChatPipeline.stream() (C6-4) and the stream cache and FAQ wrappers (C6-4b) exist. Decisions 63 (first error event decides JSON versus SSE), 71 (the stream error event copies cause and detail from handle(); C6-5 must redact both) and 81 (cache and FAQ come from the ./server wrappers) set the contract. public-exports.unit.test.ts checks the ./sveltekit runtime names by typeof only, so nothing blocks additive exports; this child adds types only.
+  LOCKED DESIGN (additive; every existing test passes unedited; wire frozen)
+  - Selection: the Accept header lists the media type text/event-stream (case-insensitive, parameters allowed, q=0 excluded; */* and text/* do not select; a request without headers is not SSE). All other requests run the old code path unchanged (parity table plus the unedited handler tests). A bad JSON body or a failing getContext answers the same JSON failure for SSE requests.
+  - First event: the handler awaits the first event of pipeline.stream(). A first error event (any gate, retrieve or generate failure before the first generation event, an abort before it, an empty stream, a rejected first read) returns the NORMAL JSON failure response from the same failureResponse (status, Retry-After, body and the public detail exactly as today). Otherwise 200 with Content-Type text/event-stream; charset=utf-8, Cache-Control no-store, no-transform, X-Accel-Buffering no; no Connection, Content-Length or Retry-After header. Headers therefore wait for the first generation event (decision 63).
+  - Wire: `event: <name>\ndata: <JSON>\n\n`, JSON on one line (U+2028 and U+2029 are escaped; JSON.stringify already escapes lone surrogates and control characters). meta {sessionToken?, remaining?}; delta {text}; tool {name, ok, code?}; sources {sources}; done is EXACTLY the JSON success body {success, message, sources?, remaining?, sessionToken?, turns?} (documents, userMessage and every other pipeline field stay off the wire; the signed token and turns are the frozen JSON format and continue a conversation on either transport); error is {success: false, code, error (app wording), status, reason?, limiter?, remaining?, retryAfterMs?, flagged?, sessionToken?} with status = statusFor ?? chatErrorStatus. The wire error NEVER carries cause, detail, stage or flag (decision 71; detail stays public only on the first-event JSON path, as today). Unknown event types are skipped; a payload JSON cannot encode or a throwing statusFor becomes the generic CHAT_UNAVAILABLE error event.
+  - Stream: pull-based ReadableStream with highWaterMark 0: one whole frame per consumer read, at most one pipeline read pending, no queue. done and error are terminal (the stream closes and the pipeline iterator is returned; later events are never read). Heartbeat `: keep-alive\n\n` from an interval (SvelteKitChatHandlerConfig.sse.heartbeatMs, default 15000, 0 disables; sse.timers is injectable and defaults to the global setInterval and clearInterval), armed when a pull first waits and written only to a waiting pull (ticks with no waiting read are dropped; the pending pipeline read is kept for the next pull), so a heartbeat never sits inside an event. cancel(), request.signal abort, normal end and a rejected pipeline read each release the pipeline iterator exactly once (return() aborts the provider through the C6-1 plumbing), clear the timer and remove the abort listener; abort and cancel end the stream quietly (the client is gone, no error frame); a rejected read after the first event ends with the generic error event.
+  - Fallback and cache: without generateStream stream() sends meta, one delta, sources?, done from generate (tested through the handler). With generateStream apps compose withAnswerCacheStream and withFaqShortCircuitStream from ./server themselves around their generateStream (FAQ first, cache second, model last); the handler has no code for it and one integration test composes both with a fake generateStream through the handler.
+  - Options: SvelteKitChatHandlerConfig.sse {heartbeatMs?, timers?} validated when the handler is created (TypeError: integer 0..2147483647, timers with both functions); omitted means defaults. No new runtime export; the types SseTimers and SvelteKitSseOptions are re-exported from ./sveltekit and ./server.
+  EDGE CASES (each has a test): disconnect before the first event, between events, during a heartbeat, after done, cancel() before any read and during a pending pull, abort and cancel in the same turn, overlapping reads, slow consumer without read-ahead, heartbeat versus event ordering (24 seeded schedules, whole frames only), ticks while no read waits, idempotent release, no timer or abort listener left, no unhandled rejection, framing fuzz against an independent spec parser (400 seeded payloads plus 40 seeded handler replies with CR, LF, U+2028, U+2029, lone surrogates, field-like text), leakage canaries in cause, detail, stage, flag, documents, userMessage and the abort reason, status and wording overrides, session chain across transports.
+  No wall-clock bounds: fake timers for setInterval and clearInterval only, deferred promises and bounded flush loops.
+  RED: feature absent (src/lib/sveltekit/sse.ts does not exist and handler.ts has no SSE path); the new test files fail on unfixed code (two cannot import the module, the handler files fail on behaviour); the byte-identical parity cases pass on unfixed code by design.
+temptations:
+  - risk: 'Serialize the pipeline error or done event as is, or reuse the JSON failure body with detail, so cause, detail, stage, documents or the user message reach the wire.'
+    instead: 'Map each event to its own public body (done equals the JSON success body, error is the content-free failure body plus status) and drop everything else.'
+  - risk: 'Start the SSE response before the first event and send failures as 200 events, or change the JSON failure mapping.'
+    instead: 'Await the first event and return the unchanged failureResponse when it is an error.'
+  - risk: 'Write the heartbeat from a timer straight into the controller or queue frames ahead of the consumer.'
+    instead: 'Pull-based stream with highWaterMark 0; a tick only wakes a waiting pull, so frames never interleave and nothing queues.'
+  - risk: 'Edit a locked handler test, the pipeline or the stream wrappers, or add runtime names to a pinned entry.'
+    instead: 'New test files only, handler.ts and the new sse.ts only, and types-only re-exports.'
+files:
+  create:
+    - path: src/lib/sveltekit/sse.ts
+      artifacts:
+        - kind: type
+          name: SseEventName
+          type: "'meta' | 'delta' | 'tool' | 'sources' | 'done' | 'error'"
+        - kind: interface
+          name: SseTimers
+        - kind: method
+          name: setInterval
+          of: SseTimers
+          args:
+            - name: handler
+              type: () => void
+            - name: ms
+              type: number
+          returns: unknown
+        - kind: method
+          name: clearInterval
+          of: SseTimers
+          args:
+            - name: handle
+              type: unknown
+          returns: void
+        - kind: interface
+          name: SvelteKitSseOptions
+        - kind: attribute
+          name: heartbeatMs
+          of: SvelteKitSseOptions
+          type: number
+        - kind: attribute
+          name: timers
+          of: SvelteKitSseOptions
+          type: SseTimers
+        - kind: interface
+          name: SseFrame
+        - kind: attribute
+          name: name
+          of: SseFrame
+          type: SseEventName
+        - kind: attribute
+          name: data
+          of: SseFrame
+          type: unknown
+        - kind: attribute
+          name: last
+          of: SseFrame
+          type: boolean
+        - kind: interface
+          name: SseStreamOptions
+          bases:
+            - SvelteKitSseOptions
+        - kind: attribute
+          name: first
+          of: SseStreamOptions
+          type: ChatStreamEvent
+        - kind: attribute
+          name: iterator
+          of: SseStreamOptions
+          type: AsyncIterator<ChatStreamEvent>
+        - kind: method
+          name: wire
+          of: SseStreamOptions
+          args:
+            - name: event
+              type: ChatStreamEvent
+          returns: SseFrame | undefined
+        - kind: attribute
+          name: unavailable
+          of: SseStreamOptions
+          type: SseFrame
+        - kind: attribute
+          name: signal
+          of: SseStreamOptions
+          type: AbortSignal
+        - kind: attribute
+          name: DEFAULT_SSE_HEARTBEAT_MS
+        - kind: attribute
+          name: MAX_SSE_HEARTBEAT_MS
+        - kind: attribute
+          name: SSE_HEARTBEAT_FRAME
+        - kind: attribute
+          name: SSE_RESPONSE_HEADERS
+        - kind: function
+          name: acceptsEventStream
+          args:
+            - name: request
+              type: unknown
+          returns: boolean
+        - kind: function
+          name: encodeSseEvent
+          args:
+            - name: name
+              type: SseEventName
+            - name: data
+              type: unknown
+          returns: string
+        - kind: function
+          name: createSseStream
+          args:
+            - name: options
+              type: SseStreamOptions
+          returns: ReadableStream<Uint8Array>
+    - path: src/__tests__/unit/sveltekit/sse-harness.ts
+      artifacts:
+        - kind: interface
+          name: ParsedStream
+        - kind: attribute
+          name: items
+          of: ParsedStream
+          type: ParsedItem[]
+        - kind: attribute
+          name: events
+          of: ParsedStream
+          type: ParsedEvent[]
+        - kind: attribute
+          name: comments
+          of: ParsedStream
+          type: ParsedComment[]
+        - kind: attribute
+          name: incomplete
+          of: ParsedStream
+          type: boolean
+        - kind: function
+          name: parseEventStream
+          args:
+            - name: input
+              type: string
+          returns: ParsedStream
+        - kind: interface
+          name: TextReader
+        - kind: method
+          name: read
+          of: TextReader
+          returns: Promise<string | undefined>
+        - kind: method
+          name: readAll
+          of: TextReader
+          returns: Promise<string>
+        - kind: method
+          name: cancel
+          of: TextReader
+          args:
+            - name: reason
+              type: unknown
+          returns: Promise<void>
+        - kind: function
+          name: textReader
+          args:
+            - name: stream
+              type: ReadableStream<Uint8Array>
+          returns: TextReader
+        - kind: function
+          name: bodyOf
+          args:
+            - name: response
+              type: Response
+          returns: ReadableStream<Uint8Array>
+        - kind: interface
+          name: ControlledEvents
+        - kind: method
+          name: push
+          of: ControlledEvents
+          args:
+            - name: event
+              type: ChatStreamEvent
+          returns: void
+        - kind: method
+          name: end
+          of: ControlledEvents
+          returns: void
+        - kind: method
+          name: fail
+          of: ControlledEvents
+          args:
+            - name: error
+              type: unknown
+          returns: void
+        - kind: attribute
+          name: reads
+          of: ControlledEvents
+          type: number
+        - kind: attribute
+          name: returned
+          of: ControlledEvents
+          type: number
+        - kind: attribute
+          name: outstanding
+          of: ControlledEvents
+          type: number
+        - kind: attribute
+          name: maxOutstanding
+          of: ControlledEvents
+          type: number
+        - kind: function
+          name: controlledEvents
+          returns: ControlledEvents
+        - kind: function
+          name: metaOf
+          args:
+            - name: extra
+              type: '{ sessionToken?: string; remaining?: number }'
+              default: '{}'
+          returns: ChatStreamEvent
+        - kind: function
+          name: deltaOf
+          args:
+            - name: text
+              type: string
+          returns: ChatStreamEvent
+        - kind: function
+          name: doneOf
+          args:
+            - name: reply
+              type: string
+          returns: ChatStreamEvent
+        - kind: function
+          name: errorOf
+          returns: ChatStreamEvent
+        - kind: function
+          name: plainWire
+          args:
+            - name: event
+              type: ChatStreamEvent
+          returns: SseFrame | undefined
+        - kind: attribute
+          name: UNAVAILABLE_FRAME
+        - kind: function
+          name: flushTurns
+          args:
+            - name: turns
+              default: '30'
+          returns: Promise<void>
+          async: true
+        - kind: function
+          name: settle
+          returns: Promise<void>
+          async: true
+        - kind: function
+          name: unhandledRejections
+          returns: '{ seen: unknown[]; stop(): void }'
+        - kind: function
+          name: seeded
+          args:
+            - name: seed
+              type: number
+          returns: () => number
+        - kind: function
+          name: until
+          args:
+            - name: predicate
+              type: () => boolean
+            - name: turns
+              default: '2000'
+          returns: Promise<void>
+          async: true
+    - path: src/__tests__/unit/sveltekit/sse-handler-harness.ts
+      artifacts:
+        - kind: attribute
+          name: NOW
+        - kind: attribute
+          name: SSE_ACCEPT
+        - kind: function
+          name: post
+          args:
+            - name: body
+              type: unknown
+            - name: headers
+              type: Record<string, string>
+              default: SSE_ACCEPT
+            - name: signal
+              type: AbortSignal
+          returns: Request
+        - kind: function
+          name: eventFor
+          args:
+            - name: request
+              type: Request | object
+          returns: HandlerEvent
+        - kind: function
+          name: build
+          args:
+            - name: overrides
+              type: Partial<SvelteKitChatHandlerConfig>
+              default: '{}'
+          returns: Built
+        - kind: function
+          name: respond
+          args:
+            - name: handle
+              type: RequestHandler
+            - name: request
+              type: Request
+          returns: Promise<Response>
+          async: true
+        - kind: function
+          name: readSse
+          args:
+            - name: response
+              type: Response
+          returns: Promise<ParsedStream>
+          async: true
+        - kind: function
+          name: readerOf
+          args:
+            - name: response
+              type: Response
+          returns: TextReader
+        - kind: function
+          name: payloadsOf
+          args:
+            - name: parsed
+              type: ParsedStream
+          returns: WirePayload[]
+        - kind: function
+          name: namesOf
+          args:
+            - name: parsed
+              type: ParsedStream
+          returns: string[]
+        - kind: function
+          name: snapshotOf
+          args:
+            - name: response
+              type: Response
+          returns: Promise<Snapshot>
+          async: true
+    - path: src/__tests__/unit/sveltekit/sse-parity-scenarios.ts
+      artifacts:
+        - kind: attribute
+          name: PARITY_SCENARIOS
+        - kind: function
+          name: stripVolatile
+          args:
+            - name: text
+              type: string
+          returns: string
+        - kind: attribute
+          name: PARITY_GOLDEN
+    - path: src/__tests__/unit/sveltekit/sse-wire.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given an event name and a payload, when it is encoded, then it is one event line, one JSON data line and a blank line'
+        - kind: test_function
+          name: 'given every event name, when a frame is encoded, then it starts with that name and parses back as that event'
+        - kind: test_function
+          name: 'given hostile strings in a payload, when a frame is encoded, then the frame has exactly three line breaks and no CR, U+2028 or U+2029'
+        - kind: test_function
+          name: 'given lone surrogates, when a frame is encoded and its UTF-8 bytes are decoded, then the text survives and no replacement character appears'
+        - kind: test_function
+          name: 'given payload text that looks like SSE fields, when a frame is encoded, then a spec parser sees one event and no injected field'
+        - kind: test_function
+          name: 'given a payload that JSON cannot represent, when it is encoded, then it throws a TypeError instead of writing a broken frame'
+        - kind: test_function
+          name: 'given seeded random payloads with control characters, when many frames are concatenated, then a spec parser returns every event in order with equal data'
+        - kind: test_function
+          name: 'given the heartbeat frame, when it sits between events, then a spec parser reads it as a comment and every event stays whole'
+        - kind: test_function
+          name: 'given the response constants, when they are read, then the headers and the default heartbeat are the documented values'
+        - kind: test_function
+          name: 'given CRLF, CR and LF line ends and a BOM, when parsed, then events and comments are read as the HTML standard says'
+        - kind: test_function
+          name: 'given a frame cut before its blank line, when parsed, then it reports the stream as incomplete and dispatches nothing'
+        - kind: test_function
+          name: 'given the Accept header %j, when the request is inspected, then selection is %s'
+        - kind: test_function
+          name: 'given a request without an Accept header, when it is inspected, then it is not an event stream request'
+        - kind: test_function
+          name: 'given objects that are not requests, when they are inspected, then none selects SSE and nothing throws'
+        - kind: test_function
+          name: 'given a plain object with a headers getter, when Accept names the stream, then it selects SSE'
+    - path: src/__tests__/unit/sveltekit/sse-stream.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a first event and later events, when the consumer reads, then each read is one whole frame in order and the stream ends after done'
+        - kind: test_function
+          name: 'given a stream that was created and never read, when time passes, then the iterator is untouched and no timer is armed'
+        - kind: test_function
+          name: 'given a slow consumer and a fast producer, when events are queued, then the iterator is read once per consumer read and never ahead'
+        - kind: test_function
+          name: 'given several reads issued at once, when events arrive, then they are served in order without duplicates and with one pending iterator read at a time'
+        - kind: test_function
+          name: 'given an error event after the first event, when it is read, then it is the last frame, no done follows and the iterator is released once'
+        - kind: test_function
+          name: 'given a first event that is itself terminal, when it is read, then the stream is that one frame and then closed'
+        - kind: test_function
+          name: 'given the wire function returns nothing for an event, when that event arrives, then it is skipped and the next one is delivered'
+        - kind: test_function
+          name: 'given the iterator ends without a terminal event, when the consumer reads on, then the stream closes and the iterator is released once'
+        - kind: test_function
+          name: 'given the iterator rejects between events, when the consumer reads, then the generic unavailable frame is the last one and the stream closes'
+        - kind: test_function
+          name: 'given the iterator throws synchronously from next, when the consumer reads, then it is handled like a rejection'
+        - kind: test_function
+          name: 'given the wire function throws for an event, when it is read, then the unavailable frame replaces it and the stream closes'
+        - kind: test_function
+          name: 'given a payload JSON cannot encode, when it is read, then the unavailable frame replaces it and nothing partial is written'
+        - kind: test_function
+          name: 'given a rejection that arrives after the consumer cancelled, when it settles, then it is swallowed without an unhandled rejection'
+        - kind: test_function
+          name: 'given an iterator whose return %s, when the consumer cancels, then cancel still resolves, the release was tried once and nothing is unhandled'
+        - kind: test_function
+          name: 'given an iterator without a return method, when the stream ends, then it closes cleanly'
+        - kind: test_function
+          name: 'given a pending read, when the interval elapses, then one heartbeat comment is written, repeatedly, and events still follow whole'
+        - kind: test_function
+          name: 'given a heartbeat and a still pending iterator read, when the event finally arrives, then the same read is used and no event is lost or duplicated'
+        - kind: test_function
+          name: 'given ticks while no read is pending, when the consumer reads later, then no stale heartbeats are queued'
+        - kind: test_function
+          name: 'given heartbeatMs 0, when the stream is read, then no timer is ever created and an idle read stays pending'
+        - kind: test_function
+          name: 'given no heartbeat option, when time passes, then the default of 15000 ms applies'
+        - kind: test_function
+          name: 'given the timer is armed at the first read, when the stream finishes by done, error, end or failure, then it is cleared exactly once'
+        - kind: test_function
+          name: 'given injected timers, when the stream runs and finishes, then setInterval gets the interval once and clearInterval gets the same handle once'
+        - kind: test_function
+          name: 'given seeded schedules of pushes, ticks and reads, when the output is parsed, then every event is whole, in order, and heartbeats only sit between events'
+        - kind: test_function
+          name: 'given a cancel before the first read, when the consumer cancels, then the iterator is released once and no timer was ever armed'
+        - kind: test_function
+          name: 'given a cancel between events, when the consumer cancels, then the iterator is released once and the timer is cleared'
+        - kind: test_function
+          name: 'given a cancel while a pull waits for the iterator, when it is cancelled, then the waiting read ends, the iterator is released and late events are ignored'
+        - kind: test_function
+          name: 'given a cancel right after a heartbeat tick, when the stream is cancelled, then nothing more is written and the timer is gone'
+        - kind: test_function
+          name: 'given cancel is called twice or after the stream ended, when it settles, then the iterator was released exactly once'
+        - kind: test_function
+          name: 'given the request signal aborts between events, when it fires, then the stream ends without an error frame, the iterator is released once and the listener is gone'
+        - kind: test_function
+          name: 'given the request signal aborts before the first read, when the consumer reads, then the stream is already closed and no timer is armed'
+        - kind: test_function
+          name: 'given a signal that was aborted before the stream was created, when it is created and read, then it ends at once and releases the iterator once'
+        - kind: test_function
+          name: 'given the signal aborts while a pull waits and a heartbeat is armed, when it fires, then the pending read ends and the timer is cleared'
+        - kind: test_function
+          name: 'given the signal aborts after done, when it fires, then nothing changes: no second release, no error'
+        - kind: test_function
+          name: 'given a signal that never aborts, when the stream finishes normally, then no abort listener stays on it'
+        - kind: test_function
+          name: 'given a cancel and an abort in the same turn, when both fire, then the iterator is still released exactly once'
+    - path: src/__tests__/unit/sveltekit/sse-handler.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given Accept text/event-stream, when a message is posted, then it answers 200 with the SSE headers, a stream body and no hop-by-hop or length headers'
+        - kind: test_function
+          name: 'given no generateStream, when a message streams, then the events are meta, one delta with the whole reply and done, and nothing else'
+        - kind: test_function
+          name: 'given a limiter with remaining, when a message streams, then meta and done carry remaining as the JSON body does'
+        - kind: test_function
+          name: 'given resolveSources, when a message streams, then a sources event precedes done and done carries the same sources as the JSON body'
+        - kind: test_function
+          name: 'given a request object without headers, when it is handled, then it is the legacy JSON path'
+        - kind: test_function
+          name: 'given the parity scenario $label, when the request has no event-stream Accept, then status, header list and body text equal the golden captured from the handler before SSE existed'
+        - kind: test_function
+          name: 'given the golden table, when it is read, then it covers success, every failure family, a retry hint and an abort'
+        - kind: test_function
+          name: 'given $label with an event-stream Accept, when it is posted, then the status, headers and body equal the non-SSE response'
+        - kind: test_function
+          name: 'given getContext throws, when an SSE request is posted, then it is the same 503 JSON failure as the JSON request'
+        - kind: test_function
+          name: 'given an already aborted request signal, when an SSE request is posted, then it answers the 503 JSON failure and calls no hook'
+        - kind: test_function
+          name: 'given a provider that fails after a delta, when it streams, then the last event is a content-free error with the public fields and no done follows'
+        - kind: test_function
+          name: 'given a provider stream that ends before done, when it streams, then meta is followed by one content-free error event and no done'
+        - kind: test_function
+          name: 'given a failing provider whose error carries a canary in its message, cause and detail, when it streams, then no byte of the stream contains the canary'
+        - kind: test_function
+          name: 'given custom wording and a status override, when a stream fails after its first event, then the error event uses both'
+        - kind: test_function
+          name: 'given a statusFor that throws, when a stream fails after its first event, then the error event is the default unavailable event and nothing leaks'
+        - kind: test_function
+          name: 'given a budget that rejects at the end, when it streams, then the failure after deltas is one error event and the session is not signed'
+        - kind: test_function
+          name: 'given a generateStream, when the provider streams in pieces, then deltas arrive as they are produced and done carries the joined reply'
+        - kind: test_function
+          name: 'given tool events from the provider side, when it streams, then tool events carry only name, ok and code and arrive before the answer'
+        - kind: test_function
+          name: 'given a filterOutput and a hold-back, when it streams, then only the safe prefix is sent as deltas and done holds the final filtered reply'
+        - kind: test_function
+          name: 'given a session secret, when an SSE turn finishes, then meta, done and the signed turns match the JSON body shape and verify on the next request'
+        - kind: test_function
+          name: 'given a JSON turn first, when its token and turns continue on an SSE request, then the history verifies and the new done extends the chain'
+        - kind: test_function
+          name: 'given a forged history, when an SSE request carries it, then the forged turns are dropped exactly as on the JSON path'
+        - kind: test_function
+          name: 'given retrieved documents and a user message with canaries, when a message streams, then done has only the JSON body fields and no document or message echo field'
+        - kind: test_function
+          name: 'given an abort reason with a canary, when the request is cancelled mid stream, then the reason is on no wire byte'
+        - kind: test_function
+          name: 'given replies with newlines, separators, lone surrogates and field-like text, when they stream, then a spec parser returns the exact reply in delta and done'
+        - kind: test_function
+          name: 'given seeded random replies split into random provider chunks, when they stream, then the deltas join to the reply and done equals the JSON body'
+        - kind: test_function
+          name: 'given generateStream wrapped by withFaqShortCircuitStream and withAnswerCacheStream, when questions repeat through the handler, then FAQ and cache hits stream one delta and done and only a miss calls the model'
+        - kind: test_function
+          name: 'given only generate, when the pipeline stream and the handler run the same request, then the handler emits exactly the pipeline events with the JSON done body'
+    - path: src/__tests__/unit/sveltekit/sse-handler-disconnect.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a client that leaves before the first event, when the signal aborts, then the answer is the 503 JSON failure and the provider is aborted and released'
+        - kind: test_function
+          name: 'given a client that leaves between events, when the signal aborts, then the stream ends quietly, the provider is aborted and released once and nothing leaks'
+        - kind: test_function
+          name: 'given a client that leaves while a heartbeat is the last thing sent, when the signal aborts, then no further frame is written and the timer is gone'
+        - kind: test_function
+          name: 'given a consumer that cancels while a pull waits for the provider, when cancel runs, then the provider is aborted and released once and one unavailable event is reported'
+        - kind: test_function
+          name: 'given a consumer that cancels before reading anything, when cancel runs, then the provider is released and no timer was armed'
+        - kind: test_function
+          name: 'given a response that finished with done, when the client aborts afterwards, then nothing changes: one completed event, one release, no listener'
+        - kind: test_function
+          name: 'given a stream that failed after its first event, when it ends, then the timer is cleared and the provider released once'
+        - kind: test_function
+          name: 'given two clients on one handler, when one of them cancels, then the other still receives its whole answer'
+        - kind: test_function
+          name: 'given a request without an abort signal, when it streams, then it completes with only the pipeline own signal'
+        - kind: test_function
+          name: 'given all of the above, when the test file ends, then no rejection went unhandled'
+        - kind: test_function
+          name: 'given the default options, when the provider is silent after the first event, then a heartbeat comment follows after 15000 ms and the answer still arrives whole'
+        - kind: test_function
+          name: 'given heartbeatMs 0, when the provider is silent, then no timer exists and no comment is written'
+        - kind: test_function
+          name: 'given injected timers, when the stream runs through the handler, then they replace the global timers'
+        - kind: test_function
+          name: 'given many ticks with a slow consumer, when it reads at last, then at most one heartbeat sits between whole events and the output parses clean'
+        - kind: test_function
+          name: 'given %s, when the handler is created, then it throws a TypeError'
+        - kind: test_function
+          name: 'given %s, when the handler is created, then it is accepted'
+        - kind: test_function
+          name: 'given no sse option at all, when a handler is created, then legacy configs stay valid'
+    - path: src/__tests__/unit/sveltekit/sse-handler-stub.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a pipeline stream that ends at once, when an SSE request is posted, then it answers the 503 JSON failure'
+        - kind: test_function
+          name: 'given a pipeline stream that rejects its first read, when an SSE request is posted, then it answers the 503 JSON failure without the error text'
+        - kind: test_function
+          name: 'given a first error event with detail, cause and flag, when it is the first event, then the JSON failure carries the public detail exactly as the JSON path does and never the cause or flag'
+        - kind: test_function
+          name: 'given an error event after the first event with every public field and hostile internals, when it is sent, then the wire has the public fields only'
+        - kind: test_function
+          name: 'given an error event whose cause cannot be serialized, when it is sent, then the frame is clean because the cause is never touched'
+        - kind: test_function
+          name: 'given a done event with internal fields, when it is sent, then only the JSON body fields go on the wire'
+        - kind: test_function
+          name: 'given events of unknown types or with unexpected extra fields, when they stream, then unknown types are skipped and known ones carry only their fields'
+        - kind: test_function
+          name: 'given the pipeline stream rejects after the first event, when it streams, then the last frame is the generic unavailable event and the error text never reaches the wire'
+        - kind: test_function
+          name: 'given the pipeline is only asked once per request, when SSE and JSON requests mix, then stream serves the SSE one and handle the JSON one'
+  edit:
+    - path: src/lib/sveltekit/handler.ts
+      artifacts:
+        - kind: attribute
+          name: sse
+          of: SvelteKitChatHandlerConfig
+          type: SvelteKitSseOptions
+        - kind: function
+          name: createSvelteKitChatHandler
+          args:
+            - name: config
+              type: SvelteKitChatHandlerConfig
+          returns: RequestHandler
+  scope:
+    - path: src/lib/sveltekit/index.ts
+      reason: 'Type re-exports only (SseTimers, SvelteKitSseOptions); no runtime export is added to ./sveltekit.'
+    - path: src/lib/server.ts
+      reason: 'Type re-exports only (SseTimers, SvelteKitSseOptions) so apps that import from ./server can type the sse option; no runtime export is added.'
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C6-5 decisions at closeout (wire payloads, first-event rule, redaction, heartbeat, release rules).'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C6-5 tracker line at closeout.'
+    - path: dist/server.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/sveltekit/handler.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/sveltekit/handler.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/sveltekit/index.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/sveltekit/sse.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/sveltekit/sse.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+  read:
+    - src/lib/core/stream.ts
+    - src/lib/core/stream-iterator.ts
+    - src/lib/core/run.ts
+    - src/lib/core/pipeline.ts
+    - src/lib/core/types.ts
+    - src/lib/retrieval/stream-cache.ts
+    - src/lib/retrieval/stream-faq.ts
+    - src/__tests__/unit/core/stream-harness.ts
+    - src/__tests__/unit/retrieval/stream-cache-pipeline.unit.test.ts
+    - manifests/pipeline-stream.manifest.yaml
+    - manifests/stream-cache-faq.manifest.yaml
+    - manifests/abort-forwarding.manifest.yaml
+    - docs/plans/v1-rag/decisions-log.md
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/sveltekit/sse-wire.unit.test.ts
+      - src/__tests__/unit/sveltekit/sse-stream.unit.test.ts
+      - src/__tests__/unit/sveltekit/sse-handler.unit.test.ts
+      - src/__tests__/unit/sveltekit/sse-handler-disconnect.unit.test.ts
+      - src/__tests__/unit/sveltekit/sse-handler-stub.unit.test.ts
+      - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+      - src/__tests__/unit/sveltekit/abort-handler.unit.test.ts
+      - src/__tests__/unit/core/pipeline-stream.unit.test.ts
+      - src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts
+      - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+      - src/__tests__/unit/core/abort-pipeline.unit.test.ts
+      - src/__tests__/unit/core/public-exports.unit.test.ts
+      - src/__tests__/unit/retrieval/stream-cache-pipeline.unit.test.ts
+      - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+      - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+      - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+      - src/__tests__/unit/characterization/exports.unit.test.ts
+      - src/__tests__/unit/characterization/handler.unit.test.ts
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/sveltekit/sse-wire.unit.test.ts
+    - src/__tests__/unit/sveltekit/sse-stream.unit.test.ts
+    - src/__tests__/unit/sveltekit/sse-handler.unit.test.ts
+    - src/__tests__/unit/sveltekit/sse-handler-disconnect.unit.test.ts
+    - src/__tests__/unit/sveltekit/sse-handler-stub.unit.test.ts
+    - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+    - src/__tests__/unit/sveltekit/abort-handler.unit.test.ts
+    - src/__tests__/unit/core/pipeline-stream.unit.test.ts
+    - src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts
+    - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+    - src/__tests__/unit/core/abort-pipeline.unit.test.ts
+    - src/__tests__/unit/core/public-exports.unit.test.ts
+    - src/__tests__/unit/retrieval/stream-cache-pipeline.unit.test.ts
+    - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+    - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+    - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+    - src/__tests__/unit/characterization/exports.unit.test.ts
+    - src/__tests__/unit/characterization/handler.unit.test.ts
+  - [pnpm, lint]
+  - [pnpm, check]
+  - [pnpm, package]
+  - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
+created: '2026-12-19T13:23:16Z'
+
+outcome:
+  status: completed
+  completed_at: '2026-12-19T22:00:00Z'
+  summary: >
+    The SvelteKit handler answers a request with Accept text/event-stream as Server-Sent Events: 200 text/event-stream with no-store, no-transform and X-Accel-Buffering no, one `event: name` plus one-line JSON `data:` frame per pipeline event (meta, delta, tool, sources, done = exactly the JSON success body, error = content-free failure body plus status), `: keep-alive` heartbeat comments on an injectable interval (default 15000 ms, 0 disables), and a pull-based ReadableStream (highWaterMark 0) that releases the pipeline iterator exactly once on cancel, abort, end or a rejected read. A failure before the first event is the unchanged JSON failure response. Every other request is byte identical (22 goldens captured from the pre-SSE handler). cause, detail, stage and flag never reach the wire. New exports are the types SseTimers and SvelteKitSseOptions only; the apps compose withAnswerCacheStream and withFaqShortCircuitStream themselves (integration test through the handler). core, providers and retrieval are untouched.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: blocking,
+        summary: 'Plan review round 1 (Sonnet 5.5, owner override of the Opus review routing) BLOCKED on one test gap: the non-SSE parity table compared two copies of the new handler, so four byte mutants survived (cache-control header, message/sources order, detail/reason order, Math.round for Retry-After). Fixed with 22 golden scenarios captured from the unfixed handler at HEAD 639d47e (exact status, header list and body text, four Accept variants, both handler configurations) plus a test that sse.timers without setInterval throws. Round 2 (delta) APPROVED, all seven parity and validation mutants killed; design points 1-10 accepted.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Implementation review round 1 (Sonnet 5.5) APPROVED, no blockers: ran src/__tests__/unit/sveltekit (7 files, 190 tests, all passing); did not spot-mutate; judged the uppercase Q=0 survivor not a behaviour risk because the key is lowercased.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Fresh mutation pass on the current code: 66 mutants, 58 killed, 8 survived. Three survivors were removed from the code as redundant (the headers.get function guard in acceptsEventStream, the typeof timers object and null guards) and their neighbours re-killed. The rest are defensive guards or equivalent: the try/catch and idempotency guard in finish(), the pull catch finished check, the finished check after advance(), the sse === null guard (a TypeError either way), and the uppercase Q=0 gap.'
+      }
+    - {
+        source: reviewer,
+        severity: advisory,
+        summary: 'No test pins the case-insensitivity of the q parameter key; an empty q= reads as q=0 and a non-numeric q is treated as included.'
+      }
+    - {
+        source: reviewer,
+        severity: advisory,
+        summary: 'If the first pipeline event has an unknown type the 200 headers are already committed and the event is skipped (a stream of only unknown events ends empty); only a protocol-violating pipeline can hit it. An out-of-union error code drops status and error from the wire.'
+      }
+    - {
+        source: reviewer,
+        severity: advisory,
+        summary: 'After abort or cancel, a pull waiting on a slow pipeline read stays pending until that read settles and then exits quietly; nothing leaks.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'iterator.return() after done or error aborts the pipeline internal signal (harmless; a core drain-instead-of-return change is a future tidy-up). An empty generateStream gives meta then error (C6-4 behaviour). The fallback without generateStream uses stream() over generate (decision row 69), not handle().'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Plan lock revision is 2 because promote counts as a migration entry; no plan revise was used. Background mutation runs leave orphaned vitest workers (PPID 1) under --bail=1; they were killed (own worktree only).'
+      }
+  validation:
+    - {
+        command: [npx, vitest, run, '(manifest validate list, 18 files)'],
+        status: passed,
+        summary: '18 files, 508 tests passed (8 s)'
+      }
+    - { command: [pnpm, 'quality:changed'], status: passed, summary: 'exit 0 (9 s)' }
+    - {
+        command: [pnpm, lint],
+        status: passed,
+        summary: '0 errors, 3 pre-existing svelte warnings in other files'
+      }
+    - { command: [pnpm, check], status: passed, summary: '534 files, 0 errors, 0 warnings (13 s)' }
+    - {
+        command: [pnpm, package],
+        status: passed,
+        summary: 'dist regenerated (7 s): exactly the 6 declared files'
+      }
+    - {
+        command:
+          [./scripts/maid, validate, manifests/sveltekit-sse.manifest.yaml, --mode, implementation],
+        status: passed,
+        summary: 'PASS (23 s)'
+      }
+    - {
+        command: [python3, mutate2.py],
+        status: passed,
+        summary: '66 mutants: 58 killed, 8 survivors all defensive or equivalent (about 25 min wall, background, over 60 s)'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            verify,
+            --profile,
+            handoff,
+            --since,
+            maid-baseline-2026-12,
+            --file-tracking-scope,
+            task,
+            --plan-lock-scope,
+            task
+          ],
+        status: passed,
+        summary: 'PASS 0 blocking, 9 passed, run after the Outcome, decisions rows and epic edits (387 s wall, over 60 s, load 10 to 25); this last Outcome line was added after it (comment-free metadata only)'
+      }
