@@ -21,6 +21,9 @@ export * from './core/index.js';
 export * from './providers/index.js';
 export * from './retrieval/index.js';
 export * from './grounding/index.js';
+export { createGroundedGenerateStream } from './grounding/generate-stream.js';
+export type { GroundedProviderSource } from './grounding/generate-stream.js';
+export { createGroundedStreamHoldBack } from './grounding/hold-back.js';
 export * from './tools/index.js';
 export {
 	createSvelteKitChatHandler,

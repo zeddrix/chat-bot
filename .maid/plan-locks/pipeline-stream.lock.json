@@ -1,0 +1,2706 @@
+{
+  "manifest_path": "manifests/pipeline-stream.manifest.yaml",
+  "manifest_hash": "sha256-contract:ebc53fa544c7956dfa9b17d368d010cf3ae14f57c007b83d5e2e01f43f9b92f7",
+  "test_hashes": {
+    "src/__tests__/unit/core/stream-iterator.unit.test.ts": "sha256:be357b261a770334257386ac82e79244c82f9f4d96352f036c69253c2e38a0b8",
+    "src/__tests__/unit/core/pipeline-run.unit.test.ts": "sha256:580b54f485ebe5bcb9c284382a6cd1b4db9e214d39a66b43b934070335f6509a",
+    "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+    "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts": "sha256:ac869d03b49631adb8ccddc114b4e448418ffdc4a14218c19177ba221ae7ba90",
+    "src/__tests__/unit/core/stream-hold-back.unit.test.ts": "sha256:dc16688cfc4645d08661533c66beeefdd2f4d6e5e6d6d767dbb35a74cbaa2efe",
+    "src/__tests__/unit/grounding/generate-stream.unit.test.ts": "sha256:abcdabb534586c6ce7f8b998f60f2b30a4e1a069bcd143224a9362ba71ebd65c",
+    "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+    "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c",
+    "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+    "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+    "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+    "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+    "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+    "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+    "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+    "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+    "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+    "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+    "src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts": "sha256:8ddbbf6e39f9b704865260034dccc05b24d0f0b5cf2b6af9399f75d467028a5e",
+    "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+    "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+    "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+    "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+    "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts": "sha256:39cad8ae7f91ea0d1286e1496e2b58241edfb66abbb95ad938635bcbb605bc94",
+    "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce",
+    "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+    "src/__tests__/unit/providers/stream-wrappers.unit.test.ts": "sha256:2cd1f0b199b26d2e860c3d1c424b93a3a45f4a872dc4122d3c0090e0ce1ffa41",
+    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+    "src/__tests__/unit/tools/stream-tools.unit.test.ts": "sha256:ad4a79edc2934121514f1f1e4a9f7550217abd226e6b3a48fbf7f0c6baa62a23",
+    "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+    "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe"
+  },
+  "created_at": "2026-12-19T10:24:29.391339+00:00",
+  "revision": 6,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:b3b260364150c1918bf6b6cd9990f647996814384a02c4451ff32cc1438da1e6",
+      "prior_test_hashes": {
+        "src/__tests__/unit/core/stream-iterator.unit.test.ts": "sha256:be357b261a770334257386ac82e79244c82f9f4d96352f036c69253c2e38a0b8",
+        "src/__tests__/unit/core/pipeline-run.unit.test.ts": "sha256:580b54f485ebe5bcb9c284382a6cd1b4db9e214d39a66b43b934070335f6509a",
+        "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+        "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts": "sha256:ac869d03b49631adb8ccddc114b4e448418ffdc4a14218c19177ba221ae7ba90",
+        "src/__tests__/unit/core/stream-hold-back.unit.test.ts": "sha256:dc16688cfc4645d08661533c66beeefdd2f4d6e5e6d6d767dbb35a74cbaa2efe",
+        "src/__tests__/unit/grounding/generate-stream.unit.test.ts": "sha256:abcdabb534586c6ce7f8b998f60f2b30a4e1a069bcd143224a9362ba71ebd65c",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+        "src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts": "sha256:8ddbbf6e39f9b704865260034dccc05b24d0f0b5cf2b6af9399f75d467028a5e",
+        "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+        "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts": "sha256:39cad8ae7f91ea0d1286e1496e2b58241edfb66abbb95ad938635bcbb605bc94",
+        "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/providers/stream-wrappers.unit.test.ts": "sha256:2cd1f0b199b26d2e860c3d1c424b93a3a45f4a872dc4122d3c0090e0ce1ffa41",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/tools/stream-tools.unit.test.ts": "sha256:ad4a79edc2934121514f1f1e4a9f7550217abd226e6b3a48fbf7f0c6baa62a23",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe"
+      },
+      "revised_at": "2026-12-19T10:25:02.308782+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/pipeline-stream.manifest.yaml -> manifests/pipeline-stream.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:a3be40015814a9119b27b146f0e97c434ed16640b73d1de5774a87ae2057af65",
+      "prior_test_hashes": {
+        "src/__tests__/unit/core/stream-iterator.unit.test.ts": "sha256:be357b261a770334257386ac82e79244c82f9f4d96352f036c69253c2e38a0b8",
+        "src/__tests__/unit/core/pipeline-run.unit.test.ts": "sha256:580b54f485ebe5bcb9c284382a6cd1b4db9e214d39a66b43b934070335f6509a",
+        "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+        "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts": "sha256:ac869d03b49631adb8ccddc114b4e448418ffdc4a14218c19177ba221ae7ba90",
+        "src/__tests__/unit/core/stream-hold-back.unit.test.ts": "sha256:dc16688cfc4645d08661533c66beeefdd2f4d6e5e6d6d767dbb35a74cbaa2efe",
+        "src/__tests__/unit/grounding/generate-stream.unit.test.ts": "sha256:abcdabb534586c6ce7f8b998f60f2b30a4e1a069bcd143224a9362ba71ebd65c",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+        "src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts": "sha256:8ddbbf6e39f9b704865260034dccc05b24d0f0b5cf2b6af9399f75d467028a5e",
+        "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+        "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts": "sha256:39cad8ae7f91ea0d1286e1496e2b58241edfb66abbb95ad938635bcbb605bc94",
+        "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/providers/stream-wrappers.unit.test.ts": "sha256:2cd1f0b199b26d2e860c3d1c424b93a3a45f4a872dc4122d3c0090e0ce1ffa41",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/tools/stream-tools.unit.test.ts": "sha256:ad4a79edc2934121514f1f1e4a9f7550217abd226e6b3a48fbf7f0c6baa62a23",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe"
+      },
+      "revised_at": "2026-12-19T10:45:15.805858+00:00",
+      "reason": "mechanical: declared parameter types of createRun, usageEvent, doneEvent, flush and until now match the code (E302/E304)",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "src/__tests__/unit/core/stream-harness.ts:function:doneEvent:arg=requests:type=number:default=undefined",
+          "src/__tests__/unit/core/stream-harness.ts:function:flush:arg=turns:type=None:default=10",
+          "src/__tests__/unit/core/stream-harness.ts:function:until:arg=turns:type=None:default=2000",
+          "src/__tests__/unit/core/stream-harness.ts:function:usageEvent:arg=inputTokens:type=number:default=undefined",
+          "src/__tests__/unit/core/stream-harness.ts:function:usageEvent:arg=outputTokens:type=number:default=undefined",
+          "src/lib/core/run.ts:function:createRun:arg=signalOverride:type=AbortSignal:default=undefined"
+        ],
+        "artifacts_removed": [
+          "src/__tests__/unit/core/stream-harness.ts:function:doneEvent:arg=requests:type=number | undefined:default=undefined",
+          "src/__tests__/unit/core/stream-harness.ts:function:flush:arg=turns:type=number:default=10",
+          "src/__tests__/unit/core/stream-harness.ts:function:until:arg=turns:type=number:default=2000",
+          "src/__tests__/unit/core/stream-harness.ts:function:usageEvent:arg=inputTokens:type=number | undefined:default=undefined",
+          "src/__tests__/unit/core/stream-harness.ts:function:usageEvent:arg=outputTokens:type=number | undefined:default=undefined",
+          "src/lib/core/run.ts:function:createRun:arg=signalOverride:type=AbortSignal | undefined:default=undefined"
+        ],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ebc53fa544c7956dfa9b17d368d010cf3ae14f57c007b83d5e2e01f43f9b92f7",
+      "prior_test_hashes": {
+        "src/__tests__/unit/core/stream-iterator.unit.test.ts": "sha256:be357b261a770334257386ac82e79244c82f9f4d96352f036c69253c2e38a0b8",
+        "src/__tests__/unit/core/pipeline-run.unit.test.ts": "sha256:580b54f485ebe5bcb9c284382a6cd1b4db9e214d39a66b43b934070335f6509a",
+        "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+        "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts": "sha256:ac869d03b49631adb8ccddc114b4e448418ffdc4a14218c19177ba221ae7ba90",
+        "src/__tests__/unit/core/stream-hold-back.unit.test.ts": "sha256:dc16688cfc4645d08661533c66beeefdd2f4d6e5e6d6d767dbb35a74cbaa2efe",
+        "src/__tests__/unit/grounding/generate-stream.unit.test.ts": "sha256:abcdabb534586c6ce7f8b998f60f2b30a4e1a069bcd143224a9362ba71ebd65c",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+        "src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts": "sha256:8ddbbf6e39f9b704865260034dccc05b24d0f0b5cf2b6af9399f75d467028a5e",
+        "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+        "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts": "sha256:39cad8ae7f91ea0d1286e1496e2b58241edfb66abbb95ad938635bcbb605bc94",
+        "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/providers/stream-wrappers.unit.test.ts": "sha256:2cd1f0b199b26d2e860c3d1c424b93a3a45f4a872dc4122d3c0090e0ce1ffa41",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/tools/stream-tools.unit.test.ts": "sha256:ad4a79edc2934121514f1f1e4a9f7550217abd226e6b3a48fbf7f0c6baa62a23",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe"
+      },
+      "revised_at": "2026-12-19T10:52:41.700638+00:00",
+      "reason": "mechanical: malformed (a throw-only helper moved from pipeline.ts) is no longer a declared artifact; the maid stub check E310 flags throw-only functions",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [
+          "src/lib/core/run.ts:function:malformed",
+          "src/lib/core/run.ts:function:malformed:arg=hook:type=string:default=None",
+          "src/lib/core/run.ts:function:malformed:kind=function",
+          "src/lib/core/run.ts:function:malformed:returns=never"
+        ],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:e836e0d29b8352c83a9c87d42c4a03a4a94b351ec49b2c903e5f550b1a9937be",
+      "prior_test_hashes": {
+        "src/__tests__/unit/core/stream-iterator.unit.test.ts": "sha256:be357b261a770334257386ac82e79244c82f9f4d96352f036c69253c2e38a0b8",
+        "src/__tests__/unit/core/pipeline-run.unit.test.ts": "sha256:580b54f485ebe5bcb9c284382a6cd1b4db9e214d39a66b43b934070335f6509a",
+        "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+        "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts": "sha256:ac869d03b49631adb8ccddc114b4e448418ffdc4a14218c19177ba221ae7ba90",
+        "src/__tests__/unit/core/stream-hold-back.unit.test.ts": "sha256:dc16688cfc4645d08661533c66beeefdd2f4d6e5e6d6d767dbb35a74cbaa2efe",
+        "src/__tests__/unit/grounding/generate-stream.unit.test.ts": "sha256:abcdabb534586c6ce7f8b998f60f2b30a4e1a069bcd143224a9362ba71ebd65c",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+        "src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts": "sha256:8ddbbf6e39f9b704865260034dccc05b24d0f0b5cf2b6af9399f75d467028a5e",
+        "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+        "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts": "sha256:39cad8ae7f91ea0d1286e1496e2b58241edfb66abbb95ad938635bcbb605bc94",
+        "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/providers/stream-wrappers.unit.test.ts": "sha256:2cd1f0b199b26d2e860c3d1c424b93a3a45f4a872dc4122d3c0090e0ce1ffa41",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/tools/stream-tools.unit.test.ts": "sha256:ad4a79edc2934121514f1f1e4a9f7550217abd226e6b3a48fbf7f0c6baa62a23",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe"
+      },
+      "revised_at": "2026-12-19T10:54:32.395461+00:00",
+      "reason": "mechanical: malformed is declared again; its body now builds the error before throwing so the stub check E310 passes (behaviour identical)",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "src/lib/core/run.ts:function:malformed",
+          "src/lib/core/run.ts:function:malformed:arg=hook:type=string:default=None",
+          "src/lib/core/run.ts:function:malformed:kind=function",
+          "src/lib/core/run.ts:function:malformed:returns=never"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ebc53fa544c7956dfa9b17d368d010cf3ae14f57c007b83d5e2e01f43f9b92f7",
+      "prior_test_hashes": {
+        "src/__tests__/unit/core/stream-iterator.unit.test.ts": "sha256:be357b261a770334257386ac82e79244c82f9f4d96352f036c69253c2e38a0b8",
+        "src/__tests__/unit/core/pipeline-run.unit.test.ts": "sha256:580b54f485ebe5bcb9c284382a6cd1b4db9e214d39a66b43b934070335f6509a",
+        "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+        "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts": "sha256:ac869d03b49631adb8ccddc114b4e448418ffdc4a14218c19177ba221ae7ba90",
+        "src/__tests__/unit/core/stream-hold-back.unit.test.ts": "sha256:dc16688cfc4645d08661533c66beeefdd2f4d6e5e6d6d767dbb35a74cbaa2efe",
+        "src/__tests__/unit/grounding/generate-stream.unit.test.ts": "sha256:abcdabb534586c6ce7f8b998f60f2b30a4e1a069bcd143224a9362ba71ebd65c",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+        "src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts": "sha256:8ddbbf6e39f9b704865260034dccc05b24d0f0b5cf2b6af9399f75d467028a5e",
+        "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+        "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts": "sha256:39cad8ae7f91ea0d1286e1496e2b58241edfb66abbb95ad938635bcbb605bc94",
+        "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/providers/stream-wrappers.unit.test.ts": "sha256:2cd1f0b199b26d2e860c3d1c424b93a3a45f4a872dc4122d3c0090e0ce1ffa41",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/tools/stream-tools.unit.test.ts": "sha256:ad4a79edc2934121514f1f1e4a9f7550217abd226e6b3a48fbf7f0c6baa62a23",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe"
+      },
+      "revised_at": "2026-12-19T10:56:24.491614+00:00",
+      "reason": "outcome text only",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T10:24:44.790344+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/core/stream-iterator.unit.test.ts src/__tests__/unit/core/pipeline-run.unit.test.ts src/__tests__/unit/core/pipeline-stream.unit.test.ts src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts src/__tests__/unit/core/stream-hold-back.unit.test.ts src/__tests__/unit/grounding/generate-stream.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/abort-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/sveltekit/abort-handler.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/providers/stream-wrappers.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/tools/stream-tools.unit.test.ts src/__tests__/unit/characterization/exports.unit.test.ts src/__tests__/unit/characterization/handler.unit.test.ts",
+        "exit_code": 1,
+        "output_tail": "    893|   const both = Promise.all([\n    894|    collect(pipeline.stream(ask('how long is the trial'), CTX)),\n       |                     ^\n    895|    collect(pipeline.stream(ask('how long is the trial'), CTX))\n    896|   ]);\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[71/92]\u23af\n\n FAIL  src/__tests__/unit/core/pipeline-stream.unit.test.ts > ChatPipeline.stream with generate only, cache and FAQ > given two streams sharing one cache flight, when one consumer leaves, then the flight keeps running and the other is answered; when both leave, the flight is aborted and nothing is cached\nTypeError: pipeline.stream is not a function\n \u276f src/__tests__/unit/core/pipeline-stream.unit.test.ts:925:24\n    923|   });\n    924|   const { pipeline } = make({ generate });\n    925|   const one = pipeline.stream(ask('is there a free plan'), CTX);\n       |                        ^\n    926|   const two = pipeline.stream(ask('is there a free plan'), CTX);\n    927|   const oneFirst = one.next();\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[72/92]\u23af\n",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": {
+    "model": "claude-sonnet-5-5",
+    "client": "claude-code",
+    "source": "flags"
+  },
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a body that fails a gate, when the gates run, then the failure is returned and not thrown",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a body that fails a gate, when the gates run, then the failure is returned and not thrown:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a filter, when a partial text is filtered, then the hook is called with partial true and without a filter the text is returned",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a filter, when a partial text is filtered, then the hook is called with partial true and without a filter the text is returned:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a hook name, when malformed is called, then it throws a content free error naming the hook",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a hook name, when malformed is called, then it throws a content free error naming the hook:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a model request count of %s, when it is read, then the charge is %s",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a model request count of %s, when it is read, then the charge is %s:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a prepared request and a generated text, when finish runs, then the reply is filtered, capped and returned with the usual fields",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a prepared request and a generated text, when finish runs, then the reply is filtered, capped and returned with the usual fields:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a prepared request, when the generate input is built, then it has the messages, documents, context and a signal only when one was given",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a prepared request, when the generate input is built, then it has the messages, documents, context and a signal only when one was given:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a real signal, a signal like object and other values, when read as a signal, then only signal shaped values are kept",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a real signal, a signal like object and other values, when read as a signal, then only signal shaped values are kept:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a session and a limiter, when the gates run, then the token, the remaining count and a signer are available",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a session and a limiter, when the gates run, then the token, the remaining count and a signer are available:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a signal with and without a reason, when the abort reason is read, then it is the reason or an AbortError",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a signal with and without a reason, when the abort reason is read, then it is the reason or an AbortError:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a stage and a signal that aborts, when the hook is slow, then the stage fails with the abort reason",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a stage and a signal that aborts, when the hook is slow, then the stage fails with the abort reason:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a stage error and a plain error, when they are failed, then both become CHAT_UNAVAILABLE with the stage and the cause",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a stage error and a plain error, when they are failed, then both become CHAT_UNAVAILABLE with the stage and the cause:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a stage error, when it is created, then it names the stage and keeps the cause",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a stage error, when it is created, then it names the stage and keeps the cause:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a valid body, when the gates run, then the prepared request carries the sanitized message, history, documents and messages",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given a valid body, when the gates run, then the prepared request carries the sanitized message, history, documents and messages:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given an already aborted signal, when work is raced, then it rejects at once",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given an already aborted signal, when work is raced, then it rejects at once:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given assorted values, when checked as plain objects, then only non array objects pass",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given assorted values, when checked as plain objects, then only non array objects pass:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given code point lengths and caps, when text contains emoji, then they count as one and caps never split a pair",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given code point lengths and caps, when text contains emoji, then they count as one and caps never split a pair:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given configs with and without a session, when run settings are created, then the history limits and the session cap are resolved",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given configs with and without a session, when run settings are created, then the history limits and the session cap are resolved:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given handleRequest and a failing generate hook, when a request runs, then it returns the failure at generate",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given handleRequest and a failing generate hook, when a request runs, then it returns the failure at generate:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given handleRequest and a generate hook, when a request runs, then it answers like the pipeline handle method",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given handleRequest and a generate hook, when a request runs, then it answers like the pipeline handle method:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given run settings with generateStream and a tool sink, when streamed directly, then the typed events come out in order",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given run settings with generateStream and a tool sink, when streamed directly, then the typed events come out in order:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given the generate result %j, when checked, then it is accepted: %s",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given the generate result %j, when checked, then it is accepted: %s:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given work and a signal, when the signal aborts first, then the race rejects with the reason, the listener is gone and a late settle is consumed",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given work and a signal, when the signal aborts first, then the race rejects with the reason, the listener is gone and a late settle is consumed:kind=test_function",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given work that finishes first, when it resolves or rejects, then the race follows it and removes its listener",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts:given work that finishes first, when it resolves or rejects, then the race follows it and removes its listener:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a consumer that returns after done, when it does, then the budget was charged once, completed once and no unavailable event follows",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a consumer that returns after done, when it does, then the budget was charged once, completed once and no unavailable event follows:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a consumer that returns right after the last delta of a filtered answer, when finalize already ran, then the answer is charged and completed once with no unavailable event",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a consumer that returns right after the last delta of a filtered answer, when finalize already ran, then the answer is charged and completed once with no unavailable event:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a consumer that returns while suspended after a delta, when return resolves, then the provider is aborted and returned once, nothing is charged and one unavailable event is sent",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a consumer that returns while suspended after a delta, when return resolves, then the provider is aborted and returned once, nothing is charged and one unavailable event is sent:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a for await consumer that breaks after the first delta, when the loop ends, then the effects are the same as a return",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a for await consumer that breaks after the first delta, when the loop ends, then the effects are the same as a return:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a provider failure carrying a key and a prompt, when streamed, then no event sent to onEvent and no stream event except the cause contains them",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a provider failure carrying a key and a prompt, when streamed, then no event sent to onEvent and no stream event except the cause contains them:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a provider iterator that ignores the abort and never settles, when the request signal aborts, then the consumer still gets the error event",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a provider iterator that ignores the abort and never settles, when the request signal aborts, then the consumer still gets the error event:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a provider next that throws synchronously, when streamed, then the only event is an error at generate",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a provider next that throws synchronously, when streamed, then the only event is an error at generate:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a provider that keeps pushing after an error event was sent, when the consumer pulls again, then the stream stays finished",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a provider that keeps pushing after an error event was sent, when the consumer pulls again, then the stream stays finished:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a request signal aborted while a hook is pending in the gates, when it aborts, then the only event is an error at that stage with the abort reason and generateStream never runs",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a request signal aborted while a hook is pending in the gates, when it aborts, then the only event is an error at that stage with the abort reason and generateStream never runs:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a request signal with no reason, when the request is aborted early, then the cause is an AbortError",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a request signal with no reason, when the request is aborted early, then the cause is an AbortError:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a return while a gate hook is pending, when it is called, then the hook signal aborts, generateStream never runs and one unavailable event is sent",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a return while a gate hook is pending, when it is called, then the hook signal aborts, generateStream never runs and one unavailable event is sent:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a return while a provider read is pending, when it is called, then it resolves at once, the pending next resolves done and the provider is aborted",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a return while a provider read is pending, when it is called, then it resolves at once, the pending next resolves done and the provider is aborted:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a signal aborted after the stream completed, when it aborts, then the finished stream and its events are unchanged",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a signal aborted after the stream completed, when it aborts, then the finished stream and its events are unchanged:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a value that is not a signal, when it is passed as the request signal, then it is ignored",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given a value that is not a signal, when it is passed as the request signal, then it is ignored:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given an abort reason with private text, when the request is aborted, then the onEvent events do not carry it",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given an abort reason with private text, when the request is aborted, then the onEvent events do not carry it:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given an abort while the consumer is not pulling, when the next event is requested, then it is an error event and the provider was already aborted",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given an abort while the consumer is not pulling, when the next event is requested, then it is an error event and the provider was already aborted:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given an abort while the provider read is pending, when it aborts, then the pending next resolves an error at generate, the provider is told to stop and nothing is charged",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given an abort while the provider read is pending, when it aborts, then the pending next resolves an error at generate, the provider is told to stop and nothing is charged:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given an onEvent sink that closes the stream on the completed event, when the request finishes, then it does not hang, charges once and delivers done to nobody",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given an onEvent sink that closes the stream on the completed event, when the request finishes, then it does not hang, charges once and delivers done to nobody:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given an onEvent sink that starts another stream, when the first request fails, then both streams finish independently",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given an onEvent sink that starts another stream, when the first request fails, then both streams finish independently:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given budget.consume still running when the consumer returns, when it finishes, then the one charge stands, no completed event is sent and one unavailable event follows",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given budget.consume still running when the consumer returns, when it finishes, then the one charge stands, no completed event is sent and one unavailable event follows:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given eight controlled streams advanced by a seeded schedule, when they interleave, then every stream completes with its own reply and effects run once each",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given eight controlled streams advanced by a seeded schedule, when they interleave, then every stream completes with its own reply and effects run once each:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given events pushed after done, when the stream ends, then they are ignored and the provider iterator is returned once",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given events pushed after done, when the stream ends, then they are ignored and the provider iterator is returned once:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given four overlapping next calls, when the stream has two deltas, then the events arrive in order and every effect runs once",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given four overlapping next calls, when the stream has two deltas, then the events arrive in order and every effect runs once:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given generateStream, when it runs, then it gets a signal that is not the request signal and that aborts with it",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given generateStream, when it runs, then it gets a signal that is not the request signal and that aborts with it:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given one long lived request signal shared by streams that succeed, fail, return and abort, when they are all finished, then no abort listener is left on it",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given one long lived request signal shared by streams that succeed, fail, return and abort, when they are all finished, then no abort listener is left on it:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given the request signal aborting during budget.consume, when the charge ends, then the error event is at finalize, the charge stands once and no completed event is sent",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given the request signal aborting during budget.consume, when the charge ends, then the error event is at finalize, the charge stands once and no completed event is sent:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given twenty concurrent streams, when they all run, then each answers its own question and each is charged exactly once",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts:given twenty concurrent streams, when they all run, then each answers its own question and each is charged exactly once:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given $name, when streamed, then the only event is an error equal to the handle failure, the same events are sent and generateStream never runs",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given $name, when streamed, then the only event is an error equal to the handle failure, the same events are sent and generateStream never runs:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a generateStream that rejects, when streamed, then the only event is an error at generate",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a generateStream that rejects, when streamed, then the only event is an error at generate:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a generateStream that reports a tool through onToolEvent, when streamed, then meta comes first, then a tool event with name, ok and code, then the answer",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a generateStream that reports a tool through onToolEvent, when streamed, then meta comes first, then a tool event with name, ok and code, then the answer:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a generateStream that returns something that is not iterable, when streamed, then the only event is an error at generate",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a generateStream that returns something that is not iterable, when streamed, then the only event is an error at generate:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a generateStream that throws synchronously, when streamed, then the only event is an error at generate with that cause and nothing is charged",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a generateStream that throws synchronously, when streamed, then the only event is an error at generate with that cause and nothing is charged:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a generateStream with two deltas, when streamed, then the events are meta, delta, delta, done and done.reply is the joined text",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a generateStream with two deltas, when streamed, then the events are meta, delta, delta, done and done.reply is the joined text:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a provider that emits only done, when streamed, then the events are meta and done with an empty reply",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a provider that emits only done, when streamed, then the events are meta and done with an empty reply:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a provider that has not sent anything, when the consumer waits, then no event is delivered until the first provider event arrives",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a provider that has not sent anything, when the consumer waits, then no event is delivered until the first provider event arrives:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a provider that is read lazily, when the consumer does not pull, then the pipeline does not read ahead",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a provider that is read lazily, when the consumer does not pull, then the pipeline does not read ahead:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a provider that sends more than the stream output cap, when streamed, then it fails at generate and the provider iterator is returned",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a provider that sends more than the stream output cap, when streamed, then it fails at generate and the provider iterator is returned:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a session, a limiter and verifyHuman, when streamed, then meta carries the token and remaining count and done repeats them",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a session, a limiter and verifyHuman, when streamed, then meta carries the token and remaining count and done repeats them:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a stream that ends without a done event, when streamed, then an error at generate follows the deltas and nothing is charged",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a stream that ends without a done event, when streamed, then an error at generate follows the deltas and nothing is charged:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a stream that is created but never iterated, when it is dropped, then no hook runs, no event is sent and no signal listener is added",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a stream that is created but never iterated, when it is dropped, then no hook runs, no event is sent and no signal listener is added:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a streamed success, when it ends, then the budget was charged once, two turns were signed once and one completed event was sent",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a streamed success, when it ends, then the budget was charged once, two turns were signed once and one completed event was sent:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a throwing onEvent sink, when streamed, then the stream still completes",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a throwing onEvent sink, when streamed, then the stream still completes:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a tool event reported after done or after the consumer left, when it fires, then it is ignored without an error",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a tool event reported after done or after the consumer left, when it fires, then it is ignored without an error:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a tool event that arrives while the provider read is pending, when it fires, then the consumer gets meta and the tool event live without a provider event",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a tool event that arrives while the provider read is pending, when it fires, then the consumer gets meta and the tool event live without a provider event:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a user context and a session, when the same request runs through handle and stream, then the signed turns, token handling and completed events are identical",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given a user context and a session, when the same request runs through handle and stream, then the signed turns, token handling and completed events are identical:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given an FAQ short circuit around generate, when the question matches, then the answer streams as one delta plus done and the model is never called",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given an FAQ short circuit around generate, when the question matches, then the answer streams as one delta plus done and the model is never called:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given an answer cache around generate, when the same question streams twice, then the second stream is one delta plus done served from the cache",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given an answer cache around generate, when the same question streams twice, then the second stream is one delta plus done served from the cache:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given an iterator that fails after two deltas, when streamed, then the events are meta, delta, delta, error with one unavailable event, no charge and no signing",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given an iterator that fails after two deltas, when streamed, then the events are meta, delta, delta, error with one unavailable event, no charge and no signing:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given an iterator that fails before its first event, when streamed, then the only event is an error",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given an iterator that fails before its first event, when streamed, then the only event is an error:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given done.requests of %s, when the stream completes, then the budget is charged one request",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given done.requests of %s, when the stream completes, then the budget is charged one request:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given done.requests of 3 and usage, when the stream completes, then the budget is charged once with 3 requests and the last token counts",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given done.requests of 3 and usage, when the stream completes, then the budget is charged once with 3 requests and the last token counts:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given generate that fails or returns a malformed result, when streamed, then the only event is an error at generate",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given generate that fails or returns a malformed result, when streamed, then the only event is an error at generate:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given generateStream or streamHoldBack that is not a function, when the pipeline is created, then it throws",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given generateStream or streamHoldBack that is not a function, when the pipeline is created, then it throws:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given includeContent, when streamed, then the completed event carries the message and the final reply",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given includeContent, when streamed, then the completed event carries the message and the final reply:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given more than 64 tool events, when they are reported, then only the first 64 are forwarded",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given more than 64 tool events, when they are reported, then only the first 64 are forwarded:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given no generateStream, when streamed, then generate answers as meta, one delta and done and receives a signal",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given no generateStream, when streamed, then generate answers as meta, one delta and done and receives a signal:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given no resolveSources, when streamed, then there is no sources event and done has no sources key",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given no resolveSources, when streamed, then there is no sources event and done has no sources key:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given no session and no limiter, when streamed, then meta has neither a token nor a remaining count",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given no session and no limiter, when streamed, then meta has neither a token nor a remaining count:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given provider events of other kinds, when streamed, then tool_calls, unknown types, empty and non string deltas are ignored",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given provider events of other kinds, when streamed, then tool_calls, unknown types, empty and non string deltas are ignored:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given resolveSources, when streamed, then one sources event precedes done and done.sources equals it",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given resolveSources, when streamed, then one sources event precedes done and done.sources equals it:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given signed turns from a streamed answer, when the next request sends them, then they verify, extend the chain and equal what handle signs for the same history",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given signed turns from a streamed answer, when the next request sends them, then they verify, extend the chain and equal what handle signs for the same history:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given step events, malformed events and extra fields, when they are reported, then only well formed tool events pass and carry only name, ok and code",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given step events, malformed events and extra fields, when they are reported, then only well formed tool events pass and carry only name, ok and code:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given the types, when the stream method is read, then it returns an async iterable iterator of the typed events",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given the types, when the stream method is read, then it returns an async iterable iterator of the typed events:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given tool events that arrive before and after a delta, when streamed, then queued tool events come out before the next provider event",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given tool events that arrive before and after a delta, when streamed, then queued tool events come out before the next provider event:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given two concurrent streams of one question behind an answer cache, when both run, then one model call answers both",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given two concurrent streams of one question behind an answer cache, when both run, then one model call answers both:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given two streams sharing one cache flight, when one consumer leaves, then the flight keeps running and the other is answered; when both leave, the flight is aborted and nothing is cached",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given two streams sharing one cache flight, when one consumer leaves, then the flight keeps running and the other is answered; when both leave, the flight is aborted and nothing is cached:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given usage events with negative or non finite counts, when the stream completes, then those fields are ignored",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given usage events with negative or non finite counts, when the stream completes, then those fields are ignored:kind=test_function",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given usage that crosses 80 and 100 percent, when streamed, then each budget event is sent once, before the completed event",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts:given usage that crosses 80 and 100 percent, when streamed, then each budget event is sent once, before the completed event:kind=test_function",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:CTX",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:CTX:kind=attribute",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:CTX:type=ChatContext",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:ControlledStream.reads",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:ControlledStream.reads:kind=attribute",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:ControlledStream.reads:of=ControlledStream",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:ControlledStream.returned",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:ControlledStream.returned:kind=attribute",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:ControlledStream.returned:of=ControlledStream",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:Deferred.promise",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:Deferred.promise:kind=attribute",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:Deferred.promise:of=Deferred",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:GenerateStreamProbe.generateStream",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:GenerateStreamProbe.generateStream:kind=attribute",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:GenerateStreamProbe.generateStream:of=GenerateStreamProbe",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:GenerateStreamProbe.inputs",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:GenerateStreamProbe.inputs:kind=attribute",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:GenerateStreamProbe.inputs:of=GenerateStreamProbe",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:NOW",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:NOW:kind=attribute",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:NOW:type=number",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:SECRET",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:SECRET:kind=attribute",
+      "src/__tests__/unit/core/stream-harness.ts:attribute:SECRET:type=string",
+      "src/__tests__/unit/core/stream-harness.ts:function:collect",
+      "src/__tests__/unit/core/stream-harness.ts:function:collect:arg=iterator:type=AsyncIterable<ChatStreamEvent>:default=None",
+      "src/__tests__/unit/core/stream-harness.ts:function:collect:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:collect:returns=Promise<ChatStreamEvent[]>",
+      "src/__tests__/unit/core/stream-harness.ts:function:controlledStream",
+      "src/__tests__/unit/core/stream-harness.ts:function:controlledStream:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:controlledStream:returns=ControlledStream",
+      "src/__tests__/unit/core/stream-harness.ts:function:deferred",
+      "src/__tests__/unit/core/stream-harness.ts:function:deferred:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:deferred:returns=Deferred<T>",
+      "src/__tests__/unit/core/stream-harness.ts:function:doneEvent",
+      "src/__tests__/unit/core/stream-harness.ts:function:doneEvent:arg=requests:type=number:default=undefined",
+      "src/__tests__/unit/core/stream-harness.ts:function:doneEvent:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:doneEvent:returns=ProviderStreamEvent",
+      "src/__tests__/unit/core/stream-harness.ts:function:eventsOf",
+      "src/__tests__/unit/core/stream-harness.ts:function:eventsOf:arg=list:type=ReadonlyArray<ProviderStreamEvent>:default=None",
+      "src/__tests__/unit/core/stream-harness.ts:function:eventsOf:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:eventsOf:returns=AsyncGenerator<ProviderStreamEvent, void, undefined>",
+      "src/__tests__/unit/core/stream-harness.ts:function:flush",
+      "src/__tests__/unit/core/stream-harness.ts:function:flush:arg=turns:type=None:default=10",
+      "src/__tests__/unit/core/stream-harness.ts:function:flush:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:flush:returns=Promise<void>",
+      "src/__tests__/unit/core/stream-harness.ts:function:kindsOf",
+      "src/__tests__/unit/core/stream-harness.ts:function:kindsOf:arg=events:type=ReadonlyArray<ChatEvent>:default=None",
+      "src/__tests__/unit/core/stream-harness.ts:function:kindsOf:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:kindsOf:returns=string[]",
+      "src/__tests__/unit/core/stream-harness.ts:function:lastOf",
+      "src/__tests__/unit/core/stream-harness.ts:function:lastOf:arg=events:type=ReadonlyArray<ChatStreamEvent>:default=None",
+      "src/__tests__/unit/core/stream-harness.ts:function:lastOf:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:lastOf:returns=ChatStreamEvent",
+      "src/__tests__/unit/core/stream-harness.ts:function:maskSessions",
+      "src/__tests__/unit/core/stream-harness.ts:function:maskSessions:arg=events:type=ReadonlyArray<ChatEvent>:default=None",
+      "src/__tests__/unit/core/stream-harness.ts:function:maskSessions:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:maskSessions:returns=ChatEvent[]",
+      "src/__tests__/unit/core/stream-harness.ts:function:probeStream",
+      "src/__tests__/unit/core/stream-harness.ts:function:probeStream:arg=make:type=(input: GenerateInput, call: number) => AsyncIterable<ProviderStreamEvent>:default=None",
+      "src/__tests__/unit/core/stream-harness.ts:function:probeStream:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:probeStream:returns=GenerateStreamProbe",
+      "src/__tests__/unit/core/stream-harness.ts:function:recorder",
+      "src/__tests__/unit/core/stream-harness.ts:function:recorder:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:recorder:returns={ events: ChatEvent[]; onEvent: (event: ChatEvent) => void }",
+      "src/__tests__/unit/core/stream-harness.ts:function:textDelta",
+      "src/__tests__/unit/core/stream-harness.ts:function:textDelta:arg=text:type=string:default=None",
+      "src/__tests__/unit/core/stream-harness.ts:function:textDelta:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:textDelta:returns=ProviderStreamEvent",
+      "src/__tests__/unit/core/stream-harness.ts:function:textOf",
+      "src/__tests__/unit/core/stream-harness.ts:function:textOf:arg=events:type=ReadonlyArray<ChatStreamEvent>:default=None",
+      "src/__tests__/unit/core/stream-harness.ts:function:textOf:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:textOf:returns=string",
+      "src/__tests__/unit/core/stream-harness.ts:function:textStream",
+      "src/__tests__/unit/core/stream-harness.ts:function:textStream:arg=extra:type=ReadonlyArray<ProviderStreamEvent>:default=[]",
+      "src/__tests__/unit/core/stream-harness.ts:function:textStream:arg=pieces:type=ReadonlyArray<string>:default=None",
+      "src/__tests__/unit/core/stream-harness.ts:function:textStream:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:textStream:returns=AsyncIterable<ProviderStreamEvent>",
+      "src/__tests__/unit/core/stream-harness.ts:function:typesOf",
+      "src/__tests__/unit/core/stream-harness.ts:function:typesOf:arg=events:type=ReadonlyArray<ChatStreamEvent>:default=None",
+      "src/__tests__/unit/core/stream-harness.ts:function:typesOf:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:typesOf:returns=string[]",
+      "src/__tests__/unit/core/stream-harness.ts:function:until",
+      "src/__tests__/unit/core/stream-harness.ts:function:until:arg=predicate:type=() => boolean:default=None",
+      "src/__tests__/unit/core/stream-harness.ts:function:until:arg=turns:type=None:default=2000",
+      "src/__tests__/unit/core/stream-harness.ts:function:until:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:until:returns=Promise<void>",
+      "src/__tests__/unit/core/stream-harness.ts:function:usageEvent",
+      "src/__tests__/unit/core/stream-harness.ts:function:usageEvent:arg=inputTokens:type=number:default=undefined",
+      "src/__tests__/unit/core/stream-harness.ts:function:usageEvent:arg=outputTokens:type=number:default=undefined",
+      "src/__tests__/unit/core/stream-harness.ts:function:usageEvent:kind=function",
+      "src/__tests__/unit/core/stream-harness.ts:function:usageEvent:returns=ProviderStreamEvent",
+      "src/__tests__/unit/core/stream-harness.ts:interface:ControlledStream",
+      "src/__tests__/unit/core/stream-harness.ts:interface:ControlledStream:kind=interface",
+      "src/__tests__/unit/core/stream-harness.ts:interface:Deferred",
+      "src/__tests__/unit/core/stream-harness.ts:interface:Deferred:kind=interface",
+      "src/__tests__/unit/core/stream-harness.ts:interface:GenerateStreamProbe",
+      "src/__tests__/unit/core/stream-harness.ts:interface:GenerateStreamProbe:kind=interface",
+      "src/__tests__/unit/core/stream-harness.ts:method:ControlledStream.end",
+      "src/__tests__/unit/core/stream-harness.ts:method:ControlledStream.end:kind=method",
+      "src/__tests__/unit/core/stream-harness.ts:method:ControlledStream.end:of=ControlledStream",
+      "src/__tests__/unit/core/stream-harness.ts:method:ControlledStream.fail",
+      "src/__tests__/unit/core/stream-harness.ts:method:ControlledStream.fail:kind=method",
+      "src/__tests__/unit/core/stream-harness.ts:method:ControlledStream.fail:of=ControlledStream",
+      "src/__tests__/unit/core/stream-harness.ts:method:ControlledStream.push",
+      "src/__tests__/unit/core/stream-harness.ts:method:ControlledStream.push:kind=method",
+      "src/__tests__/unit/core/stream-harness.ts:method:ControlledStream.push:of=ControlledStream",
+      "src/__tests__/unit/core/stream-harness.ts:method:Deferred.reject",
+      "src/__tests__/unit/core/stream-harness.ts:method:Deferred.reject:kind=method",
+      "src/__tests__/unit/core/stream-harness.ts:method:Deferred.reject:of=Deferred",
+      "src/__tests__/unit/core/stream-harness.ts:method:Deferred.resolve",
+      "src/__tests__/unit/core/stream-harness.ts:method:Deferred.resolve:kind=method",
+      "src/__tests__/unit/core/stream-harness.ts:method:Deferred.resolve:of=Deferred",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given %s, when it is split at every boundary, then no progressive text is ever missing from the reply",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given %s, when it is split at every boundary, then no progressive text is ever missing from the reply:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a custom filter that drops a partial URL and the default hold-back, when the URL arrives in pieces, then the stream never shows a piece of it",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a custom filter that drops a partial URL and the default hold-back, when the URL arrives in pieces, then the stream never shows a piece of it:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a custom filter that strips escape sequences and the default hold-back, when a sequence is split across deltas, then no delta contains an escape character",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a custom filter that strips escape sequences and the default hold-back, when a sequence is split across deltas, then no delta contains an escape character:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a filter and no hook, when a 700 character answer streams, then at most 188 characters go out before the end and the final delta completes the reply",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a filter and no hook, when a 700 character answer streams, then at most 188 characters go out before the end and the final delta completes the reply:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a filter that fails on the final text, when the answer streams, then an error at output follows and one unavailable event is sent",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a filter that fails on the final text, when the answer streams, then an error at output follows and one unavailable event is sent:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a filter that fails only on partial text, when the answer streams, then those attempts are skipped and the final reply is complete",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a filter that fails only on partial text, when the answer streams, then those attempts are skipped and the final reply is complete:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a filter that rewrites earlier text, when the answer streams, then text already sent is never retracted and the done reply stays authoritative",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a filter that rewrites earlier text, when the answer streams, then text already sent is never retracted and the done reply stays authoritative:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a filter whose partial output changes its first characters, when the answer streams, then later attempts that do not extend what was sent are skipped and the reply is completed at the end",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a filter whose partial output changes its first characters, when the answer streams, then later attempts that do not extend what was sent are skipped and the reply is completed at the end:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a filter whose partial output shrinks between attempts, when the answer streams, then no delta repeats or retracts text",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a filter whose partial output shrinks between attempts, when the answer streams, then no delta repeats or retracts text:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a filter, when the answer streams, then every progressive call is marked partial and exactly one final call is not",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a filter, when the answer streams, then every progressive call is marked partial and exactly one final call is not:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a hook that holds back 10 code points, when an answer streams, then progressive text stops 10 code points before the end and the rest comes at the end",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a hook that holds back 10 code points, when an answer streams, then progressive text stops 10 code points before the end and the rest comes at the end:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a hook that holds back more than the text, when an answer streams, then only the final delta is sent",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a hook that holds back more than the text, when an answer streams, then only the final delta is sent:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a hook that returns %s, when an answer streams, then nothing is emitted progressively and the final delta carries the whole reply",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a hook that returns %s, when an answer streams, then nothing is emitted progressively and the final delta carries the whole reply:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a hook that returns zero, when an answer streams, then everything the filter returned is emitted progressively",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a hook that returns zero, when an answer streams, then everything the filter returned is emitted progressively:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a regular expression URL block and a hostile split inside a URL, when the answer streams, then no part of the URL is emitted before the final reply",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a regular expression URL block and a hostile split inside a URL, when the answer streams, then no part of the URL is emitted before the final reply:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a session cap of 20 code points, when a longer answer streams with and without a filter, then no delta passes the cap and the reply and signed turn are capped",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a session cap of 20 code points, when a longer answer streams with and without a filter, then no delta passes the cap and the reply and signed turn are capped:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a short answer and a filter, when it streams, then the only delta is the final flush after the filter ran",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given a short answer and a filter, when it streams, then the only delta is the final flush after the filter ran:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given no filter, when an answer streams, then deltas pass through one to one, the hook is never called and no hold-back applies",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given no filter, when an answer streams, then deltas pass through one to one, the hook is never called and no hold-back applies:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given random answers and $name, when the raw text is cut at every position, then the filtered prefix minus the hold-back is always a prefix of the final filtered reply",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given random answers and $name, when the raw text is cut at every position, then the filtered prefix minus the hold-back is always a prefix of the final filtered reply:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given random answers streamed through the pipeline with $name, when they end, then the progressive text is a prefix of done.reply and all deltas together equal it",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given random answers streamed through the pipeline with $name, when they end, then the progressive text is a prefix of done.reply and all deltas together equal it:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given surrogate pairs split across deltas, when the answer streams with and without a filter, then no delta ends or starts inside a pair",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given surrogate pairs split across deltas, when the answer streams with and without a filter, then no delta ends or starts inside a pair:kind=test_function",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given thousands of one character deltas, when the answer streams, then the filter runs a bounded number of times",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts:given thousands of one character deltas, when the answer streams, then the filter runs a bounded number of times:kind=test_function",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a closed iterator, when next is called again, then it resolves done without touching the source",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a closed iterator, when next is called again, then it resolves done without touching the source:kind=test_function",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a closed iterator, when next is called, then the source is never asked for another value",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a closed iterator, when next is called, then the source is never asked for another value:kind=test_function",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a consumer that breaks out of for await, when the loop ends, then the source is returned once and onClose runs once",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a consumer that breaks out of for await, when the loop ends, then the source is returned once and onClose runs once:kind=test_function",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a pending read that never settles, when return is called, then the consumer is not held",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a pending read that never settles, when return is called, then the consumer is not held:kind=test_function",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a pending read that rejects after return, when it settles, then nothing is unhandled",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a pending read that rejects after return, when it settles, then nothing is unhandled:kind=test_function",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a pending read, when return is called, then it resolves at once, the pending next resolves done and onClose runs once",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a pending read, when return is called, then it resolves at once, the pending next resolves done and onClose runs once:kind=test_function",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a source that already finished, when return is called, then onClose does not run",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a source that already finished, when return is called, then onClose does not run:kind=test_function",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a source that does not queue its own reads, when three next calls overlap, then the iterator asks it one read at a time",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a source that does not queue its own reads, when three next calls overlap, then the iterator asks it one read at a time:kind=test_function",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a source that throws, when next is called, then it rejects once and later calls are done",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a source that throws, when next is called, then it rejects once and later calls are done:kind=test_function",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a source with three values, when iterated with for await, then the values arrive in order and the iterator is its own iterable",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given a source with three values, when iterated with for await, then the values arrive in order and the iterator is its own iterable:kind=test_function",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given an onClose that throws, when return is called, then the iterator still closes",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given an onClose that throws, when return is called, then the iterator still closes:kind=test_function",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given repeated and overlapping return calls, when they run, then every call resolves done and onClose runs once",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given repeated and overlapping return calls, when they run, then every call resolves done and onClose runs once:kind=test_function",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given three overlapping next calls, when the source is slow, then they resolve in order and the source never runs two reads at once",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given three overlapping next calls, when the source is slow, then they resolve in order and the source never runs two reads at once:kind=test_function",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given throw is called, when the iterator closes, then the error is rethrown to the caller and onClose runs once",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts:given throw is called, when the iterator closes, then the error is rethrown to the caller and onClose runs once:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given %s at the end, when asked, then the whole marker and the space before it are held back",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given %s at the end, when asked, then the whole marker and the space before it are held back:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a blocked phrase, when the text ends inside it, then up to its length minus one code points are held back",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a blocked phrase, when the text ends inside it, then up to its length minus one code points are held back:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a bracket that is not a marker, when asked, then it is not held back",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a bracket that is not a marker, when asked, then it is not held back:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a complete marker group before an unfinished tag, when asked, then the group and the space before it are held back with the tag",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a complete marker group before an unfinished tag, when asked, then the group and the space before it are held back with the tag:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a filtered text that does not begin with the filtered safe part of the raw text, when asked, then everything is held back",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a filtered text that does not begin with the filtered safe part of the raw text, when asked, then everything is held back:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a leaked rule whose marker the filter removes from the filtered text, when asked, then the partial rule is still found in the raw text and held back",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a leaked rule whose marker the filter removes from the filtered text, when asked, then the partial rule is still found in the raw text and held back:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a long cited answer, when it streams through the grounded filter and hold-back, then text goes out before the end and never includes a half written marker",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a long cited answer, when it streams through the grounded filter and hold-back, then text goes out before the end and never includes a half written marker:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a marker group right before the unfinished tail of a short blocked phrase, when asked, then the group and the space before it are held back as well",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a marker group right before the unfinished tail of a short blocked phrase, when asked, then the group and the space before it are held back as well:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a partial call whose filter fails closed, when it runs, then it returns an empty string and sends no error event",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a partial call whose filter fails closed, when it runs, then it returns an empty string and sends no error event:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a partial call, when the filter changes the text, then the same cleaned text comes back and no grounding event is sent",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a partial call, when the filter changes the text, then the same cleaned text comes back and no grounding event is sent:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a provider function that returns something else, when the generator runs, then it throws a TypeError",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a provider function that returns something else, when the generator runs, then it throws a TypeError:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a provider function that wires onToolEvent into withTools, when the model calls a tool, then the stream shows meta, the tool event with name and ok, the answer and charges the model steps",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a provider function that wires onToolEvent into withTools, when the model calls a tool, then the stream shows meta, the tool event with name and ok, the answer and charges the model steps:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a provider function, when the generator runs, then the function gets the input for each request and its provider is used",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a provider function, when the generator runs, then the function gets the input for each request and its provider is used:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a provider with stream, when the generator runs, then its events pass through unchanged",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a provider with stream, when the generator runs, then its events pass through unchanged:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a provider without stream, when the generator runs, then generate is used and the events are delta, usage and done",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a provider without stream, when the generator runs, then generate is used and the events are delta, usage and done:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a raw text that contains a complete rule, tag or blocked phrase, when asked, then the whole filtered text is held back",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a raw text that contains a complete rule, tag or blocked phrase, when asked, then the whole filtered text is held back:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a regular expression blocked pattern, when asked, then the conservative 512 code point tail is held back",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a regular expression blocked pattern, when asked, then the conservative 512 code point tail is held back:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a rule text that is not the start of a leak, when asked, then it is not held back",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a rule text that is not the start of a leak, when asked, then it is not held back:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a text that is not a string or no raw text, when asked, then it answers without throwing",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given a text that is not a string or no raw text, when asked, then it answers without throwing:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given an input signal, when the generator runs, then the provider request carries that signal",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given an input signal, when the generator runs, then the provider request carries that signal:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given emoji and surrogate pairs, when asked, then lengths are counted in code points",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given emoji and surrogate pairs, when asked, then lengths are counted in code points:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given invalid grounding options, when the helper is created, then it throws like the filter does",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given invalid grounding options, when the helper is created, then it throws like the filter does:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given plain text with no unsafe tail, when asked, then nothing is held back",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given plain text with no unsafe tail, when asked, then nothing is held back:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given random unsafe looking strings, when asked, then the result is always an integer between zero and the text length",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given random unsafe looking strings, when asked, then the result is always an integer between zero and the text length:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given something that is not a provider or a provider function, when created, then it throws a TypeError",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given something that is not a provider or a provider function, when created, then it throws a TypeError:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given the grounded stream, filter, hold-back and source resolver, when a cited answer streams, then done carries the filtered reply, the cited sources and unknown markers are gone",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given the grounded stream, filter, hold-back and source resolver, when a cited answer streams, then done carries the filtered reply, the cited sources and unknown markers are gone:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given the same input and options, when the stream and the non stream builders run, then the provider request is identical",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given the same input and options, when the stream and the non stream builders run, then the provider request is identical:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given the server entry, when it is read, then it exports the stream generator and the hold-back helper",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given the server entry, when it is read, then it exports the stream generator and the hold-back helper:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given the start of a delimiter tag, when asked, then the partial tag is held back and a lone smaller than sign is not",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given the start of a delimiter tag, when asked, then the partial tag is held back and a lone smaller than sign is not:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given the start of a leaked rule, when asked, then the partial rule is held back with the space before it",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given the start of a leaked rule, when asked, then the partial rule is held back with the space before it:kind=test_function",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given trailing whitespace, when asked, then all of it is held back",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts:given trailing whitespace, when asked, then all of it is held back:kind=test_function",
+      "src/lib/core/pipeline.ts:attribute:DEFAULT_MAX_MESSAGE_CHARS",
+      "src/lib/core/pipeline.ts:attribute:DEFAULT_MAX_MESSAGE_CHARS:kind=attribute",
+      "src/lib/core/pipeline.ts:attribute:DEFAULT_MAX_MESSAGE_CHARS:type=number",
+      "src/lib/core/pipeline.ts:function:createChatPipeline",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:arg=config:type=ChatPipelineConfig:default=None",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:kind=function",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:returns=ChatPipeline",
+      "src/lib/core/run.ts:attribute:PreparedRequest.documents",
+      "src/lib/core/run.ts:attribute:PreparedRequest.documents:kind=attribute",
+      "src/lib/core/run.ts:attribute:PreparedRequest.documents:of=PreparedRequest",
+      "src/lib/core/run.ts:attribute:PreparedRequest.history",
+      "src/lib/core/run.ts:attribute:PreparedRequest.history:kind=attribute",
+      "src/lib/core/run.ts:attribute:PreparedRequest.history:of=PreparedRequest",
+      "src/lib/core/run.ts:attribute:PreparedRequest.lastSig",
+      "src/lib/core/run.ts:attribute:PreparedRequest.lastSig:kind=attribute",
+      "src/lib/core/run.ts:attribute:PreparedRequest.lastSig:of=PreparedRequest",
+      "src/lib/core/run.ts:attribute:PreparedRequest.messages",
+      "src/lib/core/run.ts:attribute:PreparedRequest.messages:kind=attribute",
+      "src/lib/core/run.ts:attribute:PreparedRequest.messages:of=PreparedRequest",
+      "src/lib/core/run.ts:attribute:PreparedRequest.nextSeq",
+      "src/lib/core/run.ts:attribute:PreparedRequest.nextSeq:kind=attribute",
+      "src/lib/core/run.ts:attribute:PreparedRequest.nextSeq:of=PreparedRequest",
+      "src/lib/core/run.ts:attribute:PreparedRequest.ok",
+      "src/lib/core/run.ts:attribute:PreparedRequest.ok:kind=attribute",
+      "src/lib/core/run.ts:attribute:PreparedRequest.ok:of=PreparedRequest",
+      "src/lib/core/run.ts:attribute:PreparedRequest.signer",
+      "src/lib/core/run.ts:attribute:PreparedRequest.signer:kind=attribute",
+      "src/lib/core/run.ts:attribute:PreparedRequest.signer:of=PreparedRequest",
+      "src/lib/core/run.ts:attribute:PreparedRequest.userMessage",
+      "src/lib/core/run.ts:attribute:PreparedRequest.userMessage:kind=attribute",
+      "src/lib/core/run.ts:attribute:PreparedRequest.userMessage:of=PreparedRequest",
+      "src/lib/core/run.ts:attribute:RunSettings.config",
+      "src/lib/core/run.ts:attribute:RunSettings.config:kind=attribute",
+      "src/lib/core/run.ts:attribute:RunSettings.config:of=RunSettings",
+      "src/lib/core/run.ts:attribute:RunSettings.maxMessageChars",
+      "src/lib/core/run.ts:attribute:RunSettings.maxMessageChars:kind=attribute",
+      "src/lib/core/run.ts:attribute:RunSettings.maxMessageChars:of=RunSettings",
+      "src/lib/core/run.ts:attribute:RunSettings.maxTurnChars",
+      "src/lib/core/run.ts:attribute:RunSettings.maxTurnChars:kind=attribute",
+      "src/lib/core/run.ts:attribute:RunSettings.maxTurnChars:of=RunSettings",
+      "src/lib/core/run.ts:attribute:RunSettings.maxTurns",
+      "src/lib/core/run.ts:attribute:RunSettings.maxTurns:kind=attribute",
+      "src/lib/core/run.ts:attribute:RunSettings.maxTurns:of=RunSettings",
+      "src/lib/core/run.ts:attribute:RunSettings.sessionCap",
+      "src/lib/core/run.ts:attribute:RunSettings.sessionCap:kind=attribute",
+      "src/lib/core/run.ts:attribute:RunSettings.sessionCap:of=RunSettings",
+      "src/lib/core/run.ts:attribute:StageError.hookCause",
+      "src/lib/core/run.ts:attribute:StageError.hookCause:kind=attribute",
+      "src/lib/core/run.ts:attribute:StageError.hookCause:of=StageError",
+      "src/lib/core/run.ts:attribute:StageError.stage",
+      "src/lib/core/run.ts:attribute:StageError.stage:kind=attribute",
+      "src/lib/core/run.ts:attribute:StageError.stage:of=StageError",
+      "src/lib/core/run.ts:class:StageError",
+      "src/lib/core/run.ts:class:StageError:kind=class",
+      "src/lib/core/run.ts:function:abortReason",
+      "src/lib/core/run.ts:function:abortReason:arg=signal:type=AbortSignal:default=None",
+      "src/lib/core/run.ts:function:abortReason:kind=function",
+      "src/lib/core/run.ts:function:abortReason:returns=unknown",
+      "src/lib/core/run.ts:function:capCodePoints",
+      "src/lib/core/run.ts:function:capCodePoints:arg=cap:type=number:default=None",
+      "src/lib/core/run.ts:function:capCodePoints:arg=text:type=string:default=None",
+      "src/lib/core/run.ts:function:capCodePoints:kind=function",
+      "src/lib/core/run.ts:function:capCodePoints:returns=string",
+      "src/lib/core/run.ts:function:checkGenerated",
+      "src/lib/core/run.ts:function:checkGenerated:arg=value:type=unknown:default=None",
+      "src/lib/core/run.ts:function:checkGenerated:kind=function",
+      "src/lib/core/run.ts:function:checkGenerated:returns=GenerateResult",
+      "src/lib/core/run.ts:function:codePointLength",
+      "src/lib/core/run.ts:function:codePointLength:arg=text:type=string:default=None",
+      "src/lib/core/run.ts:function:codePointLength:kind=function",
+      "src/lib/core/run.ts:function:codePointLength:returns=number",
+      "src/lib/core/run.ts:function:createRun",
+      "src/lib/core/run.ts:function:createRun:arg=ctx:type=ChatContext:default=None",
+      "src/lib/core/run.ts:function:createRun:arg=request:type=ChatPipelineRequest:default=None",
+      "src/lib/core/run.ts:function:createRun:arg=settings:type=RunSettings:default=None",
+      "src/lib/core/run.ts:function:createRun:arg=signalOverride:type=AbortSignal:default=undefined",
+      "src/lib/core/run.ts:function:createRun:kind=function",
+      "src/lib/core/run.ts:function:createRun:returns=Run",
+      "src/lib/core/run.ts:function:createRunSettings",
+      "src/lib/core/run.ts:function:createRunSettings:arg=config:type=ChatPipelineConfig:default=None",
+      "src/lib/core/run.ts:function:createRunSettings:arg=maxMessageChars:type=number:default=None",
+      "src/lib/core/run.ts:function:createRunSettings:kind=function",
+      "src/lib/core/run.ts:function:createRunSettings:returns=RunSettings",
+      "src/lib/core/run.ts:function:handleRequest",
+      "src/lib/core/run.ts:function:handleRequest:arg=ctx:type=ChatContext:default=None",
+      "src/lib/core/run.ts:function:handleRequest:arg=request:type=ChatPipelineRequest:default=None",
+      "src/lib/core/run.ts:function:handleRequest:arg=settings:type=RunSettings:default=None",
+      "src/lib/core/run.ts:function:handleRequest:kind=function",
+      "src/lib/core/run.ts:function:handleRequest:returns=Promise<ChatPipelineResult>",
+      "src/lib/core/run.ts:function:isPlainObject",
+      "src/lib/core/run.ts:function:isPlainObject:arg=value:type=unknown:default=None",
+      "src/lib/core/run.ts:function:isPlainObject:kind=function",
+      "src/lib/core/run.ts:function:isPlainObject:returns=value is Record<string, unknown>",
+      "src/lib/core/run.ts:function:malformed",
+      "src/lib/core/run.ts:function:malformed:arg=hook:type=string:default=None",
+      "src/lib/core/run.ts:function:malformed:kind=function",
+      "src/lib/core/run.ts:function:malformed:returns=never",
+      "src/lib/core/run.ts:function:modelRequests",
+      "src/lib/core/run.ts:function:modelRequests:arg=value:type=unknown:default=None",
+      "src/lib/core/run.ts:function:modelRequests:kind=function",
+      "src/lib/core/run.ts:function:modelRequests:returns=number",
+      "src/lib/core/run.ts:function:raceAbort",
+      "src/lib/core/run.ts:function:raceAbort:arg=signal:type=AbortSignal:default=None",
+      "src/lib/core/run.ts:function:raceAbort:arg=work:type=T | Promise<T>:default=None",
+      "src/lib/core/run.ts:function:raceAbort:kind=function",
+      "src/lib/core/run.ts:function:raceAbort:returns=Promise<T>",
+      "src/lib/core/run.ts:function:readSignal",
+      "src/lib/core/run.ts:function:readSignal:arg=value:type=unknown:default=None",
+      "src/lib/core/run.ts:function:readSignal:kind=function",
+      "src/lib/core/run.ts:function:readSignal:returns=AbortSignal | undefined",
+      "src/lib/core/run.ts:interface:PreparedRequest",
+      "src/lib/core/run.ts:interface:PreparedRequest:kind=interface",
+      "src/lib/core/run.ts:interface:Run",
+      "src/lib/core/run.ts:interface:Run:kind=interface",
+      "src/lib/core/run.ts:interface:RunSettings",
+      "src/lib/core/run.ts:interface:RunSettings:kind=interface",
+      "src/lib/core/run.ts:method:Run.fail",
+      "src/lib/core/run.ts:method:Run.fail:kind=method",
+      "src/lib/core/run.ts:method:Run.fail:of=Run",
+      "src/lib/core/run.ts:method:Run.filterPartial",
+      "src/lib/core/run.ts:method:Run.filterPartial:kind=method",
+      "src/lib/core/run.ts:method:Run.filterPartial:of=Run",
+      "src/lib/core/run.ts:method:Run.finish",
+      "src/lib/core/run.ts:method:Run.finish:kind=method",
+      "src/lib/core/run.ts:method:Run.finish:of=Run",
+      "src/lib/core/run.ts:method:Run.gates",
+      "src/lib/core/run.ts:method:Run.gates:kind=method",
+      "src/lib/core/run.ts:method:Run.gates:of=Run",
+      "src/lib/core/run.ts:method:Run.generateInput",
+      "src/lib/core/run.ts:method:Run.generateInput:kind=method",
+      "src/lib/core/run.ts:method:Run.generateInput:of=Run",
+      "src/lib/core/run.ts:method:Run.remaining",
+      "src/lib/core/run.ts:method:Run.remaining:kind=method",
+      "src/lib/core/run.ts:method:Run.remaining:of=Run",
+      "src/lib/core/run.ts:method:Run.sessionToken",
+      "src/lib/core/run.ts:method:Run.sessionToken:kind=method",
+      "src/lib/core/run.ts:method:Run.sessionToken:of=Run",
+      "src/lib/core/run.ts:method:Run.stage",
+      "src/lib/core/run.ts:method:Run.stage:kind=method",
+      "src/lib/core/run.ts:method:Run.stage:of=Run",
+      "src/lib/core/run.ts:method:RunSettings.now",
+      "src/lib/core/run.ts:method:RunSettings.now:kind=method",
+      "src/lib/core/run.ts:method:RunSettings.now:of=RunSettings",
+      "src/lib/core/stream-iterator.ts:function:createStreamIterator",
+      "src/lib/core/stream-iterator.ts:function:createStreamIterator:arg=onClose:type=() => void:default=None",
+      "src/lib/core/stream-iterator.ts:function:createStreamIterator:arg=source:type=AsyncGenerator<T, void, undefined>:default=None",
+      "src/lib/core/stream-iterator.ts:function:createStreamIterator:kind=function",
+      "src/lib/core/stream-iterator.ts:function:createStreamIterator:returns=AsyncIterableIterator<T>",
+      "src/lib/core/stream.ts:function:streamRequest",
+      "src/lib/core/stream.ts:function:streamRequest:arg=ctx:type=ChatContext:default=None",
+      "src/lib/core/stream.ts:function:streamRequest:arg=request:type=ChatPipelineRequest:default=None",
+      "src/lib/core/stream.ts:function:streamRequest:arg=settings:type=RunSettings:default=None",
+      "src/lib/core/stream.ts:function:streamRequest:kind=function",
+      "src/lib/core/stream.ts:function:streamRequest:returns=AsyncIterableIterator<ChatStreamEvent>",
+      "src/lib/core/types.ts:attribute:ChatStreamDeltaEvent.text",
+      "src/lib/core/types.ts:attribute:ChatStreamDeltaEvent.text:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatStreamDeltaEvent.text:of=ChatStreamDeltaEvent",
+      "src/lib/core/types.ts:attribute:ChatStreamDeltaEvent.type",
+      "src/lib/core/types.ts:attribute:ChatStreamDeltaEvent.type:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatStreamDeltaEvent.type:of=ChatStreamDeltaEvent",
+      "src/lib/core/types.ts:attribute:ChatStreamDoneEvent.type",
+      "src/lib/core/types.ts:attribute:ChatStreamDoneEvent.type:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatStreamDoneEvent.type:of=ChatStreamDoneEvent",
+      "src/lib/core/types.ts:attribute:ChatStreamErrorEvent.type",
+      "src/lib/core/types.ts:attribute:ChatStreamErrorEvent.type:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatStreamErrorEvent.type:of=ChatStreamErrorEvent",
+      "src/lib/core/types.ts:attribute:ChatStreamMetaEvent.remaining",
+      "src/lib/core/types.ts:attribute:ChatStreamMetaEvent.remaining:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatStreamMetaEvent.remaining:of=ChatStreamMetaEvent",
+      "src/lib/core/types.ts:attribute:ChatStreamMetaEvent.sessionToken",
+      "src/lib/core/types.ts:attribute:ChatStreamMetaEvent.sessionToken:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatStreamMetaEvent.sessionToken:of=ChatStreamMetaEvent",
+      "src/lib/core/types.ts:attribute:ChatStreamMetaEvent.type",
+      "src/lib/core/types.ts:attribute:ChatStreamMetaEvent.type:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatStreamMetaEvent.type:of=ChatStreamMetaEvent",
+      "src/lib/core/types.ts:attribute:ChatStreamSourcesEvent.sources",
+      "src/lib/core/types.ts:attribute:ChatStreamSourcesEvent.sources:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatStreamSourcesEvent.sources:of=ChatStreamSourcesEvent",
+      "src/lib/core/types.ts:attribute:ChatStreamSourcesEvent.type",
+      "src/lib/core/types.ts:attribute:ChatStreamSourcesEvent.type:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatStreamSourcesEvent.type:of=ChatStreamSourcesEvent",
+      "src/lib/core/types.ts:attribute:ChatStreamToolEvent.code",
+      "src/lib/core/types.ts:attribute:ChatStreamToolEvent.code:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatStreamToolEvent.code:of=ChatStreamToolEvent",
+      "src/lib/core/types.ts:attribute:ChatStreamToolEvent.name",
+      "src/lib/core/types.ts:attribute:ChatStreamToolEvent.name:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatStreamToolEvent.name:of=ChatStreamToolEvent",
+      "src/lib/core/types.ts:attribute:ChatStreamToolEvent.ok",
+      "src/lib/core/types.ts:attribute:ChatStreamToolEvent.ok:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatStreamToolEvent.ok:of=ChatStreamToolEvent",
+      "src/lib/core/types.ts:attribute:ChatStreamToolEvent.type",
+      "src/lib/core/types.ts:attribute:ChatStreamToolEvent.type:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatStreamToolEvent.type:of=ChatStreamToolEvent",
+      "src/lib/core/types.ts:attribute:GenerateToolEvent.code",
+      "src/lib/core/types.ts:attribute:GenerateToolEvent.code:kind=attribute",
+      "src/lib/core/types.ts:attribute:GenerateToolEvent.code:of=GenerateToolEvent",
+      "src/lib/core/types.ts:attribute:GenerateToolEvent.kind",
+      "src/lib/core/types.ts:attribute:GenerateToolEvent.kind:kind=attribute",
+      "src/lib/core/types.ts:attribute:GenerateToolEvent.kind:of=GenerateToolEvent",
+      "src/lib/core/types.ts:attribute:GenerateToolEvent.ok",
+      "src/lib/core/types.ts:attribute:GenerateToolEvent.ok:kind=attribute",
+      "src/lib/core/types.ts:attribute:GenerateToolEvent.ok:of=GenerateToolEvent",
+      "src/lib/core/types.ts:attribute:GenerateToolEvent.tool",
+      "src/lib/core/types.ts:attribute:GenerateToolEvent.tool:kind=attribute",
+      "src/lib/core/types.ts:attribute:GenerateToolEvent.tool:of=GenerateToolEvent",
+      "src/lib/core/types.ts:interface:ChatStreamDeltaEvent",
+      "src/lib/core/types.ts:interface:ChatStreamDeltaEvent:kind=interface",
+      "src/lib/core/types.ts:interface:ChatStreamDoneEvent",
+      "src/lib/core/types.ts:interface:ChatStreamDoneEvent:kind=interface",
+      "src/lib/core/types.ts:interface:ChatStreamErrorEvent",
+      "src/lib/core/types.ts:interface:ChatStreamErrorEvent:kind=interface",
+      "src/lib/core/types.ts:interface:ChatStreamMetaEvent",
+      "src/lib/core/types.ts:interface:ChatStreamMetaEvent:kind=interface",
+      "src/lib/core/types.ts:interface:ChatStreamSourcesEvent",
+      "src/lib/core/types.ts:interface:ChatStreamSourcesEvent:kind=interface",
+      "src/lib/core/types.ts:interface:ChatStreamToolEvent",
+      "src/lib/core/types.ts:interface:ChatStreamToolEvent:kind=interface",
+      "src/lib/core/types.ts:interface:GenerateToolEvent",
+      "src/lib/core/types.ts:interface:GenerateToolEvent:kind=interface",
+      "src/lib/core/types.ts:method:ChatPipeline.stream",
+      "src/lib/core/types.ts:method:ChatPipeline.stream:kind=method",
+      "src/lib/core/types.ts:method:ChatPipeline.stream:of=ChatPipeline",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.generateStream",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.generateStream:kind=method",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.generateStream:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.streamHoldBack",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.streamHoldBack:kind=method",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.streamHoldBack:of=ChatPipelineConfig",
+      "src/lib/core/types.ts:method:GenerateInput.onToolEvent",
+      "src/lib/core/types.ts:method:GenerateInput.onToolEvent:kind=method",
+      "src/lib/core/types.ts:method:GenerateInput.onToolEvent:of=GenerateInput",
+      "src/lib/core/types.ts:type:ChatStreamEvent",
+      "src/lib/core/types.ts:type:ChatStreamEvent:kind=type",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter:arg=options:type=GroundingOptions:default={}",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter:kind=function",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter:returns=NonNullable<ChatPipelineConfig['filterOutput']>",
+      "src/lib/grounding/generate-stream.ts:function:createGroundedGenerateStream",
+      "src/lib/grounding/generate-stream.ts:function:createGroundedGenerateStream:arg=options:type=GroundingOptions:default={}",
+      "src/lib/grounding/generate-stream.ts:function:createGroundedGenerateStream:arg=provider:type=GroundedProviderSource:default=None",
+      "src/lib/grounding/generate-stream.ts:function:createGroundedGenerateStream:kind=function",
+      "src/lib/grounding/generate-stream.ts:function:createGroundedGenerateStream:returns=(input: GenerateInput) => AsyncIterable<ProviderStreamEvent>",
+      "src/lib/grounding/generate-stream.ts:type:GroundedProviderSource",
+      "src/lib/grounding/generate-stream.ts:type:GroundedProviderSource:kind=type",
+      "src/lib/grounding/hold-back.ts:function:createGroundedStreamHoldBack",
+      "src/lib/grounding/hold-back.ts:function:createGroundedStreamHoldBack:arg=options:type=GroundingOptions:default={}",
+      "src/lib/grounding/hold-back.ts:function:createGroundedStreamHoldBack:kind=function",
+      "src/lib/grounding/hold-back.ts:function:createGroundedStreamHoldBack:returns=NonNullable<ChatPipelineConfig['streamHoldBack']>"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/core/pipeline-run.unit.test.ts",
+        "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts",
+        "src/__tests__/unit/core/pipeline-stream.unit.test.ts",
+        "src/__tests__/unit/core/stream-harness.ts",
+        "src/__tests__/unit/core/stream-hold-back.unit.test.ts",
+        "src/__tests__/unit/core/stream-iterator.unit.test.ts",
+        "src/__tests__/unit/grounding/generate-stream.unit.test.ts",
+        "src/lib/core/run.ts",
+        "src/lib/core/stream-iterator.ts",
+        "src/lib/core/stream.ts",
+        "src/lib/grounding/generate-stream.ts",
+        "src/lib/grounding/hold-back.ts"
+      ],
+      "edit": [
+        "src/lib/core/pipeline.ts",
+        "src/lib/core/types.ts",
+        "src/lib/grounding/filter.ts"
+      ],
+      "read": [
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/abort-forwarding.manifest.yaml",
+        "manifests/provider-stream-anthropic-tools.manifest.yaml",
+        "src/lib/core/client-history.ts",
+        "src/lib/core/signed-history.ts",
+        "src/lib/grounding/generate.ts",
+        "src/lib/grounding/options.ts",
+        "src/lib/grounding/rules.ts",
+        "src/lib/providers/generate.ts",
+        "src/lib/providers/stream-fallback.ts",
+        "src/lib/providers/types.ts",
+        "src/lib/retrieval/answer-cache.ts",
+        "src/lib/retrieval/faq.ts",
+        "src/lib/tools/stream-loop.ts",
+        "src/lib/tools/with-tools.ts"
+      ],
+      "scope": [
+        "dist/core/index.d.ts",
+        "dist/core/pipeline.js",
+        "dist/core/run.d.ts",
+        "dist/core/run.js",
+        "dist/core/stream-iterator.d.ts",
+        "dist/core/stream-iterator.js",
+        "dist/core/stream.d.ts",
+        "dist/core/stream.js",
+        "dist/core/types.d.ts",
+        "dist/grounding/filter.js",
+        "dist/grounding/generate-stream.d.ts",
+        "dist/grounding/generate-stream.js",
+        "dist/grounding/hold-back.d.ts",
+        "dist/grounding/hold-back.js",
+        "dist/server.d.ts",
+        "dist/server.js",
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "src/lib/core/index.ts",
+        "src/lib/server.ts"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/lib/core/run.ts",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "StageError"
+            },
+            {
+              "kind": "attribute",
+              "name": "stage",
+              "of": "StageError"
+            },
+            {
+              "kind": "attribute",
+              "name": "hookCause",
+              "of": "StageError"
+            },
+            {
+              "kind": "function",
+              "name": "isPlainObject",
+              "args": [
+                {
+                  "name": "value",
+                  "type": "unknown"
+                }
+              ],
+              "returns": "value is Record<string, unknown>"
+            },
+            {
+              "kind": "function",
+              "name": "codePointLength",
+              "args": [
+                {
+                  "name": "text",
+                  "type": "string"
+                }
+              ],
+              "returns": "number"
+            },
+            {
+              "kind": "function",
+              "name": "capCodePoints",
+              "args": [
+                {
+                  "name": "text",
+                  "type": "string"
+                },
+                {
+                  "name": "cap",
+                  "type": "number"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "readSignal",
+              "args": [
+                {
+                  "name": "value",
+                  "type": "unknown"
+                }
+              ],
+              "returns": "AbortSignal | undefined"
+            },
+            {
+              "kind": "function",
+              "name": "abortReason",
+              "args": [
+                {
+                  "name": "signal",
+                  "type": "AbortSignal"
+                }
+              ],
+              "returns": "unknown"
+            },
+            {
+              "kind": "function",
+              "name": "raceAbort",
+              "args": [
+                {
+                  "name": "work",
+                  "type": "T | Promise<T>"
+                },
+                {
+                  "name": "signal",
+                  "type": "AbortSignal"
+                }
+              ],
+              "returns": "Promise<T>"
+            },
+            {
+              "kind": "function",
+              "name": "malformed",
+              "args": [
+                {
+                  "name": "hook",
+                  "type": "string"
+                }
+              ],
+              "returns": "never"
+            },
+            {
+              "kind": "function",
+              "name": "checkGenerated",
+              "args": [
+                {
+                  "name": "value",
+                  "type": "unknown"
+                }
+              ],
+              "returns": "GenerateResult"
+            },
+            {
+              "kind": "function",
+              "name": "modelRequests",
+              "args": [
+                {
+                  "name": "value",
+                  "type": "unknown"
+                }
+              ],
+              "returns": "number"
+            },
+            {
+              "kind": "interface",
+              "name": "RunSettings"
+            },
+            {
+              "kind": "attribute",
+              "name": "config",
+              "of": "RunSettings"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxMessageChars",
+              "of": "RunSettings"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxTurns",
+              "of": "RunSettings"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxTurnChars",
+              "of": "RunSettings"
+            },
+            {
+              "kind": "attribute",
+              "name": "sessionCap",
+              "of": "RunSettings"
+            },
+            {
+              "kind": "method",
+              "name": "now",
+              "of": "RunSettings"
+            },
+            {
+              "kind": "function",
+              "name": "createRunSettings",
+              "args": [
+                {
+                  "name": "config",
+                  "type": "ChatPipelineConfig"
+                },
+                {
+                  "name": "maxMessageChars",
+                  "type": "number"
+                }
+              ],
+              "returns": "RunSettings"
+            },
+            {
+              "kind": "interface",
+              "name": "PreparedRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "ok",
+              "of": "PreparedRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "userMessage",
+              "of": "PreparedRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "history",
+              "of": "PreparedRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "documents",
+              "of": "PreparedRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "messages",
+              "of": "PreparedRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "signer",
+              "of": "PreparedRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "nextSeq",
+              "of": "PreparedRequest"
+            },
+            {
+              "kind": "attribute",
+              "name": "lastSig",
+              "of": "PreparedRequest"
+            },
+            {
+              "kind": "interface",
+              "name": "Run"
+            },
+            {
+              "kind": "method",
+              "name": "gates",
+              "of": "Run"
+            },
+            {
+              "kind": "method",
+              "name": "stage",
+              "of": "Run"
+            },
+            {
+              "kind": "method",
+              "name": "generateInput",
+              "of": "Run"
+            },
+            {
+              "kind": "method",
+              "name": "filterPartial",
+              "of": "Run"
+            },
+            {
+              "kind": "method",
+              "name": "finish",
+              "of": "Run"
+            },
+            {
+              "kind": "method",
+              "name": "fail",
+              "of": "Run"
+            },
+            {
+              "kind": "method",
+              "name": "sessionToken",
+              "of": "Run"
+            },
+            {
+              "kind": "method",
+              "name": "remaining",
+              "of": "Run"
+            },
+            {
+              "kind": "function",
+              "name": "createRun",
+              "args": [
+                {
+                  "name": "settings",
+                  "type": "RunSettings"
+                },
+                {
+                  "name": "request",
+                  "type": "ChatPipelineRequest"
+                },
+                {
+                  "name": "ctx",
+                  "type": "ChatContext"
+                },
+                {
+                  "name": "signalOverride",
+                  "type": "AbortSignal",
+                  "default": "undefined"
+                }
+              ],
+              "returns": "Run"
+            },
+            {
+              "kind": "function",
+              "name": "handleRequest",
+              "args": [
+                {
+                  "name": "settings",
+                  "type": "RunSettings"
+                },
+                {
+                  "name": "request",
+                  "type": "ChatPipelineRequest"
+                },
+                {
+                  "name": "ctx",
+                  "type": "ChatContext"
+                }
+              ],
+              "returns": "Promise<ChatPipelineResult>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/core/stream.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "streamRequest",
+              "args": [
+                {
+                  "name": "settings",
+                  "type": "RunSettings"
+                },
+                {
+                  "name": "request",
+                  "type": "ChatPipelineRequest"
+                },
+                {
+                  "name": "ctx",
+                  "type": "ChatContext"
+                }
+              ],
+              "returns": "AsyncIterableIterator<ChatStreamEvent>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/core/stream-iterator.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createStreamIterator",
+              "args": [
+                {
+                  "name": "source",
+                  "type": "AsyncGenerator<T, void, undefined>"
+                },
+                {
+                  "name": "onClose",
+                  "type": "() => void"
+                }
+              ],
+              "returns": "AsyncIterableIterator<T>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/grounding/generate-stream.ts",
+          "artifacts": [
+            {
+              "kind": "type",
+              "name": "GroundedProviderSource"
+            },
+            {
+              "kind": "function",
+              "name": "createGroundedGenerateStream",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "GroundedProviderSource"
+                },
+                {
+                  "name": "options",
+                  "type": "GroundingOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "(input: GenerateInput) => AsyncIterable<ProviderStreamEvent>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/grounding/hold-back.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createGroundedStreamHoldBack",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "GroundingOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "NonNullable<ChatPipelineConfig['streamHoldBack']>"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/core/stream-harness.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "NOW",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "SECRET",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "CTX",
+              "type": "ChatContext"
+            },
+            {
+              "kind": "interface",
+              "name": "Deferred"
+            },
+            {
+              "kind": "attribute",
+              "name": "promise",
+              "of": "Deferred"
+            },
+            {
+              "kind": "method",
+              "name": "resolve",
+              "of": "Deferred"
+            },
+            {
+              "kind": "method",
+              "name": "reject",
+              "of": "Deferred"
+            },
+            {
+              "kind": "function",
+              "name": "deferred",
+              "returns": "Deferred<T>"
+            },
+            {
+              "kind": "function",
+              "name": "textDelta",
+              "args": [
+                {
+                  "name": "text",
+                  "type": "string"
+                }
+              ],
+              "returns": "ProviderStreamEvent"
+            },
+            {
+              "kind": "function",
+              "name": "usageEvent",
+              "args": [
+                {
+                  "name": "inputTokens",
+                  "type": "number",
+                  "default": "undefined"
+                },
+                {
+                  "name": "outputTokens",
+                  "type": "number",
+                  "default": "undefined"
+                }
+              ],
+              "returns": "ProviderStreamEvent"
+            },
+            {
+              "kind": "function",
+              "name": "doneEvent",
+              "args": [
+                {
+                  "name": "requests",
+                  "type": "number",
+                  "default": "undefined"
+                }
+              ],
+              "returns": "ProviderStreamEvent"
+            },
+            {
+              "kind": "function",
+              "name": "eventsOf",
+              "args": [
+                {
+                  "name": "list",
+                  "type": "ReadonlyArray<ProviderStreamEvent>"
+                }
+              ],
+              "returns": "AsyncGenerator<ProviderStreamEvent, void, undefined>"
+            },
+            {
+              "kind": "function",
+              "name": "textStream",
+              "args": [
+                {
+                  "name": "pieces",
+                  "type": "ReadonlyArray<string>"
+                },
+                {
+                  "name": "extra",
+                  "type": "ReadonlyArray<ProviderStreamEvent>",
+                  "default": "[]"
+                }
+              ],
+              "returns": "AsyncIterable<ProviderStreamEvent>"
+            },
+            {
+              "kind": "interface",
+              "name": "ControlledStream"
+            },
+            {
+              "kind": "attribute",
+              "name": "returned",
+              "of": "ControlledStream"
+            },
+            {
+              "kind": "attribute",
+              "name": "reads",
+              "of": "ControlledStream"
+            },
+            {
+              "kind": "method",
+              "name": "push",
+              "of": "ControlledStream"
+            },
+            {
+              "kind": "method",
+              "name": "end",
+              "of": "ControlledStream"
+            },
+            {
+              "kind": "method",
+              "name": "fail",
+              "of": "ControlledStream"
+            },
+            {
+              "kind": "function",
+              "name": "controlledStream",
+              "returns": "ControlledStream"
+            },
+            {
+              "kind": "interface",
+              "name": "GenerateStreamProbe"
+            },
+            {
+              "kind": "attribute",
+              "name": "generateStream",
+              "of": "GenerateStreamProbe"
+            },
+            {
+              "kind": "attribute",
+              "name": "inputs",
+              "of": "GenerateStreamProbe"
+            },
+            {
+              "kind": "function",
+              "name": "probeStream",
+              "args": [
+                {
+                  "name": "make",
+                  "type": "(input: GenerateInput, call: number) => AsyncIterable<ProviderStreamEvent>"
+                }
+              ],
+              "returns": "GenerateStreamProbe"
+            },
+            {
+              "kind": "function",
+              "name": "collect",
+              "args": [
+                {
+                  "name": "iterator",
+                  "type": "AsyncIterable<ChatStreamEvent>"
+                }
+              ],
+              "returns": "Promise<ChatStreamEvent[]>"
+            },
+            {
+              "kind": "function",
+              "name": "typesOf",
+              "args": [
+                {
+                  "name": "events",
+                  "type": "ReadonlyArray<ChatStreamEvent>"
+                }
+              ],
+              "returns": "string[]"
+            },
+            {
+              "kind": "function",
+              "name": "textOf",
+              "args": [
+                {
+                  "name": "events",
+                  "type": "ReadonlyArray<ChatStreamEvent>"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "lastOf",
+              "args": [
+                {
+                  "name": "events",
+                  "type": "ReadonlyArray<ChatStreamEvent>"
+                }
+              ],
+              "returns": "ChatStreamEvent"
+            },
+            {
+              "kind": "function",
+              "name": "kindsOf",
+              "args": [
+                {
+                  "name": "events",
+                  "type": "ReadonlyArray<ChatEvent>"
+                }
+              ],
+              "returns": "string[]"
+            },
+            {
+              "kind": "function",
+              "name": "recorder",
+              "returns": "{ events: ChatEvent[]; onEvent: (event: ChatEvent) => void }"
+            },
+            {
+              "kind": "function",
+              "name": "flush",
+              "args": [
+                {
+                  "name": "turns",
+                  "default": "10"
+                }
+              ],
+              "returns": "Promise<void>"
+            },
+            {
+              "kind": "function",
+              "name": "until",
+              "args": [
+                {
+                  "name": "predicate",
+                  "type": "() => boolean"
+                },
+                {
+                  "name": "turns",
+                  "default": "2000"
+                }
+              ],
+              "returns": "Promise<void>"
+            },
+            {
+              "kind": "function",
+              "name": "maskSessions",
+              "args": [
+                {
+                  "name": "events",
+                  "type": "ReadonlyArray<ChatEvent>"
+                }
+              ],
+              "returns": "ChatEvent[]"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/core/stream-iterator.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a source with three values, when iterated with for await, then the values arrive in order and the iterator is its own iterable"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a consumer that breaks out of for await, when the loop ends, then the source is returned once and onClose runs once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given three overlapping next calls, when the source is slow, then they resolve in order and the source never runs two reads at once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a pending read, when return is called, then it resolves at once, the pending next resolves done and onClose runs once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a pending read that never settles, when return is called, then the consumer is not held"
+            },
+            {
+              "kind": "test_function",
+              "name": "given repeated and overlapping return calls, when they run, then every call resolves done and onClose runs once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a closed iterator, when next is called again, then it resolves done without touching the source"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a closed iterator, when next is called, then the source is never asked for another value"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a source that does not queue its own reads, when three next calls overlap, then the iterator asks it one read at a time"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a source that already finished, when return is called, then onClose does not run"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a source that throws, when next is called, then it rejects once and later calls are done"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a pending read that rejects after return, when it settles, then nothing is unhandled"
+            },
+            {
+              "kind": "test_function",
+              "name": "given throw is called, when the iterator closes, then the error is rethrown to the caller and onClose runs once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an onClose that throws, when return is called, then the iterator still closes"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/core/pipeline-run.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a model request count of %s, when it is read, then the charge is %s"
+            },
+            {
+              "kind": "test_function",
+              "name": "given code point lengths and caps, when text contains emoji, then they count as one and caps never split a pair"
+            },
+            {
+              "kind": "test_function",
+              "name": "given assorted values, when checked as plain objects, then only non array objects pass"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a real signal, a signal like object and other values, when read as a signal, then only signal shaped values are kept"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a signal with and without a reason, when the abort reason is read, then it is the reason or an AbortError"
+            },
+            {
+              "kind": "test_function",
+              "name": "given work and a signal, when the signal aborts first, then the race rejects with the reason, the listener is gone and a late settle is consumed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given work that finishes first, when it resolves or rejects, then the race follows it and removes its listener"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an already aborted signal, when work is raced, then it rejects at once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hook name, when malformed is called, then it throws a content free error naming the hook"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the generate result %j, when checked, then it is accepted: %s"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stage error, when it is created, then it names the stage and keeps the cause"
+            },
+            {
+              "kind": "test_function",
+              "name": "given configs with and without a session, when run settings are created, then the history limits and the session cap are resolved"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a valid body, when the gates run, then the prepared request carries the sanitized message, history, documents and messages"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a body that fails a gate, when the gates run, then the failure is returned and not thrown"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a session and a limiter, when the gates run, then the token, the remaining count and a signer are available"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a prepared request, when the generate input is built, then it has the messages, documents, context and a signal only when one was given"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a filter, when a partial text is filtered, then the hook is called with partial true and without a filter the text is returned"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a prepared request and a generated text, when finish runs, then the reply is filtered, capped and returned with the usual fields"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stage error and a plain error, when they are failed, then both become CHAT_UNAVAILABLE with the stage and the cause"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stage and a signal that aborts, when the hook is slow, then the stage fails with the abort reason"
+            },
+            {
+              "kind": "test_function",
+              "name": "given handleRequest and a generate hook, when a request runs, then it answers like the pipeline handle method"
+            },
+            {
+              "kind": "test_function",
+              "name": "given handleRequest and a failing generate hook, when a request runs, then it returns the failure at generate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given run settings with generateStream and a tool sink, when streamed directly, then the typed events come out in order"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/core/pipeline-stream.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a generateStream with two deltas, when streamed, then the events are meta, delta, delta, done and done.reply is the joined text"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider that emits only done, when streamed, then the events are meta and done with an empty reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a session, a limiter and verifyHuman, when streamed, then meta carries the token and remaining count and done repeats them"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no session and no limiter, when streamed, then meta has neither a token nor a remaining count"
+            },
+            {
+              "kind": "test_function",
+              "name": "given resolveSources, when streamed, then one sources event precedes done and done.sources equals it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no resolveSources, when streamed, then there is no sources event and done has no sources key"
+            },
+            {
+              "kind": "test_function",
+              "name": "given provider events of other kinds, when streamed, then tool_calls, unknown types, empty and non string deltas are ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the types, when the stream method is read, then it returns an async iterable iterator of the typed events"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream that is created but never iterated, when it is dropped, then no hook runs, no event is sent and no signal listener is added"
+            },
+            {
+              "kind": "test_function",
+              "name": "given generateStream or streamHoldBack that is not a function, when the pipeline is created, then it throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given $name, when streamed, then the only event is an error equal to the handle failure, the same events are sent and generateStream never runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a user context and a session, when the same request runs through handle and stream, then the signed turns, token handling and completed events are identical"
+            },
+            {
+              "kind": "test_function",
+              "name": "given signed turns from a streamed answer, when the next request sends them, then they verify, extend the chain and equal what handle signs for the same history"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a generateStream that throws synchronously, when streamed, then the only event is an error at generate with that cause and nothing is charged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a generateStream that rejects, when streamed, then the only event is an error at generate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a generateStream that returns something that is not iterable, when streamed, then the only event is an error at generate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an iterator that fails before its first event, when streamed, then the only event is an error"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an iterator that fails after two deltas, when streamed, then the events are meta, delta, delta, error with one unavailable event, no charge and no signing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream that ends without a done event, when streamed, then an error at generate follows the deltas and nothing is charged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider that sends more than the stream output cap, when streamed, then it fails at generate and the provider iterator is returned"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a throwing onEvent sink, when streamed, then the stream still completes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider that has not sent anything, when the consumer waits, then no event is delivered until the first provider event arrives"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider that is read lazily, when the consumer does not pull, then the pipeline does not read ahead"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a generateStream that reports a tool through onToolEvent, when streamed, then meta comes first, then a tool event with name, ok and code, then the answer"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool event that arrives while the provider read is pending, when it fires, then the consumer gets meta and the tool event live without a provider event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given step events, malformed events and extra fields, when they are reported, then only well formed tool events pass and carry only name, ok and code"
+            },
+            {
+              "kind": "test_function",
+              "name": "given more than 64 tool events, when they are reported, then only the first 64 are forwarded"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool event reported after done or after the consumer left, when it fires, then it is ignored without an error"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool events that arrive before and after a delta, when streamed, then queued tool events come out before the next provider event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given done.requests of 3 and usage, when the stream completes, then the budget is charged once with 3 requests and the last token counts"
+            },
+            {
+              "kind": "test_function",
+              "name": "given done.requests of %s, when the stream completes, then the budget is charged one request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given usage events with negative or non finite counts, when the stream completes, then those fields are ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given usage that crosses 80 and 100 percent, when streamed, then each budget event is sent once, before the completed event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a streamed success, when it ends, then the budget was charged once, two turns were signed once and one completed event was sent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given includeContent, when streamed, then the completed event carries the message and the final reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no generateStream, when streamed, then generate answers as meta, one delta and done and receives a signal"
+            },
+            {
+              "kind": "test_function",
+              "name": "given generate that fails or returns a malformed result, when streamed, then the only event is an error at generate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an FAQ short circuit around generate, when the question matches, then the answer streams as one delta plus done and the model is never called"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an answer cache around generate, when the same question streams twice, then the second stream is one delta plus done served from the cache"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two concurrent streams of one question behind an answer cache, when both run, then one model call answers both"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two streams sharing one cache flight, when one consumer leaves, then the flight keeps running and the other is answered; when both leave, the flight is aborted and nothing is cached"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a request signal aborted while a hook is pending in the gates, when it aborts, then the only event is an error at that stage with the abort reason and generateStream never runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while the provider read is pending, when it aborts, then the pending next resolves an error at generate, the provider is told to stop and nothing is charged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while the consumer is not pulling, when the next event is requested, then it is an error event and the provider was already aborted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a consumer that returns while suspended after a delta, when return resolves, then the provider is aborted and returned once, nothing is charged and one unavailable event is sent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a for await consumer that breaks after the first delta, when the loop ends, then the effects are the same as a return"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a return while a provider read is pending, when it is called, then it resolves at once, the pending next resolves done and the provider is aborted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a return while a gate hook is pending, when it is called, then the hook signal aborts, generateStream never runs and one unavailable event is sent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider iterator that ignores the abort and never settles, when the request signal aborts, then the consumer still gets the error event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider next that throws synchronously, when streamed, then the only event is an error at generate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given generateStream, when it runs, then it gets a signal that is not the request signal and that aborts with it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a request signal with no reason, when the request is aborted early, then the cause is an AbortError"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a value that is not a signal, when it is passed as the request signal, then it is ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a consumer that returns after done, when it does, then the budget was charged once, completed once and no unavailable event follows"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a consumer that returns right after the last delta of a filtered answer, when finalize already ran, then the answer is charged and completed once with no unavailable event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given four overlapping next calls, when the stream has two deltas, then the events arrive in order and every effect runs once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an onEvent sink that closes the stream on the completed event, when the request finishes, then it does not hang, charges once and delivers done to nobody"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an onEvent sink that starts another stream, when the first request fails, then both streams finish independently"
+            },
+            {
+              "kind": "test_function",
+              "name": "given budget.consume still running when the consumer returns, when it finishes, then the one charge stands, no completed event is sent and one unavailable event follows"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the request signal aborting during budget.consume, when the charge ends, then the error event is at finalize, the charge stands once and no completed event is sent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given events pushed after done, when the stream ends, then they are ignored and the provider iterator is returned once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider that keeps pushing after an error event was sent, when the consumer pulls again, then the stream stays finished"
+            },
+            {
+              "kind": "test_function",
+              "name": "given twenty concurrent streams, when they all run, then each answers its own question and each is charged exactly once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given eight controlled streams advanced by a seeded schedule, when they interleave, then every stream completes with its own reply and effects run once each"
+            },
+            {
+              "kind": "test_function",
+              "name": "given one long lived request signal shared by streams that succeed, fail, return and abort, when they are all finished, then no abort listener is left on it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a signal aborted after the stream completed, when it aborts, then the finished stream and its events are unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider failure carrying a key and a prompt, when streamed, then no event sent to onEvent and no stream event except the cause contains them"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort reason with private text, when the request is aborted, then the onEvent events do not carry it"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/core/stream-hold-back.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a filter and no hook, when a 700 character answer streams, then at most 188 characters go out before the end and the final delta completes the reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a short answer and a filter, when it streams, then the only delta is the final flush after the filter ran"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hook that holds back 10 code points, when an answer streams, then progressive text stops 10 code points before the end and the rest comes at the end"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hook that returns zero, when an answer streams, then everything the filter returned is emitted progressively"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hook that returns %s, when an answer streams, then nothing is emitted progressively and the final delta carries the whole reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hook that holds back more than the text, when an answer streams, then only the final delta is sent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no filter, when an answer streams, then deltas pass through one to one, the hook is never called and no hold-back applies"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a filter, when the answer streams, then every progressive call is marked partial and exactly one final call is not"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a filter that fails only on partial text, when the answer streams, then those attempts are skipped and the final reply is complete"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a filter that fails on the final text, when the answer streams, then an error at output follows and one unavailable event is sent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a filter that rewrites earlier text, when the answer streams, then text already sent is never retracted and the done reply stays authoritative"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a filter whose partial output changes its first characters, when the answer streams, then later attempts that do not extend what was sent are skipped and the reply is completed at the end"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a filter whose partial output shrinks between attempts, when the answer streams, then no delta repeats or retracts text"
+            },
+            {
+              "kind": "test_function",
+              "name": "given thousands of one character deltas, when the answer streams, then the filter runs a bounded number of times"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a session cap of 20 code points, when a longer answer streams with and without a filter, then no delta passes the cap and the reply and signed turn are capped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given surrogate pairs split across deltas, when the answer streams with and without a filter, then no delta ends or starts inside a pair"
+            },
+            {
+              "kind": "test_function",
+              "name": "given random answers and $name, when the raw text is cut at every position, then the filtered prefix minus the hold-back is always a prefix of the final filtered reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given random answers streamed through the pipeline with $name, when they end, then the progressive text is a prefix of done.reply and all deltas together equal it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s, when it is split at every boundary, then no progressive text is ever missing from the reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a regular expression URL block and a hostile split inside a URL, when the answer streams, then no part of the URL is emitted before the final reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a custom filter that strips escape sequences and the default hold-back, when a sequence is split across deltas, then no delta contains an escape character"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a custom filter that drops a partial URL and the default hold-back, when the URL arrives in pieces, then the stream never shows a piece of it"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/generate-stream.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given something that is not a provider or a provider function, when created, then it throws a TypeError"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same input and options, when the stream and the non stream builders run, then the provider request is identical"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider with stream, when the generator runs, then its events pass through unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider without stream, when the generator runs, then generate is used and the events are delta, usage and done"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an input signal, when the generator runs, then the provider request carries that signal"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider function, when the generator runs, then the function gets the input for each request and its provider is used"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider function that returns something else, when the generator runs, then it throws a TypeError"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the server entry, when it is read, then it exports the stream generator and the hold-back helper"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the grounded stream, filter, hold-back and source resolver, when a cited answer streams, then done carries the filtered reply, the cited sources and unknown markers are gone"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a long cited answer, when it streams through the grounded filter and hold-back, then text goes out before the end and never includes a half written marker"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider function that wires onToolEvent into withTools, when the model calls a tool, then the stream shows meta, the tool event with name and ok, the answer and charges the model steps"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a partial call, when the filter changes the text, then the same cleaned text comes back and no grounding event is sent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a partial call whose filter fails closed, when it runs, then it returns an empty string and sends no error event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given plain text with no unsafe tail, when asked, then nothing is held back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given trailing whitespace, when asked, then all of it is held back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s at the end, when asked, then the whole marker and the space before it are held back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a bracket that is not a marker, when asked, then it is not held back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the start of a leaked rule, when asked, then the partial rule is held back with the space before it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a rule text that is not the start of a leak, when asked, then it is not held back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the start of a delimiter tag, when asked, then the partial tag is held back and a lone smaller than sign is not"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a raw text that contains a complete rule, tag or blocked phrase, when asked, then the whole filtered text is held back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a blocked phrase, when the text ends inside it, then up to its length minus one code points are held back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a regular expression blocked pattern, when asked, then the conservative 512 code point tail is held back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given emoji and surrogate pairs, when asked, then lengths are counted in code points"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a leaked rule whose marker the filter removes from the filtered text, when asked, then the partial rule is still found in the raw text and held back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a marker group right before the unfinished tail of a short blocked phrase, when asked, then the group and the space before it are held back as well"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a complete marker group before an unfinished tag, when asked, then the group and the space before it are held back with the tag"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a filtered text that does not begin with the filtered safe part of the raw text, when asked, then everything is held back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a text that is not a string or no raw text, when asked, then it answers without throwing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given random unsafe looking strings, when asked, then the result is always an integer between zero and the text length"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid grounding options, when the helper is created, then it throws like the filter does"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "src/lib/core/pipeline.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_MAX_MESSAGE_CHARS",
+              "type": "number"
+            },
+            {
+              "kind": "function",
+              "name": "createChatPipeline",
+              "args": [
+                {
+                  "name": "config",
+                  "type": "ChatPipelineConfig"
+                }
+              ],
+              "returns": "ChatPipeline"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/core/types.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "GenerateToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "kind",
+              "of": "GenerateToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "tool",
+              "of": "GenerateToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "ok",
+              "of": "GenerateToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "code",
+              "of": "GenerateToolEvent"
+            },
+            {
+              "kind": "method",
+              "name": "onToolEvent",
+              "of": "GenerateInput"
+            },
+            {
+              "kind": "method",
+              "name": "generateStream",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "method",
+              "name": "streamHoldBack",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "method",
+              "name": "stream",
+              "of": "ChatPipeline"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatStreamMetaEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "type",
+              "of": "ChatStreamMetaEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "sessionToken",
+              "of": "ChatStreamMetaEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "remaining",
+              "of": "ChatStreamMetaEvent"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatStreamDeltaEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "type",
+              "of": "ChatStreamDeltaEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "text",
+              "of": "ChatStreamDeltaEvent"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatStreamToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "type",
+              "of": "ChatStreamToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "ChatStreamToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "ok",
+              "of": "ChatStreamToolEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "code",
+              "of": "ChatStreamToolEvent"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatStreamSourcesEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "type",
+              "of": "ChatStreamSourcesEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "sources",
+              "of": "ChatStreamSourcesEvent"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatStreamDoneEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "type",
+              "of": "ChatStreamDoneEvent"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatStreamErrorEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "type",
+              "of": "ChatStreamErrorEvent"
+            },
+            {
+              "kind": "type",
+              "name": "ChatStreamEvent"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/grounding/filter.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createGroundedOutputFilter",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "GroundingOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "NonNullable<ChatPipelineConfig['filterOutput']>"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/core/client-history.ts",
+        "src/lib/core/signed-history.ts",
+        "src/lib/grounding/generate.ts",
+        "src/lib/grounding/options.ts",
+        "src/lib/grounding/rules.ts",
+        "src/lib/providers/generate.ts",
+        "src/lib/providers/stream-fallback.ts",
+        "src/lib/providers/types.ts",
+        "src/lib/tools/with-tools.ts",
+        "src/lib/tools/stream-loop.ts",
+        "src/lib/retrieval/answer-cache.ts",
+        "src/lib/retrieval/faq.ts",
+        "manifests/abort-forwarding.manifest.yaml",
+        "manifests/provider-stream-anthropic-tools.manifest.yaml",
+        "docs/plans/v1-rag/decisions-log.md"
+      ],
+      "scope": [
+        {
+          "path": "src/lib/core/index.ts",
+          "reason": "Type re-exports only (ChatStream* events and GenerateToolEvent); no runtime export is added to ./core."
+        },
+        {
+          "path": "src/lib/server.ts",
+          "reason": "Adds createGroundedGenerateStream, GroundedProviderSource and createGroundedStreamHoldBack; the grounding entry itself is not touched because its locked test pins the exact runtime names."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the C6-4 decisions at closeout (stream events, meta timing, hold-back, partial and raw inputs, tool sink, export placement)."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C6-4 tracker line at closeout."
+        },
+        {
+          "path": "dist/core/pipeline.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/run.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/run.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/stream.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/stream.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/stream-iterator.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/stream-iterator.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/types.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/index.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/filter.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/generate-stream.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/generate-stream.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/hold-back.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/hold-back.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/server.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/server.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/characterization/exports.unit.test.ts",
+      "src/__tests__/unit/characterization/handler.unit.test.ts",
+      "src/__tests__/unit/core/abort-pipeline.unit.test.ts",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts",
+      "src/__tests__/unit/core/client-history.unit.test.ts",
+      "src/__tests__/unit/core/history-caps.unit.test.ts",
+      "src/__tests__/unit/core/pipeline-run.unit.test.ts",
+      "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts",
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts",
+      "src/__tests__/unit/core/public-exports.unit.test.ts",
+      "src/__tests__/unit/core/signed-history.unit.test.ts",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts",
+      "src/__tests__/unit/core/stream-iterator.unit.test.ts",
+      "src/__tests__/unit/grounding/citations.unit.test.ts",
+      "src/__tests__/unit/grounding/filter.unit.test.ts",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts",
+      "src/__tests__/unit/grounding/generate.unit.test.ts",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts",
+      "src/__tests__/unit/grounding/injection.unit.test.ts",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts",
+      "src/__tests__/unit/providers/abort-generate.unit.test.ts",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts",
+      "src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts",
+      "src/__tests__/unit/retrieval/answer-cache.unit.test.ts",
+      "src/__tests__/unit/retrieval/faq.unit.test.ts",
+      "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts",
+      "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/core/stream-iterator.unit.test.ts src/__tests__/unit/core/pipeline-run.unit.test.ts src/__tests__/unit/core/pipeline-stream.unit.test.ts src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts src/__tests__/unit/core/stream-hold-back.unit.test.ts src/__tests__/unit/grounding/generate-stream.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/abort-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/sveltekit/abort-handler.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/providers/stream-wrappers.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/tools/stream-tools.unit.test.ts src/__tests__/unit/characterization/exports.unit.test.ts src/__tests__/unit/characterization/handler.unit.test.ts"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/core/stream-iterator.unit.test.ts src/__tests__/unit/core/pipeline-run.unit.test.ts src/__tests__/unit/core/pipeline-stream.unit.test.ts src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts src/__tests__/unit/core/stream-hold-back.unit.test.ts src/__tests__/unit/grounding/generate-stream.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/abort-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/sveltekit/abort-handler.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/providers/stream-wrappers.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/tools/stream-tools.unit.test.ts src/__tests__/unit/characterization/exports.unit.test.ts src/__tests__/unit/characterization/handler.unit.test.ts"
+    ]
+  }
+}

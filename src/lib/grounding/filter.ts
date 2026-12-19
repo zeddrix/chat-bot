@@ -81,7 +81,7 @@ export function createGroundedOutputFilter(
 	options: GroundingOptions = {}
 ): NonNullable<ChatPipelineConfig['filterOutput']> {
 	const o = resolveGroundingOptions(options);
-	return ({ text, documents }) => {
+	return ({ text, documents, partial }) => {
 		const tally: Tally = {
 			leakedLines: 0,
 			delimiterTags: 0,
@@ -102,10 +102,10 @@ export function createGroundedOutputFilter(
 			const changed =
 				truncated ||
 				tally.leakedLines + tally.delimiterTags + tally.unknownCitations + tally.blockedMatches > 0;
-			if (changed) emit(o, { kind: 'filtered', ...tally, truncated });
+			if (changed && partial !== true) emit(o, { kind: 'filtered', ...tally, truncated });
 			return result;
 		} catch {
-			emit(o, { kind: 'error', ...tally, truncated: false });
+			if (partial !== true) emit(o, { kind: 'error', ...tally, truncated: false });
 			return '';
 		}
 	};

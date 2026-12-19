@@ -1,3 +1,4 @@
+import type { ProviderStreamEvent } from '../providers/types.js';
 import type { InjectionDetectionResult } from '../types/index.js';
 
 export type ChatTurnRole = 'user' | 'assistant';
@@ -145,6 +146,13 @@ export interface ChatSource {
 	score?: number;
 }
 
+export interface GenerateToolEvent {
+	kind: string;
+	tool?: string;
+	ok?: boolean;
+	code?: string;
+}
+
 export interface GenerateInput {
 	messages: ChatTurn[];
 	userMessage: string;
@@ -152,6 +160,7 @@ export interface GenerateInput {
 	documents: RetrievedDocument[];
 	ctx: ChatContext;
 	signal?: AbortSignal;
+	onToolEvent?(event: GenerateToolEvent): void;
 }
 
 export interface GenerateResult {
@@ -199,6 +208,9 @@ export interface ChatSessionConfig {
 
 export interface ChatPipelineConfig {
 	generate(input: GenerateInput): GenerateResult | Promise<GenerateResult>;
+	generateStream?(
+		input: GenerateInput
+	): AsyncIterable<ProviderStreamEvent> | Promise<AsyncIterable<ProviderStreamEvent>>;
 	maxMessageChars?: number;
 	history?: { maxTurns?: number; maxTurnChars?: number };
 	session?: ChatSessionConfig;
@@ -223,7 +235,14 @@ export interface ChatPipelineConfig {
 		text: string;
 		documents: RetrievedDocument[];
 		ctx: ChatContext;
+		partial?: boolean;
 	}): string | Promise<string>;
+	streamHoldBack?(input: {
+		text: string;
+		raw: string;
+		documents: RetrievedDocument[];
+		ctx: ChatContext;
+	}): number | Promise<number>;
 	resolveSources?(input: {
 		reply: string;
 		documents: RetrievedDocument[];
@@ -236,6 +255,7 @@ export interface ChatPipelineConfig {
 
 export interface ChatPipeline {
 	handle(request: ChatPipelineRequest, ctx: ChatContext): Promise<ChatPipelineResult>;
+	stream(request: ChatPipelineRequest, ctx: ChatContext): AsyncIterableIterator<ChatStreamEvent>;
 }
 
 export interface ChatPipelineSuccess {
@@ -264,6 +284,45 @@ export interface ChatPipelineFailure {
 }
 
 export type ChatPipelineResult = ChatPipelineSuccess | ChatPipelineFailure;
+
+export interface ChatStreamMetaEvent {
+	type: 'meta';
+	sessionToken?: string;
+	remaining?: number;
+}
+
+export interface ChatStreamDeltaEvent {
+	type: 'delta';
+	text: string;
+}
+
+export interface ChatStreamToolEvent {
+	type: 'tool';
+	name: string;
+	ok: boolean;
+	code?: string;
+}
+
+export interface ChatStreamSourcesEvent {
+	type: 'sources';
+	sources: ChatSource[];
+}
+
+export interface ChatStreamDoneEvent extends Omit<ChatPipelineSuccess, 'ok'> {
+	type: 'done';
+}
+
+export interface ChatStreamErrorEvent extends Omit<ChatPipelineFailure, 'ok'> {
+	type: 'error';
+}
+
+export type ChatStreamEvent =
+	| ChatStreamMetaEvent
+	| ChatStreamDeltaEvent
+	| ChatStreamToolEvent
+	| ChatStreamSourcesEvent
+	| ChatStreamDoneEvent
+	| ChatStreamErrorEvent;
 
 export interface ClientHistoryOptions {
 	maxTurns?: number;

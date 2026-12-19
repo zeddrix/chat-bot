@@ -1,0 +1,142 @@
+import { createGroundedOutputFilter } from './filter.js';
+import { resolveGroundingOptions } from './options.js';
+import { LEAK_TEXTS } from './rules.js';
+import { codePointLength } from './util.js';
+const TAG_WINDOW = 4096;
+const CITATION_WINDOW = 256;
+const REGEX_HOLD_BACK = 512;
+const LEAK_WINDOW = Math.max(...LEAK_TEXTS.map((text) => text.length)) + 8;
+const TAG_NAMES = ['documents', 'document', 'question'];
+const NUMBER_PREFIX = /^\d{1,2}(?:\.(?: )?)?$/;
+const NUMBER_LEAD = /^\d{1,2}\. /;
+const CITATION_TAIL = /(?:\[[\d, \t]{0,40}\]?)+$/u;
+const CITATION_RUN_END = /(?:\[[\d, \t]{0,40}\])+$/u;
+function plausibleTagHead(head) {
+    const lowered = (head.startsWith('/') ? head.slice(1) : head).toLowerCase();
+    if (lowered === '')
+        return true;
+    for (const name of TAG_NAMES) {
+        if (name.startsWith(lowered))
+            return true;
+        if (lowered.startsWith(name) && /^[\s/&]/u.test(lowered.slice(name.length)))
+            return true;
+        if (lowered === name)
+            return true;
+    }
+    return false;
+}
+function unsettledTagStart(text) {
+    const length = text.length;
+    const from = Math.max(0, length - TAG_WINDOW);
+    const openers = Array.from(text.slice(from).matchAll(/<|&lt;/giu));
+    for (const [index, opener] of openers.entries()) {
+        const start = from + opener.index;
+        const next = openers[index + 1];
+        const head = text.slice(start + opener[0].length, next ? from + next.index : length);
+        if (plausibleTagHead(head))
+            return start;
+    }
+    const partial = /&(?:l|lt)?$/iu.exec(text);
+    return partial ? partial.index : length;
+}
+function isLeakPrefix(suffix) {
+    if (NUMBER_PREFIX.test(suffix))
+        return true;
+    const lead = NUMBER_LEAD.exec(suffix);
+    const rest = lead ? suffix.slice(lead[0].length) : suffix;
+    if (rest === '')
+        return false;
+    return LEAK_TEXTS.some((leak) => leak.startsWith(rest));
+}
+function leakStart(text) {
+    const length = text.length;
+    for (let start = Math.max(0, length - LEAK_WINDOW); start < length; start += 1) {
+        if (isLeakPrefix(text.slice(start)))
+            return start;
+    }
+    return length;
+}
+function citationStart(text) {
+    const offset = Math.max(0, text.length - CITATION_WINDOW);
+    const found = CITATION_TAIL.exec(text.slice(offset));
+    return found ? offset + found.index : text.length;
+}
+function whitespaceStart(text) {
+    let start = text.length;
+    while (start > 0 && /\s/u.test(text.charAt(start - 1)))
+        start -= 1;
+    return start;
+}
+function lastPoints(text, count) {
+    let start = text.length;
+    let taken = 0;
+    while (start > 0 && taken < count) {
+        const low = text.charCodeAt(start - 1);
+        const high = start > 1 ? text.charCodeAt(start - 2) : 0;
+        start -= low >= 0xdc00 && low <= 0xdfff && high >= 0xd800 && high <= 0xdbff ? 2 : 1;
+        taken += 1;
+    }
+    return start;
+}
+function extendBack(text, from) {
+    let start = from;
+    for (let round = 0; round < 4; round += 1) {
+        while (start > 0 && (text.charAt(start - 1) === ' ' || text.charAt(start - 1) === '\t')) {
+            start -= 1;
+        }
+        const offset = Math.max(0, start - CITATION_WINDOW);
+        const found = CITATION_RUN_END.exec(text.slice(offset, start));
+        if (!found)
+            break;
+        start = offset + found.index;
+    }
+    return start;
+}
+export function createGroundedStreamHoldBack(options = {}) {
+    resolveGroundingOptions(options);
+    const filter = createGroundedOutputFilter(options);
+    const seen = { last: undefined };
+    const lastEvent = () => seen.last;
+    const counting = createGroundedOutputFilter({
+        ...options,
+        onEvent: (event) => {
+            seen.last = event;
+        }
+    });
+    const patterns = options.blockedPatterns ?? [];
+    let blocked = 0;
+    for (const pattern of patterns) {
+        blocked = Math.max(blocked, typeof pattern === 'string' ? codePointLength(pattern) - 1 : REGEX_HOLD_BACK);
+    }
+    function unsafeStart(base) {
+        const start = Math.min(whitespaceStart(base), citationStart(base), blocked > 0 ? lastPoints(base, blocked) : base.length);
+        return start < base.length ? extendBack(base, start) : start;
+    }
+    return ({ text, raw, documents, ctx }) => {
+        if (typeof text !== 'string')
+            return 0;
+        try {
+            const source = typeof raw === 'string' ? raw : text;
+            seen.last = undefined;
+            counting({ text: source, documents, ctx });
+            const tally = lastEvent();
+            if (tally && tally.leakedLines + tally.delimiterTags + tally.blockedMatches > 0) {
+                return codePointLength(text);
+            }
+            const leakRaw = leakStart(source);
+            const rawStart = Math.min(leakRaw, unsettledTagStart(source.slice(0, leakRaw)));
+            let base = text;
+            if (rawStart < source.length) {
+                const safe = filter({ text: source.slice(0, rawStart), documents, ctx, partial: true });
+                if (typeof safe !== 'string' || !text.startsWith(safe))
+                    return codePointLength(text);
+                base = safe;
+            }
+            const kept = base.slice(0, unsafeStart(base));
+            return codePointLength(text) - codePointLength(kept);
+        }
+        catch {
+            return codePointLength(text);
+        }
+    };
+}
