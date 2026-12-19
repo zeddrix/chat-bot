@@ -1,0 +1,54 @@
+import { fitHitsToBudget } from './budget.js';
+import { isRecord } from './util.js';
+function titleOf(hit) {
+    return [hit.title, ...hit.headings].filter((part) => part.length > 0).join(' > ');
+}
+export function hitsToDocuments(hits) {
+    return hits.map((hit) => {
+        const title = titleOf(hit);
+        return {
+            id: hit.id,
+            content: hit.text,
+            ...(title ? { title } : {}),
+            ...(hit.url !== undefined ? { url: hit.url } : {}),
+            score: hit.score
+        };
+    });
+}
+function checkHits(value) {
+    if (!Array.isArray(value) ||
+        !value.every((hit) => isRecord(hit) &&
+            typeof hit.id === 'string' &&
+            typeof hit.text === 'string' &&
+            typeof hit.title === 'string' &&
+            typeof hit.score === 'number' &&
+            Array.isArray(hit.headings) &&
+            hit.headings.every((heading) => typeof heading === 'string') &&
+            (hit.url === undefined || typeof hit.url === 'string'))) {
+        throw new TypeError('the retriever returned malformed hits');
+    }
+    return value;
+}
+export function createRetrieveHook(retriever, options = {}) {
+    if (!isRecord(retriever) || typeof retriever.retrieve !== 'function') {
+        throw new TypeError('createRetrieveHook needs a retriever');
+    }
+    const { limit, minScore, budget } = options;
+    if (limit !== undefined && (!Number.isSafeInteger(limit) || limit < 1)) {
+        throw new TypeError('limit must be a positive integer');
+    }
+    if (minScore !== undefined && (typeof minScore !== 'number' || !Number.isFinite(minScore))) {
+        throw new TypeError('minScore must be a finite number');
+    }
+    fitHitsToBudget([], budget);
+    return async ({ query, history, ctx }) => {
+        const text = options.query ? options.query({ query, history, ctx }) : query;
+        if (typeof text !== 'string')
+            throw new TypeError('the query hook must return a string');
+        if (!text.trim())
+            return [];
+        const hits = checkHits(await retriever.retrieve(text, limit !== undefined ? { limit } : {}));
+        const eligible = minScore === undefined ? hits : hits.filter((hit) => hit.score >= minScore);
+        return hitsToDocuments(fitHitsToBudget(eligible, budget).hits);
+    };
+}

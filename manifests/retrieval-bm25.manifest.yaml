@@ -1,0 +1,1344 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'Apps can ground the C1 pipeline in their own docs: a Retriever interface with a Markdown chunker, a configurable BM25 retriever ported from Queue, context budgets, a corpus version hash, knowledge loaders, an answer cache (memory and Cloudflare Cache API) and an FAQ short-circuit, exposed as ./retrieval and wired through the existing retrieve hook'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C3
+  release:
+    none: 'library feature for v1.0.0 (C9 prepares the tag); dist is regenerated and committed'
+description: |
+  Child C3 of manifests/drafts/v1-rag.epic.yaml. Start c944069. Decisions log rows 1 and 22-26 (added at closeout).
+  EVIDENCE (2026-12-19): C1 already has config.retrieve({query, history, ctx}) -> RetrievedDocument[] (core/types.ts, pipeline.ts stage
+  retrieve; a malformed result is CHAT_UNAVAILABLE) but the package has no retriever, chunker, cache or FAQ short-circuit. Queue
+  support-chat-knowledge.ts: BM25 k1 1.2 b 0.75, title and heading tokens add 2 per occurrence to tf and length, synonyms expand the query only,
+  ASCII tokenizer, duplicate query terms add up, ties by slug then position. support-chat-answer-cache.ts: normalized question (cap 300),
+  SHA-256 key over question + corpus version + corpus key + app version, caches.default, FAQ jaccard 0.8, cached on the first turn only.
+
+  LOCKED DESIGN (src/lib/retrieval/*, additive; entry ./retrieval, re-exported from ./server like ./providers; no fs, net or browser APIs)
+  - Retriever { name, retrieve(query, {limit?, signal?}) -> Promise<RetrievalHit[]>, version?() }. Hit { id, documentId, title, headings[], text,
+    score, url? }. Embeddings later implement the same interface. Aborted signal rejects with signal.reason; a microtask yield lets a later abort win.
+  - chunkMarkdown: ATX headings only, fenced code hides headings, heading path per chunk, heading lines not in text, ids "<docId>#<n>", split by
+    paragraphs then whole code points (word boundary preferred); maxChunkChars default 1200 (min 20), overlapChars default 120 (<= half), the
+    prefix counts toward the limit and never crosses a heading. CRLF, BOM and NUL normalized; empty gives [].
+  - createBm25Retriever: k1 1.2, b 0.75; NFKC + lowercase, letters/marks/digits runs, optional foldDiacritics; stopwords, synonyms (keys one token)
+    with synonymScope 'both' (default, per the epic: indexed synonym tokens raise tf and document length) or 'query' (Queue); fieldBoosts title 2, headings 2, body 1 (weighted tf and length, Queue's);
+    ties score desc, documentId, input position; defaultLimit 5, maxLimit 20, maxQueryChars 500 by code points; hits are copies. No fallback
+    sections (app policy). Parity test: an independent oracle of Queue's algorithm on its own fixture, order and scores equal.
+  - fitHitsToBudget: maxChars 12000, maxChunks 8, optional maxHitChars; stops at the first hit that does not fit (no skipping) except the first
+    hit, which is truncated at a code point and a word boundary with an ellipsis counted in the budget; reports usedChars, dropped, truncated.
+  - computeCorpusVersion = SHA-256 hex of the UTF-8 canonical JSON of {"chunks":[{"documentId","headings","id","text","title","url"?}...],
+    "config":<config or null>,"v":1}; canonical JSON = keys sorted by code unit, undefined props omitted, no whitespace, strings NFC with CRLF/CR
+    as LF, chunks in input order, non-finite numbers, bigint, functions, cycles and non-plain objects throw TypeError. Bm25Retriever.version()
+    config = {algorithm "bm25", k1, b, stopwords (sorted unique tokens), synonyms (sorted keys -> expansions), synonymScope, fieldBoosts
+    {title, headings, body}, foldDiacritics, defaultLimit, maxLimit, maxQueryChars} with defaults resolved (a golden hash pins the envelope).
+  - Sources: memorySource, markdownSource (front matter title/url, H1 fallback), markdownFilesSource (object or Map, sorted, ids from paths),
+    loadKnowledgeChunks, createKnowledgeRetriever. Node fs directory loader skipped (advisory): the files map covers import.meta.glob.
+  - AnswerCache { get, set(key, value, ttlMs) }; key = "<namespace>/" + SHA-256 hex of JSON.stringify([normalized question, corpus version, config
+    version ?? "", variant ?? ""]); the FULL normalized question is hashed (no 300 cap unless maxQuestionChars is given). That input is already bounded by the C1 pipeline's maxMessageChars; apps that call withAnswerCache or the FAQ helper outside the pipeline should set maxQuestionChars. Memory cache: default maxEntries 500, bounded LRU, expiry at exactly set + ttl, injectable clock. Cloudflare cache: injected object, GET
+    Request on keyBase + encoded key, Cache-Control max-age = ceil(ttl), no global access. withAnswerCache: first turn only unless
+    cacheFollowUps, one in-flight per key covering read, generate and write (single-flight), failures never cached, cache or version errors fail
+    open, content-free events. A cache hit returns only {text}; coalesced callers get copies of the first caller's result (the variant hook is the app's escape). createFaqMatcher/withFaqShortCircuit: normalized exact or token Jaccard >= threshold (default 0.8), aliases.
+  - createRetrieveHook(retriever, {limit, budget, minScore, query}) fits the C1 retrieve slot; hitsToDocuments maps to RetrievedDocument.
+  - Untouched: signed-history format, pipeline.ts, legacy exports and characterization tests.
+  DEFAULTS pinned by tests: maxQueryChars 500, maxChunkChars 1200, overlapChars 120 (prefix incl. newline), FAQ threshold 0.8, memory cache 500.
+  EDGE CASES (each has a test): empty/huge/odd chunk input, emoji cuts, duplicate ids, ties across shuffled input, stale cache after corpus or
+  config change, TTL boundary, 25 concurrent identical questions, slow async cache read, failing flight then retry, throwing cache/sink/version,
+  re-entrant event sink, abort before and after start, mutation of inputs and outputs, determinism across runs (golden hash and golden cache key), Object prototype names as queries, keys and synonyms, version source failing during a flight.
+  RED: all nine new test files: red run skipped: feature absent (the retrieval modules do not exist, imports fail).
+temptations:
+  - risk: Copy Queue's Taglish synonym table, stopword list, FALLBACK_SLUGS or venue wording into the package.
+    instead: Expose synonyms, stopwords and field boosts as options; the app supplies them (the parity test uses its own fixture lists).
+  - risk: Key the answer cache on the raw question or a cheap hash, or serve a stale answer after the corpus or prompt changed.
+    instead: SHA-256 over the normalized question, corpus version, config version and variant, joined as a JSON array; the version is part of the key.
+  - risk: Read caches.default or Date.now at module scope, or reach for fs in the core entry.
+    instead: Inject the cache object and the clock; loaders take strings and maps; the Node fs loader is skipped and noted as an advisory.
+  - risk: Let one caller's abort or a failed provider call poison the shared flight or the cache.
+    instead: Per-flight settled state, no caching of failures, retries start a fresh flight.
+  - risk: Put question or answer text, cache keys or corpus versions into events.
+    instead: Event kinds, operations, ids and scores only.
+files:
+  create:
+    - path: src/lib/retrieval/types.ts
+      artifacts:
+        - kind: interface
+          name: RetrieveOptions
+        - kind: attribute
+          name: limit
+          of: RetrieveOptions
+        - kind: attribute
+          name: signal
+          of: RetrieveOptions
+        - kind: interface
+          name: RetrievalHit
+        - kind: attribute
+          name: id
+          of: RetrievalHit
+        - kind: attribute
+          name: documentId
+          of: RetrievalHit
+        - kind: attribute
+          name: title
+          of: RetrievalHit
+        - kind: attribute
+          name: headings
+          of: RetrievalHit
+        - kind: attribute
+          name: text
+          of: RetrievalHit
+        - kind: attribute
+          name: score
+          of: RetrievalHit
+        - kind: attribute
+          name: url
+          of: RetrievalHit
+        - kind: interface
+          name: Retriever
+        - kind: attribute
+          name: name
+          of: Retriever
+        - kind: method
+          name: retrieve
+          of: Retriever
+        - kind: method
+          name: version
+          of: Retriever
+        - kind: interface
+          name: KnowledgeDocument
+        - kind: attribute
+          name: id
+          of: KnowledgeDocument
+        - kind: attribute
+          name: title
+          of: KnowledgeDocument
+        - kind: attribute
+          name: content
+          of: KnowledgeDocument
+        - kind: attribute
+          name: url
+          of: KnowledgeDocument
+        - kind: interface
+          name: KnowledgeSource
+        - kind: attribute
+          name: name
+          of: KnowledgeSource
+        - kind: method
+          name: load
+          of: KnowledgeSource
+        - kind: interface
+          name: Chunk
+        - kind: attribute
+          name: id
+          of: Chunk
+        - kind: attribute
+          name: documentId
+          of: Chunk
+        - kind: attribute
+          name: title
+          of: Chunk
+        - kind: attribute
+          name: headings
+          of: Chunk
+        - kind: attribute
+          name: text
+          of: Chunk
+        - kind: attribute
+          name: url
+          of: Chunk
+        - kind: interface
+          name: ChunkOptions
+        - kind: attribute
+          name: maxChunkChars
+          of: ChunkOptions
+        - kind: attribute
+          name: overlapChars
+          of: ChunkOptions
+        - kind: interface
+          name: TokenizeOptions
+        - kind: attribute
+          name: stopwords
+          of: TokenizeOptions
+        - kind: attribute
+          name: foldDiacritics
+          of: TokenizeOptions
+        - kind: interface
+          name: Bm25FieldBoosts
+        - kind: attribute
+          name: title
+          of: Bm25FieldBoosts
+        - kind: attribute
+          name: headings
+          of: Bm25FieldBoosts
+        - kind: attribute
+          name: body
+          of: Bm25FieldBoosts
+        - kind: interface
+          name: Bm25Options
+        - kind: attribute
+          name: k1
+          of: Bm25Options
+        - kind: attribute
+          name: b
+          of: Bm25Options
+        - kind: attribute
+          name: stopwords
+          of: Bm25Options
+        - kind: attribute
+          name: synonyms
+          of: Bm25Options
+        - kind: attribute
+          name: synonymScope
+          of: Bm25Options
+        - kind: attribute
+          name: fieldBoosts
+          of: Bm25Options
+        - kind: attribute
+          name: foldDiacritics
+          of: Bm25Options
+        - kind: attribute
+          name: defaultLimit
+          of: Bm25Options
+        - kind: attribute
+          name: maxLimit
+          of: Bm25Options
+        - kind: attribute
+          name: maxQueryChars
+          of: Bm25Options
+        - kind: interface
+          name: Bm25Retriever
+        - kind: attribute
+          name: size
+          of: Bm25Retriever
+        - kind: method
+          name: version
+          of: Bm25Retriever
+        - kind: interface
+          name: BudgetOptions
+        - kind: attribute
+          name: maxChars
+          of: BudgetOptions
+        - kind: attribute
+          name: maxChunks
+          of: BudgetOptions
+        - kind: attribute
+          name: maxHitChars
+          of: BudgetOptions
+        - kind: attribute
+          name: ellipsis
+          of: BudgetOptions
+        - kind: interface
+          name: BudgetedHits
+        - kind: attribute
+          name: hits
+          of: BudgetedHits
+        - kind: attribute
+          name: usedChars
+          of: BudgetedHits
+        - kind: attribute
+          name: dropped
+          of: BudgetedHits
+        - kind: attribute
+          name: truncated
+          of: BudgetedHits
+        - kind: interface
+          name: MarkdownSourceOptions
+        - kind: attribute
+          name: title
+          of: MarkdownSourceOptions
+        - kind: attribute
+          name: url
+          of: MarkdownSourceOptions
+        - kind: interface
+          name: MarkdownFilesSourceOptions
+        - kind: method
+          name: urlFor
+          of: MarkdownFilesSourceOptions
+        - kind: interface
+          name: LoadKnowledgeOptions
+        - kind: attribute
+          name: chunk
+          of: LoadKnowledgeOptions
+        - kind: attribute
+          name: signal
+          of: LoadKnowledgeOptions
+        - kind: interface
+          name: KnowledgeRetrieverOptions
+        - kind: attribute
+          name: bm25
+          of: KnowledgeRetrieverOptions
+        - kind: interface
+          name: AnswerCache
+        - kind: method
+          name: get
+          of: AnswerCache
+        - kind: method
+          name: set
+          of: AnswerCache
+        - kind: interface
+          name: MemoryAnswerCache
+        - kind: method
+          name: get
+          of: MemoryAnswerCache
+        - kind: method
+          name: set
+          of: MemoryAnswerCache
+        - kind: method
+          name: size
+          of: MemoryAnswerCache
+        - kind: method
+          name: clear
+          of: MemoryAnswerCache
+        - kind: interface
+          name: MemoryAnswerCacheOptions
+        - kind: attribute
+          name: maxEntries
+          of: MemoryAnswerCacheOptions
+        - kind: method
+          name: now
+          of: MemoryAnswerCacheOptions
+        - kind: interface
+          name: CacheLike
+        - kind: method
+          name: match
+          of: CacheLike
+        - kind: method
+          name: put
+          of: CacheLike
+        - kind: interface
+          name: CloudflareAnswerCacheOptions
+        - kind: attribute
+          name: cache
+          of: CloudflareAnswerCacheOptions
+        - kind: attribute
+          name: keyBase
+          of: CloudflareAnswerCacheOptions
+        - kind: interface
+          name: AnswerCacheKeyInput
+        - kind: attribute
+          name: question
+          of: AnswerCacheKeyInput
+        - kind: attribute
+          name: corpusVersion
+          of: AnswerCacheKeyInput
+        - kind: attribute
+          name: configVersion
+          of: AnswerCacheKeyInput
+        - kind: attribute
+          name: variant
+          of: AnswerCacheKeyInput
+        - kind: attribute
+          name: namespace
+          of: AnswerCacheKeyInput
+        - kind: attribute
+          name: maxQuestionChars
+          of: AnswerCacheKeyInput
+        - kind: interface
+          name: AnswerCacheEvent
+        - kind: attribute
+          name: kind
+          of: AnswerCacheEvent
+        - kind: attribute
+          name: op
+          of: AnswerCacheEvent
+        - kind: interface
+          name: AnswerCacheOptions
+        - kind: attribute
+          name: cache
+          of: AnswerCacheOptions
+        - kind: attribute
+          name: ttlMs
+          of: AnswerCacheOptions
+        - kind: attribute
+          name: corpusVersion
+          of: AnswerCacheOptions
+        - kind: attribute
+          name: configVersion
+          of: AnswerCacheOptions
+        - kind: attribute
+          name: namespace
+          of: AnswerCacheOptions
+        - kind: attribute
+          name: cacheFollowUps
+          of: AnswerCacheOptions
+        - kind: attribute
+          name: maxQuestionChars
+          of: AnswerCacheOptions
+        - kind: method
+          name: variant
+          of: AnswerCacheOptions
+        - kind: method
+          name: shouldCache
+          of: AnswerCacheOptions
+        - kind: method
+          name: onEvent
+          of: AnswerCacheOptions
+        - kind: interface
+          name: FaqEntry
+        - kind: attribute
+          name: id
+          of: FaqEntry
+        - kind: attribute
+          name: question
+          of: FaqEntry
+        - kind: attribute
+          name: answer
+          of: FaqEntry
+        - kind: attribute
+          name: aliases
+          of: FaqEntry
+        - kind: interface
+          name: FaqMatch
+        - kind: attribute
+          name: id
+          of: FaqMatch
+        - kind: attribute
+          name: question
+          of: FaqMatch
+        - kind: attribute
+          name: answer
+          of: FaqMatch
+        - kind: attribute
+          name: score
+          of: FaqMatch
+        - kind: attribute
+          name: exact
+          of: FaqMatch
+        - kind: interface
+          name: FaqMatcherOptions
+        - kind: attribute
+          name: threshold
+          of: FaqMatcherOptions
+        - kind: attribute
+          name: maxQuestionChars
+          of: FaqMatcherOptions
+        - kind: interface
+          name: FaqEvent
+        - kind: attribute
+          name: kind
+          of: FaqEvent
+        - kind: attribute
+          name: id
+          of: FaqEvent
+        - kind: attribute
+          name: score
+          of: FaqEvent
+        - kind: interface
+          name: FaqShortCircuitOptions
+        - kind: method
+          name: onEvent
+          of: FaqShortCircuitOptions
+        - kind: interface
+          name: RetrieveHookOptions
+        - kind: attribute
+          name: limit
+          of: RetrieveHookOptions
+        - kind: attribute
+          name: budget
+          of: RetrieveHookOptions
+        - kind: attribute
+          name: minScore
+          of: RetrieveHookOptions
+        - kind: method
+          name: query
+          of: RetrieveHookOptions
+        - kind: type
+          name: GenerateFunction
+        - kind: type
+          name: FaqMatcher
+        - kind: type
+          name: RetrieveHook
+        - kind: type
+          name: Bm25SynonymScope
+        - kind: type
+          name: AnswerCacheEventKind
+        - kind: type
+          name: AnswerCacheOperation
+    - path: src/lib/retrieval/chunker.ts
+      artifacts:
+        - kind: function
+          name: chunkMarkdown
+          args:
+            - name: document
+              type: 'KnowledgeDocument'
+            - name: options
+              type: 'ChunkOptions'
+              default: '{}'
+          returns: 'Chunk[]'
+        - kind: function
+          name: chunkDocuments
+          args:
+            - name: documents
+              type: 'ReadonlyArray<KnowledgeDocument>'
+            - name: options
+              type: 'ChunkOptions'
+              default: '{}'
+          returns: 'Chunk[]'
+    - path: src/lib/retrieval/bm25.ts
+      artifacts:
+        - kind: attribute
+          name: DEFAULT_BM25_K1
+          type: 'number'
+        - kind: attribute
+          name: DEFAULT_BM25_B
+          type: 'number'
+        - kind: function
+          name: tokenize
+          args:
+            - name: text
+              type: 'string'
+            - name: options
+              type: 'TokenizeOptions'
+              default: '{}'
+          returns: 'string[]'
+        - kind: function
+          name: createBm25Retriever
+          args:
+            - name: chunks
+              type: 'ReadonlyArray<Chunk>'
+            - name: options
+              type: 'Bm25Options'
+              default: '{}'
+          returns: 'Bm25Retriever'
+    - path: src/lib/retrieval/budget.ts
+      artifacts:
+        - kind: attribute
+          name: DEFAULT_CONTEXT_MAX_CHARS
+          type: 'number'
+        - kind: attribute
+          name: DEFAULT_CONTEXT_MAX_CHUNKS
+          type: 'number'
+        - kind: function
+          name: fitHitsToBudget
+          args:
+            - name: hits
+              type: 'ReadonlyArray<RetrievalHit>'
+            - name: options
+              type: 'BudgetOptions'
+              default: '{}'
+          returns: 'BudgetedHits'
+    - path: src/lib/retrieval/version.ts
+      artifacts:
+        - kind: function
+          name: computeCorpusVersion
+          args:
+            - name: chunks
+              type: 'ReadonlyArray<Chunk>'
+            - name: config
+              type: 'unknown'
+              default: 'undefined'
+          returns: 'Promise<string>'
+    - path: src/lib/retrieval/sources.ts
+      artifacts:
+        - kind: function
+          name: memorySource
+          args:
+            - name: documents
+              type: 'ReadonlyArray<KnowledgeDocument>'
+          returns: 'KnowledgeSource'
+        - kind: function
+          name: markdownSource
+          args:
+            - name: id
+              type: 'string'
+            - name: markdown
+              type: 'string'
+            - name: options
+              type: 'MarkdownSourceOptions'
+              default: '{}'
+          returns: 'KnowledgeSource'
+        - kind: function
+          name: markdownFilesSource
+          args:
+            - name: files
+              type: 'Readonly<Record<string, string>> | ReadonlyMap<string, string>'
+            - name: options
+              type: 'MarkdownFilesSourceOptions'
+              default: '{}'
+          returns: 'KnowledgeSource'
+        - kind: function
+          name: loadKnowledgeChunks
+          args:
+            - name: source
+              type: 'KnowledgeSource'
+            - name: options
+              type: 'LoadKnowledgeOptions'
+              default: '{}'
+          returns: 'Promise<Chunk[]>'
+        - kind: function
+          name: createKnowledgeRetriever
+          args:
+            - name: source
+              type: 'KnowledgeSource'
+            - name: options
+              type: 'KnowledgeRetrieverOptions'
+              default: '{}'
+          returns: 'Promise<Bm25Retriever>'
+    - path: src/lib/retrieval/answer-cache.ts
+      artifacts:
+        - kind: function
+          name: normalizeQuestion
+          args:
+            - name: text
+              type: 'string'
+            - name: maxChars
+              type: 'number'
+              default: '300'
+          returns: 'string'
+        - kind: function
+          name: buildAnswerCacheKey
+          args:
+            - name: input
+              type: 'AnswerCacheKeyInput'
+          returns: 'Promise<string>'
+        - kind: function
+          name: createMemoryAnswerCache
+          args:
+            - name: options
+              type: 'MemoryAnswerCacheOptions'
+              default: '{}'
+          returns: 'MemoryAnswerCache'
+        - kind: function
+          name: createCloudflareAnswerCache
+          args:
+            - name: options
+              type: 'CloudflareAnswerCacheOptions'
+          returns: 'AnswerCache'
+        - kind: function
+          name: withAnswerCache
+          args:
+            - name: generate
+              type: 'GenerateFunction'
+            - name: options
+              type: 'AnswerCacheOptions'
+          returns: '(input: GenerateInput) => Promise<GenerateResult>'
+    - path: src/lib/retrieval/faq.ts
+      artifacts:
+        - kind: function
+          name: createFaqMatcher
+          args:
+            - name: entries
+              type: 'ReadonlyArray<FaqEntry>'
+            - name: options
+              type: 'FaqMatcherOptions'
+              default: '{}'
+          returns: 'FaqMatcher'
+        - kind: function
+          name: withFaqShortCircuit
+          args:
+            - name: generate
+              type: 'GenerateFunction'
+            - name: matcher
+              type: 'FaqMatcher'
+            - name: options
+              type: 'FaqShortCircuitOptions'
+              default: '{}'
+          returns: '(input: GenerateInput) => Promise<GenerateResult>'
+    - path: src/lib/retrieval/pipeline.ts
+      artifacts:
+        - kind: function
+          name: hitsToDocuments
+          args:
+            - name: hits
+              type: 'ReadonlyArray<RetrievalHit>'
+          returns: 'RetrievedDocument[]'
+        - kind: function
+          name: createRetrieveHook
+          args:
+            - name: retriever
+              type: 'Retriever'
+            - name: options
+              type: 'RetrieveHookOptions'
+              default: '{}'
+          returns: 'RetrieveHook'
+    - path: src/__tests__/unit/retrieval/chunker.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given paragraphs whose joined length equals the piece budget exactly, when split, then they share one chunk and the next paragraph starts another'
+        - kind: test_function
+          name: 'given empty, blank or heading-only input, when chunked, then no chunks come back'
+        - kind: test_function
+          name: 'given text with no headings, when chunked, then one chunk carries the document title, url and an empty heading path'
+        - kind: test_function
+          name: 'given no url on the document, when chunked, then the chunk has no url key at all'
+        - kind: test_function
+          name: 'given nested and sibling headings, when chunked, then each section keeps its full heading path, the heading lines are not in the text and empty sections are skipped'
+        - kind: test_function
+          name: 'given a heading level that skips ahead and then returns, when chunked, then the path pops back to the right parent'
+        - kind: test_function
+          name: 'given fenced code containing hash lines and lookalike headings, when chunked, then only real headings split sections'
+        - kind: test_function
+          name: 'given an unclosed code fence, when chunked, then the rest of the document stays code and nothing throws'
+        - kind: test_function
+          name: 'given CRLF line endings, a byte order mark and NUL characters, when chunked, then the result equals the clean LF input'
+        - kind: test_function
+          name: 'given a long section of paragraphs, when chunked with a small limit, then every chunk stays within the limit by code points, order is kept and no text is lost'
+        - kind: test_function
+          name: 'given overlap, when a section is split, then each later chunk starts with the trailing words of the previous piece and still fits the limit'
+        - kind: test_function
+          name: 'given overlap on a section that fits in one chunk, when chunked, then no overlap is added'
+        - kind: test_function
+          name: 'given overlap, when two sections are chunked, then nothing carries across a heading'
+        - kind: test_function
+          name: 'given no options, when sections sit at the default limit, then 1200 code points stay one chunk and 1201 split'
+        - kind: test_function
+          name: 'given no options, when a long token is split, then the overlap prefix is 120 code points including its newline and the first piece is 1080'
+        - kind: test_function
+          name: 'given a small limit and overlap, when a section is split, then the exact chunk strings, ids and heading paths are these'
+        - kind: test_function
+          name: 'given one huge token with no spaces made of emoji, when chunked, then it is cut exactly at the limit and never through a code point'
+        - kind: test_function
+          name: 'given a huge token and overlap, when chunked, then the prefix is a whole-code-point tail and the limit holds'
+        - kind: test_function
+          name: 'given a very large document, when chunked, then it finishes with bounded chunks'
+        - kind: test_function
+          name: 'given lone surrogates, combining marks and control characters, when chunked, then it does not throw and is deterministic'
+        - kind: test_function
+          name: 'given the same input chunked twice, when compared, then ids and order are identical, and appending a section keeps earlier ids'
+        - kind: test_function
+          name: 'given a document id with special characters, when chunked, then the chunk id appends the index to it verbatim'
+        - kind: test_function
+          name: 'given bad options or a bad document, when chunked, then it throws a TypeError'
+        - kind: test_function
+          name: 'given several documents, when chunked, then chunks follow document order with per-document ids'
+        - kind: test_function
+          name: 'given an empty list, when chunked, then no chunks come back'
+        - kind: test_function
+          name: 'given duplicate document ids or a non-array, when chunked, then it throws a TypeError'
+        - kind: test_function
+          name: 'given options, when chunked, then they apply to every document'
+    - path: src/__tests__/unit/retrieval/bm25.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a field boost of zero, when scored, then that field adds no terms to the document frequency'
+        - kind: test_function
+          name: 'given mixed case, punctuation and digits, when tokenized, then lowercase letter and number runs come back'
+        - kind: test_function
+          name: 'given compatibility forms, accents and full-width letters, when tokenized, then NFKC and lowercase make them comparable and accents are kept by default'
+        - kind: test_function
+          name: 'given foldDiacritics, when tokenized, then accents are stripped'
+        - kind: test_function
+          name: 'given empty, blank or symbol-only text, when tokenized, then nothing comes back'
+        - kind: test_function
+          name: 'given stopwords, when tokenized, then they are removed after normalization'
+        - kind: test_function
+          name: 'given non-Latin scripts, when tokenized, then letters are kept and never dropped as separators'
+        - kind: test_function
+          name: 'given a corpus, when a question is asked, then the matching chunk ranks first and hits carry the documented fields'
+        - kind: test_function
+          name: 'given a url on the chunk, when it is hit, then the hit carries the url'
+        - kind: test_function
+          name: 'given hits, when scores are read, then they are descending and positive and chunks with no matching term are absent'
+        - kind: test_function
+          name: 'given a hand-computed corpus, when scored, then the scores follow the BM25 formula with default k1 1.2 and b 0.75'
+        - kind: test_function
+          name: 'given k1 and b options, when scored, then they change the saturation and length normalization'
+        - kind: test_function
+          name: 'given a repeated query term, when scored, then each occurrence adds its contribution'
+        - kind: test_function
+          name: 'given the term in the title or the heading, when ranked, then those fields outweigh the body by default and the boosts are configurable'
+        - kind: test_function
+          name: 'given a document with no matching tokens at all, when asked about it, then nothing comes back'
+        - kind: test_function
+          name: 'given an empty corpus, when asked, then nothing comes back and the version is still defined'
+        - kind: test_function
+          name: 'given stopwords, when the query and chunks are indexed, then stopwords never match and an all-stopword query returns nothing'
+        - kind: test_function
+          name: 'given a synonym map with the default scope, when the question uses the other word, then chunks using either word match'
+        - kind: test_function
+          name: 'given a synonym map, when the chunk uses the key and the question uses a synonym, then the default both-sides scope matches and the query-only scope does not'
+        - kind: test_function
+          name: 'given a synonym map, when the synonyms are matched, then they add to the query terms in order like repeated terms'
+        - kind: test_function
+          name: 'given synonym keys or values with odd casing and multiple words, when indexed, then keys must be one token and values are tokenized'
+        - kind: test_function
+          name: 'given foldDiacritics, when a question lacks the accents, then accented chunks still match'
+        - kind: test_function
+          name: 'given equal scores, when ranked, then ties break by document id and then by input position and never by input shuffle of different documents'
+        - kind: test_function
+          name: 'given repeated and concurrent identical queries, when asked, then every answer is identical'
+        - kind: test_function
+          name: 'given no limit, when asked, then five hits at most come back, and a limit and the hard maximum apply'
+        - kind: test_function
+          name: 'given a limit that is zero, negative, fractional or not a number, when asked, then it rejects with a TypeError'
+        - kind: test_function
+          name: 'given a query longer than the cap, when asked, then only the first code points count and a giant query still answers'
+        - kind: test_function
+          name: 'given queries and chunk text made of Object prototype member names, when asked with and without synonyms and stopwords, then normal results come back and nothing throws'
+        - kind: test_function
+          name: 'given a synonym map with an own __proto__ key, when created, then it works as the single word proto without touching any prototype'
+        - kind: test_function
+          name: 'given the default query cap, when a needle sits before or after the 500th code point, then only the early one is matched'
+        - kind: test_function
+          name: 'given the both-sides synonym scope, when scored, then the indexed synonym tokens raise tf and the document length exactly'
+        - kind: test_function
+          name: 'given an already aborted signal, when asked, then it rejects with the abort reason and scores nothing'
+        - kind: test_function
+          name: 'given a signal aborted right after the call starts, when the answer is pending, then it rejects instead of returning hits'
+        - kind: test_function
+          name: 'given returned hits, when a caller mutates them or the source chunks, then later answers and the version are unchanged'
+        - kind: test_function
+          name: 'given duplicate chunk ids, a non-array or malformed chunks, when created, then it throws a TypeError'
+        - kind: test_function
+          name: 'given bad options, when created, then it throws a TypeError'
+        - kind: test_function
+          name: 'given the retriever, when its shape is checked, then it implements the Retriever interface with a stable name, size and version'
+    - path: src/__tests__/unit/retrieval/bm25-parity.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given the ten fixture questions, when ranked, then the order and the relative scores match the reference algorithm for each'
+        - kind: test_function
+          name: 'given identical sections in two documents, when ranked, then the tie breaks by document id and equal scores are exactly equal'
+        - kind: test_function
+          name: 'given a question with a title match, when ranked, then the top document and the number of hits match the reference'
+    - path: src/__tests__/unit/retrieval/budget.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given the defaults, when read, then the budget is 12000 characters and 8 chunks'
+        - kind: test_function
+          name: 'given hits that all fit, when fitted, then they come back in order as copies with the used size and nothing dropped'
+        - kind: test_function
+          name: 'given no hits, when fitted, then nothing comes back'
+        - kind: test_function
+          name: 'given more hits than the chunk limit, when fitted, then the best ones are kept and the rest counted as dropped'
+        - kind: test_function
+          name: 'given a hit that does not fit after others, when fitted, then the list stops there and never skips ahead to a smaller one'
+        - kind: test_function
+          name: 'given the first hit larger than the budget, when fitted, then it is truncated to fit including the ellipsis'
+        - kind: test_function
+          name: 'given a budget that ends inside an emoji, when fitted, then the cut never splits a code point'
+        - kind: test_function
+          name: 'given maxHitChars, when a hit is longer, then every hit is capped independently and marked truncated'
+        - kind: test_function
+          name: 'given an ellipsis option, when truncated, then it is used and counted, and an empty one adds nothing'
+        - kind: test_function
+          name: 'given text with no spaces, when truncated, then it is cut at the limit'
+        - kind: test_function
+          name: 'given a budget with no room for any text, when fitted, then nothing is returned and everything is dropped'
+        - kind: test_function
+          name: 'given a hit whose text fits exactly, when fitted, then it is kept whole and not marked truncated'
+        - kind: test_function
+          name: 'given bad options, when fitted, then it throws a TypeError'
+        - kind: test_function
+          name: 'given the same hits and options twice, when fitted, then the answers are identical'
+    - path: src/__tests__/unit/retrieval/version.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given config holding a Date, a Map or a class instance, when hashed, then it rejects with a TypeError'
+        - kind: test_function
+          name: 'given chunks and a config, when hashed, then a 64 character lowercase hex digest comes back'
+        - kind: test_function
+          name: 'given a fixed corpus and config, when hashed, then the digest is the pinned golden value so it is identical across runs and machines'
+        - kind: test_function
+          name: 'given equal input built twice with different object key order, when hashed, then the digests are equal'
+        - kind: test_function
+          name: 'given any single chunk field changed, when hashed, then the digest changes'
+        - kind: test_function
+          name: 'given chunks added, removed or reordered, when hashed, then the digest changes'
+        - kind: test_function
+          name: 'given text moved across field boundaries, when hashed, then the digests differ'
+        - kind: test_function
+          name: 'given only line endings or Unicode composition differ, when hashed, then the digests are equal because chunks are normalized first'
+        - kind: test_function
+          name: 'given any config value changed, when hashed, then the digest changes'
+        - kind: test_function
+          name: 'given a config with an own __proto__ key, when hashed, then it is part of the digest and nothing throws'
+        - kind: test_function
+          name: 'given config that cannot be serialized, when hashed, then it rejects with a TypeError'
+        - kind: test_function
+          name: 'given two retrievers built from equal input, when their versions are read, then they are equal and calling retrieve changes nothing'
+        - kind: test_function
+          name: 'given a chunk changed, when the version is read, then it changes'
+        - kind: test_function
+          name: 'given any retriever option changed, when the version is read, then it changes, and stopword order does not matter'
+        - kind: test_function
+          name: 'given explicit defaults, when the version is read, then it equals the version with no options'
+    - path: src/__tests__/unit/retrieval/sources.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given documents, when loaded, then copies come back in order and later edits to the input or the output change nothing'
+        - kind: test_function
+          name: 'given an empty list, when loaded, then an empty list comes back'
+        - kind: test_function
+          name: 'given a duplicate id, a missing field or a non-array, when created, then it throws a TypeError'
+        - kind: test_function
+          name: 'given an aborted signal, when loaded, then it rejects with the abort reason'
+        - kind: test_function
+          name: 'given a markdown string with front matter, when loaded, then the title and url come from it and the front matter is not content'
+        - kind: test_function
+          name: 'given no front matter, when loaded, then the first top-level heading outside code is the title and the id is the last fallback'
+        - kind: test_function
+          name: 'given options, when loaded, then an explicit title and url win over the document'
+        - kind: test_function
+          name: 'given an unterminated front matter, a CRLF document or a BOM, when loaded, then only a closed block is stripped and line endings and the BOM are tolerated'
+        - kind: test_function
+          name: 'given empty content or a bad id, when created, then empty content loads and a bad id throws a TypeError'
+        - kind: test_function
+          name: 'given a plain object of files, when loaded, then documents are sorted by path with ids from the path without the extension'
+        - kind: test_function
+          name: 'given a Map and an object with the same files in different order, when loaded, then the documents are identical'
+        - kind: test_function
+          name: 'given Windows separators and a leading dot slash, when loaded, then ids use forward slashes'
+        - kind: test_function
+          name: 'given a urlFor hook, when loaded, then each document gets the url it returns unless its front matter sets one'
+        - kind: test_function
+          name: 'given front matter and file names that look like Object prototype members, when loaded, then they are read as ordinary text and nothing throws'
+        - kind: test_function
+          name: 'given two paths that map to the same id, a non-string body or a bad input, when created, then it throws a TypeError'
+        - kind: test_function
+          name: 'given no files, when loaded, then an empty list comes back'
+        - kind: test_function
+          name: 'given later edits to the input object, when loaded, then the source keeps what it was given'
+        - kind: test_function
+          name: 'given a source, when chunks are loaded, then documents are chunked with the options in order'
+        - kind: test_function
+          name: 'given a files map, when a retriever is created, then questions find the right chunk with its heading path and url'
+        - kind: test_function
+          name: 'given the same files twice or a changed file, when the version is read, then it is stable for equal input and changes with content'
+        - kind: test_function
+          name: 'given retriever options, when created from a source, then they reach the retriever'
+        - kind: test_function
+          name: 'given a signal, when loading, then the source receives it and an abort rejects before any chunking'
+        - kind: test_function
+          name: 'given a source that fails or returns a bad shape, when loaded, then the failure surfaces and a retry runs the source again'
+    - path: src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given an emoji inside a word, when normalized, then it is removed without splitting the word'
+        - kind: test_function
+          name: 'given a full cache whose oldest entry is live and a newer one expired, when set, then the expired entry goes first and the live oldest stays'
+        - kind: test_function
+          name: 'given case, punctuation, emoji and spacing differences, when normalized, then equal questions collapse to the same text'
+        - kind: test_function
+          name: 'given compatibility characters and accents, when normalized, then NFKC applies and accents are kept'
+        - kind: test_function
+          name: 'given a long question, when normalized, then it is cut by code points at the cap and never through an emoji letter'
+        - kind: test_function
+          name: 'given only symbols or nothing, when normalized, then the result is empty'
+        - kind: test_function
+          name: 'given equivalent questions, when keyed, then the key is identical and is a namespace plus a SHA-256 hex digest'
+        - kind: test_function
+          name: 'given a different question, corpus version, config version, variant or namespace, when keyed, then the key differs'
+        - kind: test_function
+          name: 'given values that would run together if joined naively, when keyed, then the keys still differ'
+        - kind: test_function
+          name: 'given a question with nothing left after normalizing, when keyed, then it rejects with a TypeError'
+        - kind: test_function
+          name: 'given no config version, when keyed, then it equals an empty config version'
+        - kind: test_function
+          name: 'given a fixed input, when keyed, then the key is the SHA-256 of the specified JSON array, computed here independently'
+        - kind: test_function
+          name: 'given values containing the delimiter used in the key, when keyed, then moving it between the corpus and config versions changes the key'
+        - kind: test_function
+          name: 'given an empty variant and no variant, when keyed, then the keys are equal and a real variant differs'
+        - kind: test_function
+          name: 'given two long questions that share their first 300 characters, when keyed, then the keys differ because the whole normalized question is hashed'
+        - kind: test_function
+          name: 'given a stored answer, when read, then it comes back and a missing key is undefined'
+        - kind: test_function
+          name: 'given a time to live, when read around its boundary, then it is valid until exactly the end and gone from then on'
+        - kind: test_function
+          name: 'given an entry set again, when read, then the value and the time to live are replaced'
+        - kind: test_function
+          name: 'given more entries than the bound, when set, then the least recently used live entry is evicted and a read counts as use'
+        - kind: test_function
+          name: 'given expired entries when full, when set, then the expired ones go before any live one'
+        - kind: test_function
+          name: 'given clear, when called, then everything is gone'
+        - kind: test_function
+          name: 'given bad arguments, when used, then it throws a TypeError'
+        - kind: test_function
+          name: 'given a very long time to live, when set, then it is accepted and does not wrap or expire early'
+        - kind: test_function
+          name: 'given no options, when more than the default bound is inserted, then it keeps at most 500 entries and drops the oldest'
+        - kind: test_function
+          name: 'given keys named like Object prototype members, when stored and read, then they behave like any other key'
+        - kind: test_function
+          name: 'given an injected cache, when an answer is stored and read, then it comes back through GET requests on the key base'
+        - kind: test_function
+          name: 'given a time to live that is not whole seconds, when stored, then it rounds up to at least one second'
+        - kind: test_function
+          name: 'given the platform expires the entry, when read after the time to live, then it is a miss'
+        - kind: test_function
+          name: 'given awkward keys and an empty answer, when stored and read, then they round trip'
+        - kind: test_function
+          name: 'given no cache object or a bad one, when created, then it throws a TypeError and never reaches for a global'
+        - kind: test_function
+          name: 'given a cache that throws, when used, then the failure reaches the caller unchanged'
+        - kind: test_function
+          name: 'given bad arguments, when stored, then it throws a TypeError'
+        - kind: test_function
+          name: 'given a first question, when answered twice in different spellings, then the provider runs once and the second answer comes from the cache'
+        - kind: test_function
+          name: 'given hits and misses, when events are reported, then they carry only kinds and operations and never question or answer text'
+        - kind: test_function
+          name: 'given a follow-up turn with history, when answered, then the cache is bypassed unless follow-ups are enabled'
+        - kind: test_function
+          name: 'given a variant hook, when two audiences ask the same question, then each gets its own cached answer'
+        - kind: test_function
+          name: 'given the time to live, when asked just before and exactly at its end, then the answer is cached until the boundary and generated again after it'
+        - kind: test_function
+          name: 'given the corpus version changes, when the same question is asked, then the old answer is never served and the old version still has its own entry'
+        - kind: test_function
+          name: 'given the config version changes, when the same question is asked, then it is a miss'
+        - kind: test_function
+          name: 'given a corpus version read asynchronously, when asked, then it is awaited once per call'
+        - kind: test_function
+          name: 'given many concurrent identical questions, when asked together, then one provider call serves them all and every caller gets its own result object'
+        - kind: test_function
+          name: 'given a slow asynchronous cache read, when identical questions arrive meanwhile, then they share one read and one provider call'
+        - kind: test_function
+          name: 'given different questions asked together, when answered, then each runs on its own'
+        - kind: test_function
+          name: 'given the provider fails, when callers wait on the same flight, then all of them fail with that error, nothing is stored and a retry runs the provider again'
+        - kind: test_function
+          name: 'given a cache that throws on read or write, when asked, then the answer still comes from the provider and an error event names the operation only'
+        - kind: test_function
+          name: 'given a cache that returns something other than a string, when read, then it counts as a miss'
+        - kind: test_function
+          name: 'given a corpus version source that throws, when asked, then the cache is skipped and the provider answers'
+        - kind: test_function
+          name: 'given a corpus version source that throws for every concurrent caller, when asked together, then each caller is answered by the provider, nothing is cached and a retry after recovery works'
+        - kind: test_function
+          name: 'given a flight already in progress, when a later caller cannot read the corpus version, then that caller is answered by the provider and the flight still completes and caches'
+        - kind: test_function
+          name: 'given a question with nothing to normalize, when asked, then the cache is not touched'
+        - kind: test_function
+          name: 'given an empty answer or a shouldCache hook that declines, when answered, then nothing is stored'
+        - kind: test_function
+          name: 'given an event sink that throws, rejects or re-enters, when asked, then the answer is unaffected and nothing deadlocks'
+        - kind: test_function
+          name: 'given repeated sequential calls, when the provider succeeded once, then retries are idempotent and return the stored answer'
+        - kind: test_function
+          name: 'given the Cloudflare cache, when asked twice, then the second answer comes from the edge cache'
+        - kind: test_function
+          name: 'given bad options, when created, then it throws a TypeError'
+    - path: src/__tests__/unit/retrieval/faq.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a question equal after normalizing, when matched, then the entry comes back with score 1 and the answer verbatim'
+        - kind: test_function
+          name: 'given a question that shares most words, when matched, then it matches at the default threshold of 0.8 by token overlap'
+        - kind: test_function
+          name: 'given a threshold option, when matched, then a lower one accepts looser matches and 1 accepts only exact ones'
+        - kind: test_function
+          name: 'given the default threshold, when the overlap is exactly 4 of 5 tokens, then it matches and 3 of 4 does not'
+        - kind: test_function
+          name: 'given a question and entries named like Object prototype members, when matched, then they behave like any other text'
+        - kind: test_function
+          name: 'given aliases, when a question matches an alias, then the entry answers and the best of its phrasings counts'
+        - kind: test_function
+          name: 'given two entries that match equally well, when matched, then the first listed wins, and the better score wins otherwise'
+        - kind: test_function
+          name: 'given entries without an id, when matched, then a positional id is assigned'
+        - kind: test_function
+          name: 'given no entries, an empty question or symbols only, when matched, then nothing matches'
+        - kind: test_function
+          name: 'given the entry list changed after creation, when matched, then the matcher keeps what it was given'
+        - kind: test_function
+          name: 'given bad entries or options, when created, then it throws a TypeError'
+        - kind: test_function
+          name: 'given the same question twice, when matched, then the matches are equal'
+        - kind: test_function
+          name: 'given a question that matches an entry, when answered, then the stored answer comes back and the provider is never called'
+        - kind: test_function
+          name: 'given a question with no match, when answered, then the provider answers with the same input'
+        - kind: test_function
+          name: 'given a hit and a miss, when events are reported, then they carry the entry id and score but never the question or answer text'
+        - kind: test_function
+          name: 'given a matcher that throws, when answered, then the provider answers and an error event is reported'
+        - kind: test_function
+          name: 'given an event sink that throws, when answered, then the answer is unaffected'
+        - kind: test_function
+          name: 'given a follow-up turn with history, when it matches an entry, then the stored answer is still used'
+        - kind: test_function
+          name: 'given the FAQ in front of the answer cache, when the same questions repeat, then FAQ matches skip both and other questions are generated once and cached'
+        - kind: test_function
+          name: 'given bad arguments, when created, then it throws a TypeError'
+    - path: src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given an empty title with headings, when mapped, then the title is the heading path with no leading separator'
+        - kind: test_function
+          name: 'given a hit scoring exactly the minimum, when filtered, then it is kept'
+        - kind: test_function
+          name: 'given hits, when mapped, then the text becomes content and the title carries the heading path'
+        - kind: test_function
+          name: 'given a retriever, when the pipeline asks, then the query reaches it with the limit and the hits come back as documents'
+        - kind: test_function
+          name: 'given a budget, when hits are too long, then they are fitted before they reach the documents'
+        - kind: test_function
+          name: 'given a minimum score, when hits score lower, then they are left out'
+        - kind: test_function
+          name: 'given a query hook, when it rewrites the question from the history, then the retriever gets the rewritten text and an empty rewrite skips retrieval'
+        - kind: test_function
+          name: 'given a retriever that returns malformed hits, when asked, then the hook throws a TypeError'
+        - kind: test_function
+          name: 'given bad options, when created, then it throws a TypeError'
+        - kind: test_function
+          name: 'given the hook, when typed, then it fits the pipeline retrieve slot'
+        - kind: test_function
+          name: 'given a question about cancelling, when the pipeline runs, then the retrieved chunk reaches generate and the result with its heading path'
+        - kind: test_function
+          name: 'given a question nothing matches, when the pipeline runs, then generate gets no documents'
+        - kind: test_function
+          name: 'given a retriever that fails, when the pipeline runs, then it answers CHAT_UNAVAILABLE at the retrieve stage and never generates'
+        - kind: test_function
+          name: 'given concurrent identical questions, when the pipeline runs, then each gets the same documents'
+        - kind: test_function
+          name: 'given signed history, when retrieval is wired, then the turns have the same wire format, carry no documents and verify on the next request'
+        - kind: test_function
+          name: 'given an FAQ entry and the answer cache around the provider, when the same questions repeat, then the provider is called only for the unmatched question and only once'
+        - kind: test_function
+          name: 'given a corpus edit, when the retriever is rebuilt, then the cache key changes and the old answer is not served'
+        - kind: test_function
+          name: 'given the BM25 retriever directly, when used as a Retriever, then it fits the hook with no adapter'
+        - kind: test_function
+          name: 'given the retrieval entry, when its runtime exports are listed, then exactly the documented names are exported'
+        - kind: test_function
+          name: 'given the server entry, when its exports are listed, then every retrieval name is the same value and the legacy, core and provider names stay'
+        - kind: test_function
+          name: 'given package.json, when its exports map is read, then ./retrieval points at the packaged files and the earlier entries stay'
+        - kind: test_function
+          name: 'given the public types, when imported from the server entry, then they resolve with their documented shapes'
+        - kind: test_function
+          name: 'given options typed with the public types, when passed to the entry functions, then they are accepted and applied end to end'
+  scope:
+    - path: src/lib/retrieval/index.ts
+      reason: 'Re-export barrel for the ./retrieval entry; proven by the exact runtime-name and server-identity tests in retrieval-pipeline.unit.test.ts.'
+    - path: src/lib/retrieval/util.ts
+      reason: 'Internal helpers (code point slicing, SHA-256 hex, canonical JSON, abort check) with no public artifact; exercised through the chunker, budget, version, cache and retriever tests.'
+    - path: src/lib/server.ts
+      reason: 'Adds export * from ./retrieval/index.js beside core and providers; proven by the server identity test in retrieval-pipeline.unit.test.ts.'
+    - path: package.json
+      reason: 'Adds the ./retrieval exports entry (types and default under dist/retrieval); proven by the package.json exports test in retrieval-pipeline.unit.test.ts.'
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C3 decisions (synonym scope, no fallback sections, SHA-256 and full-question key, a cache hit returns only text and coalesced callers share the first result, fs loader skipped).'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C3 tracker line at closeout.'
+    - path: dist/retrieval/types.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/types.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/util.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/util.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/chunker.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/chunker.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/bm25.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/bm25.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/budget.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/budget.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/version.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/version.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/sources.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/sources.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/answer-cache.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/answer-cache.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/faq.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/faq.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/pipeline.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/pipeline.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/index.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/index.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/server.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/server.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+  read:
+    - src/lib/core/types.ts
+    - src/lib/core/pipeline.ts
+    - src/lib/providers/generate.ts
+    - src/lib/providers/health.ts
+    - manifests/provider-health-busy-skip.manifest.yaml
+    - docs/plans/v1-rag/decisions-log.md
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/retrieval/chunker.unit.test.ts
+      - src/__tests__/unit/retrieval/bm25.unit.test.ts
+      - src/__tests__/unit/retrieval/bm25-parity.unit.test.ts
+      - src/__tests__/unit/retrieval/budget.unit.test.ts
+      - src/__tests__/unit/retrieval/version.unit.test.ts
+      - src/__tests__/unit/retrieval/sources.unit.test.ts
+      - src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+      - src/__tests__/unit/retrieval/faq.unit.test.ts
+      - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+      - src/__tests__/unit/providers/health.unit.test.ts
+      - src/__tests__/unit/providers/keyring-caps.unit.test.ts
+      - src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+      - src/__tests__/unit/providers/extra-body.unit.test.ts
+      - src/__tests__/unit/providers/keyring.unit.test.ts
+      - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+      - src/__tests__/unit/providers/anthropic.unit.test.ts
+      - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+      - src/__tests__/unit/core/history-caps.unit.test.ts
+      - src/__tests__/unit/core/hmac.unit.test.ts
+      - src/__tests__/unit/core/signed-history.unit.test.ts
+      - src/__tests__/unit/core/client-history.unit.test.ts
+      - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+      - src/__tests__/unit/core/public-exports.unit.test.ts
+      - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+      - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+      - src/__tests__/unit/characterization
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/retrieval/chunker.unit.test.ts
+    - src/__tests__/unit/retrieval/bm25.unit.test.ts
+    - src/__tests__/unit/retrieval/bm25-parity.unit.test.ts
+    - src/__tests__/unit/retrieval/budget.unit.test.ts
+    - src/__tests__/unit/retrieval/version.unit.test.ts
+    - src/__tests__/unit/retrieval/sources.unit.test.ts
+    - src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+    - src/__tests__/unit/retrieval/faq.unit.test.ts
+    - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+    - src/__tests__/unit/providers/health.unit.test.ts
+    - src/__tests__/unit/providers/keyring-caps.unit.test.ts
+    - src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+    - src/__tests__/unit/providers/extra-body.unit.test.ts
+    - src/__tests__/unit/providers/keyring.unit.test.ts
+    - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+    - src/__tests__/unit/providers/anthropic.unit.test.ts
+    - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+    - src/__tests__/unit/core/history-caps.unit.test.ts
+    - src/__tests__/unit/core/hmac.unit.test.ts
+    - src/__tests__/unit/core/signed-history.unit.test.ts
+    - src/__tests__/unit/core/client-history.unit.test.ts
+    - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+    - src/__tests__/unit/core/public-exports.unit.test.ts
+    - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+    - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+    - src/__tests__/unit/characterization
+  - [pnpm, lint]
+  - [pnpm, check]
+  - [pnpm, package]
+  - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
+created: '2026-12-19T00:07:51Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-19T00:35:00Z'
+  summary: >
+    The C1 pipeline can now be grounded in an app's own docs through a new ./retrieval entry (re-exported from ./server). Added src/lib/retrieval:
+    a Retriever interface (retrieve(query, {limit, signal}) with optional version()), a heading-aware Markdown chunker (ATX headings, fenced code,
+    heading path, size and overlap by code points, deterministic ids), a configurable BM25 retriever ported from Queue (k1, b, field boosts, optional
+    stopwords, synonyms with scope both or query, NFKC lowercase tokenizer, deterministic ties, bounded query and limit; independent oracle parity test),
+    context budgets (fitHitsToBudget), a SHA-256 corpus version over canonical JSON (golden hash), knowledge sources (memory, markdown string, files map)
+    with createKnowledgeRetriever, an answer cache (key = SHA-256 of normalized question, corpus version, config version and variant; bounded LRU memory
+    cache; Cloudflare Cache API cache with an injected cache object; single-flight withAnswerCache that fails open and caches only the first turn by
+    default), an FAQ matcher and short-circuit, and createRetrieveHook/hitsToDocuments for the existing retrieve step. pipeline.ts, the signed-history
+    wire format, legacy exports and characterization tests are untouched. package.json gains ./retrieval; dist regenerated. Node fs loader, markdown
+    stripping and fallback sections were skipped by decision.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: blocking,
+        summary: 'Plan review round 1 (Sonnet 5.5) BLOCKED on 4 test gaps, no design change: cache key not pinned, Object prototype names untested, locked defaults unpinned, default memory cache bound unpinned. All fixed in one revision with advisories A2-A7 (envelope documented, exact-text chunker case, numeric synonymScope both test, full-question key, decisions row, version source failing during a flight). Delta review blocked once more on a manifest sentence (input bounded upstream by maxMessageChars), added; no further review needed.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Implementation review round 1 (Sonnet 5.5) APPROVED, no blockers: it ran the whole validate-list vitest (30 files, 551 tests), ran 7 mutants of its own on a scratch copy (6 killed; the survivor is an equivalent mutant, the question cap in the empty-question bypass check), confirmed BM25 matches Queue formula, revisions 3 and 4 legitimate, dist consistent. It did NOT run lint, check or package itself.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Red = red run skipped, feature absent (the retrieval modules did not exist; lock red evidence is exit code 1 from missing imports). Before the lock the implementation was drafted once to prove the tests satisfiable, then removed so the red was genuine. Mutation check by the implementer (Claude Sonnet 5.5, Claude Code): 54 mutants, first pass 47 killed and 7 survived (packing budget boundary, zero field boost document frequency, plain-object config, expired-first eviction, emoji removal, minScore boundary, empty-title heading path); 7 tests added through plan revise, then all 54 killed. M41 was killed through an unhandled rejection.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Revisions: lock revision 1; promote counted as 2; revise to 3 (7 mutation tests, --stash-implementation); revise to 4 (E301: declare the 106 own attributes and methods of the 31 types.ts interfaces, 318 artifacts added in total, --preserve-red-evidence). Post-lock revise budget of 2 is fully used.'
+      }
+    - {
+        source: reviewer,
+        severity: advisory,
+        summary: 'Open advisories for a small child C3b: (1) chunker.ts HEADING and the trailing-hash strip regex are quadratic on one very long line of spaces or tabs after "# " (trim the line before matching; app-authored content, not a security blocker); (2) bm25.ts version memo keeps a rejected promise forever if the first hash attempt fails (clear the memo on rejection). Also: a cache hit returns only {text} and coalesced callers get copies (documented, decisions row 27); GenerateInput has no abort signal, revisit single-flight when C6 adds one; Node fs loader, markdown stripping and fallback sections skipped (decisions rows 23, 25); the retrieve hook gets no AbortSignal from the pipeline (C6); the manifest carries 318 interface-attribute artifacts.'
+      }
+  validation:
+    - {
+        command: [npx, vitest, run, <17 declared files and directories>],
+        status: passed,
+        summary: '30 files, 551 tests passed (12.7 s); retrieval directory 9 files, 217 tests'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            validate,
+            manifests/retrieval-bm25.manifest.yaml,
+            --mode,
+            implementation
+          ],
+        status: passed,
+        summary: 'PASS (28.6 s after declaring the interface attributes); behavioral with --check-assertions PASS at plan time (13.7 s)'
+      }
+    - {
+        command: [pnpm, lint],
+        status: passed,
+        summary: '0 errors, 3 pre-existing warnings in Svelte components (10.3 s)'
+      }
+    - {
+        command: [pnpm, check],
+        status: passed,
+        summary: '443 files, 0 errors, 0 warnings (13.6 s)'
+      }
+    - {
+        command: [pnpm, package],
+        status: passed,
+        summary: 'dist regenerated (8.4 s): dist/retrieval 22 new files plus dist/server.js and dist/server.d.ts, exactly the declared list; Node smoke import from dist/retrieval and dist/server: 12 functions identical on both entries, pipeline with createRetrieveHook returned the expected document'
+      }
+    - { command: [pnpm, quality:changed], status: passed, summary: 'clean' }
+    - {
+        command: [./scripts/maid, plan, lock],
+        status: passed,
+        summary: '50.8 s wall (over 60 s CPU); revise to revision 3 took 32 s; revise to revision 4 took 2 s'
+      }
+    - {
+        command: [python3, mutate.py (54 mutants, scratchpad)],
+        status: passed,
+        summary: '54 of 54 killed after 7 tests were added (first pass 47 of 54); each pass of 27 mutants took about 4 minutes (over 60 s)'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            verify,
+            --profile,
+            handoff,
+            --since,
+            maid-baseline-2026-12,
+            --file-tracking-scope,
+            task,
+            --plan-lock-scope,
+            task
+          ],
+        status: passed,
+        summary: '9/9 stages passed (143 s, over 60 s: includes the task test run); rerun after the Outcome and docs edits: PASS, 9/9, 106 s'
+      }

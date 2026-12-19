@@ -21,6 +21,10 @@
 			"types": "./dist/providers/index.d.ts",
 			"default": "./dist/providers/index.js"
 		},
+		"./retrieval": {
+			"types": "./dist/retrieval/index.d.ts",
+			"default": "./dist/retrieval/index.js"
+		},
 		"./sveltekit": {
 			"types": "./dist/sveltekit/index.d.ts",
 			"default": "./dist/sveltekit/index.js"
