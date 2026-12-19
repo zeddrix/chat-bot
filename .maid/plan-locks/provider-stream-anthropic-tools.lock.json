@@ -1,0 +1,2113 @@
+{
+  "manifest_path": "manifests/provider-stream-anthropic-tools.manifest.yaml",
+  "manifest_hash": "sha256-contract:3c852f0b2ddf665bca311403a850ac8806c01b17bfa9fecf39ade9d30432d6cd",
+  "test_hashes": {
+    "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts": "sha256:0e86906c8af5f0ab76281fea5cd78bb836549492c37895725b63092566963dc9",
+    "src/__tests__/unit/providers/stream-anthropic.unit.test.ts": "sha256:b3cc64409aa8e7c172fe2cb7c8c90d7c4f2910b40359c888e6b506b029062ff4",
+    "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts": "sha256:cb817a571252371b2e104d1a21391324361e8b4046b9dccbc949d756508e4a10",
+    "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts": "sha256:eac7377636a5d93b5354ba1518a9a7626120e8569aaaae6ec916a8711b01eca0",
+    "src/__tests__/unit/tools/stream-tools.unit.test.ts": "sha256:ad4a79edc2934121514f1f1e4a9f7550217abd226e6b3a48fbf7f0c6baa62a23",
+    "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+    "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+    "src/__tests__/unit/providers/stream-wrappers.unit.test.ts": "sha256:2cd1f0b199b26d2e860c3d1c424b93a3a45f4a872dc4122d3c0090e0ce1ffa41",
+    "src/__tests__/unit/providers/stream-fallback.unit.test.ts": "sha256:28d95dfb5e5a6462d7fb977f27c9d7e2968196e3b22e7bb5d393b03cec9c70c6",
+    "src/__tests__/unit/providers/stream-openai.unit.test.ts": "sha256:65844fe1811d1ac8dac49fe00e212340dada383f3f2f3e3cdc31e14f1dc4bd91",
+    "src/__tests__/unit/providers/stream-timers.unit.test.ts": "sha256:45f10703d13f368fceb18052032ddb87435d7a9c0baef14ce29a790b2e4767d8",
+    "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts": "sha256:5187ffd89732772a9137f391974e3b53f7c7d8333a4b1a7f47ebb54e85fa1f99",
+    "src/__tests__/unit/providers/sse-parser.unit.test.ts": "sha256:ababb634dae75adeef9ce5531dc9c604474c5dca2ec830ef584757e4527d49db",
+    "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+    "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce",
+    "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+    "src/__tests__/unit/providers/tool-wire.unit.test.ts": "sha256:d9194631aac5d48a67ce25a8b5c68c9b74f2310db777a575284c907bab454dd7",
+    "src/__tests__/unit/tools/schema.unit.test.ts": "sha256:661923dde18ec94661b2d4af9287a059f835a1a33a8cd0b8b019a8aba88e42c8",
+    "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:149bb37bb7ebcafce98b6b41df08ab841012552a52381d6edf0596c373dcb835",
+    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+    "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+    "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+    "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+    "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+    "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c"
+  },
+  "created_at": "2026-12-19T08:22:22.134938+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:02b9cfe8bbaa9915967ce08e6ae5586359d1c570def4d088ad3af545ca16cb09",
+      "prior_test_hashes": {
+        "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts": "sha256:0e86906c8af5f0ab76281fea5cd78bb836549492c37895725b63092566963dc9",
+        "src/__tests__/unit/providers/stream-anthropic.unit.test.ts": "sha256:1e746ed86a0827b9c4d60a59e4ba81252edaf4cc259e46bd22e96de30bfefa76",
+        "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts": "sha256:cb817a571252371b2e104d1a21391324361e8b4046b9dccbc949d756508e4a10",
+        "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts": "sha256:eac7377636a5d93b5354ba1518a9a7626120e8569aaaae6ec916a8711b01eca0",
+        "src/__tests__/unit/tools/stream-tools.unit.test.ts": "sha256:ad4a79edc2934121514f1f1e4a9f7550217abd226e6b3a48fbf7f0c6baa62a23",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/providers/stream-wrappers.unit.test.ts": "sha256:2cd1f0b199b26d2e860c3d1c424b93a3a45f4a872dc4122d3c0090e0ce1ffa41",
+        "src/__tests__/unit/providers/stream-fallback.unit.test.ts": "sha256:28d95dfb5e5a6462d7fb977f27c9d7e2968196e3b22e7bb5d393b03cec9c70c6",
+        "src/__tests__/unit/providers/stream-openai.unit.test.ts": "sha256:65844fe1811d1ac8dac49fe00e212340dada383f3f2f3e3cdc31e14f1dc4bd91",
+        "src/__tests__/unit/providers/stream-timers.unit.test.ts": "sha256:45f10703d13f368fceb18052032ddb87435d7a9c0baef14ce29a790b2e4767d8",
+        "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts": "sha256:5187ffd89732772a9137f391974e3b53f7c7d8333a4b1a7f47ebb54e85fa1f99",
+        "src/__tests__/unit/providers/sse-parser.unit.test.ts": "sha256:ababb634dae75adeef9ce5531dc9c604474c5dca2ec830ef584757e4527d49db",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce",
+        "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+        "src/__tests__/unit/providers/tool-wire.unit.test.ts": "sha256:d9194631aac5d48a67ce25a8b5c68c9b74f2310db777a575284c907bab454dd7",
+        "src/__tests__/unit/tools/schema.unit.test.ts": "sha256:661923dde18ec94661b2d4af9287a059f835a1a33a8cd0b8b019a8aba88e42c8",
+        "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:149bb37bb7ebcafce98b6b41df08ab841012552a52381d6edf0596c373dcb835",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c"
+      },
+      "revised_at": "2026-12-19T08:22:53.977236+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/provider-stream-anthropic-tools.manifest.yaml -> manifests/provider-stream-anthropic-tools.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:1faa38238cb9ddc7fc54498ded68e5016d3e2de5dbc4f9c9b97bc17f4c62c975",
+      "prior_test_hashes": {
+        "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts": "sha256:0e86906c8af5f0ab76281fea5cd78bb836549492c37895725b63092566963dc9",
+        "src/__tests__/unit/providers/stream-anthropic.unit.test.ts": "sha256:1e746ed86a0827b9c4d60a59e4ba81252edaf4cc259e46bd22e96de30bfefa76",
+        "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts": "sha256:cb817a571252371b2e104d1a21391324361e8b4046b9dccbc949d756508e4a10",
+        "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts": "sha256:eac7377636a5d93b5354ba1518a9a7626120e8569aaaae6ec916a8711b01eca0",
+        "src/__tests__/unit/tools/stream-tools.unit.test.ts": "sha256:ad4a79edc2934121514f1f1e4a9f7550217abd226e6b3a48fbf7f0c6baa62a23",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/providers/stream-wrappers.unit.test.ts": "sha256:2cd1f0b199b26d2e860c3d1c424b93a3a45f4a872dc4122d3c0090e0ce1ffa41",
+        "src/__tests__/unit/providers/stream-fallback.unit.test.ts": "sha256:28d95dfb5e5a6462d7fb977f27c9d7e2968196e3b22e7bb5d393b03cec9c70c6",
+        "src/__tests__/unit/providers/stream-openai.unit.test.ts": "sha256:65844fe1811d1ac8dac49fe00e212340dada383f3f2f3e3cdc31e14f1dc4bd91",
+        "src/__tests__/unit/providers/stream-timers.unit.test.ts": "sha256:45f10703d13f368fceb18052032ddb87435d7a9c0baef14ce29a790b2e4767d8",
+        "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts": "sha256:5187ffd89732772a9137f391974e3b53f7c7d8333a4b1a7f47ebb54e85fa1f99",
+        "src/__tests__/unit/providers/sse-parser.unit.test.ts": "sha256:ababb634dae75adeef9ce5531dc9c604474c5dca2ec830ef584757e4527d49db",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce",
+        "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+        "src/__tests__/unit/providers/tool-wire.unit.test.ts": "sha256:d9194631aac5d48a67ce25a8b5c68c9b74f2310db777a575284c907bab454dd7",
+        "src/__tests__/unit/tools/schema.unit.test.ts": "sha256:661923dde18ec94661b2d4af9287a059f835a1a33a8cd0b8b019a8aba88e42c8",
+        "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:149bb37bb7ebcafce98b6b41df08ab841012552a52381d6edf0596c373dcb835",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c"
+      },
+      "revised_at": "2026-12-19T08:48:42.698051+00:00",
+      "reason": "Declare AnthropicStreamOptions in anthropic-stream.ts (AnthropicOptions extends it) because MAID keys attribute artifacts by name per file and firstByteTimeoutMs, idleTimeoutMs, maxOutputChars already exist on OpenAICompatibleOptions in types.ts; the handoff verify failed E301 on four earlier manifests. Test change: stream-anthropic.unit.test.ts uses the type.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.firstByteTimeoutMs",
+          "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.firstByteTimeoutMs:kind=attribute",
+          "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.firstByteTimeoutMs:of=AnthropicStreamOptions",
+          "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.idleTimeoutMs",
+          "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.idleTimeoutMs:kind=attribute",
+          "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.idleTimeoutMs:of=AnthropicStreamOptions",
+          "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.maxOutputChars",
+          "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.maxOutputChars:kind=attribute",
+          "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.maxOutputChars:of=AnthropicStreamOptions",
+          "src/lib/providers/anthropic-stream.ts:interface:AnthropicStreamOptions",
+          "src/lib/providers/anthropic-stream.ts:interface:AnthropicStreamOptions:kind=interface"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T08:49:00.008089+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts src/__tests__/unit/providers/stream-anthropic.unit.test.ts src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts src/__tests__/unit/tools/stream-tools.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/providers/stream-wrappers.unit.test.ts src/__tests__/unit/providers/stream-fallback.unit.test.ts src/__tests__/unit/providers/stream-openai.unit.test.ts src/__tests__/unit/providers/stream-timers.unit.test.ts src/__tests__/unit/providers/openai-stream-reader.unit.test.ts src/__tests__/unit/providers/sse-parser.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/tool-wire.unit.test.ts src/__tests__/unit/tools/schema.unit.test.ts src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/abort-pipeline.unit.test.ts",
+        "exit_code": 1,
+        "output_tail": "Caused by: Error: Failed to load url ./anthropic-stream-harness.js (resolved id: ./anthropic-stream-harness.js) in /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/providers/stream-anthropic.unit.test.ts. Does the file exist?\n \u276f loadAndTransform node_modules/.pnpm/vite@5.4.21_@types+node@20.19.43/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[4/5]\u23af\n\n FAIL  src/__tests__/unit/providers/stream-anthropic.unit.test.ts [ src/__tests__/unit/providers/stream-anthropic.unit.test.ts ]\nError: Cannot find module './anthropic-stream-harness.js' imported from '/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/providers/stream-anthropic.unit.test.ts'\n \u276f src/__tests__/unit/providers/stream-anthropic.unit.test.ts:5:31\n      4| import { ProviderError } from '../../../lib/providers/errors.js';\n      5| import type {\n      6|  AnthropicOptions,\n       |                 ^\n      7|  ProviderErrorCode,\n      8|  ProviderEvent,\n\nCaused by: Error: Failed to load url ./anthropic-stream-harness.js (resolved id: ./anthropic-stream-harness.js) in /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/providers/stream-anthropic.unit.test.ts. Does the file exist?\n \u276f loadAndTransform node_modules/.pnpm/vite@5.4.21_@types+node@20.19.43/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[5/5]\u23af\n",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:CreateCall.options",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:CreateCall.options:kind=attribute",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:CreateCall.options:of=CreateCall",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:CreateCall.params",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:CreateCall.params:kind=attribute",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:CreateCall.params:of=CreateCall",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStream.state",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStream.state:kind=attribute",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStream.state:of=FakeStream",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStreamState.aborted",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStreamState.aborted:kind=attribute",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStreamState.aborted:of=FakeStreamState",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStreamState.iterators",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStreamState.iterators:kind=attribute",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStreamState.iterators:of=FakeStreamState",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStreamState.nexts",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStreamState.nexts:kind=attribute",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStreamState.nexts:of=FakeStreamState",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStreamState.returns",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStreamState.returns:kind=attribute",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:FakeStreamState.returns:of=FakeStreamState",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:MESSAGE_STOP",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:MESSAGE_STOP:kind=attribute",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:PING",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:attribute:PING:kind=attribute",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:abortError",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:abortError:kind=function",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:abortError:returns=Error",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:blockStop",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:blockStop:arg=index:type=number:default=None",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:blockStop:kind=function",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:blockStop:returns=Record<string, unknown>",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:controlledStream",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:controlledStream:arg=events:type=ReadonlyArray<unknown>:default=[]",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:controlledStream:arg=options:type={ end?: 'close' | 'stall' | 'error'; error?: unknown; ignoresSignal?: boolean }:default={}",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:controlledStream:kind=function",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:controlledStream:returns=FakeStream",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:errorEvent",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:errorEvent:arg=message:type=string:default='upstream detail'",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:errorEvent:arg=type:type=string:default=None",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:errorEvent:kind=function",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:errorEvent:returns=Record<string, unknown>",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:expectClean",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:expectClean:arg=signal:type=AbortSignal | undefined:default=None",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:expectClean:arg=stream:type=FakeStream | undefined:default=undefined",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:expectClean:kind=function",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:expectClean:returns=void",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:fakeClient",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:fakeClient:arg=script:type=(call: CreateCall, index: number) => Reply | Promise<Reply>:default=None",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:fakeClient:kind=function",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:fakeClient:returns={ client: AnthropicClientLike; create: ReturnType<typeof vi.fn>; calls: CreateCall[] }",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:jsonDelta",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:jsonDelta:arg=index:type=number:default=None",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:jsonDelta:arg=partial:type=string:default=None",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:jsonDelta:kind=function",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:jsonDelta:returns=Record<string, unknown>",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:messageDelta",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:messageDelta:arg=options:type={ stopReason?: string | null; category?: string; output?: number; input?: number }:default={}",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:messageDelta:kind=function",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:messageDelta:returns=Record<string, unknown>",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:messageStart",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:messageStart:arg=options:type={ model?: string; input?: number; output?: number }:default={}",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:messageStart:kind=function",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:messageStart:returns=Record<string, unknown>",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:textDelta",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:textDelta:arg=content:type=string:default=None",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:textDelta:arg=index:type=number:default=None",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:textDelta:kind=function",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:textDelta:returns=Record<string, unknown>",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:textStart",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:textStart:arg=index:type=number:default=None",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:textStart:kind=function",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:textStart:returns=Record<string, unknown>",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:toolStart",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:toolStart:arg=id:type=string:default=None",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:toolStart:arg=index:type=number:default=None",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:toolStart:arg=name:type=string:default=None",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:toolStart:kind=function",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:toolStart:returns=Record<string, unknown>",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:toolTurn",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:toolTurn:arg=calls:type=ReadonlyArray<{ id: string; name: string; input: ReadonlyArray<string> }>:default=None",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:toolTurn:arg=options:type={ preamble?: ReadonlyArray<string>; input?: number; output?: number }:default={}",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:toolTurn:kind=function",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:toolTurn:returns=Record<string, unknown>[]",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:turn",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:turn:arg=options:type={ model?: string; input?: number; output?: number; stopReason?: string }:default={}",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:turn:arg=parts:type=ReadonlyArray<string>:default=None",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:turn:kind=function",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:function:turn:returns=Record<string, unknown>[]",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:interface:CreateCall",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:interface:CreateCall:kind=interface",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:interface:FakeStream",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:interface:FakeStream:kind=interface",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:interface:FakeStreamState",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:interface:FakeStreamState:kind=interface",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:method:FakeStream.attach",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:method:FakeStream.attach:kind=method",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:method:FakeStream.attach:of=FakeStream",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:method:FakeStream.end",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:method:FakeStream.end:kind=method",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:method:FakeStream.end:of=FakeStream",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:method:FakeStream.fail",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:method:FakeStream.fail:kind=method",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:method:FakeStream.fail:of=FakeStream",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:method:FakeStream.push",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:method:FakeStream.push:kind=method",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:method:FakeStream.push:of=FakeStream",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:type:Reply",
+      "src/__tests__/unit/providers/anthropic-stream-harness.ts:type:Reply:kind=type",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given %s, when the stream ends, then the stream is closed exactly once, one attempt event is sent and nothing is left running",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given %s, when the stream ends, then the stream is closed exactly once, one attempt event is sent and nothing is left running:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a consumer that breaks out of the loop early, when the loop exits, then the stream is closed exactly once with one aborted attempt event",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a consumer that breaks out of the loop early, when the loop exits, then the stream is closed exactly once with one aborted attempt event:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a failure after the first delta, when chained, then the error is thrown, the delta stays and the next member is never called",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a failure after the first delta, when chained, then the error is thrown, the delta stays and the next member is never called:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a health check that passes, when wrapped, then the stream is forwarded and a skipped check never touches the SDK",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a health check that passes, when wrapped, then the stream is forwarded and a skipped check never touches the SDK:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a rate limited request, when chained, then the next member answers",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a rate limited request, when chained, then the next member answers:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a refusal before any text, when chained, then the chain stops and does not try the next member",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a refusal before any text, when chained, then the chain stops and does not try the next member:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a return issued while a read is pending and the caller aborts, when the abort fires, then the read rejects and the stream is closed once",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a return issued while a read is pending and the caller aborts, when the abort fires, then the read rejects and the stream is closed once:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a return issued while a read is pending, when the next event arrives, then the pending read resolves first and the return then closes the stream once",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a return issued while a read is pending, when the next event arrives, then the pending read resolves first and the return then closes the stream once:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a stream that threw, when it is pulled again, then it is finished and the error is not repeated",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a stream that threw, when it is pulled again, then it is finished and the error is not repeated:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a timer trip then an abort then a return in quick succession, when they land, then the stream closes once and one attempt event with the first cause is sent",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given a timer trip then an abort then a return in quick succession, when they land, then the stream closes once and one attempt event with the first cause is sent:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given an event sink that starts another stream on the same provider, when the first stream reports, then both complete independently",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given an event sink that starts another stream on the same provider, when the first stream reports, then both complete independently:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given an overloaded stream that fails before any event, when chained, then the next member answers and the failed stream was closed once",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given an overloaded stream that fails before any event, when chained, then the next member answers and the failed stream was closed once:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given events that arrive after the timeout closed the stream, when they are pushed, then they are never delivered",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given events that arrive after the timeout closed the stream, when they are pushed, then they are never delivered:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given generateWithProviderStream, when it runs an anthropic provider, then it streams with the pipeline signal and system prompt",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given generateWithProviderStream, when it runs an anthropic provider, then it streams with the pipeline signal and system prompt:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given many deltas, tool blocks and usage that arrives last, when streamed, then the order is deltas, tool_calls, usage, done",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given many deltas, tool blocks and usage that arrives last, when streamed, then the order is deltas, tool_calls, usage, done:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given repeated returns and pulls after the end, when they happen, then each is idempotent and no extra request is made",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given repeated returns and pulls after the end, when they happen, then each is idempotent and no extra request is made:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given several next calls issued without waiting, when they settle, then they resolve in order with no duplicate or lost event and one request",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given several next calls issued without waiting, when they settle, then they resolve in order with no duplicate or lost event and one request:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given two streams interleaved on one provider, when one is aborted, then the other still completes and each stream is closed once",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts:given two streams interleaved on one provider, when one is aborted, then the other still completes and each stream is closed once:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given a delta with a null stop reason, when pushed, then the stream is not finished",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given a delta with a null stop reason, when pushed, then the stream is not finished:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given a repeated start for the same index, when pushed, then the first id and name win and the fragments keep appending",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given a repeated start for the same index, when pushed, then the first id and name win and the fragments keep appending:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given a stop event, when pushed, then the step is done and the summary says stopped and finished",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given a stop event, when pushed, then the step is done and the summary says stopped and finished:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given a stop reason with a refusal category, when pushed, then both are captured and an overlong or non string category is dropped",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given a stop reason with a refusal category, when pushed, then both are captured and an overlong or non string category is dropped:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given a text block that starts with text, when pushed, then that text counts as a delta",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given a text block that starts with text, when pushed, then that text counts as a delta:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given a tool block with split JSON, when pushed, then the arguments are the concatenated fragments and the block start clears the first chunk timer",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given a tool block with split JSON, when pushed, then the arguments are the concatenated fragments and the block start clears the first chunk timer:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given a tool block without input fragments, when summarised, then the arguments are an empty object",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given a tool block without input fragments, when summarised, then the arguments are an empty object:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given an error event, when pushed, then the step fails with a known type or unknown and the message is never kept",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given an error event, when pushed, then the step fails with a known type or unknown and the message is never kept:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given block indexes that are negative, fractional, text, missing or beyond 1023, when started, then the entry is dropped and 1023 is kept",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given block indexes that are negative, fractional, text, missing or beyond 1023, when started, then the entry is dropped and 1023 is kept:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given blocks that arrive out of order, when summarised, then calls are sorted by block index",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given blocks that arrive out of order, when summarised, then calls are sorted by block index:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given counts that are not finite numbers, when pushed, then they are ignored",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given counts that are not finite numbers, when pushed, then they are ignored:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given empty text, thinking, signature and citation deltas, when pushed, then no text is produced and the first chunk timer is not cleared",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given empty text, thinking, signature and citation deltas, when pushed, then no text is produced and the first chunk timer is not cleared:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given event types the reader does not know, when pushed, then they are ignored without counting",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given event types the reader does not know, when pushed, then they are ignored without counting:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given fragments for a block that never started or that is not a tool block, when pushed, then they are dropped",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given fragments for a block that never started or that is not a tool block, when pushed, then they are dropped:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given more than sixteen tool blocks, when pushed, then only the first sixteen are kept",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given more than sixteen tool blocks, when pushed, then only the first sixteen are kept:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given non string ids, names and fragments, when pushed, then they become empty strings and nothing throws",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given non string ids, names and fragments, when pushed, then they become empty strings and nothing throws:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given prototype names as ids, names and keys, when pushed, then they stay plain data and nothing global changes",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given prototype names as ids, names and keys, when pushed, then they stay plain data and nothing global changes:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given text and tool arguments over the output cap, when pushed, then the step that crosses the cap is flagged and exactly at the cap is not",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given text and tool arguments over the output cap, when pushed, then the step that crosses the cap is flagged and exactly at the cap is not:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given text deltas inside blocks, when pushed, then each delta yields its text and the block frames yield nothing",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given text deltas inside blocks, when pushed, then each delta yields its text and the block frames yield nothing:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given the same events fed to two readers, when summarised, then the results are equal and the readers share no state",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given the same events fed to two readers, when summarised, then the results are equal and the readers share no state:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given the served model in the start message, when pushed, then the summary names it and a non string model is ignored",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given the served model in the start message, when pushed, then the summary names it and a non string model is ignored:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given tools were not sent, when tool blocks arrive, then they are ignored and counted nowhere",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given tools were not sent, when tool blocks arrive, then they are ignored and counted nowhere:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given usage in the start and delta messages, when pushed, then the latest finite counts win and only the delta clears the first chunk timer",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given usage in the start and delta messages, when pushed, then the latest finite counts win and only the delta clears the first chunk timer:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given values that are not events, when pushed, then they are counted as malformed and never echoed",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts:given values that are not events, when pushed, then they are counted as malformed and never echoed:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given %s just before the timeout, when more time passes, then the first chunk timer is cleared for good",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given %s just before the timeout, when more time passes, then the first chunk timer is cleared for good:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a call that ignores the abort signal, when the first chunk timeout fires, then the stream ends at once and the late stream is closed when it finally arrives",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a call that ignores the abort signal, when the first chunk timeout fires, then the stream ends at once and the late stream is closed when it finally arrives:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a consumer that pauses between events, when it is slow, then the idle timer is not running and the stream resumes intact",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a consumer that pauses between events, when it is slow, then the idle timer is not running and the stream resumes intact:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a consumer that stopped pulling, when the total timer fires, then the stream is closed at once and the next pull throws TIMEOUT",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a consumer that stopped pulling, when the total timer fires, then the stream is closed at once and the next pull throws TIMEOUT:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a first chunk timeout longer than the total timeout, when nothing arrives, then the total timer wins with phase total",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a first chunk timeout longer than the total timeout, when nothing arrives, then the total timer wins with phase total:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a quiet stream after the first delta, when the idle timeout is N, then data at N minus one resets it and N without data throws TIMEOUT with phase idle",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a quiet stream after the first delta, when the idle timeout is N, then data at N minus one resets it and N without data throws TIMEOUT with phase idle:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a read that fails right after the caller aborted, when the failure surfaces, then ABORTED wins over the failure mapping",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a read that fails right after the caller aborted, when the failure surfaces, then ABORTED wins over the failure mapping:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a request whose response never arrives, when the first chunk timeout fires, then the call is aborted and the timeout has the same phase",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a request whose response never arrives, when the first chunk timeout fires, then the call is aborted and the timeout has the same phase:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a stream that finishes in time, when it ends, then no timer is left running",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a stream that finishes in time, when it ends, then no timer is left running:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a stream that keeps pinging forever, when the total timeout is N, then N minus one is alive and N throws TIMEOUT with phase total",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a stream that keeps pinging forever, when the total timeout is N, then N minus one is alive and N throws TIMEOUT with phase total:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a stream that sends nothing, when the first chunk timeout is N, then N minus one does not fire and N throws TIMEOUT with phase first_chunk",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given a stream that sends nothing, when the first chunk timeout is N, then N minus one does not fire and N throws TIMEOUT with phase first_chunk:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort after the request answered and before the first event, when it fires, then ABORTED is thrown and the stream is closed",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort after the request answered and before the first event, when it fires, then ABORTED is thrown and the stream is closed:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort after the stream completed, when it fires, then nothing changes",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort after the stream completed, when it fires, then nothing changes:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort in the same tick the last event is yielded, when the consumer pulls on, then it ends in a clean ABORTED and never in done",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort in the same tick the last event is yielded, when the consumer pulls on, then it ends in a clean ABORTED and never in done:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort while the SDK is loading, when it fires, then ABORTED is thrown and the request is never made",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort while the SDK is loading, when it fires, then ABORTED is thrown and the request is never made:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort while the consumer awaits a mid stream read, when it fires, then the delta stays delivered and ABORTED follows with one call only",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort while the consumer awaits a mid stream read, when it fires, then the delta stays delivered and ABORTED follows with one call only:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort while the consumer is suspended between events, when it next pulls, then it throws ABORTED and the stream was already closed",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort while the consumer is suspended between events, when it next pulls, then it throws ABORTED and the stream was already closed:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort while the request ignores the signal, when it fires, then ABORTED is thrown at once and the late stream is closed once",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort while the request ignores the signal, when it fires, then ABORTED is thrown at once and the late stream is closed once:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort while the request is pending, when it fires, then ABORTED is thrown, the call signal is aborted and one aborted event is sent",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort while the request is pending, when it fires, then ABORTED is thrown, the call signal is aborted and one aborted event is sent:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort while the stream ignores the signal, when a read is pending, then ABORTED is still thrown and the stream is closed once",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an abort while the stream ignores the signal, when a read is pending, then ABORTED is still thrown and the stream is closed once:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an iterator that was never started, when it is returned, then no request is made and no timer is left",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given an iterator that was never started, when it is returned, then no request is made and no timer is left:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given no idle option, when the stream goes quiet, then only the total timer applies",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given no idle option, when the stream goes quiet, then only the total timer applies:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given only the message start, pings and empty deltas, when time passes, then the first chunk timer still fires",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given only the message start, pings and empty deltas, when time passes, then the first chunk timer still fires:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given pings inside the idle window, when they arrive, then they keep the connection alive",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given pings inside the idle window, when they arrive, then they keep the connection alive:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given repeated timeouts and successes on one provider, when they end, then no timers or listeners accumulate",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given repeated timeouts and successes on one provider, when they end, then no timers or listeners accumulate:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given the consumer stops early, when return is called mid stream, then timers, listeners, the call signal and the stream are all released",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given the consumer stops early, when return is called mid stream, then timers, listeners, the call signal and the stream are all released:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given tool blocks streaming in, when an abort lands between fragments, then no partial tool call is emitted",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts:given tool blocks streaming in, when an abort lands between fragments, then no partial tool call is emitted:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given SDK abort and connection timeout errors and a plain network error, when the request fails, then they map to ABORTED, TIMEOUT and UNAVAILABLE",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given SDK abort and connection timeout errors and a plain network error, when the request fails, then they map to ABORTED, TIMEOUT and UNAVAILABLE:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a failing stream, when it throws, then exactly one attempt event carries the outcome and never the content",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a failing stream, when it throws, then exactly one attempt event carries the outcome and never the content:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a fallback model that served the answer, when streamed, then done names it and the attempt event records servedBy",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a fallback model that served the answer, when streamed, then done names it and the attempt event records servedBy:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a loaded SDK class, when two streams start together, then one client is built and both complete",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a loaded SDK class, when two streams start together, then one client is built and both complete:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a refusal after the first delta, when streamed, then the delta stays delivered and REFUSED is thrown with no usage or done",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a refusal after the first delta, when streamed, then the delta stays delivered and REFUSED is thrown with no usage or done:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a refusal before any text, when streamed, then REFUSED is thrown with the category and the attempt is recorded as refused",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a refusal before any text, when streamed, then REFUSED is thrown with the category and the attempt is recorded as refused:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a reply that is not an async iterable, when streamed, then it throws UNAVAILABLE no_body",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a reply that is not an async iterable, when streamed, then it throws UNAVAILABLE no_body:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a request that fails with status %s, when streamed, then it maps like generate to %s",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a request that fails with status %s, when streamed, then it maps like generate to %s:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a signal that is already aborted, when streaming, then ABORTED is thrown without loading the SDK or calling",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a signal that is already aborted, when streaming, then ABORTED is thrown without loading the SDK or calling:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a sink that throws or rejects, when the stream runs, then the answer is unaffected",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a sink that throws or rejects, when the stream runs, then the answer is unaffected:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a stream cut off after a delta, when it ends without a stop, then the delta was delivered and the stream throws truncated",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a stream cut off after a delta, when it ends without a stop, then the delta was delivered and the stream throws truncated:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a stream that fails before any event, when it throws, then nothing is retried and the stream was closed once",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a stream that fails before any event, when it throws, then nothing is retried and the stream was closed once:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a stream that is still open, when the first delta arrives, then it is yielded before the stream ends",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a stream that is still open, when the first delta arrives, then it is yielded before the stream ends:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a stream with message_stop but no stop reason, when streamed, then it is accepted as finished",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a stream with message_stop but no stop reason, when streamed, then it is accepted as finished:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a successful stream, when it ends, then exactly one content free attempt event is sent with tokens and the injected duration",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a successful stream, when it ends, then exactly one content free attempt event is sent with tokens and the injected duration:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a text answer, when streamed, then deltas arrive in order followed by usage and done",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a text answer, when streamed, then deltas arrive in order followed by usage and done:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a tool block cut off by max tokens, when streamed with tools, then no tool_calls are sent and the text still ends the stream",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a tool block cut off by max tokens, when streamed with tools, then no tool_calls are sent and the text still ends the stream:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a tool block with no text and no tools requested, when streamed, then the empty answer is UNAVAILABLE",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given a tool block with no text and no tools requested, when streamed, then the empty answer is UNAVAILABLE:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given an iterator that was never advanced, when it is returned, then nothing is loaded or requested",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given an iterator that was never advanced, when it is returned, then nothing is loaded or requested:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given blank output, only pings or no events at all, when streamed, then it throws UNAVAILABLE empty or truncated",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given blank output, only pings or no events at all, when streamed, then it throws UNAVAILABLE empty or truncated:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given defaults, when streaming, then it sends the generate request plus stream true with an internal signal and the configured timeout",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given defaults, when streaming, then it sends the generate request plus stream true with an internal signal and the configured timeout:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given events after message_stop, when streamed, then they are never read and the stream is closed once",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given events after message_stop, when streamed, then they are never read and the stream is closed once:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given events that are not objects, when streamed, then they are skipped, counted and the answer still completes",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given events that are not objects, when streamed, then they are skipped, counted and the answer still completes:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given failures that echo keys, prompts and bodies, when streamed, then errors and events carry codes only",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given failures that echo keys, prompts and bodies, when streamed, then errors and events carry codes only:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given invalid stream options, when the provider is built, then it throws a TypeError",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given invalid stream options, when the provider is built, then it throws a TypeError:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given invalid tool rounds, when streaming, then BAD_REQUEST is thrown before any call",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given invalid tool rounds, when streaming, then BAD_REQUEST is thrown before any call:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given non object events before a failing stream, when it throws, then the attempt event still counts them without echoing them",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given non object events before a failing stream, when it throws, then the attempt event still counts them without echoing them:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given one sided or missing usage, when streamed, then the usage event carries what exists and none is sent without counts",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given one sided or missing usage, when streamed, then the usage event carries what exists and none is sent without counts:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given output above the cap, when streamed, then it throws UNAVAILABLE output_limit and the stream is closed once",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given output above the cap, when streamed, then it throws UNAVAILABLE output_limit and the stream is closed once:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given static tools but no tools in the request, when the model emits a tool block with text, then only the text is streamed",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given static tools but no tools in the request, when the model emits a tool block with text, then only the text is streamed:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given the SDK cannot be loaded, when streamed, then SDK_MISSING is thrown on the first pull and a later stream retries the load",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given the SDK cannot be loaded, when streamed, then SDK_MISSING is thrown on the first pull and a later stream retries the load:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given the SDK iterator throws mid stream, when streamed, then delivered deltas stay and the typed error follows without a restart",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given the SDK iterator throws mid stream, when streamed, then delivered deltas stay and the typed error follows without a restart:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given the error event %s before and after a delta, when streamed, then it throws %s with category stream_error and no cause",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given the error event %s before and after a delta, when streamed, then it throws %s with category stream_error and no cause:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given the stop reason %s, when streamed, then the stream ends normally with done",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given the stop reason %s, when streamed, then the stream ends normally with done:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given tool use blocks and two calls, when streamed, then calls keep their block order and an empty input is an empty object",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given tool use blocks and two calls, when streamed, then calls keep their block order and an empty input is an empty object:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given tools were requested and the model calls one, when streamed, then the preamble is a live delta and tool_calls come after the deltas and before usage",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given tools were requested and the model calls one, when streamed, then the preamble is a live delta and tool_calls come after the deltas and before usage:kind=test_function",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given tools, rounds, a final step and strict tools, when streaming, then the body matches generate for the same request",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts:given tools, rounds, a final step and strict tools, when streaming, then the body matches generate for the same request:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given %s, when streamed and when generated, then text, usage, requests, tool runs, step events and model requests are identical",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given %s, when streamed and when generated, then text, usage, requests, tool runs, step events and model requests are identical:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a chain whose first member is a tool provider, when it fails before it yields anything, then the next member answers even after a tool ran",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a chain whose first member is a tool provider, when it fails before it yields anything, then the next member answers even after a tool ran:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a consumer that breaks out of the final burst, when the loop exits, then the finished step streams were each closed once",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a consumer that breaks out of the final burst, when the loop exits, then the finished step streams were each closed once:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a consumer that returns before pulling, when the iterator is returned, then no step is requested and no tool runs",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a consumer that returns before pulling, when the iterator is returned, then no step is requested and no tool runs:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a failure on step two after a tool ran, when streamed, then the error is thrown, nothing restarts and no text was released",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a failure on step two after a tool ran, when streamed, then the error is thrown, nothing restarts and no text was released:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a model that answers at once, when streamed, then the chunks are replayed after the step, usage and done follow and the request is the tool wire",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a model that answers at once, when streamed, then the chunks are replayed after the step, usage and done follow and the request is the tool wire:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a model that still asks for a tool on the last step, when streamed, then STEP_LIMIT is thrown, nothing more runs and no step text reached the consumer",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a model that still asks for a tool on the last step, when streamed, then STEP_LIMIT is thrown, nothing more runs and no step text reached the consumer:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a preamble before a tool call, when streamed, then the preamble never reaches the consumer and the round carries it to the next step",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a preamble before a tool call, when streamed, then the preamble never reaches the consumer and the round carries it to the next step:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a provider that fails after chunks of a step, when streamed, then the buffered text is never released",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a provider that fails after chunks of a step, when streamed, then the buffered text is never released:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a provider that fails before any event on the first step, when streamed, then the same error is thrown and no tool runs",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a provider that fails before any event on the first step, when streamed, then the same error is thrown and no tool runs:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a provider with no stream method, when streamed, then every step falls back to generate and the answer arrives after the last step",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a provider with no stream method, when streamed, then every step falls back to generate and the answer arrives after the last step:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a return issued while a tool is running, when the tool finishes, then the pending pull resolves with the first answer chunk, the return completes and every step stream was closed once",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a return issued while a tool is running, when the tool finishes, then the pending pull resolves with the first answer chunk, the return completes and every step stream was closed once:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a session driven by hand, when a call runs and the round is committed, then the next step request carries it and usage, events and limits follow the options",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a session driven by hand, when a call runs and the round is committed, then the next step request carries it and usage, events and limits follow the options:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a signal that is already aborted, when streamed, then ABORTED is thrown and the provider is never asked",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a signal that is already aborted, when streamed, then ABORTED is thrown and the provider is never asked:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a step that buffers more than the step cap, when streamed, then UNAVAILABLE output_limit is thrown, the inner stream is closed once and nothing is released; exactly the cap is fine",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a step that buffers more than the step cap, when streamed, then UNAVAILABLE output_limit is thrown, the inner stream is closed once and nothing is released; exactly the cap is fine:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a step that ends without a done event, when streamed, then UNAVAILABLE truncated is thrown and the text is not released",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a step that ends without a done event, when streamed, then UNAVAILABLE truncated is thrown and the text is not released:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a step that reports nothing at all, when streamed, then done is the only event and requests is one",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a step that reports nothing at all, when streamed, then done is the only event and requests is one:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a tool call, when streamed, then the tool event is reported through onEvent before the next model step is requested and before any answer text",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a tool call, when streamed, then the tool event is reported through onEvent before the next model step is requested and before any answer text:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a tool that times out, when streamed with fake timers, then the reported event is not ok and the loop goes on",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a tool that times out, when streamed with fake timers, then the reported event is not ok and the loop goes on:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a tool_calls event whose calls are not a list, when streamed, then it is ignored and the step is a plain answer",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a tool_calls event whose calls are not a list, when streamed, then it is ignored and the step is a plain answer:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a total tool call budget, when a step exceeds it, then the extra calls are not run",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given a total tool call budget, when a step exceeds it, then the extra calls are not run:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given an abort between two calls of one step, when it fires, then the second call never runs",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given an abort between two calls of one step, when it fires, then the second call never runs:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given an abort that lands while a tool event is reported, when the round ends, then ABORTED is thrown before another step is requested",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given an abort that lands while a tool event is reported, when the round ends, then ABORTED is thrown before another step is requested:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given an abort while a step streams, when the provider honours it with a typed error, then that error is thrown unchanged and nothing is released",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given an abort while a step streams, when the provider honours it with a typed error, then that error is thrown unchanged and nothing is released:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given an abort while a step streams, when the provider ignores it and sends one more event, then ABORTED is thrown, the step stream is closed once and nothing is released",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given an abort while a step streams, when the provider ignores it and sends one more event, then ABORTED is thrown, the step stream is closed once and nothing is released:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given an abort while a tool runs, when it fires, then the tool signal is aborted, ABORTED is thrown and no further step is requested",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given an abort while a tool runs, when it fires, then the tool signal is aborted, ABORTED is thrown and no further step is requested:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given calls on steps one and two and an answer on step three, when streamed, then three steps run and only the last forbids tools",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given calls on steps one and two and an answer on step three, when streamed, then three steps run and only the last forbids tools:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given events after done and events of an unknown type from an inner provider, when streamed, then they are ignored and the inner stream is closed once",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given events after done and events of an unknown type from an inner provider, when streamed, then they are ignored and the inner stream is closed once:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given executeToolLoop called directly, when it runs, then it returns what the wrapped provider generates",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given executeToolLoop called directly, when it runs, then it returns what the wrapped provider generates:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given executeToolStream called directly, when it runs, then it yields the same events as the wrapped provider stream",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given executeToolStream called directly, when it runs, then it yields the same events as the wrapped provider stream:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given failing tools, when streamed, then the reported events carry codes only and the error text and arguments reach nobody",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given failing tools, when streamed, then the reported events carry codes only and the error text and arguments reach nobody:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given forContext, when two streams run together, then each tool call sees its own context and a direct stream uses a fresh anonymous one",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given forContext, when two streams run together, then each tool call sees its own context and a direct stream uses a fresh anonymous one:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given generateWithProviderStream over a tools provider, when streamed, then the pipeline context reaches the tool and the pipeline signal reaches the provider",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given generateWithProviderStream over a tools provider, when streamed, then the pipeline context reaches the tool and the pipeline signal reaches the provider:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given maxSteps %s, when the model keeps calling, then exactly that many steps stream before STEP_LIMIT",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given maxSteps %s, when the model keeps calling, then exactly that many steps stream before STEP_LIMIT:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given overlapping next calls across steps, when they settle, then events keep their order and each tool runs once",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given overlapping next calls across steps, when they settle, then events keep their order and each tool runs once:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given several calls in one step, when streamed, then each call is reported in the model order and results keep that order",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given several calls in one step, when streamed, then each call is reported in the model order and results keep that order:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given several tool_calls events in one step, when streamed, then they are merged in order and capped at sixteen like generate",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given several tool_calls events in one step, when streamed, then they are merged in order and capped at sixteen like generate:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given the final step is still streaming, when its chunks arrive, then nothing is released until the step ends",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given the final step is still streaming, when its chunks arrive, then nothing is released until the step ends:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given the stream event union, when every member is handled, then done carries an optional requests count in the public type from the server entry",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given the stream event union, when every member is handled, then done carries an optional requests count in the public type from the server entry:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given tool and step events through onEvent, when streamed and when generated with the same script, then the sequences are identical",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given tool and step events through onEvent, when streamed and when generated with the same script, then the sequences are identical:kind=test_function",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given tools, when wrapped, then the provider streams even when the inner provider only generates, and no tools means the same provider back",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts:given tools, when wrapped, then the provider streams even when the inner provider only generates, and no tools means the same provider back:kind=test_function",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.firstByteTimeoutMs",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.firstByteTimeoutMs:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.firstByteTimeoutMs:of=AnthropicStreamOptions",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.idleTimeoutMs",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.idleTimeoutMs:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.idleTimeoutMs:of=AnthropicStreamOptions",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.maxOutputChars",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.maxOutputChars:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamOptions.maxOutputChars:of=AnthropicStreamOptions",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamReader.malformed",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamReader.malformed:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamReader.malformed:of=AnthropicStreamReader",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamReaderOptions.maxOutputChars",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamReaderOptions.maxOutputChars:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamReaderOptions.maxOutputChars:of=AnthropicStreamReaderOptions",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamReaderOptions.withTools",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamReaderOptions.withTools:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamReaderOptions.withTools:of=AnthropicStreamReaderOptions",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.done",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.done:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.done:of=AnthropicStreamStep",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.errorType",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.errorType:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.errorType:of=AnthropicStreamStep",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.failed",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.failed:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.failed:of=AnthropicStreamStep",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.overLimit",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.overLimit:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.overLimit:of=AnthropicStreamStep",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.parsed",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.parsed:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.parsed:of=AnthropicStreamStep",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.text",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.text:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamStep.text:of=AnthropicStreamStep",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.finished",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.finished:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.finished:of=AnthropicStreamSummary",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.inputTokens",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.inputTokens:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.inputTokens:of=AnthropicStreamSummary",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.malformed",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.malformed:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.malformed:of=AnthropicStreamSummary",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.model",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.model:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.model:of=AnthropicStreamSummary",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.outputChars",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.outputChars:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.outputChars:of=AnthropicStreamSummary",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.outputTokens",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.outputTokens:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.outputTokens:of=AnthropicStreamSummary",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.refusalCategory",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.refusalCategory:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.refusalCategory:of=AnthropicStreamSummary",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.stopReason",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.stopReason:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.stopReason:of=AnthropicStreamSummary",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.stopped",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.stopped:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.stopped:of=AnthropicStreamSummary",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.toolCalls",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.toolCalls:kind=attribute",
+      "src/lib/providers/anthropic-stream.ts:attribute:AnthropicStreamSummary.toolCalls:of=AnthropicStreamSummary",
+      "src/lib/providers/anthropic-stream.ts:function:createAnthropicStreamReader",
+      "src/lib/providers/anthropic-stream.ts:function:createAnthropicStreamReader:arg=options:type=AnthropicStreamReaderOptions:default=None",
+      "src/lib/providers/anthropic-stream.ts:function:createAnthropicStreamReader:kind=function",
+      "src/lib/providers/anthropic-stream.ts:function:createAnthropicStreamReader:returns=AnthropicStreamReader",
+      "src/lib/providers/anthropic-stream.ts:interface:AnthropicStreamOptions",
+      "src/lib/providers/anthropic-stream.ts:interface:AnthropicStreamOptions:kind=interface",
+      "src/lib/providers/anthropic-stream.ts:interface:AnthropicStreamReader",
+      "src/lib/providers/anthropic-stream.ts:interface:AnthropicStreamReader:kind=interface",
+      "src/lib/providers/anthropic-stream.ts:interface:AnthropicStreamReaderOptions",
+      "src/lib/providers/anthropic-stream.ts:interface:AnthropicStreamReaderOptions:kind=interface",
+      "src/lib/providers/anthropic-stream.ts:interface:AnthropicStreamStep",
+      "src/lib/providers/anthropic-stream.ts:interface:AnthropicStreamStep:kind=interface",
+      "src/lib/providers/anthropic-stream.ts:interface:AnthropicStreamSummary",
+      "src/lib/providers/anthropic-stream.ts:interface:AnthropicStreamSummary:kind=interface",
+      "src/lib/providers/anthropic-stream.ts:method:AnthropicStreamReader.push",
+      "src/lib/providers/anthropic-stream.ts:method:AnthropicStreamReader.push:kind=method",
+      "src/lib/providers/anthropic-stream.ts:method:AnthropicStreamReader.push:of=AnthropicStreamReader",
+      "src/lib/providers/anthropic-stream.ts:method:AnthropicStreamReader.summary",
+      "src/lib/providers/anthropic-stream.ts:method:AnthropicStreamReader.summary:kind=method",
+      "src/lib/providers/anthropic-stream.ts:method:AnthropicStreamReader.summary:of=AnthropicStreamReader",
+      "src/lib/providers/anthropic.ts:function:anthropic",
+      "src/lib/providers/anthropic.ts:function:anthropic:arg=options:type=AnthropicOptions:default={}",
+      "src/lib/providers/anthropic.ts:function:anthropic:kind=function",
+      "src/lib/providers/anthropic.ts:function:anthropic:returns=ChatProvider",
+      "src/lib/tools/engine.ts:attribute:ToolCallOutcome.echoed",
+      "src/lib/tools/engine.ts:attribute:ToolCallOutcome.echoed:kind=attribute",
+      "src/lib/tools/engine.ts:attribute:ToolCallOutcome.echoed:of=ToolCallOutcome",
+      "src/lib/tools/engine.ts:attribute:ToolCallOutcome.name",
+      "src/lib/tools/engine.ts:attribute:ToolCallOutcome.name:kind=attribute",
+      "src/lib/tools/engine.ts:attribute:ToolCallOutcome.name:of=ToolCallOutcome",
+      "src/lib/tools/engine.ts:attribute:ToolCallOutcome.ok",
+      "src/lib/tools/engine.ts:attribute:ToolCallOutcome.ok:kind=attribute",
+      "src/lib/tools/engine.ts:attribute:ToolCallOutcome.ok:of=ToolCallOutcome",
+      "src/lib/tools/engine.ts:attribute:ToolCallOutcome.result",
+      "src/lib/tools/engine.ts:attribute:ToolCallOutcome.result:kind=attribute",
+      "src/lib/tools/engine.ts:attribute:ToolCallOutcome.result:of=ToolCallOutcome",
+      "src/lib/tools/engine.ts:attribute:ToolSession.maxSteps",
+      "src/lib/tools/engine.ts:attribute:ToolSession.maxSteps:kind=attribute",
+      "src/lib/tools/engine.ts:attribute:ToolSession.maxSteps:of=ToolSession",
+      "src/lib/tools/engine.ts:attribute:ToolSession.signal",
+      "src/lib/tools/engine.ts:attribute:ToolSession.signal:kind=attribute",
+      "src/lib/tools/engine.ts:attribute:ToolSession.signal:of=ToolSession",
+      "src/lib/tools/engine.ts:function:createToolSession",
+      "src/lib/tools/engine.ts:function:createToolSession:arg=o:type=ResolvedToolOptions:default=None",
+      "src/lib/tools/engine.ts:function:createToolSession:arg=provider:type=ChatProvider:default=None",
+      "src/lib/tools/engine.ts:function:createToolSession:arg=registry:type=ToolRegistry:default=None",
+      "src/lib/tools/engine.ts:function:createToolSession:arg=request:type=ProviderRequest:default=None",
+      "src/lib/tools/engine.ts:function:createToolSession:kind=function",
+      "src/lib/tools/engine.ts:function:createToolSession:returns=ToolSession",
+      "src/lib/tools/engine.ts:function:executeToolLoop",
+      "src/lib/tools/engine.ts:function:executeToolLoop:arg=o:type=ResolvedToolOptions:default=None",
+      "src/lib/tools/engine.ts:function:executeToolLoop:arg=provider:type=ChatProvider:default=None",
+      "src/lib/tools/engine.ts:function:executeToolLoop:arg=registry:type=ToolRegistry:default=None",
+      "src/lib/tools/engine.ts:function:executeToolLoop:arg=request:type=ProviderRequest:default=None",
+      "src/lib/tools/engine.ts:function:executeToolLoop:kind=function",
+      "src/lib/tools/engine.ts:function:executeToolLoop:returns=Promise<ProviderResult>",
+      "src/lib/tools/engine.ts:interface:ToolCallOutcome",
+      "src/lib/tools/engine.ts:interface:ToolCallOutcome:kind=interface",
+      "src/lib/tools/engine.ts:interface:ToolSession",
+      "src/lib/tools/engine.ts:interface:ToolSession:kind=interface",
+      "src/lib/tools/engine.ts:method:ToolSession.aborted",
+      "src/lib/tools/engine.ts:method:ToolSession.aborted:kind=method",
+      "src/lib/tools/engine.ts:method:ToolSession.aborted:of=ToolSession",
+      "src/lib/tools/engine.ts:method:ToolSession.addUsage",
+      "src/lib/tools/engine.ts:method:ToolSession.addUsage:kind=method",
+      "src/lib/tools/engine.ts:method:ToolSession.addUsage:of=ToolSession",
+      "src/lib/tools/engine.ts:method:ToolSession.commit",
+      "src/lib/tools/engine.ts:method:ToolSession.commit:kind=method",
+      "src/lib/tools/engine.ts:method:ToolSession.commit:of=ToolSession",
+      "src/lib/tools/engine.ts:method:ToolSession.emit",
+      "src/lib/tools/engine.ts:method:ToolSession.emit:kind=method",
+      "src/lib/tools/engine.ts:method:ToolSession.emit:of=ToolSession",
+      "src/lib/tools/engine.ts:method:ToolSession.now",
+      "src/lib/tools/engine.ts:method:ToolSession.now:kind=method",
+      "src/lib/tools/engine.ts:method:ToolSession.now:of=ToolSession",
+      "src/lib/tools/engine.ts:method:ToolSession.readCalls",
+      "src/lib/tools/engine.ts:method:ToolSession.readCalls:kind=method",
+      "src/lib/tools/engine.ts:method:ToolSession.readCalls:of=ToolSession",
+      "src/lib/tools/engine.ts:method:ToolSession.runCall",
+      "src/lib/tools/engine.ts:method:ToolSession.runCall:kind=method",
+      "src/lib/tools/engine.ts:method:ToolSession.runCall:of=ToolSession",
+      "src/lib/tools/engine.ts:method:ToolSession.stepRequest",
+      "src/lib/tools/engine.ts:method:ToolSession.stepRequest:kind=method",
+      "src/lib/tools/engine.ts:method:ToolSession.stepRequest:of=ToolSession",
+      "src/lib/tools/engine.ts:method:ToolSession.totals",
+      "src/lib/tools/engine.ts:method:ToolSession.totals:kind=method",
+      "src/lib/tools/engine.ts:method:ToolSession.totals:of=ToolSession",
+      "src/lib/tools/stream-loop.ts:function:executeToolStream",
+      "src/lib/tools/stream-loop.ts:function:executeToolStream:arg=o:type=ResolvedToolOptions:default=None",
+      "src/lib/tools/stream-loop.ts:function:executeToolStream:arg=provider:type=ChatProvider:default=None",
+      "src/lib/tools/stream-loop.ts:function:executeToolStream:arg=registry:type=ToolRegistry:default=None",
+      "src/lib/tools/stream-loop.ts:function:executeToolStream:arg=request:type=ProviderRequest:default=None",
+      "src/lib/tools/stream-loop.ts:function:executeToolStream:kind=function",
+      "src/lib/tools/stream-loop.ts:function:executeToolStream:returns=AsyncGenerator<ProviderStreamEvent, void, undefined>",
+      "src/lib/tools/with-tools.ts:function:withTools",
+      "src/lib/tools/with-tools.ts:function:withTools:arg=options:type=ToolLoopOptions:default={}",
+      "src/lib/tools/with-tools.ts:function:withTools:arg=provider:type=ChatProvider:default=None",
+      "src/lib/tools/with-tools.ts:function:withTools:arg=tools:type=ReadonlyArray<ChatTool>:default=None",
+      "src/lib/tools/with-tools.ts:function:withTools:kind=function",
+      "src/lib/tools/with-tools.ts:function:withTools:returns=ChatProvider"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/providers/anthropic-stream-harness.ts",
+        "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts",
+        "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts",
+        "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts",
+        "src/__tests__/unit/providers/stream-anthropic.unit.test.ts",
+        "src/__tests__/unit/tools/stream-tools.unit.test.ts",
+        "src/lib/providers/anthropic-stream.ts",
+        "src/lib/tools/stream-loop.ts"
+      ],
+      "edit": [
+        "src/lib/providers/anthropic.ts",
+        "src/lib/tools/engine.ts",
+        "src/lib/tools/with-tools.ts"
+      ],
+      "read": [
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/provider-stream-openai.manifest.yaml",
+        "manifests/providers-keyring.manifest.yaml",
+        "manifests/tool-calling.manifest.yaml",
+        "src/lib/providers/chain.ts",
+        "src/lib/providers/errors.ts",
+        "src/lib/providers/generate.ts",
+        "src/lib/providers/stream-fallback.ts",
+        "src/lib/providers/tool-wire.ts",
+        "src/lib/tools/registry.ts",
+        "src/lib/tools/types.ts"
+      ],
+      "scope": [
+        "dist/providers/anthropic-stream.d.ts",
+        "dist/providers/anthropic-stream.js",
+        "dist/providers/anthropic.js",
+        "dist/providers/types.d.ts",
+        "dist/tools/engine.d.ts",
+        "dist/tools/engine.js",
+        "dist/tools/stream-loop.d.ts",
+        "dist/tools/stream-loop.js",
+        "dist/tools/with-tools.js",
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "src/lib/providers/types.ts"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/lib/providers/anthropic-stream.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "AnthropicStreamOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "firstByteTimeoutMs",
+              "of": "AnthropicStreamOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "idleTimeoutMs",
+              "of": "AnthropicStreamOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxOutputChars",
+              "of": "AnthropicStreamOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "AnthropicStreamReaderOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "withTools",
+              "of": "AnthropicStreamReaderOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxOutputChars",
+              "of": "AnthropicStreamReaderOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "AnthropicStreamStep"
+            },
+            {
+              "kind": "attribute",
+              "name": "text",
+              "of": "AnthropicStreamStep"
+            },
+            {
+              "kind": "attribute",
+              "name": "parsed",
+              "of": "AnthropicStreamStep"
+            },
+            {
+              "kind": "attribute",
+              "name": "done",
+              "of": "AnthropicStreamStep"
+            },
+            {
+              "kind": "attribute",
+              "name": "failed",
+              "of": "AnthropicStreamStep"
+            },
+            {
+              "kind": "attribute",
+              "name": "errorType",
+              "of": "AnthropicStreamStep"
+            },
+            {
+              "kind": "attribute",
+              "name": "overLimit",
+              "of": "AnthropicStreamStep"
+            },
+            {
+              "kind": "interface",
+              "name": "AnthropicStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "toolCalls",
+              "of": "AnthropicStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "inputTokens",
+              "of": "AnthropicStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "outputTokens",
+              "of": "AnthropicStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "model",
+              "of": "AnthropicStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "stopReason",
+              "of": "AnthropicStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "refusalCategory",
+              "of": "AnthropicStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "stopped",
+              "of": "AnthropicStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "finished",
+              "of": "AnthropicStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "outputChars",
+              "of": "AnthropicStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "malformed",
+              "of": "AnthropicStreamSummary"
+            },
+            {
+              "kind": "interface",
+              "name": "AnthropicStreamReader"
+            },
+            {
+              "kind": "attribute",
+              "name": "malformed",
+              "of": "AnthropicStreamReader"
+            },
+            {
+              "kind": "method",
+              "name": "push",
+              "of": "AnthropicStreamReader"
+            },
+            {
+              "kind": "method",
+              "name": "summary",
+              "of": "AnthropicStreamReader"
+            },
+            {
+              "kind": "function",
+              "name": "createAnthropicStreamReader",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "AnthropicStreamReaderOptions"
+                }
+              ],
+              "returns": "AnthropicStreamReader"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/tools/stream-loop.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "executeToolStream",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "request",
+                  "type": "ProviderRequest"
+                },
+                {
+                  "name": "registry",
+                  "type": "ToolRegistry"
+                },
+                {
+                  "name": "o",
+                  "type": "ResolvedToolOptions"
+                }
+              ],
+              "returns": "AsyncGenerator<ProviderStreamEvent, void, undefined>"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/anthropic-stream-harness.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "messageStart",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "{ model?: string; input?: number; output?: number }",
+                  "default": "{}"
+                }
+              ],
+              "returns": "Record<string, unknown>"
+            },
+            {
+              "kind": "function",
+              "name": "textStart",
+              "args": [
+                {
+                  "name": "index",
+                  "type": "number"
+                }
+              ],
+              "returns": "Record<string, unknown>"
+            },
+            {
+              "kind": "function",
+              "name": "textDelta",
+              "args": [
+                {
+                  "name": "index",
+                  "type": "number"
+                },
+                {
+                  "name": "content",
+                  "type": "string"
+                }
+              ],
+              "returns": "Record<string, unknown>"
+            },
+            {
+              "kind": "function",
+              "name": "toolStart",
+              "args": [
+                {
+                  "name": "index",
+                  "type": "number"
+                },
+                {
+                  "name": "id",
+                  "type": "string"
+                },
+                {
+                  "name": "name",
+                  "type": "string"
+                }
+              ],
+              "returns": "Record<string, unknown>"
+            },
+            {
+              "kind": "function",
+              "name": "jsonDelta",
+              "args": [
+                {
+                  "name": "index",
+                  "type": "number"
+                },
+                {
+                  "name": "partial",
+                  "type": "string"
+                }
+              ],
+              "returns": "Record<string, unknown>"
+            },
+            {
+              "kind": "function",
+              "name": "blockStop",
+              "args": [
+                {
+                  "name": "index",
+                  "type": "number"
+                }
+              ],
+              "returns": "Record<string, unknown>"
+            },
+            {
+              "kind": "function",
+              "name": "messageDelta",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "{ stopReason?: string | null; category?: string; output?: number; input?: number }",
+                  "default": "{}"
+                }
+              ],
+              "returns": "Record<string, unknown>"
+            },
+            {
+              "kind": "attribute",
+              "name": "MESSAGE_STOP"
+            },
+            {
+              "kind": "attribute",
+              "name": "PING"
+            },
+            {
+              "kind": "function",
+              "name": "errorEvent",
+              "args": [
+                {
+                  "name": "type",
+                  "type": "string"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "default": "'upstream detail'"
+                }
+              ],
+              "returns": "Record<string, unknown>"
+            },
+            {
+              "kind": "function",
+              "name": "turn",
+              "args": [
+                {
+                  "name": "parts",
+                  "type": "ReadonlyArray<string>"
+                },
+                {
+                  "name": "options",
+                  "type": "{ model?: string; input?: number; output?: number; stopReason?: string }",
+                  "default": "{}"
+                }
+              ],
+              "returns": "Record<string, unknown>[]"
+            },
+            {
+              "kind": "function",
+              "name": "toolTurn",
+              "args": [
+                {
+                  "name": "calls",
+                  "type": "ReadonlyArray<{ id: string; name: string; input: ReadonlyArray<string> }>"
+                },
+                {
+                  "name": "options",
+                  "type": "{ preamble?: ReadonlyArray<string>; input?: number; output?: number }",
+                  "default": "{}"
+                }
+              ],
+              "returns": "Record<string, unknown>[]"
+            },
+            {
+              "kind": "interface",
+              "name": "FakeStreamState"
+            },
+            {
+              "kind": "attribute",
+              "name": "nexts",
+              "of": "FakeStreamState"
+            },
+            {
+              "kind": "attribute",
+              "name": "returns",
+              "of": "FakeStreamState"
+            },
+            {
+              "kind": "attribute",
+              "name": "iterators",
+              "of": "FakeStreamState"
+            },
+            {
+              "kind": "attribute",
+              "name": "aborted",
+              "of": "FakeStreamState"
+            },
+            {
+              "kind": "interface",
+              "name": "FakeStream"
+            },
+            {
+              "kind": "attribute",
+              "name": "state",
+              "of": "FakeStream"
+            },
+            {
+              "kind": "method",
+              "name": "push",
+              "of": "FakeStream"
+            },
+            {
+              "kind": "method",
+              "name": "end",
+              "of": "FakeStream"
+            },
+            {
+              "kind": "method",
+              "name": "fail",
+              "of": "FakeStream"
+            },
+            {
+              "kind": "method",
+              "name": "attach",
+              "of": "FakeStream"
+            },
+            {
+              "kind": "function",
+              "name": "abortError",
+              "returns": "Error"
+            },
+            {
+              "kind": "interface",
+              "name": "CreateCall"
+            },
+            {
+              "kind": "attribute",
+              "name": "params",
+              "of": "CreateCall"
+            },
+            {
+              "kind": "attribute",
+              "name": "options",
+              "of": "CreateCall"
+            },
+            {
+              "kind": "function",
+              "name": "controlledStream",
+              "args": [
+                {
+                  "name": "events",
+                  "type": "ReadonlyArray<unknown>",
+                  "default": "[]"
+                },
+                {
+                  "name": "options",
+                  "type": "{ end?: 'close' | 'stall' | 'error'; error?: unknown; ignoresSignal?: boolean }",
+                  "default": "{}"
+                }
+              ],
+              "returns": "FakeStream"
+            },
+            {
+              "kind": "type",
+              "name": "Reply"
+            },
+            {
+              "kind": "function",
+              "name": "fakeClient",
+              "args": [
+                {
+                  "name": "script",
+                  "type": "(call: CreateCall, index: number) => Reply | Promise<Reply>"
+                }
+              ],
+              "returns": "{ client: AnthropicClientLike; create: ReturnType<typeof vi.fn>; calls: CreateCall[] }"
+            },
+            {
+              "kind": "function",
+              "name": "expectClean",
+              "args": [
+                {
+                  "name": "signal",
+                  "type": "AbortSignal | undefined"
+                },
+                {
+                  "name": "stream",
+                  "type": "FakeStream | undefined",
+                  "default": "undefined"
+                }
+              ],
+              "returns": "void"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given text deltas inside blocks, when pushed, then each delta yields its text and the block frames yield nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given empty text, thinking, signature and citation deltas, when pushed, then no text is produced and the first chunk timer is not cleared"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a text block that starts with text, when pushed, then that text counts as a delta"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stop event, when pushed, then the step is done and the summary says stopped and finished"
+            },
+            {
+              "kind": "test_function",
+              "name": "given usage in the start and delta messages, when pushed, then the latest finite counts win and only the delta clears the first chunk timer"
+            },
+            {
+              "kind": "test_function",
+              "name": "given counts that are not finite numbers, when pushed, then they are ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the served model in the start message, when pushed, then the summary names it and a non string model is ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stop reason with a refusal category, when pushed, then both are captured and an overlong or non string category is dropped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a delta with a null stop reason, when pushed, then the stream is not finished"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool block with split JSON, when pushed, then the arguments are the concatenated fragments and the block start clears the first chunk timer"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool block without input fragments, when summarised, then the arguments are an empty object"
+            },
+            {
+              "kind": "test_function",
+              "name": "given blocks that arrive out of order, when summarised, then calls are sorted by block index"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tools were not sent, when tool blocks arrive, then they are ignored and counted nowhere"
+            },
+            {
+              "kind": "test_function",
+              "name": "given fragments for a block that never started or that is not a tool block, when pushed, then they are dropped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given block indexes that are negative, fractional, text, missing or beyond 1023, when started, then the entry is dropped and 1023 is kept"
+            },
+            {
+              "kind": "test_function",
+              "name": "given more than sixteen tool blocks, when pushed, then only the first sixteen are kept"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a repeated start for the same index, when pushed, then the first id and name win and the fragments keep appending"
+            },
+            {
+              "kind": "test_function",
+              "name": "given non string ids, names and fragments, when pushed, then they become empty strings and nothing throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given prototype names as ids, names and keys, when pushed, then they stay plain data and nothing global changes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given values that are not events, when pushed, then they are counted as malformed and never echoed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given event types the reader does not know, when pushed, then they are ignored without counting"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an error event, when pushed, then the step fails with a known type or unknown and the message is never kept"
+            },
+            {
+              "kind": "test_function",
+              "name": "given text and tool arguments over the output cap, when pushed, then the step that crosses the cap is flagged and exactly at the cap is not"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same events fed to two readers, when summarised, then the results are equal and the readers share no state"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/stream-anthropic.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given defaults, when streaming, then it sends the generate request plus stream true with an internal signal and the configured timeout"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tools, rounds, a final step and strict tools, when streaming, then the body matches generate for the same request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid tool rounds, when streaming, then BAD_REQUEST is thrown before any call"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a signal that is already aborted, when streaming, then ABORTED is thrown without loading the SDK or calling"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an iterator that was never advanced, when it is returned, then nothing is loaded or requested"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a text answer, when streamed, then deltas arrive in order followed by usage and done"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream that is still open, when the first delta arrives, then it is yielded before the stream ends"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a fallback model that served the answer, when streamed, then done names it and the attempt event records servedBy"
+            },
+            {
+              "kind": "test_function",
+              "name": "given one sided or missing usage, when streamed, then the usage event carries what exists and none is sent without counts"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tools were requested and the model calls one, when streamed, then the preamble is a live delta and tool_calls come after the deltas and before usage"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool use blocks and two calls, when streamed, then calls keep their block order and an empty input is an empty object"
+            },
+            {
+              "kind": "test_function",
+              "name": "given static tools but no tools in the request, when the model emits a tool block with text, then only the text is streamed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool block with no text and no tools requested, when streamed, then the empty answer is UNAVAILABLE"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool block cut off by max tokens, when streamed with tools, then no tool_calls are sent and the text still ends the stream"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the stop reason %s, when streamed, then the stream ends normally with done"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream with message_stop but no stop reason, when streamed, then it is accepted as finished"
+            },
+            {
+              "kind": "test_function",
+              "name": "given events after message_stop, when streamed, then they are never read and the stream is closed once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given blank output, only pings or no events at all, when streamed, then it throws UNAVAILABLE empty or truncated"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream cut off after a delta, when it ends without a stop, then the delta was delivered and the stream throws truncated"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a refusal before any text, when streamed, then REFUSED is thrown with the category and the attempt is recorded as refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a refusal after the first delta, when streamed, then the delta stays delivered and REFUSED is thrown with no usage or done"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the error event %s before and after a delta, when streamed, then it throws %s with category stream_error and no cause"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a request that fails with status %s, when streamed, then it maps like generate to %s"
+            },
+            {
+              "kind": "test_function",
+              "name": "given SDK abort and connection timeout errors and a plain network error, when the request fails, then they map to ABORTED, TIMEOUT and UNAVAILABLE"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the SDK iterator throws mid stream, when streamed, then delivered deltas stay and the typed error follows without a restart"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream that fails before any event, when it throws, then nothing is retried and the stream was closed once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a reply that is not an async iterable, when streamed, then it throws UNAVAILABLE no_body"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the SDK cannot be loaded, when streamed, then SDK_MISSING is thrown on the first pull and a later stream retries the load"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a loaded SDK class, when two streams start together, then one client is built and both complete"
+            },
+            {
+              "kind": "test_function",
+              "name": "given events that are not objects, when streamed, then they are skipped, counted and the answer still completes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given non object events before a failing stream, when it throws, then the attempt event still counts them without echoing them"
+            },
+            {
+              "kind": "test_function",
+              "name": "given output above the cap, when streamed, then it throws UNAVAILABLE output_limit and the stream is closed once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid stream options, when the provider is built, then it throws a TypeError"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a successful stream, when it ends, then exactly one content free attempt event is sent with tokens and the injected duration"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a sink that throws or rejects, when the stream runs, then the answer is unaffected"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a failing stream, when it throws, then exactly one attempt event carries the outcome and never the content"
+            },
+            {
+              "kind": "test_function",
+              "name": "given failures that echo keys, prompts and bodies, when streamed, then errors and events carry codes only"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a stream that sends nothing, when the first chunk timeout is N, then N minus one does not fire and N throws TIMEOUT with phase first_chunk"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a request whose response never arrives, when the first chunk timeout fires, then the call is aborted and the timeout has the same phase"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a call that ignores the abort signal, when the first chunk timeout fires, then the stream ends at once and the late stream is closed when it finally arrives"
+            },
+            {
+              "kind": "test_function",
+              "name": "given only the message start, pings and empty deltas, when time passes, then the first chunk timer still fires"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s just before the timeout, when more time passes, then the first chunk timer is cleared for good"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a first chunk timeout longer than the total timeout, when nothing arrives, then the total timer wins with phase total"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a quiet stream after the first delta, when the idle timeout is N, then data at N minus one resets it and N without data throws TIMEOUT with phase idle"
+            },
+            {
+              "kind": "test_function",
+              "name": "given pings inside the idle window, when they arrive, then they keep the connection alive"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a consumer that pauses between events, when it is slow, then the idle timer is not running and the stream resumes intact"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no idle option, when the stream goes quiet, then only the total timer applies"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream that keeps pinging forever, when the total timeout is N, then N minus one is alive and N throws TIMEOUT with phase total"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a consumer that stopped pulling, when the total timer fires, then the stream is closed at once and the next pull throws TIMEOUT"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream that finishes in time, when it ends, then no timer is left running"
+            },
+            {
+              "kind": "test_function",
+              "name": "given repeated timeouts and successes on one provider, when they end, then no timers or listeners accumulate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while the SDK is loading, when it fires, then ABORTED is thrown and the request is never made"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while the request is pending, when it fires, then ABORTED is thrown, the call signal is aborted and one aborted event is sent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while the request ignores the signal, when it fires, then ABORTED is thrown at once and the late stream is closed once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort after the request answered and before the first event, when it fires, then ABORTED is thrown and the stream is closed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while the consumer awaits a mid stream read, when it fires, then the delta stays delivered and ABORTED follows with one call only"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while the stream ignores the signal, when a read is pending, then ABORTED is still thrown and the stream is closed once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while the consumer is suspended between events, when it next pulls, then it throws ABORTED and the stream was already closed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort after the stream completed, when it fires, then nothing changes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an iterator that was never started, when it is returned, then no request is made and no timer is left"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the consumer stops early, when return is called mid stream, then timers, listeners, the call signal and the stream are all released"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort in the same tick the last event is yielded, when the consumer pulls on, then it ends in a clean ABORTED and never in done"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a read that fails right after the caller aborted, when the failure surfaces, then ABORTED wins over the failure mapping"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool blocks streaming in, when an abort lands between fragments, then no partial tool call is emitted"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given several next calls issued without waiting, when they settle, then they resolve in order with no duplicate or lost event and one request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a return issued while a read is pending, when the next event arrives, then the pending read resolves first and the return then closes the stream once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a return issued while a read is pending and the caller aborts, when the abort fires, then the read rejects and the stream is closed once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given repeated returns and pulls after the end, when they happen, then each is idempotent and no extra request is made"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream that threw, when it is pulled again, then it is finished and the error is not repeated"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an event sink that starts another stream on the same provider, when the first stream reports, then both complete independently"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two streams interleaved on one provider, when one is aborted, then the other still completes and each stream is closed once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given events that arrive after the timeout closed the stream, when they are pushed, then they are never delivered"
+            },
+            {
+              "kind": "test_function",
+              "name": "given many deltas, tool blocks and usage that arrives last, when streamed, then the order is deltas, tool_calls, usage, done"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a timer trip then an abort then a return in quick succession, when they land, then the stream closes once and one attempt event with the first cause is sent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s, when the stream ends, then the stream is closed exactly once, one attempt event is sent and nothing is left running"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a consumer that breaks out of the loop early, when the loop exits, then the stream is closed exactly once with one aborted attempt event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an overloaded stream that fails before any event, when chained, then the next member answers and the failed stream was closed once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a rate limited request, when chained, then the next member answers"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a failure after the first delta, when chained, then the error is thrown, the delta stays and the next member is never called"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a refusal before any text, when chained, then the chain stops and does not try the next member"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a health check that passes, when wrapped, then the stream is forwarded and a skipped check never touches the SDK"
+            },
+            {
+              "kind": "test_function",
+              "name": "given generateWithProviderStream, when it runs an anthropic provider, then it streams with the pipeline signal and system prompt"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/tools/stream-tools.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given tools, when wrapped, then the provider streams even when the inner provider only generates, and no tools means the same provider back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the stream event union, when every member is handled, then done carries an optional requests count in the public type from the server entry"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a model that answers at once, when streamed, then the chunks are replayed after the step, usage and done follow and the request is the tool wire"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a step that reports nothing at all, when streamed, then done is the only event and requests is one"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider with no stream method, when streamed, then every step falls back to generate and the answer arrives after the last step"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a preamble before a tool call, when streamed, then the preamble never reaches the consumer and the round carries it to the next step"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool call, when streamed, then the tool event is reported through onEvent before the next model step is requested and before any answer text"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the final step is still streaming, when its chunks arrive, then nothing is released until the step ends"
+            },
+            {
+              "kind": "test_function",
+              "name": "given several calls in one step, when streamed, then each call is reported in the model order and results keep that order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given failing tools, when streamed, then the reported events carry codes only and the error text and arguments reach nobody"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool that times out, when streamed with fake timers, then the reported event is not ok and the loop goes on"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool and step events through onEvent, when streamed and when generated with the same script, then the sequences are identical"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s, when streamed and when generated, then text, usage, requests, tool runs, step events and model requests are identical"
+            },
+            {
+              "kind": "test_function",
+              "name": "given calls on steps one and two and an answer on step three, when streamed, then three steps run and only the last forbids tools"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a model that still asks for a tool on the last step, when streamed, then STEP_LIMIT is thrown, nothing more runs and no step text reached the consumer"
+            },
+            {
+              "kind": "test_function",
+              "name": "given maxSteps %s, when the model keeps calling, then exactly that many steps stream before STEP_LIMIT"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a total tool call budget, when a step exceeds it, then the extra calls are not run"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider that fails before any event on the first step, when streamed, then the same error is thrown and no tool runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider that fails after chunks of a step, when streamed, then the buffered text is never released"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a failure on step two after a tool ran, when streamed, then the error is thrown, nothing restarts and no text was released"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a step that ends without a done event, when streamed, then UNAVAILABLE truncated is thrown and the text is not released"
+            },
+            {
+              "kind": "test_function",
+              "name": "given events after done and events of an unknown type from an inner provider, when streamed, then they are ignored and the inner stream is closed once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool_calls event whose calls are not a list, when streamed, then it is ignored and the step is a plain answer"
+            },
+            {
+              "kind": "test_function",
+              "name": "given several tool_calls events in one step, when streamed, then they are merged in order and capped at sixteen like generate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a step that buffers more than the step cap, when streamed, then UNAVAILABLE output_limit is thrown, the inner stream is closed once and nothing is released; exactly the cap is fine"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a signal that is already aborted, when streamed, then ABORTED is thrown and the provider is never asked"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while a step streams, when the provider ignores it and sends one more event, then ABORTED is thrown, the step stream is closed once and nothing is released"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while a step streams, when the provider honours it with a typed error, then that error is thrown unchanged and nothing is released"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while a tool runs, when it fires, then the tool signal is aborted, ABORTED is thrown and no further step is requested"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort between two calls of one step, when it fires, then the second call never runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort that lands while a tool event is reported, when the round ends, then ABORTED is thrown before another step is requested"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a consumer that returns before pulling, when the iterator is returned, then no step is requested and no tool runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a return issued while a tool is running, when the tool finishes, then the pending pull resolves with the first answer chunk, the return completes and every step stream was closed once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given overlapping next calls across steps, when they settle, then events keep their order and each tool runs once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a consumer that breaks out of the final burst, when the loop exits, then the finished step streams were each closed once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given forContext, when two streams run together, then each tool call sees its own context and a direct stream uses a fresh anonymous one"
+            },
+            {
+              "kind": "test_function",
+              "name": "given generateWithProviderStream over a tools provider, when streamed, then the pipeline context reaches the tool and the pipeline signal reaches the provider"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a chain whose first member is a tool provider, when it fails before it yields anything, then the next member answers even after a tool ran"
+            },
+            {
+              "kind": "test_function",
+              "name": "given executeToolStream called directly, when it runs, then it yields the same events as the wrapped provider stream"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a session driven by hand, when a call runs and the round is committed, then the next step request carries it and usage, events and limits follow the options"
+            },
+            {
+              "kind": "test_function",
+              "name": "given executeToolLoop called directly, when it runs, then it returns what the wrapped provider generates"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "src/lib/providers/anthropic.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "anthropic",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "AnthropicOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ChatProvider"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/tools/engine.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "ToolCallOutcome"
+            },
+            {
+              "kind": "attribute",
+              "name": "echoed",
+              "of": "ToolCallOutcome"
+            },
+            {
+              "kind": "attribute",
+              "name": "result",
+              "of": "ToolCallOutcome"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "ToolCallOutcome"
+            },
+            {
+              "kind": "attribute",
+              "name": "ok",
+              "of": "ToolCallOutcome"
+            },
+            {
+              "kind": "interface",
+              "name": "ToolSession"
+            },
+            {
+              "kind": "attribute",
+              "name": "signal",
+              "of": "ToolSession"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxSteps",
+              "of": "ToolSession"
+            },
+            {
+              "kind": "method",
+              "name": "aborted",
+              "of": "ToolSession"
+            },
+            {
+              "kind": "method",
+              "name": "emit",
+              "of": "ToolSession"
+            },
+            {
+              "kind": "method",
+              "name": "now",
+              "of": "ToolSession"
+            },
+            {
+              "kind": "method",
+              "name": "stepRequest",
+              "of": "ToolSession"
+            },
+            {
+              "kind": "method",
+              "name": "addUsage",
+              "of": "ToolSession"
+            },
+            {
+              "kind": "method",
+              "name": "totals",
+              "of": "ToolSession"
+            },
+            {
+              "kind": "method",
+              "name": "readCalls",
+              "of": "ToolSession"
+            },
+            {
+              "kind": "method",
+              "name": "runCall",
+              "of": "ToolSession"
+            },
+            {
+              "kind": "method",
+              "name": "commit",
+              "of": "ToolSession"
+            },
+            {
+              "kind": "function",
+              "name": "createToolSession",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "request",
+                  "type": "ProviderRequest"
+                },
+                {
+                  "name": "registry",
+                  "type": "ToolRegistry"
+                },
+                {
+                  "name": "o",
+                  "type": "ResolvedToolOptions"
+                }
+              ],
+              "returns": "ToolSession"
+            },
+            {
+              "kind": "function",
+              "name": "executeToolLoop",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "request",
+                  "type": "ProviderRequest"
+                },
+                {
+                  "name": "registry",
+                  "type": "ToolRegistry"
+                },
+                {
+                  "name": "o",
+                  "type": "ResolvedToolOptions"
+                }
+              ],
+              "returns": "Promise<ProviderResult>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/tools/with-tools.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "withTools",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "tools",
+                  "type": "ReadonlyArray<ChatTool>"
+                },
+                {
+                  "name": "options",
+                  "type": "ToolLoopOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ChatProvider"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/providers/tool-wire.ts",
+        "src/lib/providers/errors.ts",
+        "src/lib/providers/stream-fallback.ts",
+        "src/lib/providers/chain.ts",
+        "src/lib/providers/generate.ts",
+        "src/lib/tools/registry.ts",
+        "src/lib/tools/types.ts",
+        "manifests/provider-stream-openai.manifest.yaml",
+        "manifests/tool-calling.manifest.yaml",
+        "manifests/providers-keyring.manifest.yaml",
+        "docs/plans/v1-rag/decisions-log.md"
+      ],
+      "scope": [
+        {
+          "path": "src/lib/providers/types.ts",
+          "reason": "Public type additions: done gains an optional requests and AnthropicOptions extends the new AnthropicStreamOptions declared in anthropic-stream.ts (MAID keys attribute artifacts by name per file and the three names already exist on OpenAICompatibleOptions in types.ts); proven by the stream tests and the public type guard in stream-tools.unit.test.ts."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the C6-3 decisions at closeout (anthropic stream mapping and timers, step buffering and replay, no new event member, done.requests, tool events through onEvent)."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C6-3 tracker line at closeout."
+        },
+        {
+          "path": "dist/providers/anthropic.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/anthropic-stream.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/anthropic-stream.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/types.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/engine.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/engine.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/stream-loop.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/stream-loop.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/tools/with-tools.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/core/abort-pipeline.unit.test.ts",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts",
+      "src/__tests__/unit/core/public-exports.unit.test.ts",
+      "src/__tests__/unit/grounding/generate.unit.test.ts",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts",
+      "src/__tests__/unit/providers/abort-generate.unit.test.ts",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts",
+      "src/__tests__/unit/providers/health.unit.test.ts",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts",
+      "src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts",
+      "src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts",
+      "src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts",
+      "src/__tests__/unit/providers/stream-anthropic.unit.test.ts",
+      "src/__tests__/unit/providers/stream-fallback.unit.test.ts",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts",
+      "src/__tests__/unit/tools/loop.unit.test.ts",
+      "src/__tests__/unit/tools/schema.unit.test.ts",
+      "src/__tests__/unit/tools/stream-tools.unit.test.ts",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts src/__tests__/unit/providers/stream-anthropic.unit.test.ts src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts src/__tests__/unit/tools/stream-tools.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/providers/stream-wrappers.unit.test.ts src/__tests__/unit/providers/stream-fallback.unit.test.ts src/__tests__/unit/providers/stream-openai.unit.test.ts src/__tests__/unit/providers/stream-timers.unit.test.ts src/__tests__/unit/providers/openai-stream-reader.unit.test.ts src/__tests__/unit/providers/sse-parser.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/tool-wire.unit.test.ts src/__tests__/unit/tools/schema.unit.test.ts src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/abort-pipeline.unit.test.ts"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts src/__tests__/unit/providers/stream-anthropic.unit.test.ts src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts src/__tests__/unit/tools/stream-tools.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/providers/stream-wrappers.unit.test.ts src/__tests__/unit/providers/stream-fallback.unit.test.ts src/__tests__/unit/providers/stream-openai.unit.test.ts src/__tests__/unit/providers/stream-timers.unit.test.ts src/__tests__/unit/providers/openai-stream-reader.unit.test.ts src/__tests__/unit/providers/sse-parser.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/tool-wire.unit.test.ts src/__tests__/unit/tools/schema.unit.test.ts src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/abort-pipeline.unit.test.ts"
+    ]
+  }
+}

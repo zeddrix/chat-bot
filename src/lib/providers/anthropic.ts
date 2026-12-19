@@ -1,3 +1,4 @@
+import { createAnthropicStreamReader } from './anthropic-stream.js';
 import { ProviderError } from './errors.js';
 import { parseRateLimitHeaders } from './keyring.js';
 import {
@@ -16,6 +17,8 @@ import type {
 	ProviderEvent,
 	ProviderRequest,
 	ProviderResult,
+	ProviderStreamEvent,
+	ProviderTimeoutPhase,
 	ProviderTool,
 	ProviderToolCall,
 	ProviderToolRound
@@ -25,6 +28,7 @@ export const DEFAULT_ANTHROPIC_MODEL = 'claude-opus-5-5';
 
 const DEFAULT_MAX_TOKENS = 1024;
 const DEFAULT_TIMEOUT_MS = 30_000;
+const DEFAULT_MAX_OUTPUT_CHARS = 64_000;
 const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 const SDK_SPECIFIER = '@anthropic-ai/sdk';
 
@@ -121,6 +125,23 @@ export function anthropic(options: AnthropicOptions = {}): ChatProvider {
 	if (typeof timeoutMs !== 'number' || !Number.isFinite(timeoutMs) || timeoutMs <= 0) {
 		throw new TypeError('timeoutMs must be a positive number');
 	}
+	const firstByteTimeoutMs = options.firstByteTimeoutMs;
+	const idleTimeoutMs = options.idleTimeoutMs;
+	const maxOutputChars = options.maxOutputChars ?? DEFAULT_MAX_OUTPUT_CHARS;
+	for (const [label, value] of [
+		['firstByteTimeoutMs', firstByteTimeoutMs],
+		['idleTimeoutMs', idleTimeoutMs]
+	] as const) {
+		if (
+			value !== undefined &&
+			(typeof value !== 'number' || !Number.isFinite(value) || value <= 0)
+		) {
+			throw new TypeError(`${label} must be a positive number`);
+		}
+	}
+	if (!Number.isSafeInteger(maxOutputChars) || maxOutputChars <= 0) {
+		throw new TypeError('maxOutputChars must be a positive integer');
+	}
 	let pending: Promise<AnthropicClientLike> | null = options.client
 		? Promise.resolve(options.client)
 		: null;
@@ -197,19 +218,16 @@ export function anthropic(options: AnthropicOptions = {}): ChatProvider {
 		return { code, outcome, status, retryAfterMs };
 	}
 
-	async function generate(request: ProviderRequest): Promise<ProviderResult> {
-		const signal = request.signal;
-		if (signal?.aborted) throw new ProviderError('ABORTED', name);
-		const toolRequest = readToolRequest(request);
-		if (toolRequest === 'invalid') throw new ProviderError('BAD_REQUEST', name);
-		const requested = toolRequest?.tools ?? null;
-		const rounds = toolRequest?.rounds ?? [];
+	function buildParams(
+		request: ProviderRequest,
+		requested: ReadonlyArray<ProviderTool> | null,
+		rounds: ReadonlyArray<ProviderToolRound>
+	): Record<string, unknown> {
 		const tools =
 			staticTools || requested
 				? [...(staticTools ?? []), ...(requested ? wireTools(requested, strictTools) : [])]
 				: null;
-		const client = await getClient();
-		const params: Record<string, unknown> = {
+		return {
 			model,
 			max_tokens: request.maxTokens ?? maxTokens,
 			output_config: { effort },
@@ -230,6 +248,17 @@ export function anthropic(options: AnthropicOptions = {}): ChatProvider {
 				: {}),
 			messages: rounds.length > 0 ? [...request.messages, ...wireRounds(rounds)] : request.messages
 		};
+	}
+
+	async function generate(request: ProviderRequest): Promise<ProviderResult> {
+		const signal = request.signal;
+		if (signal?.aborted) throw new ProviderError('ABORTED', name);
+		const toolRequest = readToolRequest(request);
+		if (toolRequest === 'invalid') throw new ProviderError('BAD_REQUEST', name);
+		const requested = toolRequest?.tools ?? null;
+		const rounds = toolRequest?.rounds ?? [];
+		const client = await getClient();
+		const params = buildParams(request, requested, rounds);
 		const started = now();
 		let message: Record<string, unknown>;
 		try {
@@ -304,5 +333,291 @@ export function anthropic(options: AnthropicOptions = {}): ChatProvider {
 		};
 	}
 
-	return { name, generate };
+	function iteratorOf(value: unknown): AsyncIterator<unknown> | null {
+		if (typeof value !== 'object' || value === null) return null;
+		const factory = (value as { [Symbol.asyncIterator]?: unknown })[Symbol.asyncIterator];
+		if (typeof factory !== 'function') return null;
+		try {
+			const made: unknown = (factory as () => unknown).call(value);
+			return typeof made === 'object' &&
+				made !== null &&
+				typeof (made as AsyncIterator<unknown>).next === 'function'
+				? (made as AsyncIterator<unknown>)
+				: null;
+		} catch {
+			return null;
+		}
+	}
+
+	function dispose(target: AsyncIterator<unknown> | null): void {
+		if (!target || typeof target.return !== 'function') return;
+		try {
+			void Promise.resolve(target.return()).catch(() => undefined);
+		} catch {
+			return;
+		}
+	}
+
+	async function* attemptStream(
+		client: AnthropicClientLike,
+		params: Record<string, unknown>,
+		withTools: boolean,
+		signal: AbortSignal | undefined
+	): AsyncGenerator<ProviderStreamEvent, void, undefined> {
+		const started = now();
+		const controller = new AbortController();
+		let timedOut = false;
+		let phase: ProviderTimeoutPhase | undefined;
+		let closed = false;
+		let reported = false;
+		let malformed = 0;
+		let iterator: AsyncIterator<unknown> | null = null;
+		let idleTimer: ReturnType<typeof setTimeout> | undefined;
+		let firstTimer: ReturnType<typeof setTimeout> | undefined;
+
+		function until<T>(pending: Promise<T>): Promise<T | 'stopped'> {
+			pending.catch(() => undefined);
+			if (controller.signal.aborted) return Promise.resolve('stopped');
+			return new Promise((resolve, reject) => {
+				const onStop = () => resolve('stopped');
+				controller.signal.addEventListener('abort', onStop, { once: true });
+				pending.then(
+					(value) => {
+						controller.signal.removeEventListener('abort', onStop);
+						resolve(value);
+					},
+					(error: unknown) => {
+						controller.signal.removeEventListener('abort', onStop);
+						reject(error);
+					}
+				);
+			});
+		}
+
+		function interrupted(): boolean {
+			return timedOut || signal?.aborted === true;
+		}
+
+		function close(): void {
+			if (closed) return;
+			closed = true;
+			clearTimeout(totalTimer);
+			clearTimeout(firstTimer);
+			clearTimeout(idleTimer);
+			signal?.removeEventListener('abort', onCaller);
+			controller.abort();
+			dispose(iterator);
+		}
+
+		function trip(reason: ProviderTimeoutPhase): void {
+			if (closed) return;
+			timedOut = true;
+			phase ??= reason;
+			close();
+		}
+
+		function onCaller(): void {
+			close();
+		}
+
+		const totalTimer = setTimeout(() => trip('total'), timeoutMs);
+		if (firstByteTimeoutMs !== undefined) {
+			firstTimer = setTimeout(() => trip('first_chunk'), firstByteTimeoutMs);
+		}
+		signal?.addEventListener('abort', onCaller, { once: true });
+		if (signal?.aborted) close();
+
+		function report(
+			outcome: ProviderAttemptOutcome,
+			extra: {
+				status?: number;
+				category?: string;
+				phase?: ProviderTimeoutPhase;
+				servedBy?: string;
+				inputTokens?: number;
+				outputTokens?: number;
+			} = {}
+		): void {
+			if (reported) return;
+			reported = true;
+			emit({
+				kind: 'attempt',
+				provider: name,
+				model,
+				outcome,
+				durationMs: now() - started,
+				streamed: true,
+				...extra,
+				...(malformed > 0 ? { malformedChunks: malformed } : {})
+			});
+		}
+
+		function fail(
+			code: ProviderErrorCode,
+			outcome: ProviderAttemptOutcome,
+			details: {
+				status?: number;
+				retryAfterMs?: number;
+				category?: string;
+				cause?: unknown;
+				phase?: ProviderTimeoutPhase;
+			} = {}
+		): ProviderError {
+			report(outcome, {
+				...(details.status !== undefined ? { status: details.status } : {}),
+				...(details.category !== undefined ? { category: details.category } : {}),
+				...(details.phase !== undefined ? { phase: details.phase } : {})
+			});
+			return new ProviderError(code, name, {
+				status: details.status,
+				retryAfterMs: details.retryAfterMs,
+				category: details.category,
+				cause: details.cause
+			});
+		}
+
+		function interruption(cause?: unknown): ProviderError {
+			if (signal?.aborted) return fail('ABORTED', 'aborted', { cause });
+			return fail('TIMEOUT', 'timeout', { cause, ...(phase ? { phase } : {}) });
+		}
+
+		function streamFailure(errorType: string | undefined): ProviderError {
+			const category = 'stream_error';
+			if (errorType === 'rate_limit_error')
+				return fail('RATE_LIMITED', 'rate_limited', { category });
+			if (errorType === 'authentication_error' || errorType === 'permission_error') {
+				return fail('UNAUTHORIZED', 'unauthorized', { category });
+			}
+			if (errorType === 'invalid_request_error')
+				return fail('BAD_REQUEST', 'bad_request', { category });
+			return fail('UNAVAILABLE', 'unavailable', { category });
+		}
+
+		try {
+			let created: unknown;
+			const pending = Promise.resolve().then(() =>
+				client.beta.messages.create(params, { timeout: timeoutMs, signal: controller.signal })
+			);
+			try {
+				const first = await until(pending);
+				if (first === 'stopped') {
+					void pending.then(
+						(late) => dispose(iteratorOf(late)),
+						() => undefined
+					);
+					throw interruption();
+				}
+				created = first;
+			} catch (cause) {
+				if (cause instanceof ProviderError) throw cause;
+				if (interrupted()) throw interruption(cause);
+				const failure = classify(cause, signal);
+				throw fail(failure.code, failure.outcome, {
+					status: failure.status,
+					retryAfterMs: failure.retryAfterMs,
+					cause
+				});
+			}
+			if (interrupted()) {
+				dispose(iteratorOf(created));
+				throw interruption();
+			}
+			iterator = iteratorOf(created);
+			if (!iterator) throw fail('UNAVAILABLE', 'unavailable', { category: 'no_body' });
+
+			const state = createAnthropicStreamReader({ withTools, maxOutputChars });
+			let sawFirst = false;
+			let sawText = false;
+			for (;;) {
+				if (idleTimeoutMs !== undefined) {
+					idleTimer = setTimeout(() => trip('idle'), idleTimeoutMs);
+				}
+				let next: IteratorResult<unknown> | 'stopped';
+				try {
+					next = await until(iterator.next());
+				} catch (cause) {
+					clearTimeout(idleTimer);
+					if (interrupted()) throw interruption(cause);
+					const failure = classify(cause, signal);
+					throw fail(failure.code, failure.outcome, {
+						status: failure.status,
+						retryAfterMs: failure.retryAfterMs,
+						cause,
+						...(failure.code === 'UNAVAILABLE' && failure.status === undefined
+							? { category: 'read_error' }
+							: {})
+					});
+				}
+				clearTimeout(idleTimer);
+				if (next === 'stopped' || interrupted()) throw interruption();
+				if (next.done) break;
+				const step = state.push(next.value);
+				malformed = state.malformed;
+				if (step.failed) throw streamFailure(step.errorType);
+				if (step.overLimit) throw fail('UNAVAILABLE', 'unavailable', { category: 'output_limit' });
+				if (step.parsed && !sawFirst) {
+					sawFirst = true;
+					clearTimeout(firstTimer);
+				}
+				if (step.text !== '') {
+					if (step.text.trim() !== '') sawText = true;
+					yield { type: 'delta', text: step.text };
+					if (interrupted()) throw interruption();
+				}
+				if (step.done) break;
+			}
+
+			const summary = state.summary();
+			malformed = summary.malformed;
+			if (!summary.finished) throw fail('UNAVAILABLE', 'unavailable', { category: 'truncated' });
+			if (summary.stopReason === 'refusal') {
+				throw fail('REFUSED', 'refused', {
+					...(summary.refusalCategory !== undefined ? { category: summary.refusalCategory } : {})
+				});
+			}
+			const toolCalls = withTools && summary.stopReason === 'tool_use' ? summary.toolCalls : [];
+			if (!sawText && toolCalls.length === 0) {
+				throw fail('UNAVAILABLE', 'unavailable', { category: 'empty' });
+			}
+			const served = summary.model ?? model;
+			report('ok', {
+				...(served !== model ? { servedBy: served } : {}),
+				...(summary.inputTokens !== undefined ? { inputTokens: summary.inputTokens } : {}),
+				...(summary.outputTokens !== undefined ? { outputTokens: summary.outputTokens } : {})
+			});
+			close();
+			if (toolCalls.length > 0) yield { type: 'tool_calls', calls: toolCalls };
+			if (summary.inputTokens !== undefined || summary.outputTokens !== undefined) {
+				yield {
+					type: 'usage',
+					...(summary.inputTokens !== undefined ? { inputTokens: summary.inputTokens } : {}),
+					...(summary.outputTokens !== undefined ? { outputTokens: summary.outputTokens } : {})
+				};
+			}
+			yield { type: 'done', provider: name, model: served };
+		} finally {
+			close();
+			if (!reported) {
+				if (timedOut) report('timeout', phase ? { phase } : {});
+				else report('aborted');
+			}
+		}
+	}
+
+	async function* stream(
+		request: ProviderRequest
+	): AsyncGenerator<ProviderStreamEvent, void, undefined> {
+		const signal = request.signal;
+		if (signal?.aborted) throw new ProviderError('ABORTED', name);
+		const toolRequest = readToolRequest(request);
+		if (toolRequest === 'invalid') throw new ProviderError('BAD_REQUEST', name);
+		const requested = toolRequest?.tools ?? null;
+		const rounds = toolRequest?.rounds ?? [];
+		const client = await getClient();
+		if (signal?.aborted) throw new ProviderError('ABORTED', name);
+		const params = { ...buildParams(request, requested, rounds), stream: true };
+		yield* attemptStream(client, params, requested !== null, signal);
+	}
+
+	return { name, generate, stream };
 }

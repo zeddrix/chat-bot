@@ -151,12 +151,33 @@ interface Handled {
 	code?: ToolErrorCode;
 }
 
-export async function executeToolLoop(
+export interface ToolCallOutcome {
+	echoed: ProviderToolCall;
+	result: ProviderToolResult;
+	name: string;
+	ok: boolean;
+}
+
+export interface ToolSession {
+	readonly signal: AbortSignal | undefined;
+	readonly maxSteps: number;
+	aborted(): ProviderError;
+	emit(event: ToolEvent): void;
+	now(): number;
+	stepRequest(final: boolean): ProviderRequest;
+	addUsage(inputTokens: unknown, outputTokens: unknown): void;
+	totals(): { inputTokens?: number; outputTokens?: number };
+	readCalls(value: unknown): ProviderToolCall[];
+	runCall(step: number, index: number, call: ProviderToolCall): Promise<ToolCallOutcome>;
+	commit(text: string, calls: ProviderToolCall[], results: ProviderToolResult[]): void;
+}
+
+export function createToolSession(
 	provider: ChatProvider,
 	request: ProviderRequest,
 	registry: ToolRegistry,
 	o: ResolvedToolOptions
-): Promise<ProviderResult> {
+): ToolSession {
 	const signal = request.signal;
 	const ctx: ChatContext = o.ctx ?? { userId: null };
 	const rounds: ProviderToolRound[] = [];
@@ -235,19 +256,43 @@ export async function executeToolLoop(
 		});
 	}
 
-	async function runRound(step: number, text: string, calls: ProviderToolCall[]) {
-		const echoed: ProviderToolCall[] = [];
-		const results: ProviderToolResult[] = [];
-		for (const [index, call] of calls.entries()) {
+	return {
+		signal,
+		maxSteps: o.maxSteps,
+		aborted,
+		emit,
+		now: o.now,
+		stepRequest(final) {
+			return {
+				messages: request.messages,
+				system,
+				...(request.maxTokens !== undefined ? { maxTokens: request.maxTokens } : {}),
+				...(signal ? { signal } : {}),
+				tools: [...registry.wire],
+				...(final ? { toolChoice: 'none' as const } : {}),
+				...(rounds.length > 0 ? { toolRounds: [...rounds] } : {})
+			};
+		},
+		addUsage(input, output) {
+			if (typeof input === 'number') inputTokens = (inputTokens ?? 0) + input;
+			if (typeof output === 'number') outputTokens = (outputTokens ?? 0) + output;
+		},
+		totals() {
+			return {
+				...(inputTokens !== undefined ? { inputTokens } : {}),
+				...(outputTokens !== undefined ? { outputTokens } : {})
+			};
+		},
+		readCalls,
+		async runCall(step, index, call) {
 			if (signal?.aborted) throw aborted();
 			const started = o.now();
 			const handled = await handle(call);
-			echoed.push({
+			const echoed: ProviderToolCall = {
 				id: canonicalIdFor(call.id, step, index, usedIds),
 				name: handled.echo,
 				arguments: handled.args
-			});
-			results.push(handled.result);
+			};
 			emit({
 				kind: 'tool',
 				step,
@@ -256,43 +301,54 @@ export async function executeToolLoop(
 				...(handled.tool !== undefined ? { tool: handled.tool } : {}),
 				...(handled.code !== undefined ? { code: handled.code } : {})
 			});
+			return {
+				echoed,
+				result: handled.result,
+				name: handled.tool ?? 'unknown',
+				ok: handled.code === undefined
+			};
+		},
+		commit(text, calls, results) {
+			rounds.push({ text, calls, results });
 		}
-		return { text, calls: echoed, results };
-	}
+	};
+}
+
+export async function executeToolLoop(
+	provider: ChatProvider,
+	request: ProviderRequest,
+	registry: ToolRegistry,
+	o: ResolvedToolOptions
+): Promise<ProviderResult> {
+	const session = createToolSession(provider, request, registry, o);
 
 	for (let step = 1; step <= o.maxSteps; step += 1) {
-		if (signal?.aborted) throw aborted();
+		if (session.signal?.aborted) throw session.aborted();
 		const final = step === o.maxSteps;
 		const started = o.now();
-		const result = await provider.generate({
-			messages: request.messages,
-			system,
-			...(request.maxTokens !== undefined ? { maxTokens: request.maxTokens } : {}),
-			...(signal ? { signal } : {}),
-			tools: [...registry.wire],
-			...(final ? { toolChoice: 'none' as const } : {}),
-			...(rounds.length > 0 ? { toolRounds: [...rounds] } : {})
-		});
-		const calls = readCalls(result.toolCalls);
-		emit({ kind: 'step', step, durationMs: o.now() - started, calls: calls.length, final });
-		if (typeof result.inputTokens === 'number')
-			inputTokens = (inputTokens ?? 0) + result.inputTokens;
-		if (typeof result.outputTokens === 'number') {
-			outputTokens = (outputTokens ?? 0) + result.outputTokens;
-		}
+		const result = await provider.generate(session.stepRequest(final));
+		const calls = session.readCalls(result.toolCalls);
+		session.emit({ kind: 'step', step, durationMs: o.now() - started, calls: calls.length, final });
+		session.addUsage(result.inputTokens, result.outputTokens);
 		if (calls.length === 0) {
 			return {
 				text: result.text,
 				provider: result.provider,
 				model: result.model,
 				...(result.keyIndex !== undefined ? { keyIndex: result.keyIndex } : {}),
-				...(inputTokens !== undefined ? { inputTokens } : {}),
-				...(outputTokens !== undefined ? { outputTokens } : {}),
+				...session.totals(),
 				requests: step
 			};
 		}
 		if (final) throw new ToolLoopError('STEP_LIMIT');
-		rounds.push(await runRound(step, result.text, calls));
+		const echoed: ProviderToolCall[] = [];
+		const results: ProviderToolResult[] = [];
+		for (const [index, call] of calls.entries()) {
+			const outcome = await session.runCall(step, index, call);
+			echoed.push(outcome.echoed);
+			results.push(outcome.result);
+		}
+		session.commit(result.text, echoed, results);
 	}
 	throw new ToolLoopError('STEP_LIMIT');
 }

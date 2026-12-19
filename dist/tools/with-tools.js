@@ -1,5 +1,6 @@
 import { executeToolLoop, resolveToolOptions } from './engine.js';
 import { compileTools } from './registry.js';
+import { executeToolStream } from './stream-loop.js';
 export function withTools(provider, tools, options = {}) {
     if (typeof provider !== 'object' ||
         provider === null ||
@@ -15,12 +16,14 @@ export function withTools(provider, tools, options = {}) {
     function bind(ctx) {
         return {
             name: provider.name,
-            generate: (request) => executeToolLoop(provider, request, registry, { ...resolved, ctx })
+            generate: (request) => executeToolLoop(provider, request, registry, { ...resolved, ctx }),
+            stream: (request) => executeToolStream(provider, request, registry, { ...resolved, ctx })
         };
     }
     return {
         name: provider.name,
         generate: (request) => executeToolLoop(provider, request, registry, resolved),
+        stream: (request) => executeToolStream(provider, request, registry, resolved),
         forContext: (ctx) => (typeof ctx === 'object' && ctx !== null ? bind(ctx) : bind(resolved.ctx))
     };
 }

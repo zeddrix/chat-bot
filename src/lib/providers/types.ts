@@ -1,3 +1,4 @@
+import type { AnthropicStreamOptions } from './anthropic-stream.js';
 import type { ChatContext, GenerateInput } from '../core/types.js';
 
 export interface ProviderTool {
@@ -50,7 +51,7 @@ export type ProviderStreamEvent =
 	| { type: 'delta'; text: string }
 	| { type: 'tool_calls'; calls: ProviderToolCall[] }
 	| { type: 'usage'; inputTokens?: number; outputTokens?: number }
-	| { type: 'done'; provider: string; model: string; keyIndex?: number };
+	| { type: 'done'; provider: string; model: string; keyIndex?: number; requests?: number };
 
 export interface ChatProvider {
 	name: string;
@@ -229,7 +230,7 @@ export interface AnthropicClientLike {
 	};
 }
 
-export interface AnthropicOptions {
+export interface AnthropicOptions extends AnthropicStreamOptions {
 	name?: string;
 	apiKey?: string;
 	client?: AnthropicClientLike;

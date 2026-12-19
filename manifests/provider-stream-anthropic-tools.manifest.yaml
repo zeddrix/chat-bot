@@ -1,0 +1,888 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: "anthropic().stream streams Claude Messages events as typed delta, tool_calls, usage and done events (refusal thrown as REFUSED, first-chunk, idle and total timers, closed exactly once on every path), and withTools(...).stream streams every model step internally and releases a step's text only when that step ends without tool calls, so preamble before a tool call never reaches the client; non-stream behaviour is byte-identical"
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C6-3
+  release:
+    none: 'library feature for v1.0.0 (C9 prepares the tag); dist is regenerated and committed'
+description: |
+  Child C6-3 of manifests/drafts/v1-rag.epic.yaml. Start fde96f3 (C6-2 0ef87e5). Decisions log rows 12-55 (new rows from 56 at closeout). Prerequisite C6-2 done. Provider and tools side only.
+  EVIDENCE (2026-12-19): anthropic() has generate only (anthropic.ts: one beta.messages.create); withTools returns {name, generate, forContext} so a tools provider has no stream and streamOf falls back to one
+  generate per step; ChatProvider.stream and the typed events exist since C6-2. C6-4 (pipeline stream) and C6-5 (SSE) need Claude and tool loops on the same event stream.
+  LOCKED DESIGN (additive; no new error code; every existing path byte-identical; no existing test edited)
+  - anthropic().stream: same params as generate (one shared buildParams, parity test) plus stream true, sent through the injected client or lazy loader (non-literal specifier, no module-level SDK
+    import) as create(params, {timeout, signal: internal}); the reply is an async iterable of raw events. Mapping: text_delta to delta events live; tool_use blocks (start plus input_json_delta, Map by
+    block index 0..1023, at most 16, ignored unless the request sent tools, emitted only for stop_reason tool_use) to one tool_calls event at the end; usage from message_start and message_delta (latest
+    finite count wins); served model from message_start (done.model, attempt servedBy); order deltas, tool_calls, usage, done. Unknown event types ignored, non objects counted as malformedChunks.
+  - Failures are thrown ProviderError, never content: stop_reason refusal = REFUSED (category from stop_details, at most 64 chars) before or after deltas; error events map overloaded and api_error to
+    UNAVAILABLE, rate_limit_error to RATE_LIMITED, authentication and permission to UNAUTHORIZED, invalid_request to BAD_REQUEST, all with category stream_error and no cause or message; request and
+    iterator failures use the generate status mapping (read_error when a plain error has no status); no_body, truncated (no stop reason and no message_stop), empty, output_limit (maxOutputChars, default 64000).
+  - Timers as C6-2: firstByteTimeoutMs = first text, tool block, tool input or usage delta (phase first_chunk; message_start, ping and empty deltas do not clear it, armed before the request), idleTimeoutMs
+    only while a read is awaited, timeoutMs total (also passed to the SDK); setTimeout based. One close(): timers, caller listener, internal signal abort and iterator return run once on end, error, abort,
+    timer and early return(); a timer or abort closes at once even if the consumer does not pull and the next pull throws. One content free attempt event per stream (streamed true). Fallback to another
+    member is chainProviders and withHealthCheck only before the first yielded event; anthropic has no internal retry (server fallbacks stay a request option).
+  - withTools(...).stream (also on forContext): each model step is streamed internally through streamOf (generate when the provider has no stream) by executeToolStream over a ToolSession shared with
+    executeToolLoop (same ids, duplicate and limit rules, usage sums, step and tool events through ToolLoopOptions.onEvent, emitted as each tool finishes). A step is buffered (cap 262144 chars, else
+    UNAVAILABLE output_limit); only a step that ends with no tool calls releases its chunks, then usage (summed over steps) and done {provider, model, keyIndex, requests: steps}; preamble before a tool call
+    is only carried in the tool round. Max steps, final step toolChoice none, STEP_LIMIT with nothing executed, read-only strict-schema tools: unchanged. With tools the answer arrives in one burst after the last step.
+  - No new event union member and no streamToolLoop export: C6-2's locked stream-wrappers test has an exhaustive switch over the four event types (TS2366 with a fifth member) and tools-pipeline pins the exact
+    runtime export names; tool events are reported through onEvent and C6-4 decides how to surface them. ProviderStreamEvent done gains an optional requests; AnthropicOptions extends a new AnthropicStreamOptions with firstByteTimeoutMs,
+    idleTimeoutMs, maxOutputChars. Exports stay additive through ./providers and ./server (types only); dist is regenerated by pnpm package.
+  EDGE CASES (each has a test): reader hostile input (non events, prototype names, indexes, 16 cap, output cap boundary N and N+1, error types), refusal before and after text, error table, status table parity with
+  generate, no_body, empty, truncated, SDK_MISSING and lazy single load, N-1 and N timer boundaries with fake timers (no wall-clock bounds), abort at every phase, ignoring SDK and ignoring signal, state and
+  interleaving matrix (overlapping next, return during a pending read, abort during a suspended read, re-entrant sink, two streams, stale events, ordering, close once on nine paths), leakage, chain and
+  health, tools: burst, preamble never released, parity with generate on six scripts, step limits, abort in tool and between calls, return during a tool, context binding, chain after a tool ran.
+  RED: new modules and methods are feature absent (red run skipped: feature absent); stream is absent on the Anthropic and tools providers, so the new tests fail on unfixed code for the intended reason.
+temptations:
+  - risk: 'Release any text of a model step that may still call a tool, or restart an answer on another provider after text was yielded.'
+    instead: 'Buffer each step inside withTools(...).stream, release it only when the step ends with no tool calls, and let chain and health fall through only before the first yielded event.'
+  - risk: 'Let a slow or hostile Claude stream hold the SDK stream, timers or memory: no caps, an idle timer armed while the consumer is paused, listeners left on the signal.'
+    instead: 'Cap the output, arm the idle timer only while awaiting a read, and close timers, listener, SDK stream and internal signal once in one place.'
+  - risk: 'Echo upstream error messages, stream error bodies, prompts or keys into thrown errors or events, or build objects from event keys.'
+    instead: 'Read only known fields, keep tool calls in a Map, count malformed events, keep errors to a code and a fixed category and events to counts and codes.'
+  - risk: 'Edit a locked C2, C5, C6-1 or C6-2 test to fit a wider event union or a new export.'
+    instead: 'Keep ProviderStreamEvent members and the tools runtime export names unchanged, add only the optional done.requests, and use new test files.'
+files:
+  create:
+    - path: src/lib/providers/anthropic-stream.ts
+      artifacts:
+        - kind: interface
+          name: AnthropicStreamOptions
+        - kind: attribute
+          name: firstByteTimeoutMs
+          of: AnthropicStreamOptions
+        - kind: attribute
+          name: idleTimeoutMs
+          of: AnthropicStreamOptions
+        - kind: attribute
+          name: maxOutputChars
+          of: AnthropicStreamOptions
+        - kind: interface
+          name: AnthropicStreamReaderOptions
+        - kind: attribute
+          name: withTools
+          of: AnthropicStreamReaderOptions
+        - kind: attribute
+          name: maxOutputChars
+          of: AnthropicStreamReaderOptions
+        - kind: interface
+          name: AnthropicStreamStep
+        - kind: attribute
+          name: text
+          of: AnthropicStreamStep
+        - kind: attribute
+          name: parsed
+          of: AnthropicStreamStep
+        - kind: attribute
+          name: done
+          of: AnthropicStreamStep
+        - kind: attribute
+          name: failed
+          of: AnthropicStreamStep
+        - kind: attribute
+          name: errorType
+          of: AnthropicStreamStep
+        - kind: attribute
+          name: overLimit
+          of: AnthropicStreamStep
+        - kind: interface
+          name: AnthropicStreamSummary
+        - kind: attribute
+          name: toolCalls
+          of: AnthropicStreamSummary
+        - kind: attribute
+          name: inputTokens
+          of: AnthropicStreamSummary
+        - kind: attribute
+          name: outputTokens
+          of: AnthropicStreamSummary
+        - kind: attribute
+          name: model
+          of: AnthropicStreamSummary
+        - kind: attribute
+          name: stopReason
+          of: AnthropicStreamSummary
+        - kind: attribute
+          name: refusalCategory
+          of: AnthropicStreamSummary
+        - kind: attribute
+          name: stopped
+          of: AnthropicStreamSummary
+        - kind: attribute
+          name: finished
+          of: AnthropicStreamSummary
+        - kind: attribute
+          name: outputChars
+          of: AnthropicStreamSummary
+        - kind: attribute
+          name: malformed
+          of: AnthropicStreamSummary
+        - kind: interface
+          name: AnthropicStreamReader
+        - kind: attribute
+          name: malformed
+          of: AnthropicStreamReader
+        - kind: method
+          name: push
+          of: AnthropicStreamReader
+        - kind: method
+          name: summary
+          of: AnthropicStreamReader
+        - kind: function
+          name: createAnthropicStreamReader
+          args:
+            - name: options
+              type: 'AnthropicStreamReaderOptions'
+          returns: 'AnthropicStreamReader'
+    - path: src/lib/tools/stream-loop.ts
+      artifacts:
+        - kind: function
+          name: executeToolStream
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: request
+              type: 'ProviderRequest'
+            - name: registry
+              type: 'ToolRegistry'
+            - name: o
+              type: 'ResolvedToolOptions'
+          returns: 'AsyncGenerator<ProviderStreamEvent, void, undefined>'
+    - path: src/__tests__/unit/providers/anthropic-stream-harness.ts
+      artifacts:
+        - kind: function
+          name: messageStart
+          args:
+            - name: options
+              type: '{ model?: string; input?: number; output?: number }'
+              default: '{}'
+          returns: 'Record<string, unknown>'
+        - kind: function
+          name: textStart
+          args:
+            - name: index
+              type: 'number'
+          returns: 'Record<string, unknown>'
+        - kind: function
+          name: textDelta
+          args:
+            - name: index
+              type: 'number'
+            - name: content
+              type: 'string'
+          returns: 'Record<string, unknown>'
+        - kind: function
+          name: toolStart
+          args:
+            - name: index
+              type: 'number'
+            - name: id
+              type: 'string'
+            - name: name
+              type: 'string'
+          returns: 'Record<string, unknown>'
+        - kind: function
+          name: jsonDelta
+          args:
+            - name: index
+              type: 'number'
+            - name: partial
+              type: 'string'
+          returns: 'Record<string, unknown>'
+        - kind: function
+          name: blockStop
+          args:
+            - name: index
+              type: 'number'
+          returns: 'Record<string, unknown>'
+        - kind: function
+          name: messageDelta
+          args:
+            - name: options
+              type: '{ stopReason?: string | null; category?: string; output?: number; input?: number }'
+              default: '{}'
+          returns: 'Record<string, unknown>'
+        - kind: attribute
+          name: MESSAGE_STOP
+        - kind: attribute
+          name: PING
+        - kind: function
+          name: errorEvent
+          args:
+            - name: type
+              type: 'string'
+            - name: message
+              type: 'string'
+              default: "'upstream detail'"
+          returns: 'Record<string, unknown>'
+        - kind: function
+          name: turn
+          args:
+            - name: parts
+              type: 'ReadonlyArray<string>'
+            - name: options
+              type: '{ model?: string; input?: number; output?: number; stopReason?: string }'
+              default: '{}'
+          returns: 'Record<string, unknown>[]'
+        - kind: function
+          name: toolTurn
+          args:
+            - name: calls
+              type: 'ReadonlyArray<{ id: string; name: string; input: ReadonlyArray<string> }>'
+            - name: options
+              type: '{ preamble?: ReadonlyArray<string>; input?: number; output?: number }'
+              default: '{}'
+          returns: 'Record<string, unknown>[]'
+        - kind: interface
+          name: FakeStreamState
+        - kind: attribute
+          name: nexts
+          of: FakeStreamState
+        - kind: attribute
+          name: returns
+          of: FakeStreamState
+        - kind: attribute
+          name: iterators
+          of: FakeStreamState
+        - kind: attribute
+          name: aborted
+          of: FakeStreamState
+        - kind: interface
+          name: FakeStream
+        - kind: attribute
+          name: state
+          of: FakeStream
+        - kind: method
+          name: push
+          of: FakeStream
+        - kind: method
+          name: end
+          of: FakeStream
+        - kind: method
+          name: fail
+          of: FakeStream
+        - kind: method
+          name: attach
+          of: FakeStream
+        - kind: function
+          name: abortError
+          returns: 'Error'
+        - kind: interface
+          name: CreateCall
+        - kind: attribute
+          name: params
+          of: CreateCall
+        - kind: attribute
+          name: options
+          of: CreateCall
+        - kind: function
+          name: controlledStream
+          args:
+            - name: events
+              type: 'ReadonlyArray<unknown>'
+              default: '[]'
+            - name: options
+              type: "{ end?: 'close' | 'stall' | 'error'; error?: unknown; ignoresSignal?: boolean }"
+              default: '{}'
+          returns: 'FakeStream'
+        - kind: type
+          name: Reply
+        - kind: function
+          name: fakeClient
+          args:
+            - name: script
+              type: '(call: CreateCall, index: number) => Reply | Promise<Reply>'
+          returns: '{ client: AnthropicClientLike; create: ReturnType<typeof vi.fn>; calls: CreateCall[] }'
+        - kind: function
+          name: expectClean
+          args:
+            - name: signal
+              type: 'AbortSignal | undefined'
+            - name: stream
+              type: 'FakeStream | undefined'
+              default: 'undefined'
+          returns: 'void'
+    - path: src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given text deltas inside blocks, when pushed, then each delta yields its text and the block frames yield nothing'
+        - kind: test_function
+          name: 'given empty text, thinking, signature and citation deltas, when pushed, then no text is produced and the first chunk timer is not cleared'
+        - kind: test_function
+          name: 'given a text block that starts with text, when pushed, then that text counts as a delta'
+        - kind: test_function
+          name: 'given a stop event, when pushed, then the step is done and the summary says stopped and finished'
+        - kind: test_function
+          name: 'given usage in the start and delta messages, when pushed, then the latest finite counts win and only the delta clears the first chunk timer'
+        - kind: test_function
+          name: 'given counts that are not finite numbers, when pushed, then they are ignored'
+        - kind: test_function
+          name: 'given the served model in the start message, when pushed, then the summary names it and a non string model is ignored'
+        - kind: test_function
+          name: 'given a stop reason with a refusal category, when pushed, then both are captured and an overlong or non string category is dropped'
+        - kind: test_function
+          name: 'given a delta with a null stop reason, when pushed, then the stream is not finished'
+        - kind: test_function
+          name: 'given a tool block with split JSON, when pushed, then the arguments are the concatenated fragments and the block start clears the first chunk timer'
+        - kind: test_function
+          name: 'given a tool block without input fragments, when summarised, then the arguments are an empty object'
+        - kind: test_function
+          name: 'given blocks that arrive out of order, when summarised, then calls are sorted by block index'
+        - kind: test_function
+          name: 'given tools were not sent, when tool blocks arrive, then they are ignored and counted nowhere'
+        - kind: test_function
+          name: 'given fragments for a block that never started or that is not a tool block, when pushed, then they are dropped'
+        - kind: test_function
+          name: 'given block indexes that are negative, fractional, text, missing or beyond 1023, when started, then the entry is dropped and 1023 is kept'
+        - kind: test_function
+          name: 'given more than sixteen tool blocks, when pushed, then only the first sixteen are kept'
+        - kind: test_function
+          name: 'given a repeated start for the same index, when pushed, then the first id and name win and the fragments keep appending'
+        - kind: test_function
+          name: 'given non string ids, names and fragments, when pushed, then they become empty strings and nothing throws'
+        - kind: test_function
+          name: 'given prototype names as ids, names and keys, when pushed, then they stay plain data and nothing global changes'
+        - kind: test_function
+          name: 'given values that are not events, when pushed, then they are counted as malformed and never echoed'
+        - kind: test_function
+          name: 'given event types the reader does not know, when pushed, then they are ignored without counting'
+        - kind: test_function
+          name: 'given an error event, when pushed, then the step fails with a known type or unknown and the message is never kept'
+        - kind: test_function
+          name: 'given text and tool arguments over the output cap, when pushed, then the step that crosses the cap is flagged and exactly at the cap is not'
+        - kind: test_function
+          name: 'given the same events fed to two readers, when summarised, then the results are equal and the readers share no state'
+    - path: src/__tests__/unit/providers/stream-anthropic.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given defaults, when streaming, then it sends the generate request plus stream true with an internal signal and the configured timeout'
+        - kind: test_function
+          name: 'given tools, rounds, a final step and strict tools, when streaming, then the body matches generate for the same request'
+        - kind: test_function
+          name: 'given invalid tool rounds, when streaming, then BAD_REQUEST is thrown before any call'
+        - kind: test_function
+          name: 'given a signal that is already aborted, when streaming, then ABORTED is thrown without loading the SDK or calling'
+        - kind: test_function
+          name: 'given an iterator that was never advanced, when it is returned, then nothing is loaded or requested'
+        - kind: test_function
+          name: 'given a text answer, when streamed, then deltas arrive in order followed by usage and done'
+        - kind: test_function
+          name: 'given a stream that is still open, when the first delta arrives, then it is yielded before the stream ends'
+        - kind: test_function
+          name: 'given a fallback model that served the answer, when streamed, then done names it and the attempt event records servedBy'
+        - kind: test_function
+          name: 'given one sided or missing usage, when streamed, then the usage event carries what exists and none is sent without counts'
+        - kind: test_function
+          name: 'given tools were requested and the model calls one, when streamed, then the preamble is a live delta and tool_calls come after the deltas and before usage'
+        - kind: test_function
+          name: 'given tool use blocks and two calls, when streamed, then calls keep their block order and an empty input is an empty object'
+        - kind: test_function
+          name: 'given static tools but no tools in the request, when the model emits a tool block with text, then only the text is streamed'
+        - kind: test_function
+          name: 'given a tool block with no text and no tools requested, when streamed, then the empty answer is UNAVAILABLE'
+        - kind: test_function
+          name: 'given a tool block cut off by max tokens, when streamed with tools, then no tool_calls are sent and the text still ends the stream'
+        - kind: test_function
+          name: 'given the stop reason %s, when streamed, then the stream ends normally with done'
+        - kind: test_function
+          name: 'given a stream with message_stop but no stop reason, when streamed, then it is accepted as finished'
+        - kind: test_function
+          name: 'given events after message_stop, when streamed, then they are never read and the stream is closed once'
+        - kind: test_function
+          name: 'given blank output, only pings or no events at all, when streamed, then it throws UNAVAILABLE empty or truncated'
+        - kind: test_function
+          name: 'given a stream cut off after a delta, when it ends without a stop, then the delta was delivered and the stream throws truncated'
+        - kind: test_function
+          name: 'given a refusal before any text, when streamed, then REFUSED is thrown with the category and the attempt is recorded as refused'
+        - kind: test_function
+          name: 'given a refusal after the first delta, when streamed, then the delta stays delivered and REFUSED is thrown with no usage or done'
+        - kind: test_function
+          name: 'given the error event %s before and after a delta, when streamed, then it throws %s with category stream_error and no cause'
+        - kind: test_function
+          name: 'given a request that fails with status %s, when streamed, then it maps like generate to %s'
+        - kind: test_function
+          name: 'given SDK abort and connection timeout errors and a plain network error, when the request fails, then they map to ABORTED, TIMEOUT and UNAVAILABLE'
+        - kind: test_function
+          name: 'given the SDK iterator throws mid stream, when streamed, then delivered deltas stay and the typed error follows without a restart'
+        - kind: test_function
+          name: 'given a stream that fails before any event, when it throws, then nothing is retried and the stream was closed once'
+        - kind: test_function
+          name: 'given a reply that is not an async iterable, when streamed, then it throws UNAVAILABLE no_body'
+        - kind: test_function
+          name: 'given the SDK cannot be loaded, when streamed, then SDK_MISSING is thrown on the first pull and a later stream retries the load'
+        - kind: test_function
+          name: 'given a loaded SDK class, when two streams start together, then one client is built and both complete'
+        - kind: test_function
+          name: 'given events that are not objects, when streamed, then they are skipped, counted and the answer still completes'
+        - kind: test_function
+          name: 'given non object events before a failing stream, when it throws, then the attempt event still counts them without echoing them'
+        - kind: test_function
+          name: 'given output above the cap, when streamed, then it throws UNAVAILABLE output_limit and the stream is closed once'
+        - kind: test_function
+          name: 'given invalid stream options, when the provider is built, then it throws a TypeError'
+        - kind: test_function
+          name: 'given a successful stream, when it ends, then exactly one content free attempt event is sent with tokens and the injected duration'
+        - kind: test_function
+          name: 'given a sink that throws or rejects, when the stream runs, then the answer is unaffected'
+        - kind: test_function
+          name: 'given a failing stream, when it throws, then exactly one attempt event carries the outcome and never the content'
+        - kind: test_function
+          name: 'given failures that echo keys, prompts and bodies, when streamed, then errors and events carry codes only'
+    - path: src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a stream that sends nothing, when the first chunk timeout is N, then N minus one does not fire and N throws TIMEOUT with phase first_chunk'
+        - kind: test_function
+          name: 'given a request whose response never arrives, when the first chunk timeout fires, then the call is aborted and the timeout has the same phase'
+        - kind: test_function
+          name: 'given a call that ignores the abort signal, when the first chunk timeout fires, then the stream ends at once and the late stream is closed when it finally arrives'
+        - kind: test_function
+          name: 'given only the message start, pings and empty deltas, when time passes, then the first chunk timer still fires'
+        - kind: test_function
+          name: 'given %s just before the timeout, when more time passes, then the first chunk timer is cleared for good'
+        - kind: test_function
+          name: 'given a first chunk timeout longer than the total timeout, when nothing arrives, then the total timer wins with phase total'
+        - kind: test_function
+          name: 'given a quiet stream after the first delta, when the idle timeout is N, then data at N minus one resets it and N without data throws TIMEOUT with phase idle'
+        - kind: test_function
+          name: 'given pings inside the idle window, when they arrive, then they keep the connection alive'
+        - kind: test_function
+          name: 'given a consumer that pauses between events, when it is slow, then the idle timer is not running and the stream resumes intact'
+        - kind: test_function
+          name: 'given no idle option, when the stream goes quiet, then only the total timer applies'
+        - kind: test_function
+          name: 'given a stream that keeps pinging forever, when the total timeout is N, then N minus one is alive and N throws TIMEOUT with phase total'
+        - kind: test_function
+          name: 'given a consumer that stopped pulling, when the total timer fires, then the stream is closed at once and the next pull throws TIMEOUT'
+        - kind: test_function
+          name: 'given a stream that finishes in time, when it ends, then no timer is left running'
+        - kind: test_function
+          name: 'given repeated timeouts and successes on one provider, when they end, then no timers or listeners accumulate'
+        - kind: test_function
+          name: 'given an abort while the SDK is loading, when it fires, then ABORTED is thrown and the request is never made'
+        - kind: test_function
+          name: 'given an abort while the request is pending, when it fires, then ABORTED is thrown, the call signal is aborted and one aborted event is sent'
+        - kind: test_function
+          name: 'given an abort while the request ignores the signal, when it fires, then ABORTED is thrown at once and the late stream is closed once'
+        - kind: test_function
+          name: 'given an abort after the request answered and before the first event, when it fires, then ABORTED is thrown and the stream is closed'
+        - kind: test_function
+          name: 'given an abort while the consumer awaits a mid stream read, when it fires, then the delta stays delivered and ABORTED follows with one call only'
+        - kind: test_function
+          name: 'given an abort while the stream ignores the signal, when a read is pending, then ABORTED is still thrown and the stream is closed once'
+        - kind: test_function
+          name: 'given an abort while the consumer is suspended between events, when it next pulls, then it throws ABORTED and the stream was already closed'
+        - kind: test_function
+          name: 'given an abort after the stream completed, when it fires, then nothing changes'
+        - kind: test_function
+          name: 'given an iterator that was never started, when it is returned, then no request is made and no timer is left'
+        - kind: test_function
+          name: 'given the consumer stops early, when return is called mid stream, then timers, listeners, the call signal and the stream are all released'
+        - kind: test_function
+          name: 'given an abort in the same tick the last event is yielded, when the consumer pulls on, then it ends in a clean ABORTED and never in done'
+        - kind: test_function
+          name: 'given a read that fails right after the caller aborted, when the failure surfaces, then ABORTED wins over the failure mapping'
+        - kind: test_function
+          name: 'given tool blocks streaming in, when an abort lands between fragments, then no partial tool call is emitted'
+    - path: src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given several next calls issued without waiting, when they settle, then they resolve in order with no duplicate or lost event and one request'
+        - kind: test_function
+          name: 'given a return issued while a read is pending, when the next event arrives, then the pending read resolves first and the return then closes the stream once'
+        - kind: test_function
+          name: 'given a return issued while a read is pending and the caller aborts, when the abort fires, then the read rejects and the stream is closed once'
+        - kind: test_function
+          name: 'given repeated returns and pulls after the end, when they happen, then each is idempotent and no extra request is made'
+        - kind: test_function
+          name: 'given a stream that threw, when it is pulled again, then it is finished and the error is not repeated'
+        - kind: test_function
+          name: 'given an event sink that starts another stream on the same provider, when the first stream reports, then both complete independently'
+        - kind: test_function
+          name: 'given two streams interleaved on one provider, when one is aborted, then the other still completes and each stream is closed once'
+        - kind: test_function
+          name: 'given events that arrive after the timeout closed the stream, when they are pushed, then they are never delivered'
+        - kind: test_function
+          name: 'given many deltas, tool blocks and usage that arrives last, when streamed, then the order is deltas, tool_calls, usage, done'
+        - kind: test_function
+          name: 'given a timer trip then an abort then a return in quick succession, when they land, then the stream closes once and one attempt event with the first cause is sent'
+        - kind: test_function
+          name: 'given %s, when the stream ends, then the stream is closed exactly once, one attempt event is sent and nothing is left running'
+        - kind: test_function
+          name: 'given a consumer that breaks out of the loop early, when the loop exits, then the stream is closed exactly once with one aborted attempt event'
+        - kind: test_function
+          name: 'given an overloaded stream that fails before any event, when chained, then the next member answers and the failed stream was closed once'
+        - kind: test_function
+          name: 'given a rate limited request, when chained, then the next member answers'
+        - kind: test_function
+          name: 'given a failure after the first delta, when chained, then the error is thrown, the delta stays and the next member is never called'
+        - kind: test_function
+          name: 'given a refusal before any text, when chained, then the chain stops and does not try the next member'
+        - kind: test_function
+          name: 'given a health check that passes, when wrapped, then the stream is forwarded and a skipped check never touches the SDK'
+        - kind: test_function
+          name: 'given generateWithProviderStream, when it runs an anthropic provider, then it streams with the pipeline signal and system prompt'
+    - path: src/__tests__/unit/tools/stream-tools.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given tools, when wrapped, then the provider streams even when the inner provider only generates, and no tools means the same provider back'
+        - kind: test_function
+          name: 'given the stream event union, when every member is handled, then done carries an optional requests count in the public type from the server entry'
+        - kind: test_function
+          name: 'given a model that answers at once, when streamed, then the chunks are replayed after the step, usage and done follow and the request is the tool wire'
+        - kind: test_function
+          name: 'given a step that reports nothing at all, when streamed, then done is the only event and requests is one'
+        - kind: test_function
+          name: 'given a provider with no stream method, when streamed, then every step falls back to generate and the answer arrives after the last step'
+        - kind: test_function
+          name: 'given a preamble before a tool call, when streamed, then the preamble never reaches the consumer and the round carries it to the next step'
+        - kind: test_function
+          name: 'given a tool call, when streamed, then the tool event is reported through onEvent before the next model step is requested and before any answer text'
+        - kind: test_function
+          name: 'given the final step is still streaming, when its chunks arrive, then nothing is released until the step ends'
+        - kind: test_function
+          name: 'given several calls in one step, when streamed, then each call is reported in the model order and results keep that order'
+        - kind: test_function
+          name: 'given failing tools, when streamed, then the reported events carry codes only and the error text and arguments reach nobody'
+        - kind: test_function
+          name: 'given a tool that times out, when streamed with fake timers, then the reported event is not ok and the loop goes on'
+        - kind: test_function
+          name: 'given tool and step events through onEvent, when streamed and when generated with the same script, then the sequences are identical'
+        - kind: test_function
+          name: 'given %s, when streamed and when generated, then text, usage, requests, tool runs, step events and model requests are identical'
+        - kind: test_function
+          name: 'given calls on steps one and two and an answer on step three, when streamed, then three steps run and only the last forbids tools'
+        - kind: test_function
+          name: 'given a model that still asks for a tool on the last step, when streamed, then STEP_LIMIT is thrown, nothing more runs and no step text reached the consumer'
+        - kind: test_function
+          name: 'given maxSteps %s, when the model keeps calling, then exactly that many steps stream before STEP_LIMIT'
+        - kind: test_function
+          name: 'given a total tool call budget, when a step exceeds it, then the extra calls are not run'
+        - kind: test_function
+          name: 'given a provider that fails before any event on the first step, when streamed, then the same error is thrown and no tool runs'
+        - kind: test_function
+          name: 'given a provider that fails after chunks of a step, when streamed, then the buffered text is never released'
+        - kind: test_function
+          name: 'given a failure on step two after a tool ran, when streamed, then the error is thrown, nothing restarts and no text was released'
+        - kind: test_function
+          name: 'given a step that ends without a done event, when streamed, then UNAVAILABLE truncated is thrown and the text is not released'
+        - kind: test_function
+          name: 'given events after done and events of an unknown type from an inner provider, when streamed, then they are ignored and the inner stream is closed once'
+        - kind: test_function
+          name: 'given a tool_calls event whose calls are not a list, when streamed, then it is ignored and the step is a plain answer'
+        - kind: test_function
+          name: 'given several tool_calls events in one step, when streamed, then they are merged in order and capped at sixteen like generate'
+        - kind: test_function
+          name: 'given a step that buffers more than the step cap, when streamed, then UNAVAILABLE output_limit is thrown, the inner stream is closed once and nothing is released; exactly the cap is fine'
+        - kind: test_function
+          name: 'given a signal that is already aborted, when streamed, then ABORTED is thrown and the provider is never asked'
+        - kind: test_function
+          name: 'given an abort while a step streams, when the provider ignores it and sends one more event, then ABORTED is thrown, the step stream is closed once and nothing is released'
+        - kind: test_function
+          name: 'given an abort while a step streams, when the provider honours it with a typed error, then that error is thrown unchanged and nothing is released'
+        - kind: test_function
+          name: 'given an abort while a tool runs, when it fires, then the tool signal is aborted, ABORTED is thrown and no further step is requested'
+        - kind: test_function
+          name: 'given an abort between two calls of one step, when it fires, then the second call never runs'
+        - kind: test_function
+          name: 'given an abort that lands while a tool event is reported, when the round ends, then ABORTED is thrown before another step is requested'
+        - kind: test_function
+          name: 'given a consumer that returns before pulling, when the iterator is returned, then no step is requested and no tool runs'
+        - kind: test_function
+          name: 'given a return issued while a tool is running, when the tool finishes, then the pending pull resolves with the first answer chunk, the return completes and every step stream was closed once'
+        - kind: test_function
+          name: 'given overlapping next calls across steps, when they settle, then events keep their order and each tool runs once'
+        - kind: test_function
+          name: 'given a consumer that breaks out of the final burst, when the loop exits, then the finished step streams were each closed once'
+        - kind: test_function
+          name: 'given forContext, when two streams run together, then each tool call sees its own context and a direct stream uses a fresh anonymous one'
+        - kind: test_function
+          name: 'given generateWithProviderStream over a tools provider, when streamed, then the pipeline context reaches the tool and the pipeline signal reaches the provider'
+        - kind: test_function
+          name: 'given a chain whose first member is a tool provider, when it fails before it yields anything, then the next member answers even after a tool ran'
+        - kind: test_function
+          name: 'given executeToolStream called directly, when it runs, then it yields the same events as the wrapped provider stream'
+        - kind: test_function
+          name: 'given a session driven by hand, when a call runs and the round is committed, then the next step request carries it and usage, events and limits follow the options'
+        - kind: test_function
+          name: 'given executeToolLoop called directly, when it runs, then it returns what the wrapped provider generates'
+  edit:
+    - path: src/lib/providers/anthropic.ts
+      artifacts:
+        - kind: function
+          name: anthropic
+          args:
+            - name: options
+              type: 'AnthropicOptions'
+              default: '{}'
+          returns: 'ChatProvider'
+    - path: src/lib/tools/engine.ts
+      artifacts:
+        - kind: interface
+          name: ToolCallOutcome
+        - kind: attribute
+          name: echoed
+          of: ToolCallOutcome
+        - kind: attribute
+          name: result
+          of: ToolCallOutcome
+        - kind: attribute
+          name: name
+          of: ToolCallOutcome
+        - kind: attribute
+          name: ok
+          of: ToolCallOutcome
+        - kind: interface
+          name: ToolSession
+        - kind: attribute
+          name: signal
+          of: ToolSession
+        - kind: attribute
+          name: maxSteps
+          of: ToolSession
+        - kind: method
+          name: aborted
+          of: ToolSession
+        - kind: method
+          name: emit
+          of: ToolSession
+        - kind: method
+          name: now
+          of: ToolSession
+        - kind: method
+          name: stepRequest
+          of: ToolSession
+        - kind: method
+          name: addUsage
+          of: ToolSession
+        - kind: method
+          name: totals
+          of: ToolSession
+        - kind: method
+          name: readCalls
+          of: ToolSession
+        - kind: method
+          name: runCall
+          of: ToolSession
+        - kind: method
+          name: commit
+          of: ToolSession
+        - kind: function
+          name: createToolSession
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: request
+              type: 'ProviderRequest'
+            - name: registry
+              type: 'ToolRegistry'
+            - name: o
+              type: 'ResolvedToolOptions'
+          returns: 'ToolSession'
+        - kind: function
+          name: executeToolLoop
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: request
+              type: 'ProviderRequest'
+            - name: registry
+              type: 'ToolRegistry'
+            - name: o
+              type: 'ResolvedToolOptions'
+          returns: 'Promise<ProviderResult>'
+    - path: src/lib/tools/with-tools.ts
+      artifacts:
+        - kind: function
+          name: withTools
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: tools
+              type: 'ReadonlyArray<ChatTool>'
+            - name: options
+              type: 'ToolLoopOptions'
+              default: '{}'
+          returns: 'ChatProvider'
+  scope:
+    - path: src/lib/providers/types.ts
+      reason: 'Public type additions: done gains an optional requests and AnthropicOptions extends the new AnthropicStreamOptions declared in anthropic-stream.ts (MAID keys attribute artifacts by name per file and the three names already exist on OpenAICompatibleOptions in types.ts); proven by the stream tests and the public type guard in stream-tools.unit.test.ts.'
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C6-3 decisions at closeout (anthropic stream mapping and timers, step buffering and replay, no new event member, done.requests, tool events through onEvent).'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C6-3 tracker line at closeout.'
+    - path: dist/providers/anthropic.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/anthropic-stream.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/anthropic-stream.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/types.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/engine.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/engine.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/stream-loop.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/stream-loop.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/tools/with-tools.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+  read:
+    - src/lib/providers/tool-wire.ts
+    - src/lib/providers/errors.ts
+    - src/lib/providers/stream-fallback.ts
+    - src/lib/providers/chain.ts
+    - src/lib/providers/generate.ts
+    - src/lib/tools/registry.ts
+    - src/lib/tools/types.ts
+    - manifests/provider-stream-openai.manifest.yaml
+    - manifests/tool-calling.manifest.yaml
+    - manifests/providers-keyring.manifest.yaml
+    - docs/plans/v1-rag/decisions-log.md
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts
+      - src/__tests__/unit/providers/stream-anthropic.unit.test.ts
+      - src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts
+      - src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts
+      - src/__tests__/unit/tools/stream-tools.unit.test.ts
+      - src/__tests__/unit/providers/anthropic.unit.test.ts
+      - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+      - src/__tests__/unit/providers/stream-wrappers.unit.test.ts
+      - src/__tests__/unit/providers/stream-fallback.unit.test.ts
+      - src/__tests__/unit/providers/stream-openai.unit.test.ts
+      - src/__tests__/unit/providers/stream-timers.unit.test.ts
+      - src/__tests__/unit/providers/openai-stream-reader.unit.test.ts
+      - src/__tests__/unit/providers/sse-parser.unit.test.ts
+      - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+      - src/__tests__/unit/providers/abort-generate.unit.test.ts
+      - src/__tests__/unit/providers/health.unit.test.ts
+      - src/__tests__/unit/providers/tool-wire.unit.test.ts
+      - src/__tests__/unit/tools/schema.unit.test.ts
+      - src/__tests__/unit/tools/loop.unit.test.ts
+      - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+      - src/__tests__/unit/grounding/generate.unit.test.ts
+      - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+      - src/__tests__/unit/core/public-exports.unit.test.ts
+      - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+      - src/__tests__/unit/core/abort-pipeline.unit.test.ts
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/providers/stream-anthropic-reader.unit.test.ts
+    - src/__tests__/unit/providers/stream-anthropic.unit.test.ts
+    - src/__tests__/unit/providers/stream-anthropic-timers.unit.test.ts
+    - src/__tests__/unit/providers/stream-anthropic-matrix.unit.test.ts
+    - src/__tests__/unit/tools/stream-tools.unit.test.ts
+    - src/__tests__/unit/providers/anthropic.unit.test.ts
+    - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+    - src/__tests__/unit/providers/stream-wrappers.unit.test.ts
+    - src/__tests__/unit/providers/stream-fallback.unit.test.ts
+    - src/__tests__/unit/providers/stream-openai.unit.test.ts
+    - src/__tests__/unit/providers/stream-timers.unit.test.ts
+    - src/__tests__/unit/providers/openai-stream-reader.unit.test.ts
+    - src/__tests__/unit/providers/sse-parser.unit.test.ts
+    - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+    - src/__tests__/unit/providers/abort-generate.unit.test.ts
+    - src/__tests__/unit/providers/health.unit.test.ts
+    - src/__tests__/unit/providers/tool-wire.unit.test.ts
+    - src/__tests__/unit/tools/schema.unit.test.ts
+    - src/__tests__/unit/tools/loop.unit.test.ts
+    - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+    - src/__tests__/unit/grounding/generate.unit.test.ts
+    - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+    - src/__tests__/unit/core/public-exports.unit.test.ts
+    - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+    - src/__tests__/unit/core/abort-pipeline.unit.test.ts
+created: '2026-12-19T08:22:52Z'
+
+outcome:
+  status: completed
+  completed_at: '2026-12-19T09:05:00Z'
+  summary: >
+    Claude and tool loops stream. anthropic().stream sends the generate request plus stream true through the injected client or lazy loader and maps text deltas live, tool_use blocks to one tool_calls event, usage and the served model, with REFUSED thrown before or after text, typed stream errors with no message or cause, first_chunk, idle and total timers and one close() on every path. withTools(...).stream (also on forContext) streams every model step internally over a ToolSession shared with executeToolLoop, buffers each step, releases text only from a step that ends without tool calls, sums usage and reports done.requests; tool events go through ToolLoopOptions.onEvent. Existing behaviour is unchanged; dist regenerated (9 files).
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Plan review (Sonnet 5.5) APPROVED with no blockers; the tool-events design (events through ToolLoopOptions.onEvent, no new union member, no streamToolLoop) was approved by the orchestrator. Advisories adopted before lock: engine.ts artifacts declared, CreateCall declared, expectClean default.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Implementation review round 1 (Sonnet 5.5, independent) APPROVED with no blockers; ran providers and tools (24 files, 790 tests) all passing; did not mutation-test.'
+      }
+    - {
+        source: reviewer,
+        severity: advisory,
+        summary: 'Open advisories: (1) AnthropicStreamOptions is not exported by name from providers/index.ts, it is reachable through AnthropicOptions (left as is); (2) readStep sums usage events within a step, so a provider that emits cumulative usage would be double counted, nothing here does, flag for C6-4; (3) fail() passes cause on request and iterator failures, matching generate, and the leakage tests cover the stream error path only; (4) a consumer return() during a running tool takes effect only when the tool settles (standard async generator behaviour).'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Red: new modules and methods feature absent; on unfixed code 5 files failed, 108 tests failed (reader and tools files at import, the rest stream is not a function). Pre-lock the whole implementation was built in a scratch copy to validate the tests; a chain test that passed on unfixed code was strengthened. Mutation: 64 single-branch mutants in total, 59 killed after 3 test additions; survivors are equivalent or defensive (redundant post-yield check, redundant interrupted() after a read, withTools guard on tool-input deltas, call slice repeated by readCalls, and the post-create interruption guard whose window cannot be hit deterministically). Post-lock plan revise used: 1 of 2 (AnthropicStreamOptions moved to anthropic-stream.ts after the first handoff verify failed E301 on four earlier manifests), 21 s with --stash-implementation.'
+      }
+  validation:
+    - {
+        command: [npx, vitest, run, '(manifest validate list, 25 files)'],
+        status: passed,
+        summary: '25 files, 878 tests passed (11.8 s)'
+      }
+    - {
+        command: [pnpm, lint],
+        status: passed,
+        summary: '0 errors, 3 pre-existing Svelte warnings (13 s)'
+      }
+    - {
+        command: [pnpm, check],
+        status: passed,
+        summary: '503 files, 0 errors, 0 warnings (23.5 s)'
+      }
+    - {
+        command: [pnpm, package],
+        status: passed,
+        summary: 'dist regenerated (10 s): exactly the 9 declared files'
+      }
+    - { command: [pnpm, 'quality:changed'], status: passed, summary: 'exit 0 (14 s)' }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            validate,
+            manifests/provider-stream-anthropic-tools.manifest.yaml,
+            --mode,
+            implementation
+          ],
+        status: passed,
+        summary: 'PASS, 0 warnings (44 s)'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            verify,
+            --profile,
+            handoff,
+            --since,
+            maid-baseline-2026-12,
+            --file-tracking-scope,
+            task,
+            --plan-lock-scope,
+            task
+          ],
+        status: passed,
+        summary: 'PASS, 0 blocking, 9 stages (schema, behavioral, implementation, coherence, file_tracking, plan_lock, worktree_scope, changed_scope, tests); 366.6 s at load 26 to 30 after the last edit (an earlier run before the plan revise failed E301 in 287 s)'
+      }
