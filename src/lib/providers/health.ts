@@ -1,4 +1,5 @@
 import { ProviderError } from './errors.js';
+import { streamOf } from './stream-fallback.js';
 import type {
 	ChatProvider,
 	HealthCheckOptions,
@@ -7,7 +8,8 @@ import type {
 	ProviderHealth,
 	ProviderHealthVerdict,
 	ProviderRequest,
-	ProviderResult
+	ProviderResult,
+	ProviderStreamEvent
 } from './types.js';
 
 const DEFAULT_RUNNING_METRIC = 'vllm:num_requests_running';
@@ -192,7 +194,7 @@ export function withHealthCheck(
 		}
 	}
 
-	async function generate(request: ProviderRequest): Promise<ProviderResult> {
+	async function gate(request: ProviderRequest): Promise<void> {
 		if (request.signal?.aborted) throw new ProviderError('ABORTED', provider.name);
 		const started = now();
 		const verdict = await health.check(request.signal);
@@ -210,8 +212,19 @@ export function withHealthCheck(
 			emit(event);
 			throw new ProviderError('SKIPPED', provider.name, { category: reason });
 		}
+	}
+
+	async function generate(request: ProviderRequest): Promise<ProviderResult> {
+		await gate(request);
 		return provider.generate(request);
 	}
 
-	return { name: provider.name, generate };
+	async function* stream(
+		request: ProviderRequest
+	): AsyncGenerator<ProviderStreamEvent, void, undefined> {
+		await gate(request);
+		yield* streamOf(provider, request);
+	}
+
+	return { name: provider.name, generate, stream };
 }

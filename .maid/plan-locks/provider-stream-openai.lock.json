@@ -1,0 +1,2424 @@
+{
+  "manifest_path": "manifests/provider-stream-openai.manifest.yaml",
+  "manifest_hash": "sha256-contract:01029254926174fcfbd48c46714494655a8a4844983b2d2881a787470c1502fe",
+  "test_hashes": {
+    "src/__tests__/unit/providers/sse-parser.unit.test.ts": "sha256:ababb634dae75adeef9ce5531dc9c604474c5dca2ec830ef584757e4527d49db",
+    "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts": "sha256:5187ffd89732772a9137f391974e3b53f7c7d8333a4b1a7f47ebb54e85fa1f99",
+    "src/__tests__/unit/providers/stream-openai.unit.test.ts": "sha256:65844fe1811d1ac8dac49fe00e212340dada383f3f2f3e3cdc31e14f1dc4bd91",
+    "src/__tests__/unit/providers/stream-timers.unit.test.ts": "sha256:45f10703d13f368fceb18052032ddb87435d7a9c0baef14ce29a790b2e4767d8",
+    "src/__tests__/unit/providers/stream-wrappers.unit.test.ts": "sha256:2cd1f0b199b26d2e860c3d1c424b93a3a45f4a872dc4122d3c0090e0ce1ffa41",
+    "src/__tests__/unit/providers/stream-fallback.unit.test.ts": "sha256:28d95dfb5e5a6462d7fb977f27c9d7e2968196e3b22e7bb5d393b03cec9c70c6",
+    "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts": "sha256:d2743818c5a3a5b58548453ac75798ccb313974afd5b304f611bbc9e0da43152",
+    "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts": "sha256:edf348f995f60804edeb9be81ebc615596350e5df0253d7c01ed1f67aad8c05a",
+    "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c",
+    "src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts": "sha256:d16b88f31b02a3afa91465928fcaf46cec335c4446bdc72b0c1a77e697b7d600",
+    "src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts": "sha256:8ddbbf6e39f9b704865260034dccc05b24d0f0b5cf2b6af9399f75d467028a5e",
+    "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce",
+    "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts": "sha256:39cad8ae7f91ea0d1286e1496e2b58241edfb66abbb95ad938635bcbb605bc94",
+    "src/__tests__/unit/tools/schema.unit.test.ts": "sha256:661923dde18ec94661b2d4af9287a059f835a1a33a8cd0b8b019a8aba88e42c8",
+    "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:149bb37bb7ebcafce98b6b41df08ab841012552a52381d6edf0596c373dcb835",
+    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+    "src/__tests__/unit/providers/tool-wire.unit.test.ts": "sha256:d9194631aac5d48a67ce25a8b5c68c9b74f2310db777a575284c907bab454dd7",
+    "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+    "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+    "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+    "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+    "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+    "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+    "src/__tests__/unit/retrieval/chunker.unit.test.ts": "sha256:edd22acaa9e3482c5777498fe516ae7c359300e0be6076f1850c8fdbd9814c06",
+    "src/__tests__/unit/retrieval/bm25.unit.test.ts": "sha256:f81f4ae8357695868e78e279bf258bf9c0575fd6f928dfbd0c15a0d744ac703b",
+    "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts": "sha256:71ca2fdd5ff17f664197ee0e40195540312e2135bf320a15cb96d2e3510184fd",
+    "src/__tests__/unit/retrieval/budget.unit.test.ts": "sha256:a480f593d84d4d0651cd1d784a7d22d16e461761a444e6e880ab1d343ced2100",
+    "src/__tests__/unit/retrieval/version.unit.test.ts": "sha256:e814d378ff9ac55e2b10e9de76ce3aa9cbad10c5c6914983265ed86c02d07dee",
+    "src/__tests__/unit/retrieval/sources.unit.test.ts": "sha256:1b8cd77d7d66541332fe59058b9c22f9e381001644f7dffed915c22af6367d4c",
+    "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+    "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+    "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+    "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+    "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+    "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+    "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+    "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+    "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+    "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+    "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+    "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+    "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+    "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+    "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+    "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+    "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+    "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+    "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+    "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+    "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+    "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+    "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+    "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+  },
+  "created_at": "2026-12-19T07:02:57.661914+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:3c353359f7b6ce2c86e41628f74171a959d807ce6aa223d6799fefb5108751e9",
+      "prior_test_hashes": {
+        "src/__tests__/unit/providers/sse-parser.unit.test.ts": "sha256:245e08f79b68210fc9dca390290ae9f397abd088295dd22ee09406d910033b34",
+        "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts": "sha256:5187ffd89732772a9137f391974e3b53f7c7d8333a4b1a7f47ebb54e85fa1f99",
+        "src/__tests__/unit/providers/stream-openai.unit.test.ts": "sha256:65844fe1811d1ac8dac49fe00e212340dada383f3f2f3e3cdc31e14f1dc4bd91",
+        "src/__tests__/unit/providers/stream-timers.unit.test.ts": "sha256:45f10703d13f368fceb18052032ddb87435d7a9c0baef14ce29a790b2e4767d8",
+        "src/__tests__/unit/providers/stream-wrappers.unit.test.ts": "sha256:2cd1f0b199b26d2e860c3d1c424b93a3a45f4a872dc4122d3c0090e0ce1ffa41",
+        "src/__tests__/unit/providers/stream-fallback.unit.test.ts": "sha256:28d95dfb5e5a6462d7fb977f27c9d7e2968196e3b22e7bb5d393b03cec9c70c6",
+        "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts": "sha256:d2743818c5a3a5b58548453ac75798ccb313974afd5b304f611bbc9e0da43152",
+        "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts": "sha256:edf348f995f60804edeb9be81ebc615596350e5df0253d7c01ed1f67aad8c05a",
+        "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c",
+        "src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts": "sha256:d16b88f31b02a3afa91465928fcaf46cec335c4446bdc72b0c1a77e697b7d600",
+        "src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts": "sha256:8ddbbf6e39f9b704865260034dccc05b24d0f0b5cf2b6af9399f75d467028a5e",
+        "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce",
+        "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts": "sha256:39cad8ae7f91ea0d1286e1496e2b58241edfb66abbb95ad938635bcbb605bc94",
+        "src/__tests__/unit/tools/schema.unit.test.ts": "sha256:661923dde18ec94661b2d4af9287a059f835a1a33a8cd0b8b019a8aba88e42c8",
+        "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:149bb37bb7ebcafce98b6b41df08ab841012552a52381d6edf0596c373dcb835",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/providers/tool-wire.unit.test.ts": "sha256:d9194631aac5d48a67ce25a8b5c68c9b74f2310db777a575284c907bab454dd7",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/retrieval/chunker.unit.test.ts": "sha256:edd22acaa9e3482c5777498fe516ae7c359300e0be6076f1850c8fdbd9814c06",
+        "src/__tests__/unit/retrieval/bm25.unit.test.ts": "sha256:f81f4ae8357695868e78e279bf258bf9c0575fd6f928dfbd0c15a0d744ac703b",
+        "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts": "sha256:71ca2fdd5ff17f664197ee0e40195540312e2135bf320a15cb96d2e3510184fd",
+        "src/__tests__/unit/retrieval/budget.unit.test.ts": "sha256:a480f593d84d4d0651cd1d784a7d22d16e461761a444e6e880ab1d343ced2100",
+        "src/__tests__/unit/retrieval/version.unit.test.ts": "sha256:e814d378ff9ac55e2b10e9de76ce3aa9cbad10c5c6914983265ed86c02d07dee",
+        "src/__tests__/unit/retrieval/sources.unit.test.ts": "sha256:1b8cd77d7d66541332fe59058b9c22f9e381001644f7dffed915c22af6367d4c",
+        "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+        "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+        "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+        "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+        "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+        "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-19T07:04:36.971910+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/provider-stream-openai.manifest.yaml -> manifests/provider-stream-openai.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:aca72f4bfb7a25b4fdea59912dcfffa44d8ee992c7fa34495069d6e6ff668d24",
+      "prior_test_hashes": {
+        "src/__tests__/unit/providers/sse-parser.unit.test.ts": "sha256:245e08f79b68210fc9dca390290ae9f397abd088295dd22ee09406d910033b34",
+        "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts": "sha256:5187ffd89732772a9137f391974e3b53f7c7d8333a4b1a7f47ebb54e85fa1f99",
+        "src/__tests__/unit/providers/stream-openai.unit.test.ts": "sha256:65844fe1811d1ac8dac49fe00e212340dada383f3f2f3e3cdc31e14f1dc4bd91",
+        "src/__tests__/unit/providers/stream-timers.unit.test.ts": "sha256:45f10703d13f368fceb18052032ddb87435d7a9c0baef14ce29a790b2e4767d8",
+        "src/__tests__/unit/providers/stream-wrappers.unit.test.ts": "sha256:2cd1f0b199b26d2e860c3d1c424b93a3a45f4a872dc4122d3c0090e0ce1ffa41",
+        "src/__tests__/unit/providers/stream-fallback.unit.test.ts": "sha256:28d95dfb5e5a6462d7fb977f27c9d7e2968196e3b22e7bb5d393b03cec9c70c6",
+        "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts": "sha256:d2743818c5a3a5b58548453ac75798ccb313974afd5b304f611bbc9e0da43152",
+        "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts": "sha256:edf348f995f60804edeb9be81ebc615596350e5df0253d7c01ed1f67aad8c05a",
+        "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c",
+        "src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts": "sha256:d16b88f31b02a3afa91465928fcaf46cec335c4446bdc72b0c1a77e697b7d600",
+        "src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts": "sha256:8ddbbf6e39f9b704865260034dccc05b24d0f0b5cf2b6af9399f75d467028a5e",
+        "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce",
+        "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts": "sha256:39cad8ae7f91ea0d1286e1496e2b58241edfb66abbb95ad938635bcbb605bc94",
+        "src/__tests__/unit/tools/schema.unit.test.ts": "sha256:661923dde18ec94661b2d4af9287a059f835a1a33a8cd0b8b019a8aba88e42c8",
+        "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:149bb37bb7ebcafce98b6b41df08ab841012552a52381d6edf0596c373dcb835",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/providers/tool-wire.unit.test.ts": "sha256:d9194631aac5d48a67ce25a8b5c68c9b74f2310db777a575284c907bab454dd7",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/retrieval/chunker.unit.test.ts": "sha256:edd22acaa9e3482c5777498fe516ae7c359300e0be6076f1850c8fdbd9814c06",
+        "src/__tests__/unit/retrieval/bm25.unit.test.ts": "sha256:f81f4ae8357695868e78e279bf258bf9c0575fd6f928dfbd0c15a0d744ac703b",
+        "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts": "sha256:71ca2fdd5ff17f664197ee0e40195540312e2135bf320a15cb96d2e3510184fd",
+        "src/__tests__/unit/retrieval/budget.unit.test.ts": "sha256:a480f593d84d4d0651cd1d784a7d22d16e461761a444e6e880ab1d343ced2100",
+        "src/__tests__/unit/retrieval/version.unit.test.ts": "sha256:e814d378ff9ac55e2b10e9de76ce3aa9cbad10c5c6914983265ed86c02d07dee",
+        "src/__tests__/unit/retrieval/sources.unit.test.ts": "sha256:1b8cd77d7d66541332fe59058b9c22f9e381001644f7dffed915c22af6367d4c",
+        "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+        "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+        "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+        "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+        "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+        "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-19T07:14:12.427804+00:00",
+      "reason": "Implementation review advisories: sse parser keeps the CR flag across an empty chunk (new test: CR, empty chunk, LF is one terminator); until() attaches a no-op rejection handler before its aborted early return",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a chunk ending in CR then an empty chunk then a chunk starting with LF, when parsed, then the CRLF is still one terminator",
+          "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a chunk ending in CR then an empty chunk then a chunk starting with LF, when parsed, then the CRLF is still one terminator:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T07:15:21.371337+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/providers/sse-parser.unit.test.ts src/__tests__/unit/providers/openai-stream-reader.unit.test.ts src/__tests__/unit/providers/stream-openai.unit.test.ts src/__tests__/unit/providers/stream-timers.unit.test.ts src/__tests__/unit/providers/stream-wrappers.unit.test.ts src/__tests__/unit/providers/stream-fallback.unit.test.ts src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts src/__tests__/unit/core/abort-pipeline.unit.test.ts src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts src/__tests__/unit/sveltekit/abort-handler.unit.test.ts src/__tests__/unit/tools/schema.unit.test.ts src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/providers/tool-wire.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/retrieval/chunker.unit.test.ts src/__tests__/unit/retrieval/bm25.unit.test.ts src/__tests__/unit/retrieval/bm25-parity.unit.test.ts src/__tests__/unit/retrieval/budget.unit.test.ts src/__tests__/unit/retrieval/version.unit.test.ts src/__tests__/unit/retrieval/sources.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization",
+        "exit_code": 1,
+        "output_tail": "Caused by: Error: Failed to load url ./stream-harness.js (resolved id: ./stream-harness.js) in /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/providers/stream-openai.unit.test.ts. Does the file exist?\n \u276f loadAndTransform node_modules/.pnpm/vite@5.4.21_@types+node@20.19.43/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[5/6]\u23af\n\n FAIL  src/__tests__/unit/providers/stream-wrappers.unit.test.ts [ src/__tests__/unit/providers/stream-wrappers.unit.test.ts ]\nError: Cannot find module './stream-harness.js' imported from '/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/providers/stream-wrappers.unit.test.ts'\n \u276f src/__tests__/unit/providers/stream-wrappers.unit.test.ts:9:31\n      8|  SseParser,\n      9|  SseParserOptions\n     10| } from '../../../lib/server.js';\n       |             ^\n     11| import { chainProviders } from '../../../lib/providers/chain.js';\n     12| import { ProviderError } from '../../../lib/providers/errors.js';\n\nCaused by: Error: Failed to load url ./stream-harness.js (resolved id: ./stream-harness.js) in /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/providers/stream-openai.unit.test.ts. Does the file exist?\n \u276f loadAndTransform node_modules/.pnpm/vite@5.4.21_@types+node@20.19.43/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[6/6]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatMessage.svelte\n  24:5  warning  Each block should have a key  svelte/require-each-key\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatWidget.svelte\n  27:4   warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n  27:34  warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n\n\u2716 3 problems (0 errors, 3 warnings)\n",
+        "classification": "not_red"
+      },
+      {
+        "command": "pnpm check",
+        "exit_code": 1,
+        "output_tail": "1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 284:41 \"Property 'stream' does not exist on type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 289:35 \"Property 'stream' does not exist on type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 295:41 \"Property 'stream' does not exist on type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 306:4 \"Object literal may only specify known properties, and 'stream' does not exist in type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 314:54 \"Property 'stream' does not exist on type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 334:60 \"Property 'stream' does not exist on type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 345:23 \"Property 'stream' does not exist on type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 355:42 \"Property 'stream' does not exist on type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 367:49 \"Property 'stream' does not exist on type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 385:44 \"Property 'stream' does not exist on type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 406:42 \"Property 'stream' does not exist on type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 426:43 \"Property 'stream' does not exist on type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 435:42 \"Property 'stream' does not exist on type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 444:70 \"Property 'stream' does not exist on type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 459:72 \"Property 'stream' does not exist on type 'ChatProvider'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 477:39 \"Property 'createSseParser' does not exist on type 'typeof import(\\\"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/providers/index\\\")'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 482:24 \"Property 'SseLimitError' does not exist on type 'typeof import(\\\"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/providers/index\\\")'.\"\n1797664504653 ERROR \"src/__tests__/unit/providers/stream-wrappers.unit.test.ts\" 500:46 \"Function lacks ending return statement and return type does not include 'undefined'.\"\n1797664504654 COMPLETED 491 FILES 192 ERRORS 0 WARNINGS 6 FILES_WITH_PROBLEMS\n\u2009ELIFECYCLE\u2009 Command failed with exit code 1.",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm package",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 package /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-package\n\nsrc/lib -> dist",
+        "classification": "not_red"
+      },
+      {
+        "command": "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": {
+    "model": "claude-sonnet-5-5",
+    "client": "claude-code",
+    "skills": [
+      "maid-implement-draft"
+    ],
+    "source": "flags"
+  },
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given [DONE] with whitespace and empty data, when pushed, then DONE ends and empty data is ignored without counting",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given [DONE] with whitespace and empty data, when pushed, then DONE ends and empty data is ignored without counting:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given __proto__ and constructor keys in chunks and tool arguments, when pushed, then nothing is polluted and content comes only from the real field",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given __proto__ and constructor keys in chunks and tool arguments, when pushed, then nothing is polluted and content comes only from the real field:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given a call with no id at all, when summarised, then the id is an empty string for the loop to repair",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given a call with no id at all, when summarised, then the id is an empty string for the loop to repair:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given a finish_reason, when pushed, then the summary reports the stream as finished",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given a finish_reason, when pushed, then the summary reports the stream as finished:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given a hostile delta with only an own __proto__ key, when pushed, then no text appears",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given a hostile delta with only an own __proto__ key, when pushed, then no text appears:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given a message with non string content shapes, when pushed, then they are ignored",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given a message with non string content shapes, when pushed, then they are ignored:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given a name repeated in later deltas, when pushed, then the first name wins and is never doubled",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given a name repeated in later deltas, when pushed, then the first name wins and is never doubled:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given a tool delta, when pushed, then it counts as a parsed event with no text",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given a tool delta, when pushed, then it counts as a parsed event with no text:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given a usage chunk with no choices, when pushed, then the counts are kept and it counts as a parsed event",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given a usage chunk with no choices, when pushed, then the counts are kept and it counts as a parsed event:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given an error object in a chunk, when pushed, then the step is failed and carries no message",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given an error object in a chunk, when pushed, then the step is failed and carries no message:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given argument fragments for one call, when pushed, then they are concatenated and id and name are read once",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given argument fragments for one call, when pushed, then they are concatenated and id and name are read once:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given broken JSON and non object values, when pushed, then each is skipped and counted without leaking content",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given broken JSON and non object values, when pushed, then each is skipped and counted without leaking content:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given call indexes at and past the limit, when pushed, then 1023 is kept and 1024 and 5000 are dropped",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given call indexes at and past the limit, when pushed, then 1023 is kept and 1024 and 5000 are dropped:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given calls arriving out of order and interleaved, when summarised, then they are ordered by index with their own fragments",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given calls arriving out of order and interleaved, when summarised, then they are ordered by index with their own fragments:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given content deltas, when pushed, then each step carries its text and counts as a parsed event",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given content deltas, when pushed, then each step carries its text and counts as a parsed event:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given deltas without an index, when pushed, then fragments without an id extend the last call and a new id starts the next one",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given deltas without an index, when pushed, then fragments without an id extend the last call and a new id starts the next one:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given entries with no id, name or arguments, when summarised, then the empty call is dropped",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given entries with no id, name or arguments, when summarised, then the empty call is dropped:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given more than sixteen calls and absurd indexes, when pushed, then only sixteen are kept and bad indexes are dropped",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given more than sixteen calls and absurd indexes, when pushed, then only sixteen are kept and bad indexes are dropped:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given non array and junk tool_calls values, when pushed, then they are ignored",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given non array and junk tool_calls values, when pushed, then they are ignored:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given null, empty and role-only deltas, when pushed, then they produce no text and no parsed event",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given null, empty and role-only deltas, when pushed, then they produce no text and no parsed event:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given only one count, when pushed, then the other stays absent",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given only one count, when pushed, then the other stays absent:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given output exactly at the cap and one more character, when pushed, then only the step over the cap is flagged",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given output exactly at the cap and one more character, when pushed, then only the step over the cap is flagged:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given reasoning, reasoning_content and refusal fields, when pushed, then they are ignored",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given reasoning, reasoning_content and refusal fields, when pushed, then they are ignored:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given several choices, when pushed, then only the first one is read",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given several choices, when pushed, then only the first one is read:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given the same chunks twice, when read by two readers, then the summaries are equal",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given the same chunks twice, when read by two readers, then the summaries are equal:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given thirty thousand argument fragments for one call, when pushed, then the call is assembled whole",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given thirty thousand argument fragments for one call, when pushed, then the call is assembled whole:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given tool arguments and text together, when pushed, then both count against the cap",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given tool arguments and text together, when pushed, then both count against the cap:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given tool deltas when no tools were sent, when pushed, then they are ignored like a non streaming reply",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given tool deltas when no tools were sent, when pushed, then they are ignored like a non streaming reply:kind=test_function",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given usage null, bad counts and a later usage chunk, when pushed, then only real counts count and the latest wins",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts:given usage null, bad counts and a later usage chunk, when pushed, then only real counts count and the latest wins:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given CRLF lines inside one chunk, when parsed, then each CRLF is one terminator and multi line data stays one event",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given CRLF lines inside one chunk, when parsed, then each CRLF is one terminator and multi line data stays one event:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given LF, CRLF and CR line endings, when the same stream is parsed, then every form yields the same messages",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given LF, CRLF and CR line endings, when the same stream is parsed, then every form yields the same messages:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given [DONE] and JSON payloads, when parsed, then the data is passed through untouched",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given [DONE] and JSON payloads, when parsed, then the data is passed through untouched:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a CRLF split between two chunks, when parsed, then it is one terminator and the event is not cut early",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a CRLF split between two chunks, when parsed, then it is one terminator and the event is not cut early:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a byte order mark at the start, when parsed, then it is not part of the first field",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a byte order mark at the start, when parsed, then it is not part of the first field:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a chunk ending in CR then an empty chunk then a chunk starting with LF, when parsed, then the CRLF is still one terminator",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a chunk ending in CR then an empty chunk then a chunk starting with LF, when parsed, then the CRLF is still one terminator:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a chunk source, when iterated, then it yields the messages in order and flushes the tail at the end",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a chunk source, when iterated, then it yields the messages in order and flushes the tail at the end:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a chunk that is not bytes, when pushed, then it throws a TypeError",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a chunk that is not bytes, when pushed, then it throws a TypeError:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a consumer that stops early, when it leaves the loop, then the source is closed",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a consumer that stops early, when it leaves the loop, then the source is closed:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a data line that contains an escaped newline and a fake data prefix inside JSON, when parsed, then it stays one message",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a data line that contains an escaped newline and a fake data prefix inside JSON, when parsed, then it stays one message:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a data line with an empty value or no colon at all, when parsed, then the message data is an empty string",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a data line with an empty value or no colon at all, when parsed, then the message data is an empty string:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a data payload with prototype names as JSON keys, when parsed, then the text is carried verbatim and nothing is polluted",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a data payload with prototype names as JSON keys, when parsed, then the text is carried verbatim and nothing is polluted:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a final event without its blank line, when the stream ends, then the pending event is still delivered once",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a final event without its blank line, when the stream ends, then the pending event is still delivered once:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a four byte emoji and a three byte character split inside their bytes, when parsed, then they decode whole",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a four byte emoji and a three byte character split inside their bytes, when parsed, then they decode whole:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a huge line made of one byte chunks, when parsed, then it is rejected at the first character past the cap",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a huge line made of one byte chunks, when parsed, then it is rejected at the first character past the cap:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a line of exactly the cap and one character more, when parsed, then the boundary is inclusive",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a line of exactly the cap and one character more, when parsed, then the boundary is inclusive:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a long line still waiting for its terminator across chunks, when it passes the cap, then it is rejected before the terminator arrives",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a long line still waiting for its terminator across chunks, when it passes the cap, then it is rejected before the terminator arrives:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a million tiny events within the caps, when parsed, then every one is delivered in order",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a million tiny events within the caps, when parsed, then every one is delivered in order:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a never ending source, when parsed through parseSse, then it stops with a limit error and closes the source",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a never ending source, when parsed through parseSse, then it stops with a limit error and closes the source:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a total of exactly the byte cap and one byte more, when parsed, then the boundary is inclusive",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given a total of exactly the byte cap and one byte more, when parsed, then the boundary is inclusive:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given an id with a NUL, a retry field and unknown fields, when parsed, then they are ignored",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given an id with a NUL, a retry field and unknown fields, when parsed, then they are ignored:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given bad limits, when the parser is created, then it throws and good limits are accepted",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given bad limits, when the parser is created, then it throws and good limits are accepted:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given blank lines with no data, when parsed, then no message is dispatched",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given blank lines with no data, when parsed, then no message is dispatched:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given comment lines and keepalives, when parsed, then they produce no message and do not break an event",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given comment lines and keepalives, when parsed, then they produce no message and do not break an event:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given data with and without a space after the colon, when parsed, then exactly one leading space is removed",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given data with and without a space after the colon, when parsed, then exactly one leading space is removed:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given empty chunks between real ones, when parsed, then they change nothing",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given empty chunks between real ones, when parsed, then they change nothing:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given event and id fields, when parsed, then the event name is surfaced for that event only and the id persists",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given event and id fields, when parsed, then the event name is surfaced for that event only and the id persists:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given hundreds of thousands of one byte chunks, when the byte cap is reached, then the parser stops at exactly the cap",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given hundreds of thousands of one byte chunks, when the byte cap is reached, then the parser stops at exactly the cap:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given invalid UTF-8 bytes, when parsed, then they become replacement characters and nothing throws",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given invalid UTF-8 bytes, when parsed, then they become replacement characters and nothing throws:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given mixed line endings in one stream, when parsed, then each terminator ends exactly one line",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given mixed line endings in one stream, when parsed, then each terminator ends exactly one line:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given one huge line in a single chunk, when parsed, then it is rejected as too long",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given one huge line in a single chunk, when parsed, then it is rejected as too long:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given seeded random splits into many chunks, when parsed, then the messages never change",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given seeded random splits into many chunks, when parsed, then the messages never change:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given several data lines in one event, when parsed, then they are joined with a newline",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given several data lines in one event, when parsed, then they are joined with a newline:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given the same bytes twice, when parsed by two parsers, then the results are equal",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given the same bytes twice, when parsed by two parsers, then the results are equal:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given the stream arrives one byte at a time, when parsed, then the messages are the same",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given the stream arrives one byte at a time, when parsed, then the messages are the same:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given the stream is split at every single byte boundary, when parsed, then every split gives the same messages",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given the stream is split at every single byte boundary, when parsed, then every split gives the same messages:kind=test_function",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given the stream is whole, when parsed, then it matches the golden messages",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts:given the stream is whole, when parsed, then it matches the golden messages:kind=test_function",
+      "src/__tests__/unit/providers/stream-fallback.unit.test.ts:given a generate result with every field, when streamViaGenerate runs, then it yields delta, tool_calls, usage and done in that order",
+      "src/__tests__/unit/providers/stream-fallback.unit.test.ts:given a generate result with every field, when streamViaGenerate runs, then it yields delta, tool_calls, usage and done in that order:kind=test_function",
+      "src/__tests__/unit/providers/stream-fallback.unit.test.ts:given a provider with and without stream, when streamOf picks, then it uses stream when present and generate otherwise",
+      "src/__tests__/unit/providers/stream-fallback.unit.test.ts:given a provider with and without stream, when streamOf picks, then it uses stream when present and generate otherwise:kind=test_function",
+      "src/__tests__/unit/providers/stream-harness.ts:attribute:BodyState.cancelled",
+      "src/__tests__/unit/providers/stream-harness.ts:attribute:BodyState.cancelled:kind=attribute",
+      "src/__tests__/unit/providers/stream-harness.ts:attribute:BodyState.cancelled:of=BodyState",
+      "src/__tests__/unit/providers/stream-harness.ts:attribute:DONE",
+      "src/__tests__/unit/providers/stream-harness.ts:attribute:DONE:kind=attribute",
+      "src/__tests__/unit/providers/stream-harness.ts:attribute:encoder",
+      "src/__tests__/unit/providers/stream-harness.ts:attribute:encoder:kind=attribute",
+      "src/__tests__/unit/providers/stream-harness.ts:function:collect",
+      "src/__tests__/unit/providers/stream-harness.ts:function:collect:arg=iterable:type=AsyncIterable<ProviderStreamEvent>:default=None",
+      "src/__tests__/unit/providers/stream-harness.ts:function:collect:kind=function",
+      "src/__tests__/unit/providers/stream-harness.ts:function:collect:returns=Promise<{ events: ProviderStreamEvent[]; error?: ProviderError }>",
+      "src/__tests__/unit/providers/stream-harness.ts:function:controlled",
+      "src/__tests__/unit/providers/stream-harness.ts:function:controlled:arg=options:type={ status?: number; headers?: Record<string, string> }:default={}",
+      "src/__tests__/unit/providers/stream-harness.ts:function:controlled:kind=function",
+      "src/__tests__/unit/providers/stream-harness.ts:function:controlled:returns={ response: Response; state: BodyState; push(chunk: string | Uint8Array): void; end(): void; fail(error: unknown): void }",
+      "src/__tests__/unit/providers/stream-harness.ts:function:delta",
+      "src/__tests__/unit/providers/stream-harness.ts:function:delta:arg=content:type=string:default=None",
+      "src/__tests__/unit/providers/stream-harness.ts:function:delta:kind=function",
+      "src/__tests__/unit/providers/stream-harness.ts:function:delta:returns=string",
+      "src/__tests__/unit/providers/stream-harness.ts:function:event",
+      "src/__tests__/unit/providers/stream-harness.ts:function:event:arg=data:type=unknown:default=None",
+      "src/__tests__/unit/providers/stream-harness.ts:function:event:kind=function",
+      "src/__tests__/unit/providers/stream-harness.ts:function:event:returns=string",
+      "src/__tests__/unit/providers/stream-harness.ts:function:fakeFetch",
+      "src/__tests__/unit/providers/stream-harness.ts:function:fakeFetch:arg=script:type=(call: Call, index: number) => Reply | Promise<Reply>:default=None",
+      "src/__tests__/unit/providers/stream-harness.ts:function:fakeFetch:kind=function",
+      "src/__tests__/unit/providers/stream-harness.ts:function:fakeFetch:returns={ fetch: typeof fetch; calls: Call[] }",
+      "src/__tests__/unit/providers/stream-harness.ts:function:finishChunk",
+      "src/__tests__/unit/providers/stream-harness.ts:function:finishChunk:kind=function",
+      "src/__tests__/unit/providers/stream-harness.ts:function:finishChunk:returns=string",
+      "src/__tests__/unit/providers/stream-harness.ts:function:streamResponse",
+      "src/__tests__/unit/providers/stream-harness.ts:function:streamResponse:arg=chunks:type=ReadonlyArray<string | Uint8Array>:default=None",
+      "src/__tests__/unit/providers/stream-harness.ts:function:streamResponse:arg=options:type={ status?: number; headers?: Record<string, string>; end?: 'close' | 'stall' | 'error'; state?: BodyState }:default={}",
+      "src/__tests__/unit/providers/stream-harness.ts:function:streamResponse:kind=function",
+      "src/__tests__/unit/providers/stream-harness.ts:function:streamResponse:returns=Response",
+      "src/__tests__/unit/providers/stream-harness.ts:function:text",
+      "src/__tests__/unit/providers/stream-harness.ts:function:text:arg=events:type=ReadonlyArray<ProviderStreamEvent>:default=None",
+      "src/__tests__/unit/providers/stream-harness.ts:function:text:kind=function",
+      "src/__tests__/unit/providers/stream-harness.ts:function:text:returns=string",
+      "src/__tests__/unit/providers/stream-harness.ts:function:toolChunk",
+      "src/__tests__/unit/providers/stream-harness.ts:function:toolChunk:arg=index:type=number:default=None",
+      "src/__tests__/unit/providers/stream-harness.ts:function:toolChunk:arg=parts:type={ id?: string; name?: string; arguments?: string }:default=None",
+      "src/__tests__/unit/providers/stream-harness.ts:function:toolChunk:kind=function",
+      "src/__tests__/unit/providers/stream-harness.ts:function:toolChunk:returns=string",
+      "src/__tests__/unit/providers/stream-harness.ts:function:usageChunk",
+      "src/__tests__/unit/providers/stream-harness.ts:function:usageChunk:arg=input:type=number:default=None",
+      "src/__tests__/unit/providers/stream-harness.ts:function:usageChunk:arg=output:type=number:default=None",
+      "src/__tests__/unit/providers/stream-harness.ts:function:usageChunk:kind=function",
+      "src/__tests__/unit/providers/stream-harness.ts:function:usageChunk:returns=string",
+      "src/__tests__/unit/providers/stream-harness.ts:interface:BodyState",
+      "src/__tests__/unit/providers/stream-harness.ts:interface:BodyState:kind=interface",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given 401 then 200, when streamed, then the next key serves; given 400, then it stops without another try",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given 401 then 200, when streamed, then the next key serves; given 400, then it stops without another try:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given 429 then 200, when streamed, then the next key serves the stream and the first key is cooled",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given 429 then 200, when streamed, then the next key serves the stream and the first key is cooled:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a 5xx on the first model, when streamed, then the next model answers",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a 5xx on the first model, when streamed, then the next model answers:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a blank only reply, when nothing visible came, then it counts as empty and falls through",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a blank only reply, when nothing visible came, then it counts as empty and falls through:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a body that arrives piece by piece, when the first delta lands, then it is yielded before the rest of the body exists",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a body that arrives piece by piece, when the first delta lands, then it is yielded before the rest of the body exists:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a call with no id, when consumed, then the id is empty for the tool loop to repair",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a call with no id, when consumed, then the id is empty for the tool loop to repair:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a failure after the first delta on a keyed provider, when streamed, then the same key is not retried and nothing is silently restarted",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a failure after the first delta on a keyed provider, when streamed, then the same key is not retried and nothing is silently restarted:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a key with one request left and a finished stream, when the next request starts, then the key is leased again (nothing stays reserved)",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a key with one request left and a finished stream, when the next request starts, then the key is leased again (nothing stays reserved):kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a long stream, when it ends, then the request signal never holds more than one abort listener and none after the end",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a long stream, when it ends, then the request signal never holds more than one abort listener and none after the end:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a never ending flow of tool argument fragments, when streamed, then the output cap stops it",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a never ending flow of tool argument fragments, when streamed, then the output cap stops it:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a never ending stream, when streamed with the default cap, then the output cap stops it and the body is cancelled",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a never ending stream, when streamed with the default cap, then the output cap stops it and the body is cancelled:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a non 2xx answer, when consumed, then it is recorded once and released once",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a non 2xx answer, when consumed, then it is recorded once and released once:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a normal stream, when consumed, then it yields deltas, then usage, then done with the model and key",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a normal stream, when consumed, then it yields deltas, then usage, then done with the model and key:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a plain request, when streamed, then the exact body is sent with stream true and include_usage",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a plain request, when streamed, then the exact body is sent with stream true and include_usage:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a provider, when inspected, then it still exposes name and generate and now a stream function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a provider, when inspected, then it still exposes name and generate and now a stream function:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a response without a body, when streamed, then it counts as unavailable and the next model is tried",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a response without a body, when streamed, then it counts as unavailable and the next model is tried:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a stream that ends normally, when consumed, then record ran once at the start and release once at the end",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a stream that ends normally, when consumed, then record ran once at the start and release once at the end:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a stream that ends with a finish_reason but no [DONE], when consumed, then it completes normally",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a stream that ends with a finish_reason but no [DONE], when consumed, then it completes normally:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a stream that fails and a generate call that fails the same way, when compared, then both errors expose the same fields",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a stream that fails and a generate call that fails the same way, when compared, then both errors expose the same fields:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a successful stream, when consumed, then exactly one content free attempt event reports status, tokens and duration",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a successful stream, when consumed, then exactly one content free attempt event reports status, tokens and duration:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a tool call being assembled when the stream breaks, when nothing was yielded, then the next model is tried",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a tool call being assembled when the stream breaks, when nothing was yielded, then the next model is tried:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a usage chunk only then a break, when nothing was yielded, then the next model is tried",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a usage chunk only then a break, when nothing was yielded, then the next model is tried:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a whitespace only delta, when the stream ends, then it throws because it cannot restart after a yielded event",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given a whitespace only delta, when the stream ends, then it throws because it cannot restart after a yielded event:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given all keys cooling, when streamed, then it fails RATE_LIMITED with the smallest wait like generate",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given all keys cooling, when streamed, then it fails RATE_LIMITED with the smallest wait like generate:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given an already aborted signal, when streamed, then it throws ABORTED before any fetch",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given an already aborted signal, when streamed, then it throws ABORTED before any fetch:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given an error chunk after the first delta, when streamed, then it throws and no other model or key is tried",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given an error chunk after the first delta, when streamed, then it throws and no other model or key is tried:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given an error chunk and malformed lines carrying secrets, when the stream fails after text, then the error and events hold no content",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given an error chunk and malformed lines carrying secrets, when the stream fails after text, then the error and events hold no content:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given bad stream options, when created, then it throws a TypeError and good values are accepted",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given bad stream options, when created, then it throws a TypeError and good values are accepted:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given call fragments for two tools interleaved, when consumed, then complete calls come in index order after all text and before usage",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given call fragments for two tools interleaved, when consumed, then complete calls come in index order after all text and before usage:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given content that looks like SSE syntax, when streamed, then it stays content",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given content that looks like SSE syntax, when streamed, then it stays content:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given data after [DONE], when streamed, then it is ignored and the body is cancelled",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given data after [DONE], when streamed, then it is ignored and the body is cancelled:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given defaults and options, when streamed, then temperature, max_tokens and headers follow the same rules as generate",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given defaults and options, when streamed, then temperature, max_tokens and headers follow the same rules as generate:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given every attempt answers each status in the table, when streamed, then the error, key walk and events equal generate",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given every attempt answers each status in the table, when streamed, then the error, key walk and events equal generate:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given every attempt fails at the network, when streamed, then the error and walk equal generate",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given every attempt fails at the network, when streamed, then the error and walk equal generate:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given every status in the table with a body that carries secrets, when the stream fails, then neither the body text nor any key appears in the error",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given every status in the table with a body that carries secrets, when the stream fails, then neither the body text nor any key appears in the error:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given extraBody with a stream_options object, when streamed, then other options survive and include_usage is forced true",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given extraBody with a stream_options object, when streamed, then other options survive and include_usage is forced true:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given generate is called on a streaming provider, when it answers JSON, then it behaves as before",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given generate is called on a streaming provider, when it answers JSON, then it behaves as before:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given headers have arrived but the body is open, when the first delta is yielded, then the rate limit headers are already recorded and the lease is not yet released",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given headers have arrived but the body is open, when the first delta is yielded, then the rate limit headers are already recorded and the lease is not yet released:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given hundreds of thousands of one byte chunks, when streamed, then the byte cap stops it",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given hundreds of thousands of one byte chunks, when streamed, then the byte cap stops it:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given malformed data lines, when streamed, then they are skipped, counted in the attempt event and never echoed",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given malformed data lines, when streamed, then they are skipped, counted in the attempt event and never echoed:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given malformed lines before a failure, when streamed, then the failure event also counts them",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given malformed lines before a failure, when streamed, then the failure event also counts them:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given malformed lines before an error chunk, when streamed, then the failure event counts them too",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given malformed lines before an error chunk, when streamed, then the failure event counts them too:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given malformed tool rounds, when streamed, then it fails BAD_REQUEST before any fetch",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given malformed tool rounds, when streamed, then it fails BAD_REQUEST before any fetch:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given more bytes than the stream cap, when streamed, then it fails as a stream limit",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given more bytes than the stream cap, when streamed, then it fails as a stream limit:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given no keys and no usage chunk, when consumed, then done has no keyIndex and no usage event appears",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given no keys and no usage chunk, when consumed, then done has no keyIndex and no usage event appears:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given no malformed lines, when streamed, then the attempt event has no malformedChunks field",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given no malformed lines, when streamed, then the attempt event has no malformedChunks field:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given no tool call is complete until the step ends, when the stream is open, then no tool_calls event is yielded early",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given no tool call is complete until the step ends, when the stream is open, then no tool_calls event is yielded early:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given no tools, when streamed, then the body carries no tool fields; given a generate call, then it still sends stream false",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given no tools, when streamed, then the body carries no tool fields; given a generate call, then it still sends stream false:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given null, empty and reasoning deltas, when consumed, then only real content is yielded",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given null, empty and reasoning deltas, when consumed, then only real content is yielded:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given one huge line, when streamed, then it fails as a line limit before any event and the next model answers",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given one huge line, when streamed, then it fails as a line limit before any event and the next model answers:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given output exactly at the cap, when streamed, then it completes; one character more throws an output limit",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given output exactly at the cap, when streamed, then it completes; one character more throws an output limit:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given overlapping next calls and an abort, when the signal fires, then every pending pull settles once and the lease is released once",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given overlapping next calls and an abort, when the signal fires, then every pending pull settles once and the lease is released once:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given prototype names as JSON keys in every chunk, when streamed, then nothing is polluted and the answer is intact",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given prototype names as JSON keys in every chunk, when streamed, then nothing is polluted and the answer is intact:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given prototype names inside tool call JSON, when consumed, then they are plain data and nothing is polluted",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given prototype names inside tool call JSON, when consumed, then they are plain data and nothing is polluted:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given reserved extraBody keys, when created, then it still throws exactly as before",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given reserved extraBody keys, when created, then it still throws exactly as before:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given return called while a next is pending and the caller then aborts, when both settle, then the lease is released once and the body is cancelled",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given return called while a next is pending and the caller then aborts, when both settle, then the lease is released once and the body is cancelled:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given return called while a next is pending on a suspended read, when data arrives, then next resolves, return completes and the lease is released once with the body cancelled",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given return called while a next is pending on a suspended read, when data arrives, then next resolves, return completes and the lease is released once with the body cancelled:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given text with no finish, DONE or truncated tail on the first model, when streamed, then it throws instead of restarting and the second model is never called",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given text with no finish, DONE or truncated tail on the first model, when streamed, then it throws instead of restarting and the second model is never called:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the body breaks after the first delta, when consumed, then it throws UNAVAILABLE and the lease is released once",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the body breaks after the first delta, when consumed, then it throws UNAVAILABLE and the lease is released once:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the caller aborts mid stream, when the consumer awaits the next event, then it throws ABORTED and the lease is released once",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the caller aborts mid stream, when the consumer awaits the next event, then it throws ABORTED and the lease is released once:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the consumer stops early, when return is called, then the lease is released once and the body is cancelled",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the consumer stops early, when return is called, then the lease is released once and the body is cancelled:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the events type, when a stream is consumed, then every event has one of the four known shapes",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the events type, when a stream is consumed, then every event has one of the four known shapes:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the first model fails before any event in each way, when streamed, then the next model answers and the consumer sees only its events",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the first model fails before any event in each way, when streamed, then the next model answers and the consumer sees only its events:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the network fails before any response, when consumed, then nothing is recorded and the lease is released once",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the network fails before any response, when consumed, then nothing is recorded and the lease is released once:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the same request, when generate and stream build their bodies, then they differ only in stream and stream_options",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the same request, when generate and stream build their bodies, then they differ only in stream and stream_options:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the same script run twice, when consumed, then the events are identical",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the same script run twice, when consumed, then the events are identical:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the text arrives in two network chunks cut at every byte, when streamed, then the joined text is always the same",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given the text arrives in two network chunks cut at every byte, when streamed, then the joined text is always the same:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given thousands of malformed lines, when streamed, then they are all counted and the answer survives",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given thousands of malformed lines, when streamed, then they are all counted and the answer survives:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given tool deltas when no tools were sent, when consumed, then they are ignored and the empty reply falls through as unavailable",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given tool deltas when no tools were sent, when consumed, then they are ignored and the empty reply falls through as unavailable:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given two attempts on two keys, when the first fails before any event, then each lease is recorded and released once",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given two attempts on two keys, when the first fails before any event, then each lease is recorded and released once:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given two keys cooling for different times, when streamed, then the error carries the smallest wait like generate",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given two keys cooling for different times, when streamed, then the error carries the smallest wait like generate:kind=test_function",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given two overlapping next calls, when data arrives, then they resolve in order, the lease is released once and the body is cancelled",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts:given two overlapping next calls, when data arrives, then they resolve in order, the lease is released once and the body is cancelled:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a body that goes quiet before any event, when the idle timer fires, then the next model answers",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a body that goes quiet before any event, when the idle timer fires, then the next model answers:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a body that sends nothing, when the first chunk timeout is N, then N minus one does not fire and N fires TIMEOUT with phase first_chunk",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a body that sends nothing, when the first chunk timeout is N, then N minus one does not fire and N fires TIMEOUT with phase first_chunk:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a consumer that pauses between events, when it is slow, then the idle timer is not running and the stream resumes intact",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a consumer that pauses between events, when it is slow, then the idle timer is not running and the stream resumes intact:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a consumer that stopped pulling, when the total timer fires, then the lease and body are released at once and the next pull throws TIMEOUT",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a consumer that stopped pulling, when the total timer fires, then the lease and body are released at once and the next pull throws TIMEOUT:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a content, usage or tool event, when it arrives just before the timeout, then the first chunk timer is cleared for good",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a content, usage or tool event, when it arrives just before the timeout, then the first chunk timer is cleared for good:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a fetch that ignores the abort signal, when the first chunk timeout fires, then the attempt still ends and the late response is cancelled",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a fetch that ignores the abort signal, when the first chunk timeout fires, then the attempt still ends and the late response is cancelled:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a first chunk timeout longer than the total timeout, when nothing arrives, then the total timer wins with phase total",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a first chunk timeout longer than the total timeout, when nothing arrives, then the total timer wins with phase total:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a quiet body after the first delta, when the idle timeout is N, then data at N minus one resets it and N without data throws TIMEOUT with phase idle",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a quiet body after the first delta, when the idle timeout is N, then data at N minus one resets it and N without data throws TIMEOUT with phase idle:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a stream that finishes in time, when it ends, then no timer is left running",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a stream that finishes in time, when it ends, then no timer is left running:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a stream that never ends, when the total timeout is N, then N minus one is alive and N throws TIMEOUT with phase total",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given a stream that never ends, when the total timeout is N, then N minus one is alive and N throws TIMEOUT with phase total:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort after headers and before the first event, when it fires, then ABORTED is thrown, the body is cancelled and nothing leaks",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort after headers and before the first event, when it fires, then ABORTED is thrown, the body is cancelled and nothing leaks:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort after the stream completed, when it fires, then nothing changes",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort after the stream completed, when it fires, then nothing changes:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort in the same tick the last event is yielded, when the consumer pulls on, then it ends in a clean ABORTED or done and never both",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort in the same tick the last event is yielded, when the consumer pulls on, then it ends in a clean ABORTED or done and never both:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort while a key is being acquired, when it fires, then the stream throws ABORTED and never calls fetch",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort while a key is being acquired, when it fires, then the stream throws ABORTED and never calls fetch:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort while fetch is pending and ignores the signal, when it fires, then ABORTED is thrown and the lease is released once",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort while fetch is pending and ignores the signal, when it fires, then ABORTED is thrown and the lease is released once:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort while the consumer awaits a mid stream read, when it fires, then ABORTED is thrown without trying another model",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort while the consumer awaits a mid stream read, when it fires, then ABORTED is thrown without trying another model:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort while the consumer is suspended between events, when it next pulls, then it throws ABORTED and the lease was already released",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort while the consumer is suspended between events, when it next pulls, then it throws ABORTED and the lease was already released:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort while the keyring is recording, when it fires, then ABORTED is thrown and the lease is released once",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an abort while the keyring is recording, when it fires, then ABORTED is thrown and the lease is released once:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an iterator that was never started, when it is returned, then no request is made and nothing is leased",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given an iterator that was never started, when it is returned, then no request is made and nothing is leased:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given headers that never arrive, when the first chunk timeout fires, then the attempt times out in the same phase",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given headers that never arrive, when the first chunk timeout fires, then the attempt times out in the same phase:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given keepalive comments, when they arrive inside the idle window, then they keep the connection alive",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given keepalive comments, when they arrive inside the idle window, then they keep the connection alive:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given no idle option, when the body goes quiet, then only the total timer applies",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given no idle option, when the body goes quiet, then only the total timer applies:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given only keepalive comments and role chunks, when time passes, then the first chunk timer still fires",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given only keepalive comments and role chunks, when time passes, then the first chunk timer still fires:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given repeated timeouts and successes on one provider, when they end, then no timers or listeners accumulate",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given repeated timeouts and successes on one provider, when they end, then no timers or listeners accumulate:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given the consumer stops early, when return is called mid stream, then timers, listeners, lease and body are all released",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given the consumer stops early, when return is called mid stream, then timers, listeners, lease and body are all released:kind=test_function",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given the first model never sends a chunk, when its first chunk timer fires, then the next model answers",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts:given the first model never sends a chunk, when its first chunk timer fires, then the next model answers:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a busy local provider first in a chain, when streamed, then the chain continues with the next member without a visible error",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a busy local provider first in a chain, when streamed, then the chain continues with the next member without a visible error:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a busy provider, when streamed, then it throws SKIPPED before any event, reports the same skipped event as generate and never calls the provider",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a busy provider, when streamed, then it throws SKIPPED before any event, reports the same skipped event as generate and never calls the provider:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a chain, when generate is used, then it behaves as before and the chain exposes both functions",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a chain, when generate is used, then it behaves as before and the chain exposes both functions:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a consumer that stops early, when it leaves the loop, then the active member is closed and no other member starts",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a consumer that stops early, when it leaves the loop, then the active member is closed and no other member starts:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a consumer that stops early, when it leaves the loop, then the provider stream is closed",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a consumer that stops early, when it leaves the loop, then the provider stream is closed:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a failing generate in the fallback, when iterated, then the ProviderError is thrown before any event",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a failing generate in the fallback, when iterated, then the ProviderError is thrown before any event:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a fallback result with tool calls and one token count, when iterated, then tool_calls come before usage and absent fields stay absent",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a fallback result with tool calls and one token count, when iterated, then tool_calls come before usage and absent fields stay absent:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a healthy provider, when streamed, then the events pass through and the check runs once",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a healthy provider, when streamed, then the events pass through and the check runs once:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a member that throws a plain Error before any event, when it is the last, then the chain reports UNAVAILABLE with the cause",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a member that throws a plain Error before any event, when it is the last, then the chain reports UNAVAILABLE with the cause:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a provider with forContext, when iterated, then the bound provider streams with the pipeline context",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a provider with forContext, when iterated, then the bound provider streams with the pipeline context:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a provider with stream, when iterated, then the stream is used and generate is not called",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a provider with stream, when iterated, then the stream is used and generate is not called:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a provider without stream, when iterated, then it falls back to one delta, usage and done from generate",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a provider without stream, when iterated, then it falls back to one delta, usage and done from generate:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a provider without stream, when streamed through the wrapper, then it falls back through generate and the check ran once",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a provider without stream, when streamed through the wrapper, then it falls back through generate and the check ran once:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a real member that breaks after the first delta, when streamed in a chain, then the second member is never called",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a real member that breaks after the first delta, when streamed in a chain, then the second member is never called:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a signal that aborts between members, when the next would start, then the chain throws ABORTED without starting it",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given a signal that aborts between members, when the next would start, then the chain throws ABORTED without starting it:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given an already aborted signal, when streamed, then it throws ABORTED before the health check",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given an already aborted signal, when streamed, then it throws ABORTED before the health check:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given an unreachable verdict without a reason, when streamed, then the category is unreachable",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given an unreachable verdict without a reason, when streamed, then the category is unreachable:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given each error code before any event, when streamed, then BAD_REQUEST, REFUSED and ABORTED stop and the others fall through",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given each error code before any event, when streamed, then BAD_REQUEST, REFUSED and ABORTED stop and the others fall through:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given every member fails, when streamed, then the last real error is thrown and a skip never hides it",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given every member fails, when streamed, then the last real error is thrown and a skip never hides it:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given generate on a wrapped provider, when called, then it still works as before",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given generate on a wrapped provider, when called, then it still works as before:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given generateWithProvider, when called as before, then it still returns text, tokens and requests only",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given generateWithProvider, when called as before, then it still returns text, tokens and requests only:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given members with and without stream, when streamed, then the one without falls back to a single delta and done",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given members with and without stream, when streamed, then the one without falls back to a single delta and done:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given no signal and no options, when iterated, then the request has only messages",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given no signal and no options, when iterated, then the request has only messages:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given system, maxTokens and a signal, when iterated, then the provider request is the same one generateWithProvider builds",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given system, maxTokens and a signal, when iterated, then the provider request is the same one generateWithProvider builds:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given the first member fails after yielding an event, when streamed, then the error is thrown and the next member is never started",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given the first member fails after yielding an event, when streamed, then the error is thrown and the next member is never started:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given the first member fails before any event, when streamed, then the next member answers and only its events are seen",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given the first member fails before any event, when streamed, then the next member answers and only its events are seen:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given the four stream event kinds, when a consumer switches over them, then each is handled and the compiler proves it is exhaustive",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given the four stream event kinds, when a consumer switches over them, then each is handled and the compiler proves it is exhaustive:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given the providers entry and the server entry, when inspected, then both expose the same streaming exports",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given the providers entry and the server entry, when inspected, then both expose the same streaming exports:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given the returned function, when it is called, then nothing runs until the first event is requested",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given the returned function, when it is called, then nothing runs until the first event is requested:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given the type exports of both entries, when used, then the stream event and SSE types resolve from providers and from server",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given the type exports of both entries, when used, then the stream event and SSE types resolve from providers and from server:kind=test_function",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given two real OpenAI compatible members, when the first answers 500 and the second streams, then the chain delivers the second stream",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts:given two real OpenAI compatible members, when the first answers 500 and the second streams, then the chain delivers the second stream:kind=test_function",
+      "src/lib/providers/chain.ts:function:chainProviders",
+      "src/lib/providers/chain.ts:function:chainProviders:arg=options:type=ChainOptions:default={}",
+      "src/lib/providers/chain.ts:function:chainProviders:arg=providers:type=ReadonlyArray<ChatProvider>:default=None",
+      "src/lib/providers/chain.ts:function:chainProviders:kind=function",
+      "src/lib/providers/chain.ts:function:chainProviders:returns=ChatProvider",
+      "src/lib/providers/generate.ts:function:generateWithProvider",
+      "src/lib/providers/generate.ts:function:generateWithProvider:arg=options:type=ProviderGenerateOptions:default={}",
+      "src/lib/providers/generate.ts:function:generateWithProvider:arg=provider:type=ChatProvider:default=None",
+      "src/lib/providers/generate.ts:function:generateWithProvider:kind=function",
+      "src/lib/providers/generate.ts:function:generateWithProvider:returns=(input: GenerateInput) => Promise<GenerateResult>",
+      "src/lib/providers/generate.ts:function:generateWithProviderStream",
+      "src/lib/providers/generate.ts:function:generateWithProviderStream:arg=options:type=ProviderGenerateOptions:default={}",
+      "src/lib/providers/generate.ts:function:generateWithProviderStream:arg=provider:type=ChatProvider:default=None",
+      "src/lib/providers/generate.ts:function:generateWithProviderStream:kind=function",
+      "src/lib/providers/generate.ts:function:generateWithProviderStream:returns=(input: GenerateInput) => AsyncIterable<ProviderStreamEvent>",
+      "src/lib/providers/health.ts:function:withHealthCheck",
+      "src/lib/providers/health.ts:function:withHealthCheck:arg=health:type=ProviderHealth:default=None",
+      "src/lib/providers/health.ts:function:withHealthCheck:arg=options:type=HealthCheckOptions:default={}",
+      "src/lib/providers/health.ts:function:withHealthCheck:arg=provider:type=ChatProvider:default=None",
+      "src/lib/providers/health.ts:function:withHealthCheck:kind=function",
+      "src/lib/providers/health.ts:function:withHealthCheck:returns=ChatProvider",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible:arg=options:type=OpenAICompatibleOptions:default={}",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible:kind=function",
+      "src/lib/providers/openai-compatible.ts:function:openAICompatible:returns=ChatProvider",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamReader.malformed",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamReader.malformed:kind=attribute",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamReader.malformed:of=OpenAIStreamReader",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamReaderOptions.maxOutputChars",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamReaderOptions.maxOutputChars:kind=attribute",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamReaderOptions.maxOutputChars:of=OpenAIStreamReaderOptions",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamReaderOptions.withTools",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamReaderOptions.withTools:kind=attribute",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamReaderOptions.withTools:of=OpenAIStreamReaderOptions",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.done",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.done:kind=attribute",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.done:of=OpenAIStreamStep",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.failed",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.failed:kind=attribute",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.failed:of=OpenAIStreamStep",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.overLimit",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.overLimit:kind=attribute",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.overLimit:of=OpenAIStreamStep",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.parsed",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.parsed:kind=attribute",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.parsed:of=OpenAIStreamStep",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.text",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.text:kind=attribute",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamStep.text:of=OpenAIStreamStep",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.finished",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.finished:kind=attribute",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.finished:of=OpenAIStreamSummary",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.inputTokens",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.inputTokens:kind=attribute",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.inputTokens:of=OpenAIStreamSummary",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.malformed",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.malformed:kind=attribute",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.malformed:of=OpenAIStreamSummary",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.outputChars",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.outputChars:kind=attribute",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.outputChars:of=OpenAIStreamSummary",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.outputTokens",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.outputTokens:kind=attribute",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.outputTokens:of=OpenAIStreamSummary",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.toolCalls",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.toolCalls:kind=attribute",
+      "src/lib/providers/openai-stream.ts:attribute:OpenAIStreamSummary.toolCalls:of=OpenAIStreamSummary",
+      "src/lib/providers/openai-stream.ts:function:createOpenAIStreamReader",
+      "src/lib/providers/openai-stream.ts:function:createOpenAIStreamReader:arg=options:type=OpenAIStreamReaderOptions:default=None",
+      "src/lib/providers/openai-stream.ts:function:createOpenAIStreamReader:kind=function",
+      "src/lib/providers/openai-stream.ts:function:createOpenAIStreamReader:returns=OpenAIStreamReader",
+      "src/lib/providers/openai-stream.ts:interface:OpenAIStreamReader",
+      "src/lib/providers/openai-stream.ts:interface:OpenAIStreamReader:kind=interface",
+      "src/lib/providers/openai-stream.ts:interface:OpenAIStreamReaderOptions",
+      "src/lib/providers/openai-stream.ts:interface:OpenAIStreamReaderOptions:kind=interface",
+      "src/lib/providers/openai-stream.ts:interface:OpenAIStreamStep",
+      "src/lib/providers/openai-stream.ts:interface:OpenAIStreamStep:kind=interface",
+      "src/lib/providers/openai-stream.ts:interface:OpenAIStreamSummary",
+      "src/lib/providers/openai-stream.ts:interface:OpenAIStreamSummary:kind=interface",
+      "src/lib/providers/openai-stream.ts:method:OpenAIStreamReader.push",
+      "src/lib/providers/openai-stream.ts:method:OpenAIStreamReader.push:kind=method",
+      "src/lib/providers/openai-stream.ts:method:OpenAIStreamReader.push:of=OpenAIStreamReader",
+      "src/lib/providers/openai-stream.ts:method:OpenAIStreamReader.summary",
+      "src/lib/providers/openai-stream.ts:method:OpenAIStreamReader.summary:kind=method",
+      "src/lib/providers/openai-stream.ts:method:OpenAIStreamReader.summary:of=OpenAIStreamReader",
+      "src/lib/providers/sse.ts:attribute:SseLimitError.code",
+      "src/lib/providers/sse.ts:attribute:SseLimitError.code:kind=attribute",
+      "src/lib/providers/sse.ts:attribute:SseLimitError.code:of=SseLimitError",
+      "src/lib/providers/sse.ts:attribute:SseMessage.data",
+      "src/lib/providers/sse.ts:attribute:SseMessage.data:kind=attribute",
+      "src/lib/providers/sse.ts:attribute:SseMessage.data:of=SseMessage",
+      "src/lib/providers/sse.ts:attribute:SseMessage.event",
+      "src/lib/providers/sse.ts:attribute:SseMessage.event:kind=attribute",
+      "src/lib/providers/sse.ts:attribute:SseMessage.event:of=SseMessage",
+      "src/lib/providers/sse.ts:attribute:SseMessage.id",
+      "src/lib/providers/sse.ts:attribute:SseMessage.id:kind=attribute",
+      "src/lib/providers/sse.ts:attribute:SseMessage.id:of=SseMessage",
+      "src/lib/providers/sse.ts:attribute:SseParserOptions.maxLineChars",
+      "src/lib/providers/sse.ts:attribute:SseParserOptions.maxLineChars:kind=attribute",
+      "src/lib/providers/sse.ts:attribute:SseParserOptions.maxLineChars:of=SseParserOptions",
+      "src/lib/providers/sse.ts:attribute:SseParserOptions.maxStreamBytes",
+      "src/lib/providers/sse.ts:attribute:SseParserOptions.maxStreamBytes:kind=attribute",
+      "src/lib/providers/sse.ts:attribute:SseParserOptions.maxStreamBytes:of=SseParserOptions",
+      "src/lib/providers/sse.ts:class:SseLimitError",
+      "src/lib/providers/sse.ts:class:SseLimitError:kind=class",
+      "src/lib/providers/sse.ts:function:createSseParser",
+      "src/lib/providers/sse.ts:function:createSseParser:arg=options:type=SseParserOptions:default={}",
+      "src/lib/providers/sse.ts:function:createSseParser:kind=function",
+      "src/lib/providers/sse.ts:function:createSseParser:returns=SseParser",
+      "src/lib/providers/sse.ts:function:parseSse",
+      "src/lib/providers/sse.ts:function:parseSse:arg=options:type=SseParserOptions:default={}",
+      "src/lib/providers/sse.ts:function:parseSse:arg=source:type=AsyncIterable<Uint8Array>:default=None",
+      "src/lib/providers/sse.ts:function:parseSse:kind=function",
+      "src/lib/providers/sse.ts:function:parseSse:returns=AsyncGenerator<SseMessage, void, undefined>",
+      "src/lib/providers/sse.ts:interface:SseMessage",
+      "src/lib/providers/sse.ts:interface:SseMessage:kind=interface",
+      "src/lib/providers/sse.ts:interface:SseParser",
+      "src/lib/providers/sse.ts:interface:SseParser:kind=interface",
+      "src/lib/providers/sse.ts:interface:SseParserOptions",
+      "src/lib/providers/sse.ts:interface:SseParserOptions:kind=interface",
+      "src/lib/providers/sse.ts:method:SseParser.end",
+      "src/lib/providers/sse.ts:method:SseParser.end:kind=method",
+      "src/lib/providers/sse.ts:method:SseParser.end:of=SseParser",
+      "src/lib/providers/sse.ts:method:SseParser.push",
+      "src/lib/providers/sse.ts:method:SseParser.push:kind=method",
+      "src/lib/providers/sse.ts:method:SseParser.push:of=SseParser",
+      "src/lib/providers/sse.ts:type:SseLimitCode",
+      "src/lib/providers/sse.ts:type:SseLimitCode:kind=type",
+      "src/lib/providers/stream-fallback.ts:function:streamOf",
+      "src/lib/providers/stream-fallback.ts:function:streamOf:arg=provider:type=ChatProvider:default=None",
+      "src/lib/providers/stream-fallback.ts:function:streamOf:arg=request:type=ProviderRequest:default=None",
+      "src/lib/providers/stream-fallback.ts:function:streamOf:kind=function",
+      "src/lib/providers/stream-fallback.ts:function:streamOf:returns=AsyncIterable<ProviderStreamEvent>",
+      "src/lib/providers/stream-fallback.ts:function:streamViaGenerate",
+      "src/lib/providers/stream-fallback.ts:function:streamViaGenerate:arg=provider:type=ChatProvider:default=None",
+      "src/lib/providers/stream-fallback.ts:function:streamViaGenerate:arg=request:type=ProviderRequest:default=None",
+      "src/lib/providers/stream-fallback.ts:function:streamViaGenerate:kind=function",
+      "src/lib/providers/stream-fallback.ts:function:streamViaGenerate:returns=AsyncGenerator<ProviderStreamEvent, void, undefined>",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.idleTimeoutMs",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.idleTimeoutMs:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.idleTimeoutMs:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxOutputChars",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxOutputChars:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxOutputChars:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxSseLineChars",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxSseLineChars:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxSseLineChars:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxStreamBytes",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxStreamBytes:kind=attribute",
+      "src/lib/providers/types.ts:attribute:OpenAICompatibleOptions.maxStreamBytes:of=OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.malformedChunks",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.malformedChunks:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.malformedChunks:of=ProviderEvent",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.streamed",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.streamed:kind=attribute",
+      "src/lib/providers/types.ts:attribute:ProviderEvent.streamed:of=ProviderEvent",
+      "src/lib/providers/types.ts:interface:ChatProvider",
+      "src/lib/providers/types.ts:interface:ChatProvider:kind=interface",
+      "src/lib/providers/types.ts:interface:OpenAICompatibleOptions",
+      "src/lib/providers/types.ts:interface:OpenAICompatibleOptions:kind=interface",
+      "src/lib/providers/types.ts:interface:ProviderEvent",
+      "src/lib/providers/types.ts:interface:ProviderEvent:kind=interface",
+      "src/lib/providers/types.ts:method:ChatProvider.stream",
+      "src/lib/providers/types.ts:method:ChatProvider.stream:kind=method",
+      "src/lib/providers/types.ts:method:ChatProvider.stream:of=ChatProvider",
+      "src/lib/providers/types.ts:type:ProviderStreamEvent",
+      "src/lib/providers/types.ts:type:ProviderStreamEvent:kind=type",
+      "src/lib/providers/types.ts:type:ProviderTimeoutPhase",
+      "src/lib/providers/types.ts:type:ProviderTimeoutPhase:kind=type"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts",
+        "src/__tests__/unit/providers/sse-parser.unit.test.ts",
+        "src/__tests__/unit/providers/stream-fallback.unit.test.ts",
+        "src/__tests__/unit/providers/stream-harness.ts",
+        "src/__tests__/unit/providers/stream-openai.unit.test.ts",
+        "src/__tests__/unit/providers/stream-timers.unit.test.ts",
+        "src/__tests__/unit/providers/stream-wrappers.unit.test.ts",
+        "src/lib/providers/openai-stream.ts",
+        "src/lib/providers/sse.ts",
+        "src/lib/providers/stream-fallback.ts"
+      ],
+      "edit": [
+        "src/lib/providers/chain.ts",
+        "src/lib/providers/generate.ts",
+        "src/lib/providers/health.ts",
+        "src/lib/providers/openai-compatible.ts",
+        "src/lib/providers/types.ts"
+      ],
+      "read": [
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/abort-forwarding.manifest.yaml",
+        "manifests/providers-keyring.manifest.yaml",
+        "src/lib/providers/errors.ts",
+        "src/lib/providers/keyring.ts",
+        "src/lib/providers/tool-wire.ts"
+      ],
+      "scope": [
+        "dist/providers/chain.js",
+        "dist/providers/generate.d.ts",
+        "dist/providers/generate.js",
+        "dist/providers/health.js",
+        "dist/providers/index.d.ts",
+        "dist/providers/index.js",
+        "dist/providers/openai-compatible.js",
+        "dist/providers/openai-stream.d.ts",
+        "dist/providers/openai-stream.js",
+        "dist/providers/sse.d.ts",
+        "dist/providers/sse.js",
+        "dist/providers/stream-fallback.d.ts",
+        "dist/providers/stream-fallback.js",
+        "dist/providers/types.d.ts",
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "src/lib/providers/index.ts"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/lib/providers/sse.ts",
+          "artifacts": [
+            {
+              "kind": "type",
+              "name": "SseLimitCode"
+            },
+            {
+              "kind": "interface",
+              "name": "SseMessage"
+            },
+            {
+              "kind": "attribute",
+              "name": "data",
+              "of": "SseMessage"
+            },
+            {
+              "kind": "attribute",
+              "name": "event",
+              "of": "SseMessage"
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "SseMessage"
+            },
+            {
+              "kind": "interface",
+              "name": "SseParserOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxLineChars",
+              "of": "SseParserOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxStreamBytes",
+              "of": "SseParserOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "SseParser"
+            },
+            {
+              "kind": "method",
+              "name": "push",
+              "of": "SseParser"
+            },
+            {
+              "kind": "method",
+              "name": "end",
+              "of": "SseParser"
+            },
+            {
+              "kind": "class",
+              "name": "SseLimitError"
+            },
+            {
+              "kind": "attribute",
+              "name": "code",
+              "of": "SseLimitError"
+            },
+            {
+              "kind": "function",
+              "name": "createSseParser",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "SseParserOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "SseParser"
+            },
+            {
+              "kind": "function",
+              "name": "parseSse",
+              "args": [
+                {
+                  "name": "source",
+                  "type": "AsyncIterable<Uint8Array>"
+                },
+                {
+                  "name": "options",
+                  "type": "SseParserOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "AsyncGenerator<SseMessage, void, undefined>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/openai-stream.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "OpenAIStreamReaderOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "withTools",
+              "of": "OpenAIStreamReaderOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxOutputChars",
+              "of": "OpenAIStreamReaderOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "OpenAIStreamStep"
+            },
+            {
+              "kind": "attribute",
+              "name": "text",
+              "of": "OpenAIStreamStep"
+            },
+            {
+              "kind": "attribute",
+              "name": "parsed",
+              "of": "OpenAIStreamStep"
+            },
+            {
+              "kind": "attribute",
+              "name": "done",
+              "of": "OpenAIStreamStep"
+            },
+            {
+              "kind": "attribute",
+              "name": "failed",
+              "of": "OpenAIStreamStep"
+            },
+            {
+              "kind": "attribute",
+              "name": "overLimit",
+              "of": "OpenAIStreamStep"
+            },
+            {
+              "kind": "interface",
+              "name": "OpenAIStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "toolCalls",
+              "of": "OpenAIStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "inputTokens",
+              "of": "OpenAIStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "outputTokens",
+              "of": "OpenAIStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "outputChars",
+              "of": "OpenAIStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "malformed",
+              "of": "OpenAIStreamSummary"
+            },
+            {
+              "kind": "attribute",
+              "name": "finished",
+              "of": "OpenAIStreamSummary"
+            },
+            {
+              "kind": "interface",
+              "name": "OpenAIStreamReader"
+            },
+            {
+              "kind": "attribute",
+              "name": "malformed",
+              "of": "OpenAIStreamReader"
+            },
+            {
+              "kind": "method",
+              "name": "push",
+              "of": "OpenAIStreamReader"
+            },
+            {
+              "kind": "method",
+              "name": "summary",
+              "of": "OpenAIStreamReader"
+            },
+            {
+              "kind": "function",
+              "name": "createOpenAIStreamReader",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "OpenAIStreamReaderOptions"
+                }
+              ],
+              "returns": "OpenAIStreamReader"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/stream-fallback.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "streamViaGenerate",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "request",
+                  "type": "ProviderRequest"
+                }
+              ],
+              "returns": "AsyncGenerator<ProviderStreamEvent, void, undefined>"
+            },
+            {
+              "kind": "function",
+              "name": "streamOf",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "request",
+                  "type": "ProviderRequest"
+                }
+              ],
+              "returns": "AsyncIterable<ProviderStreamEvent>"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/sse-parser.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given LF, CRLF and CR line endings, when the same stream is parsed, then every form yields the same messages"
+            },
+            {
+              "kind": "test_function",
+              "name": "given mixed line endings in one stream, when parsed, then each terminator ends exactly one line"
+            },
+            {
+              "kind": "test_function",
+              "name": "given CRLF lines inside one chunk, when parsed, then each CRLF is one terminator and multi line data stays one event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a chunk ending in CR then an empty chunk then a chunk starting with LF, when parsed, then the CRLF is still one terminator"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a CRLF split between two chunks, when parsed, then it is one terminator and the event is not cut early"
+            },
+            {
+              "kind": "test_function",
+              "name": "given comment lines and keepalives, when parsed, then they produce no message and do not break an event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given data with and without a space after the colon, when parsed, then exactly one leading space is removed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given several data lines in one event, when parsed, then they are joined with a newline"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a data line with an empty value or no colon at all, when parsed, then the message data is an empty string"
+            },
+            {
+              "kind": "test_function",
+              "name": "given event and id fields, when parsed, then the event name is surfaced for that event only and the id persists"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an id with a NUL, a retry field and unknown fields, when parsed, then they are ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given blank lines with no data, when parsed, then no message is dispatched"
+            },
+            {
+              "kind": "test_function",
+              "name": "given [DONE] and JSON payloads, when parsed, then the data is passed through untouched"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a final event without its blank line, when the stream ends, then the pending event is still delivered once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a byte order mark at the start, when parsed, then it is not part of the first field"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid UTF-8 bytes, when parsed, then they become replacement characters and nothing throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a data line that contains an escaped newline and a fake data prefix inside JSON, when parsed, then it stays one message"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same bytes twice, when parsed by two parsers, then the results are equal"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a chunk that is not bytes, when pushed, then it throws a TypeError"
+            },
+            {
+              "kind": "test_function",
+              "name": "given bad limits, when the parser is created, then it throws and good limits are accepted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the stream is whole, when parsed, then it matches the golden messages"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the stream is split at every single byte boundary, when parsed, then every split gives the same messages"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the stream arrives one byte at a time, when parsed, then the messages are the same"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a four byte emoji and a three byte character split inside their bytes, when parsed, then they decode whole"
+            },
+            {
+              "kind": "test_function",
+              "name": "given seeded random splits into many chunks, when parsed, then the messages never change"
+            },
+            {
+              "kind": "test_function",
+              "name": "given empty chunks between real ones, when parsed, then they change nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a line of exactly the cap and one character more, when parsed, then the boundary is inclusive"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a long line still waiting for its terminator across chunks, when it passes the cap, then it is rejected before the terminator arrives"
+            },
+            {
+              "kind": "test_function",
+              "name": "given one huge line in a single chunk, when parsed, then it is rejected as too long"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a huge line made of one byte chunks, when parsed, then it is rejected at the first character past the cap"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a total of exactly the byte cap and one byte more, when parsed, then the boundary is inclusive"
+            },
+            {
+              "kind": "test_function",
+              "name": "given hundreds of thousands of one byte chunks, when the byte cap is reached, then the parser stops at exactly the cap"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a million tiny events within the caps, when parsed, then every one is delivered in order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a never ending source, when parsed through parseSse, then it stops with a limit error and closes the source"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a data payload with prototype names as JSON keys, when parsed, then the text is carried verbatim and nothing is polluted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a chunk source, when iterated, then it yields the messages in order and flushes the tail at the end"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a consumer that stops early, when it leaves the loop, then the source is closed"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given content deltas, when pushed, then each step carries its text and counts as a parsed event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given null, empty and role-only deltas, when pushed, then they produce no text and no parsed event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given reasoning, reasoning_content and refusal fields, when pushed, then they are ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given several choices, when pushed, then only the first one is read"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a message with non string content shapes, when pushed, then they are ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given [DONE] with whitespace and empty data, when pushed, then DONE ends and empty data is ignored without counting"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a finish_reason, when pushed, then the summary reports the stream as finished"
+            },
+            {
+              "kind": "test_function",
+              "name": "given broken JSON and non object values, when pushed, then each is skipped and counted without leaking content"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an error object in a chunk, when pushed, then the step is failed and carries no message"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a usage chunk with no choices, when pushed, then the counts are kept and it counts as a parsed event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given usage null, bad counts and a later usage chunk, when pushed, then only real counts count and the latest wins"
+            },
+            {
+              "kind": "test_function",
+              "name": "given only one count, when pushed, then the other stays absent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given argument fragments for one call, when pushed, then they are concatenated and id and name are read once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given calls arriving out of order and interleaved, when summarised, then they are ordered by index with their own fragments"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a name repeated in later deltas, when pushed, then the first name wins and is never doubled"
+            },
+            {
+              "kind": "test_function",
+              "name": "given deltas without an index, when pushed, then fragments without an id extend the last call and a new id starts the next one"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a call with no id at all, when summarised, then the id is an empty string for the loop to repair"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool deltas when no tools were sent, when pushed, then they are ignored like a non streaming reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool delta, when pushed, then it counts as a parsed event with no text"
+            },
+            {
+              "kind": "test_function",
+              "name": "given more than sixteen calls and absurd indexes, when pushed, then only sixteen are kept and bad indexes are dropped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given call indexes at and past the limit, when pushed, then 1023 is kept and 1024 and 5000 are dropped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given entries with no id, name or arguments, when summarised, then the empty call is dropped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given non array and junk tool_calls values, when pushed, then they are ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given output exactly at the cap and one more character, when pushed, then only the step over the cap is flagged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool arguments and text together, when pushed, then both count against the cap"
+            },
+            {
+              "kind": "test_function",
+              "name": "given __proto__ and constructor keys in chunks and tool arguments, when pushed, then nothing is polluted and content comes only from the real field"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hostile delta with only an own __proto__ key, when pushed, then no text appears"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same chunks twice, when read by two readers, then the summaries are equal"
+            },
+            {
+              "kind": "test_function",
+              "name": "given thirty thousand argument fragments for one call, when pushed, then the call is assembled whole"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/stream-openai.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a plain request, when streamed, then the exact body is sent with stream true and include_usage"
+            },
+            {
+              "kind": "test_function",
+              "name": "given defaults and options, when streamed, then temperature, max_tokens and headers follow the same rules as generate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same request, when generate and stream build their bodies, then they differ only in stream and stream_options"
+            },
+            {
+              "kind": "test_function",
+              "name": "given extraBody with a stream_options object, when streamed, then other options survive and include_usage is forced true"
+            },
+            {
+              "kind": "test_function",
+              "name": "given reserved extraBody keys, when created, then it still throws exactly as before"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no tools, when streamed, then the body carries no tool fields; given a generate call, then it still sends stream false"
+            },
+            {
+              "kind": "test_function",
+              "name": "given malformed tool rounds, when streamed, then it fails BAD_REQUEST before any fetch"
+            },
+            {
+              "kind": "test_function",
+              "name": "given bad stream options, when created, then it throws a TypeError and good values are accepted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a normal stream, when consumed, then it yields deltas, then usage, then done with the model and key"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no keys and no usage chunk, when consumed, then done has no keyIndex and no usage event appears"
+            },
+            {
+              "kind": "test_function",
+              "name": "given null, empty and reasoning deltas, when consumed, then only real content is yielded"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a body that arrives piece by piece, when the first delta lands, then it is yielded before the rest of the body exists"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the text arrives in two network chunks cut at every byte, when streamed, then the joined text is always the same"
+            },
+            {
+              "kind": "test_function",
+              "name": "given content that looks like SSE syntax, when streamed, then it stays content"
+            },
+            {
+              "kind": "test_function",
+              "name": "given data after [DONE], when streamed, then it is ignored and the body is cancelled"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream that ends with a finish_reason but no [DONE], when consumed, then it completes normally"
+            },
+            {
+              "kind": "test_function",
+              "name": "given malformed data lines, when streamed, then they are skipped, counted in the attempt event and never echoed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given malformed lines before a failure, when streamed, then the failure event also counts them"
+            },
+            {
+              "kind": "test_function",
+              "name": "given malformed lines before an error chunk, when streamed, then the failure event counts them too"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no malformed lines, when streamed, then the attempt event has no malformedChunks field"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a successful stream, when consumed, then exactly one content free attempt event reports status, tokens and duration"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a long stream, when it ends, then the request signal never holds more than one abort listener and none after the end"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same script run twice, when consumed, then the events are identical"
+            },
+            {
+              "kind": "test_function",
+              "name": "given call fragments for two tools interleaved, when consumed, then complete calls come in index order after all text and before usage"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a call with no id, when consumed, then the id is empty for the tool loop to repair"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tool deltas when no tools were sent, when consumed, then they are ignored and the empty reply falls through as unavailable"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no tool call is complete until the step ends, when the stream is open, then no tool_calls event is yielded early"
+            },
+            {
+              "kind": "test_function",
+              "name": "given prototype names inside tool call JSON, when consumed, then they are plain data and nothing is polluted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every attempt answers each status in the table, when streamed, then the error, key walk and events equal generate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every attempt fails at the network, when streamed, then the error and walk equal generate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given 429 then 200, when streamed, then the next key serves the stream and the first key is cooled"
+            },
+            {
+              "kind": "test_function",
+              "name": "given 401 then 200, when streamed, then the next key serves; given 400, then it stops without another try"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a 5xx on the first model, when streamed, then the next model answers"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a response without a body, when streamed, then it counts as unavailable and the next model is tried"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two keys cooling for different times, when streamed, then the error carries the smallest wait like generate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given all keys cooling, when streamed, then it fails RATE_LIMITED with the smallest wait like generate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream that ends normally, when consumed, then record ran once at the start and release once at the end"
+            },
+            {
+              "kind": "test_function",
+              "name": "given headers have arrived but the body is open, when the first delta is yielded, then the rate limit headers are already recorded and the lease is not yet released"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the caller aborts mid stream, when the consumer awaits the next event, then it throws ABORTED and the lease is released once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the consumer stops early, when return is called, then the lease is released once and the body is cancelled"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the body breaks after the first delta, when consumed, then it throws UNAVAILABLE and the lease is released once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the network fails before any response, when consumed, then nothing is recorded and the lease is released once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a non 2xx answer, when consumed, then it is recorded once and released once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a key with one request left and a finished stream, when the next request starts, then the key is leased again (nothing stays reserved)"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two attempts on two keys, when the first fails before any event, then each lease is recorded and released once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the first model fails before any event in each way, when streamed, then the next model answers and the consumer sees only its events"
+            },
+            {
+              "kind": "test_function",
+              "name": "given text with no finish, DONE or truncated tail on the first model, when streamed, then it throws instead of restarting and the second model is never called"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an error chunk after the first delta, when streamed, then it throws and no other model or key is tried"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool call being assembled when the stream breaks, when nothing was yielded, then the next model is tried"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a usage chunk only then a break, when nothing was yielded, then the next model is tried"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a failure after the first delta on a keyed provider, when streamed, then the same key is not retried and nothing is silently restarted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a blank only reply, when nothing visible came, then it counts as empty and falls through"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a whitespace only delta, when the stream ends, then it throws because it cannot restart after a yielded event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an already aborted signal, when streamed, then it throws ABORTED before any fetch"
+            },
+            {
+              "kind": "test_function",
+              "name": "given one huge line, when streamed, then it fails as a line limit before any event and the next model answers"
+            },
+            {
+              "kind": "test_function",
+              "name": "given more bytes than the stream cap, when streamed, then it fails as a stream limit"
+            },
+            {
+              "kind": "test_function",
+              "name": "given hundreds of thousands of one byte chunks, when streamed, then the byte cap stops it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given output exactly at the cap, when streamed, then it completes; one character more throws an output limit"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a never ending stream, when streamed with the default cap, then the output cap stops it and the body is cancelled"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a never ending flow of tool argument fragments, when streamed, then the output cap stops it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given thousands of malformed lines, when streamed, then they are all counted and the answer survives"
+            },
+            {
+              "kind": "test_function",
+              "name": "given prototype names as JSON keys in every chunk, when streamed, then nothing is polluted and the answer is intact"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider, when inspected, then it still exposes name and generate and now a stream function"
+            },
+            {
+              "kind": "test_function",
+              "name": "given generate is called on a streaming provider, when it answers JSON, then it behaves as before"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the events type, when a stream is consumed, then every event has one of the four known shapes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two overlapping next calls, when data arrives, then they resolve in order, the lease is released once and the body is cancelled"
+            },
+            {
+              "kind": "test_function",
+              "name": "given overlapping next calls and an abort, when the signal fires, then every pending pull settles once and the lease is released once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given return called while a next is pending on a suspended read, when data arrives, then next resolves, return completes and the lease is released once with the body cancelled"
+            },
+            {
+              "kind": "test_function",
+              "name": "given return called while a next is pending and the caller then aborts, when both settle, then the lease is released once and the body is cancelled"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every status in the table with a body that carries secrets, when the stream fails, then neither the body text nor any key appears in the error"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an error chunk and malformed lines carrying secrets, when the stream fails after text, then the error and events hold no content"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream that fails and a generate call that fails the same way, when compared, then both errors expose the same fields"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/stream-timers.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a body that sends nothing, when the first chunk timeout is N, then N minus one does not fire and N fires TIMEOUT with phase first_chunk"
+            },
+            {
+              "kind": "test_function",
+              "name": "given headers that never arrive, when the first chunk timeout fires, then the attempt times out in the same phase"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a fetch that ignores the abort signal, when the first chunk timeout fires, then the attempt still ends and the late response is cancelled"
+            },
+            {
+              "kind": "test_function",
+              "name": "given only keepalive comments and role chunks, when time passes, then the first chunk timer still fires"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a content, usage or tool event, when it arrives just before the timeout, then the first chunk timer is cleared for good"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the first model never sends a chunk, when its first chunk timer fires, then the next model answers"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a first chunk timeout longer than the total timeout, when nothing arrives, then the total timer wins with phase total"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a quiet body after the first delta, when the idle timeout is N, then data at N minus one resets it and N without data throws TIMEOUT with phase idle"
+            },
+            {
+              "kind": "test_function",
+              "name": "given keepalive comments, when they arrive inside the idle window, then they keep the connection alive"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a consumer that pauses between events, when it is slow, then the idle timer is not running and the stream resumes intact"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a body that goes quiet before any event, when the idle timer fires, then the next model answers"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no idle option, when the body goes quiet, then only the total timer applies"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream that never ends, when the total timeout is N, then N minus one is alive and N throws TIMEOUT with phase total"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a consumer that stopped pulling, when the total timer fires, then the lease and body are released at once and the next pull throws TIMEOUT"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream that finishes in time, when it ends, then no timer is left running"
+            },
+            {
+              "kind": "test_function",
+              "name": "given repeated timeouts and successes on one provider, when they end, then no timers or listeners accumulate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while a key is being acquired, when it fires, then the stream throws ABORTED and never calls fetch"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while fetch is pending and ignores the signal, when it fires, then ABORTED is thrown and the lease is released once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while the keyring is recording, when it fires, then ABORTED is thrown and the lease is released once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort after headers and before the first event, when it fires, then ABORTED is thrown, the body is cancelled and nothing leaks"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while the consumer awaits a mid stream read, when it fires, then ABORTED is thrown without trying another model"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort while the consumer is suspended between events, when it next pulls, then it throws ABORTED and the lease was already released"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort after the stream completed, when it fires, then nothing changes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an iterator that was never started, when it is returned, then no request is made and nothing is leased"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the consumer stops early, when return is called mid stream, then timers, listeners, lease and body are all released"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an abort in the same tick the last event is yielded, when the consumer pulls on, then it ends in a clean ABORTED or done and never both"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/stream-wrappers.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a provider without stream, when iterated, then it falls back to one delta, usage and done from generate"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a fallback result with tool calls and one token count, when iterated, then tool_calls come before usage and absent fields stay absent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider with stream, when iterated, then the stream is used and generate is not called"
+            },
+            {
+              "kind": "test_function",
+              "name": "given system, maxTokens and a signal, when iterated, then the provider request is the same one generateWithProvider builds"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no signal and no options, when iterated, then the request has only messages"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider with forContext, when iterated, then the bound provider streams with the pipeline context"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the returned function, when it is called, then nothing runs until the first event is requested"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a failing generate in the fallback, when iterated, then the ProviderError is thrown before any event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a consumer that stops early, when it leaves the loop, then the provider stream is closed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given generateWithProvider, when called as before, then it still returns text, tokens and requests only"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the first member fails before any event, when streamed, then the next member answers and only its events are seen"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the first member fails after yielding an event, when streamed, then the error is thrown and the next member is never started"
+            },
+            {
+              "kind": "test_function",
+              "name": "given each error code before any event, when streamed, then BAD_REQUEST, REFUSED and ABORTED stop and the others fall through"
+            },
+            {
+              "kind": "test_function",
+              "name": "given members with and without stream, when streamed, then the one without falls back to a single delta and done"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every member fails, when streamed, then the last real error is thrown and a skip never hides it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a member that throws a plain Error before any event, when it is the last, then the chain reports UNAVAILABLE with the cause"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a signal that aborts between members, when the next would start, then the chain throws ABORTED without starting it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a consumer that stops early, when it leaves the loop, then the active member is closed and no other member starts"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a chain, when generate is used, then it behaves as before and the chain exposes both functions"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two real OpenAI compatible members, when the first answers 500 and the second streams, then the chain delivers the second stream"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a real member that breaks after the first delta, when streamed in a chain, then the second member is never called"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a healthy provider, when streamed, then the events pass through and the check runs once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a busy provider, when streamed, then it throws SKIPPED before any event, reports the same skipped event as generate and never calls the provider"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an unreachable verdict without a reason, when streamed, then the category is unreachable"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an already aborted signal, when streamed, then it throws ABORTED before the health check"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider without stream, when streamed through the wrapper, then it falls back through generate and the check ran once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a busy local provider first in a chain, when streamed, then the chain continues with the next member without a visible error"
+            },
+            {
+              "kind": "test_function",
+              "name": "given generate on a wrapped provider, when called, then it still works as before"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the type exports of both entries, when used, then the stream event and SSE types resolve from providers and from server"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the providers entry and the server entry, when inspected, then both expose the same streaming exports"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the four stream event kinds, when a consumer switches over them, then each is handled and the compiler proves it is exhaustive"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/stream-fallback.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a generate result with every field, when streamViaGenerate runs, then it yields delta, tool_calls, usage and done in that order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider with and without stream, when streamOf picks, then it uses stream when present and generate otherwise"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/providers/stream-harness.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "BodyState"
+            },
+            {
+              "kind": "attribute",
+              "name": "cancelled",
+              "of": "BodyState"
+            },
+            {
+              "kind": "attribute",
+              "name": "encoder"
+            },
+            {
+              "kind": "attribute",
+              "name": "DONE"
+            },
+            {
+              "kind": "function",
+              "name": "event",
+              "args": [
+                {
+                  "name": "data",
+                  "type": "unknown"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "delta",
+              "args": [
+                {
+                  "name": "content",
+                  "type": "string"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "usageChunk",
+              "args": [
+                {
+                  "name": "input",
+                  "type": "number"
+                },
+                {
+                  "name": "output",
+                  "type": "number"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "finishChunk",
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "toolChunk",
+              "args": [
+                {
+                  "name": "index",
+                  "type": "number"
+                },
+                {
+                  "name": "parts",
+                  "type": "{ id?: string; name?: string; arguments?: string }"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "streamResponse",
+              "args": [
+                {
+                  "name": "chunks",
+                  "type": "ReadonlyArray<string | Uint8Array>"
+                },
+                {
+                  "name": "options",
+                  "type": "{ status?: number; headers?: Record<string, string>; end?: 'close' | 'stall' | 'error'; state?: BodyState }",
+                  "default": "{}"
+                }
+              ],
+              "returns": "Response"
+            },
+            {
+              "kind": "function",
+              "name": "controlled",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "{ status?: number; headers?: Record<string, string> }",
+                  "default": "{}"
+                }
+              ],
+              "returns": "{ response: Response; state: BodyState; push(chunk: string | Uint8Array): void; end(): void; fail(error: unknown): void }"
+            },
+            {
+              "kind": "function",
+              "name": "fakeFetch",
+              "args": [
+                {
+                  "name": "script",
+                  "type": "(call: Call, index: number) => Reply | Promise<Reply>"
+                }
+              ],
+              "returns": "{ fetch: typeof fetch; calls: Call[] }"
+            },
+            {
+              "kind": "function",
+              "name": "collect",
+              "args": [
+                {
+                  "name": "iterable",
+                  "type": "AsyncIterable<ProviderStreamEvent>"
+                }
+              ],
+              "returns": "Promise<{ events: ProviderStreamEvent[]; error?: ProviderError }>"
+            },
+            {
+              "kind": "function",
+              "name": "text",
+              "args": [
+                {
+                  "name": "events",
+                  "type": "ReadonlyArray<ProviderStreamEvent>"
+                }
+              ],
+              "returns": "string"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "src/lib/providers/types.ts",
+          "artifacts": [
+            {
+              "kind": "type",
+              "name": "ProviderStreamEvent"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatProvider"
+            },
+            {
+              "kind": "method",
+              "name": "stream",
+              "of": "ChatProvider"
+            },
+            {
+              "kind": "type",
+              "name": "ProviderTimeoutPhase"
+            },
+            {
+              "kind": "interface",
+              "name": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "streamed",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "malformedChunks",
+              "of": "ProviderEvent"
+            },
+            {
+              "kind": "interface",
+              "name": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "idleTimeoutMs",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxOutputChars",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxSseLineChars",
+              "of": "OpenAICompatibleOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxStreamBytes",
+              "of": "OpenAICompatibleOptions"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/generate.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "generateWithProvider",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "options",
+                  "type": "ProviderGenerateOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "(input: GenerateInput) => Promise<GenerateResult>"
+            },
+            {
+              "kind": "function",
+              "name": "generateWithProviderStream",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "options",
+                  "type": "ProviderGenerateOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "(input: GenerateInput) => AsyncIterable<ProviderStreamEvent>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/chain.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "chainProviders",
+              "args": [
+                {
+                  "name": "providers",
+                  "type": "ReadonlyArray<ChatProvider>"
+                },
+                {
+                  "name": "options",
+                  "type": "ChainOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ChatProvider"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/health.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "withHealthCheck",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "health",
+                  "type": "ProviderHealth"
+                },
+                {
+                  "name": "options",
+                  "type": "HealthCheckOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ChatProvider"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/providers/openai-compatible.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "openAICompatible",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "OpenAICompatibleOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "ChatProvider"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/providers/keyring.ts",
+        "src/lib/providers/tool-wire.ts",
+        "src/lib/providers/errors.ts",
+        "manifests/providers-keyring.manifest.yaml",
+        "manifests/abort-forwarding.manifest.yaml",
+        "docs/plans/v1-rag/decisions-log.md"
+      ],
+      "scope": [
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the C6-2 decisions (record at headers, close once, first_chunk and idle timers, fallback only before the first yielded event)."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C6-2 tracker line at closeout."
+        },
+        {
+          "path": "src/lib/providers/index.ts",
+          "reason": "Re-export wiring for the streaming functions and types; proven by the export identity test in stream-wrappers.unit.test.ts."
+        },
+        {
+          "path": "dist/providers/chain.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/generate.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/generate.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/health.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/index.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/index.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/openai-compatible.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/openai-stream.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/openai-stream.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/sse.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/sse.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/stream-fallback.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/stream-fallback.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/providers/types.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/characterization/client.unit.test.ts",
+      "src/__tests__/unit/characterization/exports.unit.test.ts",
+      "src/__tests__/unit/characterization/handler.unit.test.ts",
+      "src/__tests__/unit/characterization/prompt-builder.unit.test.ts",
+      "src/__tests__/unit/characterization/security.unit.test.ts",
+      "src/__tests__/unit/core/abort-pipeline.unit.test.ts",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts",
+      "src/__tests__/unit/core/client-history.unit.test.ts",
+      "src/__tests__/unit/core/history-caps.unit.test.ts",
+      "src/__tests__/unit/core/hmac.unit.test.ts",
+      "src/__tests__/unit/core/public-exports.unit.test.ts",
+      "src/__tests__/unit/core/signed-history.unit.test.ts",
+      "src/__tests__/unit/grounding/citations.unit.test.ts",
+      "src/__tests__/unit/grounding/filter.unit.test.ts",
+      "src/__tests__/unit/grounding/generate.unit.test.ts",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts",
+      "src/__tests__/unit/grounding/injection.unit.test.ts",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts",
+      "src/__tests__/unit/providers/abort-generate.unit.test.ts",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts",
+      "src/__tests__/unit/providers/health.unit.test.ts",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts",
+      "src/__tests__/unit/providers/keyring.unit.test.ts",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts",
+      "src/__tests__/unit/providers/openai-stream-reader.unit.test.ts",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts",
+      "src/__tests__/unit/providers/sse-parser.unit.test.ts",
+      "src/__tests__/unit/providers/stream-fallback.unit.test.ts",
+      "src/__tests__/unit/providers/stream-openai.unit.test.ts",
+      "src/__tests__/unit/providers/stream-timers.unit.test.ts",
+      "src/__tests__/unit/providers/stream-wrappers.unit.test.ts",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts",
+      "src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts",
+      "src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts",
+      "src/__tests__/unit/retrieval/answer-cache.unit.test.ts",
+      "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts",
+      "src/__tests__/unit/retrieval/bm25.unit.test.ts",
+      "src/__tests__/unit/retrieval/budget.unit.test.ts",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts",
+      "src/__tests__/unit/retrieval/chunker.unit.test.ts",
+      "src/__tests__/unit/retrieval/faq.unit.test.ts",
+      "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts",
+      "src/__tests__/unit/retrieval/sources.unit.test.ts",
+      "src/__tests__/unit/retrieval/version.unit.test.ts",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts",
+      "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts",
+      "src/__tests__/unit/tools/loop.unit.test.ts",
+      "src/__tests__/unit/tools/schema.unit.test.ts",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/providers/sse-parser.unit.test.ts src/__tests__/unit/providers/openai-stream-reader.unit.test.ts src/__tests__/unit/providers/stream-openai.unit.test.ts src/__tests__/unit/providers/stream-timers.unit.test.ts src/__tests__/unit/providers/stream-wrappers.unit.test.ts src/__tests__/unit/providers/stream-fallback.unit.test.ts src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts src/__tests__/unit/core/abort-pipeline.unit.test.ts src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts src/__tests__/unit/sveltekit/abort-handler.unit.test.ts src/__tests__/unit/tools/schema.unit.test.ts src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/providers/tool-wire.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/retrieval/chunker.unit.test.ts src/__tests__/unit/retrieval/bm25.unit.test.ts src/__tests__/unit/retrieval/bm25-parity.unit.test.ts src/__tests__/unit/retrieval/budget.unit.test.ts src/__tests__/unit/retrieval/version.unit.test.ts src/__tests__/unit/retrieval/sources.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization",
+      "pnpm lint",
+      "pnpm check",
+      "pnpm package",
+      "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/providers/sse-parser.unit.test.ts src/__tests__/unit/providers/openai-stream-reader.unit.test.ts src/__tests__/unit/providers/stream-openai.unit.test.ts src/__tests__/unit/providers/stream-timers.unit.test.ts src/__tests__/unit/providers/stream-wrappers.unit.test.ts src/__tests__/unit/providers/stream-fallback.unit.test.ts src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts src/__tests__/unit/core/abort-pipeline.unit.test.ts src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts src/__tests__/unit/sveltekit/abort-handler.unit.test.ts src/__tests__/unit/tools/schema.unit.test.ts src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/providers/tool-wire.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/retrieval/chunker.unit.test.ts src/__tests__/unit/retrieval/bm25.unit.test.ts src/__tests__/unit/retrieval/bm25-parity.unit.test.ts src/__tests__/unit/retrieval/budget.unit.test.ts src/__tests__/unit/retrieval/version.unit.test.ts src/__tests__/unit/retrieval/sources.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization"
+    ]
+  }
+}

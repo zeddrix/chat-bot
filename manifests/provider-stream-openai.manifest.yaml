@@ -1,0 +1,995 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'Providers can stream: an optional ChatProvider.stream yields typed delta, tool_calls, usage and done events, openAICompatible streams SSE with include_usage, first-chunk, idle and total timers and a bounded output, an incremental byte-safe SSE parser exists, and chainProviders and withHealthCheck stream with fallback only before the first event; non-stream behaviour is byte-identical'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C6-2
+  release:
+    none: 'library feature for v1.0.0 (C9 prepares the tag); dist is regenerated and committed'
+description: |
+  Child C6-2 of manifests/drafts/v1-rag.epic.yaml. Start d77d76c. Decisions log rows 12-49 (new rows at closeout). Prerequisite C6-1 done. Server provider side only.
+  EVIDENCE (2026-12-19): ChatProvider has only generate(); openAICompatible sends stream:false and reads one JSON body (openai-compatible.ts); chainProviders and
+  withHealthCheck wrap generate only; nothing parses SSE. C6-3 (Anthropic stream, withTools), C6-4 (pipeline stream) and C6-5 (SvelteKit SSE) need a typed event stream.
+  LOCKED DESIGN (additive; no new error code; every non-stream path byte-identical, existing C2/C2b/C5/C6-1 tests untouched)
+  - Types: optional ChatProvider.stream(request) returns AsyncIterable<ProviderStreamEvent> = delta {text} | tool_calls {calls: ProviderToolCall[]} | usage
+    {inputTokens?, outputTokens?} | done {provider, model, keyIndex?}. Order: deltas, then tool_calls (step end), then usage, then done. Failures are thrown ProviderError
+    (ABORTED, TIMEOUT, UNAVAILABLE, RATE_LIMITED, BAD_REQUEST, SKIPPED), never content. ProviderTimeoutPhase gains first_chunk and idle; ProviderEvent gains streamed and
+    malformedChunks (content-free). UNAVAILABLE carries a category: no_body, read_error, bad_chunk, line_limit, stream_limit, output_limit, stream_error, truncated, empty.
+  - generateWithProviderStream(provider, options) mirrors generateWithProvider (system fn, maxTokens, signal, forContext); a provider without stream falls back to
+    streamViaGenerate (delta if text, tool_calls, usage, done from generate()).
+  - sse.ts: createSseParser (push/end, TextDecoder stream, LF/CRLF/CR incl. CR LF split across chunks, comments, data with or without one space, multi-line data joined by
+    newline, event and id surfaced, retry ignored, BOM stripped, a final event without its blank line is dispatched at end) and parseSse(source). SseLimitError LINE_TOO_LONG
+    (line length in UTF-16 units, default 65536) and STREAM_TOO_LARGE (bytes, default 8 MiB); both boundaries inclusive. Linear scan, no per-line re-scan of the chunk.
+  - openai-stream.ts: createOpenAIStreamReader reads one data payload at a time: choices[0].delta.content only (null, empty, reasoning, reasoning_content, refusal ignored),
+    tool call deltas accumulated in a Map by index (id and name first win, arguments concatenated, missing index follows the last call, at most 16 calls, index 0..1023, tools
+    ignored unless tools were sent), usage {prompt_tokens, completion_tokens} (latest wins), a chunk with an error object fails the step, malformed JSON is skipped and counted
+    (never echoed), output chars (text plus tool arguments) over maxOutputChars flag the step. No object is built from chunk keys, so __proto__ stays plain data.
+  - openAICompatible.stream: body from the one builder generate uses (extraBody first, same reserved keys, tools and tool_choice) with stream true and stream_options
+    {...extraBody.stream_options, include_usage: true}. Same key and model walk and the same status mapping as generate (shared mapStatus). Record at response headers,
+    release the lease once in close() (end, abort, error, timer, early return()); keyring.record already frees the in-flight slot, so in-flight accounting ends at headers
+    for streams (advisory). Timers: firstByteTimeoutMs for streams means time to the first parsed content, tool or usage event (phase first_chunk, armed from the start so it
+    also covers headers), idleTimeoutMs (new, optional) between network chunks, armed only while awaiting a read, never while the consumer holds an event, timeoutMs total
+    (phase total; wins when shorter); all use setTimeout and are fake-timer testable. Defaults: maxOutputChars 64000, no idle timer. Caller abort and timers close the attempt at
+    once (lease, listeners, reader, fetch), even if the consumer does not pull; the next pull throws ABORTED or TIMEOUT. Fallback (next key, next model) only while nothing was
+    yielded: tool call and usage chunks are buffered until the stream ends, so a failure while only those arrived still falls back. After the first yielded event any failure
+    throws, never restarts. A stream with neither [DONE] nor a finish_reason is truncated; blank or empty output is UNAVAILABLE empty. Data after [DONE] is ignored.
+  - chainProviders(...).stream: next member only while the failing one yielded nothing; BAD_REQUEST, REFUSED, ABORTED stop; a member without stream uses generate.
+    withHealthCheck(...).stream: same gate as generate (ABORTED, SKIPPED with the skipped event) before any event. withTools is NOT changed here (C6-3).
+  - index.ts re-exports generateWithProviderStream, createSseParser, parseSse, SseLimitError and the types (server re-exports providers). dist: pnpm package output.
+  EDGE CASES (each has a test): split at every byte boundary and seeded random splits incl. emoji, CRLF/CR, comments, [DONE], malformed counted, one huge line, 262k one byte chunks,
+  never-ending sources (output cap, total timer), SSE syntax inside content, status table parity with generate (13 statuses plus network), record and release once on every path,
+  fallback before versus after the first event, N-1 and N timer boundaries with fake timers (no wall-clock bounds), abort at every phase with timer and listener counts, extraBody
+  parity, tool delta interleaving and missing ids, usage handling, prototype names, determinism, chain/health ordering, no-stream fallback, export identity.
+  RED: new modules and new methods are feature absent (red run skipped: feature absent); generate.ts, chain.ts, health.ts and openai-compatible.ts gain behaviour, so the tests
+  that exercise them fail on unfixed code for the intended reason (stream is not a function).
+temptations:
+  - risk: 'Restart the answer on another model or key after text was already yielded, or emit an error as content.'
+    instead: 'Fall back only while nothing was yielded; after the first event throw a typed ProviderError.'
+  - risk: 'Let a slow or hostile server hold the lease, timers or memory: no caps, timers armed while the consumer is paused, listeners left on the signal.'
+    instead: 'Cap line, bytes and output, arm the idle timer only while awaiting a read, and close timers, listeners, reader and lease once in one place.'
+  - risk: 'Build objects from chunk keys or echo chunk content into events and errors.'
+    instead: 'Read only known fields, keep tool calls in a Map, count malformed lines, and keep events to counts and codes.'
+  - risk: 'Edit pinned C2, C2b, C5 or C6-1 tests, or change what generate sends.'
+    instead: 'New test files only; generate keeps stream false and its exact body and error mapping.'
+files:
+  create:
+    - path: src/lib/providers/sse.ts
+      artifacts:
+        - kind: type
+          name: SseLimitCode
+        - kind: interface
+          name: SseMessage
+        - kind: attribute
+          name: data
+          of: SseMessage
+        - kind: attribute
+          name: event
+          of: SseMessage
+        - kind: attribute
+          name: id
+          of: SseMessage
+        - kind: interface
+          name: SseParserOptions
+        - kind: attribute
+          name: maxLineChars
+          of: SseParserOptions
+        - kind: attribute
+          name: maxStreamBytes
+          of: SseParserOptions
+        - kind: interface
+          name: SseParser
+        - kind: method
+          name: push
+          of: SseParser
+        - kind: method
+          name: end
+          of: SseParser
+        - kind: class
+          name: SseLimitError
+        - kind: attribute
+          name: code
+          of: SseLimitError
+        - kind: function
+          name: createSseParser
+          args:
+            - name: options
+              type: 'SseParserOptions'
+              default: '{}'
+          returns: 'SseParser'
+        - kind: function
+          name: parseSse
+          args:
+            - name: source
+              type: 'AsyncIterable<Uint8Array>'
+            - name: options
+              type: 'SseParserOptions'
+              default: '{}'
+          returns: 'AsyncGenerator<SseMessage, void, undefined>'
+    - path: src/lib/providers/openai-stream.ts
+      artifacts:
+        - kind: interface
+          name: OpenAIStreamReaderOptions
+        - kind: attribute
+          name: withTools
+          of: OpenAIStreamReaderOptions
+        - kind: attribute
+          name: maxOutputChars
+          of: OpenAIStreamReaderOptions
+        - kind: interface
+          name: OpenAIStreamStep
+        - kind: attribute
+          name: text
+          of: OpenAIStreamStep
+        - kind: attribute
+          name: parsed
+          of: OpenAIStreamStep
+        - kind: attribute
+          name: done
+          of: OpenAIStreamStep
+        - kind: attribute
+          name: failed
+          of: OpenAIStreamStep
+        - kind: attribute
+          name: overLimit
+          of: OpenAIStreamStep
+        - kind: interface
+          name: OpenAIStreamSummary
+        - kind: attribute
+          name: toolCalls
+          of: OpenAIStreamSummary
+        - kind: attribute
+          name: inputTokens
+          of: OpenAIStreamSummary
+        - kind: attribute
+          name: outputTokens
+          of: OpenAIStreamSummary
+        - kind: attribute
+          name: outputChars
+          of: OpenAIStreamSummary
+        - kind: attribute
+          name: malformed
+          of: OpenAIStreamSummary
+        - kind: attribute
+          name: finished
+          of: OpenAIStreamSummary
+        - kind: interface
+          name: OpenAIStreamReader
+        - kind: attribute
+          name: malformed
+          of: OpenAIStreamReader
+        - kind: method
+          name: push
+          of: OpenAIStreamReader
+        - kind: method
+          name: summary
+          of: OpenAIStreamReader
+        - kind: function
+          name: createOpenAIStreamReader
+          args:
+            - name: options
+              type: 'OpenAIStreamReaderOptions'
+          returns: 'OpenAIStreamReader'
+    - path: src/lib/providers/stream-fallback.ts
+      artifacts:
+        - kind: function
+          name: streamViaGenerate
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: request
+              type: 'ProviderRequest'
+          returns: 'AsyncGenerator<ProviderStreamEvent, void, undefined>'
+        - kind: function
+          name: streamOf
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: request
+              type: 'ProviderRequest'
+          returns: 'AsyncIterable<ProviderStreamEvent>'
+    - path: src/__tests__/unit/providers/sse-parser.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given LF, CRLF and CR line endings, when the same stream is parsed, then every form yields the same messages'
+        - kind: test_function
+          name: 'given mixed line endings in one stream, when parsed, then each terminator ends exactly one line'
+        - kind: test_function
+          name: 'given CRLF lines inside one chunk, when parsed, then each CRLF is one terminator and multi line data stays one event'
+        - kind: test_function
+          name: 'given a chunk ending in CR then an empty chunk then a chunk starting with LF, when parsed, then the CRLF is still one terminator'
+        - kind: test_function
+          name: 'given a CRLF split between two chunks, when parsed, then it is one terminator and the event is not cut early'
+        - kind: test_function
+          name: 'given comment lines and keepalives, when parsed, then they produce no message and do not break an event'
+        - kind: test_function
+          name: 'given data with and without a space after the colon, when parsed, then exactly one leading space is removed'
+        - kind: test_function
+          name: 'given several data lines in one event, when parsed, then they are joined with a newline'
+        - kind: test_function
+          name: 'given a data line with an empty value or no colon at all, when parsed, then the message data is an empty string'
+        - kind: test_function
+          name: 'given event and id fields, when parsed, then the event name is surfaced for that event only and the id persists'
+        - kind: test_function
+          name: 'given an id with a NUL, a retry field and unknown fields, when parsed, then they are ignored'
+        - kind: test_function
+          name: 'given blank lines with no data, when parsed, then no message is dispatched'
+        - kind: test_function
+          name: 'given [DONE] and JSON payloads, when parsed, then the data is passed through untouched'
+        - kind: test_function
+          name: 'given a final event without its blank line, when the stream ends, then the pending event is still delivered once'
+        - kind: test_function
+          name: 'given a byte order mark at the start, when parsed, then it is not part of the first field'
+        - kind: test_function
+          name: 'given invalid UTF-8 bytes, when parsed, then they become replacement characters and nothing throws'
+        - kind: test_function
+          name: 'given a data line that contains an escaped newline and a fake data prefix inside JSON, when parsed, then it stays one message'
+        - kind: test_function
+          name: 'given the same bytes twice, when parsed by two parsers, then the results are equal'
+        - kind: test_function
+          name: 'given a chunk that is not bytes, when pushed, then it throws a TypeError'
+        - kind: test_function
+          name: 'given bad limits, when the parser is created, then it throws and good limits are accepted'
+        - kind: test_function
+          name: 'given the stream is whole, when parsed, then it matches the golden messages'
+        - kind: test_function
+          name: 'given the stream is split at every single byte boundary, when parsed, then every split gives the same messages'
+        - kind: test_function
+          name: 'given the stream arrives one byte at a time, when parsed, then the messages are the same'
+        - kind: test_function
+          name: 'given a four byte emoji and a three byte character split inside their bytes, when parsed, then they decode whole'
+        - kind: test_function
+          name: 'given seeded random splits into many chunks, when parsed, then the messages never change'
+        - kind: test_function
+          name: 'given empty chunks between real ones, when parsed, then they change nothing'
+        - kind: test_function
+          name: 'given a line of exactly the cap and one character more, when parsed, then the boundary is inclusive'
+        - kind: test_function
+          name: 'given a long line still waiting for its terminator across chunks, when it passes the cap, then it is rejected before the terminator arrives'
+        - kind: test_function
+          name: 'given one huge line in a single chunk, when parsed, then it is rejected as too long'
+        - kind: test_function
+          name: 'given a huge line made of one byte chunks, when parsed, then it is rejected at the first character past the cap'
+        - kind: test_function
+          name: 'given a total of exactly the byte cap and one byte more, when parsed, then the boundary is inclusive'
+        - kind: test_function
+          name: 'given hundreds of thousands of one byte chunks, when the byte cap is reached, then the parser stops at exactly the cap'
+        - kind: test_function
+          name: 'given a million tiny events within the caps, when parsed, then every one is delivered in order'
+        - kind: test_function
+          name: 'given a never ending source, when parsed through parseSse, then it stops with a limit error and closes the source'
+        - kind: test_function
+          name: 'given a data payload with prototype names as JSON keys, when parsed, then the text is carried verbatim and nothing is polluted'
+        - kind: test_function
+          name: 'given a chunk source, when iterated, then it yields the messages in order and flushes the tail at the end'
+        - kind: test_function
+          name: 'given a consumer that stops early, when it leaves the loop, then the source is closed'
+    - path: src/__tests__/unit/providers/openai-stream-reader.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given content deltas, when pushed, then each step carries its text and counts as a parsed event'
+        - kind: test_function
+          name: 'given null, empty and role-only deltas, when pushed, then they produce no text and no parsed event'
+        - kind: test_function
+          name: 'given reasoning, reasoning_content and refusal fields, when pushed, then they are ignored'
+        - kind: test_function
+          name: 'given several choices, when pushed, then only the first one is read'
+        - kind: test_function
+          name: 'given a message with non string content shapes, when pushed, then they are ignored'
+        - kind: test_function
+          name: 'given [DONE] with whitespace and empty data, when pushed, then DONE ends and empty data is ignored without counting'
+        - kind: test_function
+          name: 'given a finish_reason, when pushed, then the summary reports the stream as finished'
+        - kind: test_function
+          name: 'given broken JSON and non object values, when pushed, then each is skipped and counted without leaking content'
+        - kind: test_function
+          name: 'given an error object in a chunk, when pushed, then the step is failed and carries no message'
+        - kind: test_function
+          name: 'given a usage chunk with no choices, when pushed, then the counts are kept and it counts as a parsed event'
+        - kind: test_function
+          name: 'given usage null, bad counts and a later usage chunk, when pushed, then only real counts count and the latest wins'
+        - kind: test_function
+          name: 'given only one count, when pushed, then the other stays absent'
+        - kind: test_function
+          name: 'given argument fragments for one call, when pushed, then they are concatenated and id and name are read once'
+        - kind: test_function
+          name: 'given calls arriving out of order and interleaved, when summarised, then they are ordered by index with their own fragments'
+        - kind: test_function
+          name: 'given a name repeated in later deltas, when pushed, then the first name wins and is never doubled'
+        - kind: test_function
+          name: 'given deltas without an index, when pushed, then fragments without an id extend the last call and a new id starts the next one'
+        - kind: test_function
+          name: 'given a call with no id at all, when summarised, then the id is an empty string for the loop to repair'
+        - kind: test_function
+          name: 'given tool deltas when no tools were sent, when pushed, then they are ignored like a non streaming reply'
+        - kind: test_function
+          name: 'given a tool delta, when pushed, then it counts as a parsed event with no text'
+        - kind: test_function
+          name: 'given more than sixteen calls and absurd indexes, when pushed, then only sixteen are kept and bad indexes are dropped'
+        - kind: test_function
+          name: 'given call indexes at and past the limit, when pushed, then 1023 is kept and 1024 and 5000 are dropped'
+        - kind: test_function
+          name: 'given entries with no id, name or arguments, when summarised, then the empty call is dropped'
+        - kind: test_function
+          name: 'given non array and junk tool_calls values, when pushed, then they are ignored'
+        - kind: test_function
+          name: 'given output exactly at the cap and one more character, when pushed, then only the step over the cap is flagged'
+        - kind: test_function
+          name: 'given tool arguments and text together, when pushed, then both count against the cap'
+        - kind: test_function
+          name: 'given __proto__ and constructor keys in chunks and tool arguments, when pushed, then nothing is polluted and content comes only from the real field'
+        - kind: test_function
+          name: 'given a hostile delta with only an own __proto__ key, when pushed, then no text appears'
+        - kind: test_function
+          name: 'given the same chunks twice, when read by two readers, then the summaries are equal'
+        - kind: test_function
+          name: 'given thirty thousand argument fragments for one call, when pushed, then the call is assembled whole'
+    - path: src/__tests__/unit/providers/stream-openai.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a plain request, when streamed, then the exact body is sent with stream true and include_usage'
+        - kind: test_function
+          name: 'given defaults and options, when streamed, then temperature, max_tokens and headers follow the same rules as generate'
+        - kind: test_function
+          name: 'given the same request, when generate and stream build their bodies, then they differ only in stream and stream_options'
+        - kind: test_function
+          name: 'given extraBody with a stream_options object, when streamed, then other options survive and include_usage is forced true'
+        - kind: test_function
+          name: 'given reserved extraBody keys, when created, then it still throws exactly as before'
+        - kind: test_function
+          name: 'given no tools, when streamed, then the body carries no tool fields; given a generate call, then it still sends stream false'
+        - kind: test_function
+          name: 'given malformed tool rounds, when streamed, then it fails BAD_REQUEST before any fetch'
+        - kind: test_function
+          name: 'given bad stream options, when created, then it throws a TypeError and good values are accepted'
+        - kind: test_function
+          name: 'given a normal stream, when consumed, then it yields deltas, then usage, then done with the model and key'
+        - kind: test_function
+          name: 'given no keys and no usage chunk, when consumed, then done has no keyIndex and no usage event appears'
+        - kind: test_function
+          name: 'given null, empty and reasoning deltas, when consumed, then only real content is yielded'
+        - kind: test_function
+          name: 'given a body that arrives piece by piece, when the first delta lands, then it is yielded before the rest of the body exists'
+        - kind: test_function
+          name: 'given the text arrives in two network chunks cut at every byte, when streamed, then the joined text is always the same'
+        - kind: test_function
+          name: 'given content that looks like SSE syntax, when streamed, then it stays content'
+        - kind: test_function
+          name: 'given data after [DONE], when streamed, then it is ignored and the body is cancelled'
+        - kind: test_function
+          name: 'given a stream that ends with a finish_reason but no [DONE], when consumed, then it completes normally'
+        - kind: test_function
+          name: 'given malformed data lines, when streamed, then they are skipped, counted in the attempt event and never echoed'
+        - kind: test_function
+          name: 'given malformed lines before a failure, when streamed, then the failure event also counts them'
+        - kind: test_function
+          name: 'given malformed lines before an error chunk, when streamed, then the failure event counts them too'
+        - kind: test_function
+          name: 'given no malformed lines, when streamed, then the attempt event has no malformedChunks field'
+        - kind: test_function
+          name: 'given a successful stream, when consumed, then exactly one content free attempt event reports status, tokens and duration'
+        - kind: test_function
+          name: 'given a long stream, when it ends, then the request signal never holds more than one abort listener and none after the end'
+        - kind: test_function
+          name: 'given the same script run twice, when consumed, then the events are identical'
+        - kind: test_function
+          name: 'given call fragments for two tools interleaved, when consumed, then complete calls come in index order after all text and before usage'
+        - kind: test_function
+          name: 'given a call with no id, when consumed, then the id is empty for the tool loop to repair'
+        - kind: test_function
+          name: 'given tool deltas when no tools were sent, when consumed, then they are ignored and the empty reply falls through as unavailable'
+        - kind: test_function
+          name: 'given no tool call is complete until the step ends, when the stream is open, then no tool_calls event is yielded early'
+        - kind: test_function
+          name: 'given prototype names inside tool call JSON, when consumed, then they are plain data and nothing is polluted'
+        - kind: test_function
+          name: 'given every attempt answers each status in the table, when streamed, then the error, key walk and events equal generate'
+        - kind: test_function
+          name: 'given every attempt fails at the network, when streamed, then the error and walk equal generate'
+        - kind: test_function
+          name: 'given 429 then 200, when streamed, then the next key serves the stream and the first key is cooled'
+        - kind: test_function
+          name: 'given 401 then 200, when streamed, then the next key serves; given 400, then it stops without another try'
+        - kind: test_function
+          name: 'given a 5xx on the first model, when streamed, then the next model answers'
+        - kind: test_function
+          name: 'given a response without a body, when streamed, then it counts as unavailable and the next model is tried'
+        - kind: test_function
+          name: 'given two keys cooling for different times, when streamed, then the error carries the smallest wait like generate'
+        - kind: test_function
+          name: 'given all keys cooling, when streamed, then it fails RATE_LIMITED with the smallest wait like generate'
+        - kind: test_function
+          name: 'given a stream that ends normally, when consumed, then record ran once at the start and release once at the end'
+        - kind: test_function
+          name: 'given headers have arrived but the body is open, when the first delta is yielded, then the rate limit headers are already recorded and the lease is not yet released'
+        - kind: test_function
+          name: 'given the caller aborts mid stream, when the consumer awaits the next event, then it throws ABORTED and the lease is released once'
+        - kind: test_function
+          name: 'given the consumer stops early, when return is called, then the lease is released once and the body is cancelled'
+        - kind: test_function
+          name: 'given the body breaks after the first delta, when consumed, then it throws UNAVAILABLE and the lease is released once'
+        - kind: test_function
+          name: 'given the network fails before any response, when consumed, then nothing is recorded and the lease is released once'
+        - kind: test_function
+          name: 'given a non 2xx answer, when consumed, then it is recorded once and released once'
+        - kind: test_function
+          name: 'given a key with one request left and a finished stream, when the next request starts, then the key is leased again (nothing stays reserved)'
+        - kind: test_function
+          name: 'given two attempts on two keys, when the first fails before any event, then each lease is recorded and released once'
+        - kind: test_function
+          name: 'given the first model fails before any event in each way, when streamed, then the next model answers and the consumer sees only its events'
+        - kind: test_function
+          name: 'given text with no finish, DONE or truncated tail on the first model, when streamed, then it throws instead of restarting and the second model is never called'
+        - kind: test_function
+          name: 'given an error chunk after the first delta, when streamed, then it throws and no other model or key is tried'
+        - kind: test_function
+          name: 'given a tool call being assembled when the stream breaks, when nothing was yielded, then the next model is tried'
+        - kind: test_function
+          name: 'given a usage chunk only then a break, when nothing was yielded, then the next model is tried'
+        - kind: test_function
+          name: 'given a failure after the first delta on a keyed provider, when streamed, then the same key is not retried and nothing is silently restarted'
+        - kind: test_function
+          name: 'given a blank only reply, when nothing visible came, then it counts as empty and falls through'
+        - kind: test_function
+          name: 'given a whitespace only delta, when the stream ends, then it throws because it cannot restart after a yielded event'
+        - kind: test_function
+          name: 'given an already aborted signal, when streamed, then it throws ABORTED before any fetch'
+        - kind: test_function
+          name: 'given one huge line, when streamed, then it fails as a line limit before any event and the next model answers'
+        - kind: test_function
+          name: 'given more bytes than the stream cap, when streamed, then it fails as a stream limit'
+        - kind: test_function
+          name: 'given hundreds of thousands of one byte chunks, when streamed, then the byte cap stops it'
+        - kind: test_function
+          name: 'given output exactly at the cap, when streamed, then it completes; one character more throws an output limit'
+        - kind: test_function
+          name: 'given a never ending stream, when streamed with the default cap, then the output cap stops it and the body is cancelled'
+        - kind: test_function
+          name: 'given a never ending flow of tool argument fragments, when streamed, then the output cap stops it'
+        - kind: test_function
+          name: 'given thousands of malformed lines, when streamed, then they are all counted and the answer survives'
+        - kind: test_function
+          name: 'given prototype names as JSON keys in every chunk, when streamed, then nothing is polluted and the answer is intact'
+        - kind: test_function
+          name: 'given a provider, when inspected, then it still exposes name and generate and now a stream function'
+        - kind: test_function
+          name: 'given generate is called on a streaming provider, when it answers JSON, then it behaves as before'
+        - kind: test_function
+          name: 'given the events type, when a stream is consumed, then every event has one of the four known shapes'
+        - kind: test_function
+          name: 'given two overlapping next calls, when data arrives, then they resolve in order, the lease is released once and the body is cancelled'
+        - kind: test_function
+          name: 'given overlapping next calls and an abort, when the signal fires, then every pending pull settles once and the lease is released once'
+        - kind: test_function
+          name: 'given return called while a next is pending on a suspended read, when data arrives, then next resolves, return completes and the lease is released once with the body cancelled'
+        - kind: test_function
+          name: 'given return called while a next is pending and the caller then aborts, when both settle, then the lease is released once and the body is cancelled'
+        - kind: test_function
+          name: 'given every status in the table with a body that carries secrets, when the stream fails, then neither the body text nor any key appears in the error'
+        - kind: test_function
+          name: 'given an error chunk and malformed lines carrying secrets, when the stream fails after text, then the error and events hold no content'
+        - kind: test_function
+          name: 'given a stream that fails and a generate call that fails the same way, when compared, then both errors expose the same fields'
+    - path: src/__tests__/unit/providers/stream-timers.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a body that sends nothing, when the first chunk timeout is N, then N minus one does not fire and N fires TIMEOUT with phase first_chunk'
+        - kind: test_function
+          name: 'given headers that never arrive, when the first chunk timeout fires, then the attempt times out in the same phase'
+        - kind: test_function
+          name: 'given a fetch that ignores the abort signal, when the first chunk timeout fires, then the attempt still ends and the late response is cancelled'
+        - kind: test_function
+          name: 'given only keepalive comments and role chunks, when time passes, then the first chunk timer still fires'
+        - kind: test_function
+          name: 'given a content, usage or tool event, when it arrives just before the timeout, then the first chunk timer is cleared for good'
+        - kind: test_function
+          name: 'given the first model never sends a chunk, when its first chunk timer fires, then the next model answers'
+        - kind: test_function
+          name: 'given a first chunk timeout longer than the total timeout, when nothing arrives, then the total timer wins with phase total'
+        - kind: test_function
+          name: 'given a quiet body after the first delta, when the idle timeout is N, then data at N minus one resets it and N without data throws TIMEOUT with phase idle'
+        - kind: test_function
+          name: 'given keepalive comments, when they arrive inside the idle window, then they keep the connection alive'
+        - kind: test_function
+          name: 'given a consumer that pauses between events, when it is slow, then the idle timer is not running and the stream resumes intact'
+        - kind: test_function
+          name: 'given a body that goes quiet before any event, when the idle timer fires, then the next model answers'
+        - kind: test_function
+          name: 'given no idle option, when the body goes quiet, then only the total timer applies'
+        - kind: test_function
+          name: 'given a stream that never ends, when the total timeout is N, then N minus one is alive and N throws TIMEOUT with phase total'
+        - kind: test_function
+          name: 'given a consumer that stopped pulling, when the total timer fires, then the lease and body are released at once and the next pull throws TIMEOUT'
+        - kind: test_function
+          name: 'given a stream that finishes in time, when it ends, then no timer is left running'
+        - kind: test_function
+          name: 'given repeated timeouts and successes on one provider, when they end, then no timers or listeners accumulate'
+        - kind: test_function
+          name: 'given an abort while a key is being acquired, when it fires, then the stream throws ABORTED and never calls fetch'
+        - kind: test_function
+          name: 'given an abort while fetch is pending and ignores the signal, when it fires, then ABORTED is thrown and the lease is released once'
+        - kind: test_function
+          name: 'given an abort while the keyring is recording, when it fires, then ABORTED is thrown and the lease is released once'
+        - kind: test_function
+          name: 'given an abort after headers and before the first event, when it fires, then ABORTED is thrown, the body is cancelled and nothing leaks'
+        - kind: test_function
+          name: 'given an abort while the consumer awaits a mid stream read, when it fires, then ABORTED is thrown without trying another model'
+        - kind: test_function
+          name: 'given an abort while the consumer is suspended between events, when it next pulls, then it throws ABORTED and the lease was already released'
+        - kind: test_function
+          name: 'given an abort after the stream completed, when it fires, then nothing changes'
+        - kind: test_function
+          name: 'given an iterator that was never started, when it is returned, then no request is made and nothing is leased'
+        - kind: test_function
+          name: 'given the consumer stops early, when return is called mid stream, then timers, listeners, lease and body are all released'
+        - kind: test_function
+          name: 'given an abort in the same tick the last event is yielded, when the consumer pulls on, then it ends in a clean ABORTED or done and never both'
+    - path: src/__tests__/unit/providers/stream-wrappers.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a provider without stream, when iterated, then it falls back to one delta, usage and done from generate'
+        - kind: test_function
+          name: 'given a fallback result with tool calls and one token count, when iterated, then tool_calls come before usage and absent fields stay absent'
+        - kind: test_function
+          name: 'given a provider with stream, when iterated, then the stream is used and generate is not called'
+        - kind: test_function
+          name: 'given system, maxTokens and a signal, when iterated, then the provider request is the same one generateWithProvider builds'
+        - kind: test_function
+          name: 'given no signal and no options, when iterated, then the request has only messages'
+        - kind: test_function
+          name: 'given a provider with forContext, when iterated, then the bound provider streams with the pipeline context'
+        - kind: test_function
+          name: 'given the returned function, when it is called, then nothing runs until the first event is requested'
+        - kind: test_function
+          name: 'given a failing generate in the fallback, when iterated, then the ProviderError is thrown before any event'
+        - kind: test_function
+          name: 'given a consumer that stops early, when it leaves the loop, then the provider stream is closed'
+        - kind: test_function
+          name: 'given generateWithProvider, when called as before, then it still returns text, tokens and requests only'
+        - kind: test_function
+          name: 'given the first member fails before any event, when streamed, then the next member answers and only its events are seen'
+        - kind: test_function
+          name: 'given the first member fails after yielding an event, when streamed, then the error is thrown and the next member is never started'
+        - kind: test_function
+          name: 'given each error code before any event, when streamed, then BAD_REQUEST, REFUSED and ABORTED stop and the others fall through'
+        - kind: test_function
+          name: 'given members with and without stream, when streamed, then the one without falls back to a single delta and done'
+        - kind: test_function
+          name: 'given every member fails, when streamed, then the last real error is thrown and a skip never hides it'
+        - kind: test_function
+          name: 'given a member that throws a plain Error before any event, when it is the last, then the chain reports UNAVAILABLE with the cause'
+        - kind: test_function
+          name: 'given a signal that aborts between members, when the next would start, then the chain throws ABORTED without starting it'
+        - kind: test_function
+          name: 'given a consumer that stops early, when it leaves the loop, then the active member is closed and no other member starts'
+        - kind: test_function
+          name: 'given a chain, when generate is used, then it behaves as before and the chain exposes both functions'
+        - kind: test_function
+          name: 'given two real OpenAI compatible members, when the first answers 500 and the second streams, then the chain delivers the second stream'
+        - kind: test_function
+          name: 'given a real member that breaks after the first delta, when streamed in a chain, then the second member is never called'
+        - kind: test_function
+          name: 'given a healthy provider, when streamed, then the events pass through and the check runs once'
+        - kind: test_function
+          name: 'given a busy provider, when streamed, then it throws SKIPPED before any event, reports the same skipped event as generate and never calls the provider'
+        - kind: test_function
+          name: 'given an unreachable verdict without a reason, when streamed, then the category is unreachable'
+        - kind: test_function
+          name: 'given an already aborted signal, when streamed, then it throws ABORTED before the health check'
+        - kind: test_function
+          name: 'given a provider without stream, when streamed through the wrapper, then it falls back through generate and the check ran once'
+        - kind: test_function
+          name: 'given a busy local provider first in a chain, when streamed, then the chain continues with the next member without a visible error'
+        - kind: test_function
+          name: 'given generate on a wrapped provider, when called, then it still works as before'
+        - kind: test_function
+          name: 'given the type exports of both entries, when used, then the stream event and SSE types resolve from providers and from server'
+        - kind: test_function
+          name: 'given the providers entry and the server entry, when inspected, then both expose the same streaming exports'
+        - kind: test_function
+          name: 'given the four stream event kinds, when a consumer switches over them, then each is handled and the compiler proves it is exhaustive'
+    - path: src/__tests__/unit/providers/stream-fallback.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a generate result with every field, when streamViaGenerate runs, then it yields delta, tool_calls, usage and done in that order'
+        - kind: test_function
+          name: 'given a provider with and without stream, when streamOf picks, then it uses stream when present and generate otherwise'
+    - path: src/__tests__/unit/providers/stream-harness.ts
+      artifacts:
+        - kind: interface
+          name: BodyState
+        - kind: attribute
+          name: cancelled
+          of: BodyState
+        - kind: attribute
+          name: encoder
+        - kind: attribute
+          name: DONE
+        - kind: function
+          name: event
+          args:
+            - name: data
+              type: 'unknown'
+          returns: 'string'
+        - kind: function
+          name: delta
+          args:
+            - name: content
+              type: 'string'
+          returns: 'string'
+        - kind: function
+          name: usageChunk
+          args:
+            - name: input
+              type: 'number'
+            - name: output
+              type: 'number'
+          returns: 'string'
+        - kind: function
+          name: finishChunk
+          returns: 'string'
+        - kind: function
+          name: toolChunk
+          args:
+            - name: index
+              type: 'number'
+            - name: parts
+              type: '{ id?: string; name?: string; arguments?: string }'
+          returns: 'string'
+        - kind: function
+          name: streamResponse
+          args:
+            - name: chunks
+              type: 'ReadonlyArray<string | Uint8Array>'
+            - name: options
+              type: "{ status?: number; headers?: Record<string, string>; end?: 'close' | 'stall' | 'error'; state?: BodyState }"
+              default: '{}'
+          returns: 'Response'
+        - kind: function
+          name: controlled
+          args:
+            - name: options
+              type: '{ status?: number; headers?: Record<string, string> }'
+              default: '{}'
+          returns: '{ response: Response; state: BodyState; push(chunk: string | Uint8Array): void; end(): void; fail(error: unknown): void }'
+        - kind: function
+          name: fakeFetch
+          args:
+            - name: script
+              type: '(call: Call, index: number) => Reply | Promise<Reply>'
+          returns: '{ fetch: typeof fetch; calls: Call[] }'
+        - kind: function
+          name: collect
+          args:
+            - name: iterable
+              type: 'AsyncIterable<ProviderStreamEvent>'
+          returns: 'Promise<{ events: ProviderStreamEvent[]; error?: ProviderError }>'
+        - kind: function
+          name: text
+          args:
+            - name: events
+              type: 'ReadonlyArray<ProviderStreamEvent>'
+          returns: 'string'
+  edit:
+    - path: src/lib/providers/types.ts
+      artifacts:
+        - kind: type
+          name: ProviderStreamEvent
+        - kind: interface
+          name: ChatProvider
+        - kind: method
+          name: stream
+          of: ChatProvider
+        - kind: type
+          name: ProviderTimeoutPhase
+        - kind: interface
+          name: ProviderEvent
+        - kind: attribute
+          name: streamed
+          of: ProviderEvent
+        - kind: attribute
+          name: malformedChunks
+          of: ProviderEvent
+        - kind: interface
+          name: OpenAICompatibleOptions
+        - kind: attribute
+          name: idleTimeoutMs
+          of: OpenAICompatibleOptions
+        - kind: attribute
+          name: maxOutputChars
+          of: OpenAICompatibleOptions
+        - kind: attribute
+          name: maxSseLineChars
+          of: OpenAICompatibleOptions
+        - kind: attribute
+          name: maxStreamBytes
+          of: OpenAICompatibleOptions
+    - path: src/lib/providers/generate.ts
+      artifacts:
+        - kind: function
+          name: generateWithProvider
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: options
+              type: 'ProviderGenerateOptions'
+              default: '{}'
+          returns: '(input: GenerateInput) => Promise<GenerateResult>'
+        - kind: function
+          name: generateWithProviderStream
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: options
+              type: 'ProviderGenerateOptions'
+              default: '{}'
+          returns: '(input: GenerateInput) => AsyncIterable<ProviderStreamEvent>'
+    - path: src/lib/providers/chain.ts
+      artifacts:
+        - kind: function
+          name: chainProviders
+          args:
+            - name: providers
+              type: 'ReadonlyArray<ChatProvider>'
+            - name: options
+              type: 'ChainOptions'
+              default: '{}'
+          returns: 'ChatProvider'
+    - path: src/lib/providers/health.ts
+      artifacts:
+        - kind: function
+          name: withHealthCheck
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: health
+              type: 'ProviderHealth'
+            - name: options
+              type: 'HealthCheckOptions'
+              default: '{}'
+          returns: 'ChatProvider'
+    - path: src/lib/providers/openai-compatible.ts
+      artifacts:
+        - kind: function
+          name: openAICompatible
+          args:
+            - name: options
+              type: 'OpenAICompatibleOptions'
+              default: '{}'
+          returns: 'ChatProvider'
+  scope:
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C6-2 decisions (record at headers, close once, first_chunk and idle timers, fallback only before the first yielded event).'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C6-2 tracker line at closeout.'
+    - path: src/lib/providers/index.ts
+      reason: 'Re-export wiring for the streaming functions and types; proven by the export identity test in stream-wrappers.unit.test.ts.'
+    - path: dist/providers/chain.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/generate.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/generate.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/health.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/index.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/index.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/openai-compatible.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/openai-stream.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/openai-stream.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/sse.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/sse.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/stream-fallback.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/stream-fallback.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/types.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+  read:
+    - src/lib/providers/keyring.ts
+    - src/lib/providers/tool-wire.ts
+    - src/lib/providers/errors.ts
+    - manifests/providers-keyring.manifest.yaml
+    - manifests/abort-forwarding.manifest.yaml
+    - docs/plans/v1-rag/decisions-log.md
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/providers/sse-parser.unit.test.ts
+      - src/__tests__/unit/providers/openai-stream-reader.unit.test.ts
+      - src/__tests__/unit/providers/stream-openai.unit.test.ts
+      - src/__tests__/unit/providers/stream-timers.unit.test.ts
+      - src/__tests__/unit/providers/stream-wrappers.unit.test.ts
+      - src/__tests__/unit/providers/stream-fallback.unit.test.ts
+      - src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts
+      - src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts
+      - src/__tests__/unit/core/abort-pipeline.unit.test.ts
+      - src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts
+      - src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts
+      - src/__tests__/unit/providers/abort-generate.unit.test.ts
+      - src/__tests__/unit/sveltekit/abort-handler.unit.test.ts
+      - src/__tests__/unit/tools/schema.unit.test.ts
+      - src/__tests__/unit/tools/loop.unit.test.ts
+      - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+      - src/__tests__/unit/providers/tool-wire.unit.test.ts
+      - src/__tests__/unit/grounding/prompt.unit.test.ts
+      - src/__tests__/unit/grounding/injection.unit.test.ts
+      - src/__tests__/unit/grounding/citations.unit.test.ts
+      - src/__tests__/unit/grounding/filter.unit.test.ts
+      - src/__tests__/unit/grounding/generate.unit.test.ts
+      - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+      - src/__tests__/unit/retrieval/chunker.unit.test.ts
+      - src/__tests__/unit/retrieval/bm25.unit.test.ts
+      - src/__tests__/unit/retrieval/bm25-parity.unit.test.ts
+      - src/__tests__/unit/retrieval/budget.unit.test.ts
+      - src/__tests__/unit/retrieval/version.unit.test.ts
+      - src/__tests__/unit/retrieval/sources.unit.test.ts
+      - src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+      - src/__tests__/unit/retrieval/faq.unit.test.ts
+      - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+      - src/__tests__/unit/providers/health.unit.test.ts
+      - src/__tests__/unit/providers/keyring-caps.unit.test.ts
+      - src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+      - src/__tests__/unit/providers/extra-body.unit.test.ts
+      - src/__tests__/unit/providers/keyring.unit.test.ts
+      - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+      - src/__tests__/unit/providers/anthropic.unit.test.ts
+      - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+      - src/__tests__/unit/core/history-caps.unit.test.ts
+      - src/__tests__/unit/core/hmac.unit.test.ts
+      - src/__tests__/unit/core/signed-history.unit.test.ts
+      - src/__tests__/unit/core/client-history.unit.test.ts
+      - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+      - src/__tests__/unit/core/public-exports.unit.test.ts
+      - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+      - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+      - src/__tests__/unit/characterization
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/providers/sse-parser.unit.test.ts
+    - src/__tests__/unit/providers/openai-stream-reader.unit.test.ts
+    - src/__tests__/unit/providers/stream-openai.unit.test.ts
+    - src/__tests__/unit/providers/stream-timers.unit.test.ts
+    - src/__tests__/unit/providers/stream-wrappers.unit.test.ts
+    - src/__tests__/unit/providers/stream-fallback.unit.test.ts
+    - src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts
+    - src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts
+    - src/__tests__/unit/core/abort-pipeline.unit.test.ts
+    - src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts
+    - src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts
+    - src/__tests__/unit/providers/abort-generate.unit.test.ts
+    - src/__tests__/unit/sveltekit/abort-handler.unit.test.ts
+    - src/__tests__/unit/tools/schema.unit.test.ts
+    - src/__tests__/unit/tools/loop.unit.test.ts
+    - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+    - src/__tests__/unit/providers/tool-wire.unit.test.ts
+    - src/__tests__/unit/grounding/prompt.unit.test.ts
+    - src/__tests__/unit/grounding/injection.unit.test.ts
+    - src/__tests__/unit/grounding/citations.unit.test.ts
+    - src/__tests__/unit/grounding/filter.unit.test.ts
+    - src/__tests__/unit/grounding/generate.unit.test.ts
+    - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+    - src/__tests__/unit/retrieval/chunker.unit.test.ts
+    - src/__tests__/unit/retrieval/bm25.unit.test.ts
+    - src/__tests__/unit/retrieval/bm25-parity.unit.test.ts
+    - src/__tests__/unit/retrieval/budget.unit.test.ts
+    - src/__tests__/unit/retrieval/version.unit.test.ts
+    - src/__tests__/unit/retrieval/sources.unit.test.ts
+    - src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+    - src/__tests__/unit/retrieval/faq.unit.test.ts
+    - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+    - src/__tests__/unit/providers/health.unit.test.ts
+    - src/__tests__/unit/providers/keyring-caps.unit.test.ts
+    - src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+    - src/__tests__/unit/providers/extra-body.unit.test.ts
+    - src/__tests__/unit/providers/keyring.unit.test.ts
+    - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+    - src/__tests__/unit/providers/anthropic.unit.test.ts
+    - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+    - src/__tests__/unit/core/history-caps.unit.test.ts
+    - src/__tests__/unit/core/hmac.unit.test.ts
+    - src/__tests__/unit/core/signed-history.unit.test.ts
+    - src/__tests__/unit/core/client-history.unit.test.ts
+    - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+    - src/__tests__/unit/core/public-exports.unit.test.ts
+    - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+    - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+    - src/__tests__/unit/characterization
+  - [pnpm, lint]
+  - [pnpm, check]
+  - [pnpm, package]
+  - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
+created: '2026-12-19T07:04:34Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-19T07:30:00Z'
+  summary: >
+    Providers can stream. ChatProvider gains an optional stream(request) yielding typed delta, tool_calls, usage and done events (errors thrown as ProviderError, never content);
+    generateWithProviderStream mirrors generateWithProvider and falls back to one delta plus done from generate(); a new byte-safe incremental SSE parser (createSseParser, parseSse,
+    SseLimitError) and an OpenAI chunk reader back openAICompatible.stream (stream true with include_usage, same body builder, status mapping and key and model walk as generate,
+    first_chunk, idle and total timers, record at headers and lease closed exactly once on every path, fallback only before the first yielded event, bounded output, line and byte caps).
+    chainProviders.stream and withHealthCheck.stream fall through or skip only before the first event. Non-stream behaviour is unchanged. dist regenerated (14 files).
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Plan review (Sonnet 5.5) APPROVED with no blockers; asked for re-entry tests (overlapping next, return while a next is pending), leakage tests (upstream body and keys absent from errors), a deterministic replacement for a real 50 ms probe, harness typing and export-identity type coverage. All added before the lock.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Implementation review round 1 (Sonnet 5.5, independent) APPROVED with no blockers; ran the six stream test files (196 of 196 passed), no spot mutation. Two advisories fixed with one plan revise: a CR at the end of a chunk lost its pending state across an empty chunk (new test, mutant killed), and until() now attaches a no-op rejection handler before its aborted early return.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Red: new modules feature absent (sse, openai-stream, stream-fallback import failures); 124 of 129 tests failed on unfixed code (86 make.stream is not a function, 9 generateWithProviderStream, 6 chain.stream, others stream or wrapper absent), 5 passed (unchanged-behaviour guards). Mutation: 60 single-branch mutants on the implementation, 58 killed after 6 test additions; 2 equivalent survivors (the ":" comment-prefix check in sse.ts, and the redundant tool index bound in openai-stream.ts). Post-lock plan revise used: 1 of 2 (--stash-implementation, 73 s).'
+      }
+    - {
+        source: reviewer,
+        severity: advisory,
+        summary: 'Open advisories (C9 docs or a later child): (1) keyring.record frees the in-flight slot at response headers, so in-flight accounting ends at headers for streams; (2) a server that ignores stream true and returns JSON is treated as truncated (next model), no JSON fallback; (3) usage events may carry one count only; (4) negative or fractional token counts are accepted as given; (5) a tool call delta with index null is skipped (invalid explicit index drops the entry); (6) extraBody.stream_options is merged and include_usage forced true on stream requests only; (7) a never-pulled generator holds its lease only until a timer or abort fires (close runs from the timer), not until garbage collection.'
+      }
+  validation:
+    - {
+        command: [npx, vitest, run, '(manifest validate list, 53 files)'],
+        status: passed,
+        summary: '53 files, 1263 tests passed after the last edit (21 to 25 s); one earlier timeout of a 100k-fragment test under load 160 was fixed (30k fragments, testTimeout 60 s)'
+      }
+    - {
+        command: [pnpm, lint],
+        status: passed,
+        summary: '0 errors, 3 pre-existing Svelte warnings (11 s)'
+      }
+    - { command: [pnpm, check], status: passed, summary: '495 files, 0 errors, 0 warnings (16 s)' }
+    - {
+        command: [pnpm, package],
+        status: passed,
+        summary: 'dist regenerated (11 s): exactly the 14 declared files'
+      }
+    - { command: [pnpm, 'quality:changed'], status: passed, summary: 'clean (16 s)' }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            validate,
+            manifests/provider-stream-openai.manifest.yaml,
+            --mode,
+            implementation
+          ],
+        status: passed,
+        summary: 'PASS, 0 warnings (17 s)'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            verify,
+            --profile,
+            handoff,
+            --since,
+            maid-baseline-2026-12,
+            --file-tracking-scope,
+            task,
+            --plan-lock-scope,
+            task
+          ],
+        status: passed,
+        summary: 'PASS, 0 blocking, 0 warnings, 9 stages (schema, behavioral, implementation, coherence, file_tracking, plan_lock, worktree_scope, changed_scope, tests); 432 s at load 24 after the last edit (250 s on the first run)'
+      }

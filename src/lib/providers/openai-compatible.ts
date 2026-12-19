@@ -1,5 +1,8 @@
 import { ProviderError } from './errors.js';
 import { createKeyring } from './keyring.js';
+import { createOpenAIStreamReader } from './openai-stream.js';
+import { SseLimitError, createSseParser } from './sse.js';
+import type { SseMessage } from './sse.js';
 import { MAX_WIRE_TOOL_CALLS, readToolRequest, wireArguments } from './tool-wire.js';
 import type {
 	ChatProvider,
@@ -12,6 +15,7 @@ import type {
 	ProviderEvent,
 	ProviderRequest,
 	ProviderResult,
+	ProviderStreamEvent,
 	ProviderTimeoutPhase,
 	ProviderTool,
 	ProviderToolCall,
@@ -24,6 +28,7 @@ export const DEFAULT_OPENAI_COMPATIBLE_TEMPERATURE = 0.2;
 const DEFAULT_MODEL = 'llama-3.3-70b-versatile';
 const DEFAULT_MAX_TOKENS = 500;
 const DEFAULT_TIMEOUT_MS = 12_000;
+const DEFAULT_MAX_OUTPUT_CHARS = 64_000;
 const RESERVED_BODY_KEYS = ['model', 'messages', 'stream', 'temperature', 'max_tokens'];
 
 interface Failure {
@@ -31,7 +36,14 @@ interface Failure {
 	status?: number;
 	cause?: unknown;
 	retryAfterMs?: number;
+	category?: string;
 }
+
+type StreamAttemptEnd =
+	| { kind: 'complete' }
+	| { kind: 'next-key'; failure: Failure }
+	| { kind: 'next-model'; failure: Failure }
+	| { kind: 'fatal'; failure: Failure };
 
 type AttemptResult =
 	| { kind: 'ok'; result: ProviderResult }
@@ -195,6 +207,26 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 	if (firstByteTimeoutMs !== undefined && !positive(firstByteTimeoutMs)) {
 		throw new TypeError('firstByteTimeoutMs must be a positive number');
 	}
+	const idleTimeoutMs = options.idleTimeoutMs;
+	if (idleTimeoutMs !== undefined && !positive(idleTimeoutMs)) {
+		throw new TypeError('idleTimeoutMs must be a positive number');
+	}
+	const maxOutputChars = options.maxOutputChars ?? DEFAULT_MAX_OUTPUT_CHARS;
+	if (!Number.isSafeInteger(maxOutputChars) || maxOutputChars <= 0) {
+		throw new TypeError('maxOutputChars must be a positive integer');
+	}
+	if (
+		options.maxSseLineChars !== undefined &&
+		(!Number.isSafeInteger(options.maxSseLineChars) || options.maxSseLineChars <= 0)
+	) {
+		throw new TypeError('maxSseLineChars must be a positive integer');
+	}
+	if (
+		options.maxStreamBytes !== undefined &&
+		(!Number.isSafeInteger(options.maxStreamBytes) || options.maxStreamBytes <= 0)
+	) {
+		throw new TypeError('maxStreamBytes must be a positive integer');
+	}
 	const extraBody = options.extraBody === undefined ? {} : copyExtraBody(options.extraBody);
 	const strictTools = options.strictTools ?? false;
 	if (typeof strictTools !== 'boolean') throw new TypeError('strictTools must be a boolean');
@@ -287,6 +319,44 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 		} finally {
 			signal.removeEventListener('abort', onAbort);
 		}
+	}
+
+	function mapStatus(
+		status: number,
+		headroom: KeyHeadroom | undefined
+	): {
+		outcome: ProviderAttemptOutcome;
+		end: { kind: 'next-key' | 'next-model' | 'fatal'; failure: Failure };
+	} {
+		if (status === 429) {
+			return {
+				outcome: 'rate_limited',
+				end: {
+					kind: 'next-key',
+					failure: {
+						code: 'RATE_LIMITED',
+						status,
+						...(headroom?.cooldownMs !== undefined ? { retryAfterMs: headroom.cooldownMs } : {})
+					}
+				}
+			};
+		}
+		if (status === 401 || status === 403) {
+			return {
+				outcome: 'unauthorized',
+				end: { kind: 'next-key', failure: { code: 'UNAUTHORIZED', status } }
+			};
+		}
+		if (status === 400 || status === 413 || status === 422) {
+			return {
+				outcome: 'bad_request',
+				end: { kind: 'fatal', failure: { code: 'BAD_REQUEST', status } }
+			};
+		}
+		return {
+			outcome: 'unavailable',
+			end: { kind: 'next-model', failure: { code: 'UNAVAILABLE', status } }
+		};
 	}
 
 	async function attempt(
@@ -394,27 +464,49 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 				}
 			};
 		}
-		if (status === 429) {
-			report('rate_limited');
-			return {
-				kind: 'next-key',
-				failure: {
-					code: 'RATE_LIMITED',
-					status,
-					...(headroom?.cooldownMs !== undefined ? { retryAfterMs: headroom.cooldownMs } : {})
-				}
-			};
-		}
-		if (status === 401 || status === 403) {
-			report('unauthorized');
-			return { kind: 'next-key', failure: { code: 'UNAUTHORIZED', status } };
-		}
-		if (status === 400 || status === 413 || status === 422) {
-			report('bad_request');
-			return { kind: 'fatal', failure: { code: 'BAD_REQUEST', status } };
-		}
-		report('unavailable');
-		return { kind: 'next-model', failure: { code: 'UNAVAILABLE', status } };
+		const mapped = mapStatus(status, headroom);
+		report(mapped.outcome);
+		return mapped.end;
+	}
+
+	function buildBody(
+		model: string,
+		request: ProviderRequest,
+		tools: ReadonlyArray<ProviderTool> | null,
+		rounds: ReadonlyArray<ProviderToolRound>,
+		streaming: boolean
+	): string {
+		const extraStreamOptions = extraBody.stream_options;
+		return JSON.stringify({
+			...extraBody,
+			model,
+			messages: [
+				...(request.system ? [{ role: 'system', content: request.system }] : []),
+				...request.messages,
+				...wireRounds(rounds)
+			],
+			temperature,
+			max_tokens: request.maxTokens ?? maxTokens,
+			stream: streaming,
+			...(streaming
+				? {
+						stream_options: {
+							...(typeof extraStreamOptions === 'object' &&
+							extraStreamOptions !== null &&
+							!Array.isArray(extraStreamOptions)
+								? extraStreamOptions
+								: {}),
+							include_usage: true
+						}
+					}
+				: {}),
+			...(tools
+				? {
+						tools: wireTools(tools, strictTools),
+						...(request.toolChoice === 'none' ? { tool_choice: 'none' } : {})
+					}
+				: {})
+		});
 	}
 
 	async function generate(request: ProviderRequest): Promise<ProviderResult> {
@@ -429,24 +521,7 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 		let last: Failure | null = null;
 
 		search: for (const model of models) {
-			const body = JSON.stringify({
-				...extraBody,
-				model,
-				messages: [
-					...(request.system ? [{ role: 'system', content: request.system }] : []),
-					...request.messages,
-					...wireRounds(rounds)
-				],
-				temperature,
-				max_tokens: request.maxTokens ?? maxTokens,
-				stream: false,
-				...(tools
-					? {
-							tools: wireTools(tools, strictTools),
-							...(request.toolChoice === 'none' ? { tool_choice: 'none' } : {})
-						}
-					: {})
-			});
+			const body = buildBody(model, request, tools, rounds, false);
 			const exclude = new Set<number>();
 			for (;;) {
 				if (attempts >= maxAttempts) break search;
@@ -483,9 +558,321 @@ export function openAICompatible(options: OpenAICompatibleOptions = {}): ChatPro
 		throw new ProviderError(failure.code, name, {
 			status: failure.status,
 			retryAfterMs,
-			cause: failure.cause
+			cause: failure.cause,
+			category: failure.category
 		});
 	}
 
-	return { name, generate };
+	function failureError(failure: Failure): ProviderError {
+		return new ProviderError(failure.code, name, {
+			status: failure.status,
+			retryAfterMs: failure.retryAfterMs,
+			cause: failure.cause,
+			category: failure.category
+		});
+	}
+
+	async function* attemptStream(
+		model: string,
+		body: string,
+		withTools: boolean,
+		lease: KeyLease | null,
+		signal: AbortSignal | undefined
+	): AsyncGenerator<ProviderStreamEvent, StreamAttemptEnd, undefined> {
+		const started = now();
+		const controller = new AbortController();
+		let timedOut = false;
+		let phase: ProviderTimeoutPhase | undefined;
+		let emitted = false;
+		let closed = false;
+		let reported = false;
+		let status = 0;
+		let headroom: KeyHeadroom | undefined;
+		let malformed = 0;
+		let reader: ReadableStreamDefaultReader<Uint8Array> | null = null;
+		let idleTimer: ReturnType<typeof setTimeout> | undefined;
+		let firstTimer: ReturnType<typeof setTimeout> | undefined;
+
+		function until<T>(pending: Promise<T>): Promise<T | 'stopped'> {
+			if (controller.signal.aborted) {
+				pending.then(
+					() => undefined,
+					() => undefined
+				);
+				return Promise.resolve('stopped');
+			}
+			return new Promise((resolve, reject) => {
+				const onStop = () => resolve('stopped');
+				controller.signal.addEventListener('abort', onStop, { once: true });
+				pending.then(
+					(value) => {
+						controller.signal.removeEventListener('abort', onStop);
+						resolve(value);
+					},
+					(error: unknown) => {
+						controller.signal.removeEventListener('abort', onStop);
+						reject(error);
+					}
+				);
+			});
+		}
+
+		function interrupted(): boolean {
+			return timedOut || signal?.aborted === true;
+		}
+
+		function close(): void {
+			if (closed) return;
+			closed = true;
+			clearTimeout(totalTimer);
+			clearTimeout(firstTimer);
+			clearTimeout(idleTimer);
+			signal?.removeEventListener('abort', onCaller);
+			if (reader) void reader.cancel().catch(() => undefined);
+			controller.abort();
+			if (lease) ring?.release(lease);
+		}
+
+		function trip(reason: ProviderTimeoutPhase): void {
+			if (closed) return;
+			timedOut = true;
+			phase ??= reason;
+			close();
+		}
+
+		function onCaller(): void {
+			close();
+		}
+
+		const totalTimer = setTimeout(() => trip('total'), timeoutMs);
+		if (firstByteTimeoutMs !== undefined) {
+			firstTimer = setTimeout(() => trip('first_chunk'), firstByteTimeoutMs);
+		}
+		signal?.addEventListener('abort', onCaller, { once: true });
+		if (signal?.aborted) close();
+
+		function report(
+			outcome: ProviderAttemptOutcome,
+			extra: { inputTokens?: number; outputTokens?: number; phase?: ProviderTimeoutPhase } = {}
+		): void {
+			if (reported) return;
+			reported = true;
+			emit({
+				...eventFor(model, outcome, started, {
+					status: status > 0 ? status : undefined,
+					headroom,
+					keyIndex: lease?.index,
+					...extra
+				}),
+				streamed: true,
+				...(malformed > 0 ? { malformedChunks: malformed } : {})
+			});
+		}
+
+		function stop(
+			kind: 'next-key' | 'next-model' | 'fatal',
+			failure: Failure,
+			outcome: ProviderAttemptOutcome,
+			extra: { phase?: ProviderTimeoutPhase } = {}
+		): StreamAttemptEnd {
+			report(outcome, extra);
+			if (emitted) throw failureError(failure);
+			return { kind, failure } as StreamAttemptEnd;
+		}
+
+		function interruption(cause?: unknown): StreamAttemptEnd {
+			if (signal?.aborted) return stop('fatal', { code: 'ABORTED', cause }, 'aborted');
+			return stop('next-model', { code: 'TIMEOUT', cause }, 'timeout', phase ? { phase } : {});
+		}
+
+		function broken(category: string, cause?: unknown): StreamAttemptEnd {
+			return stop('next-model', { code: 'UNAVAILABLE', category, cause }, 'unavailable');
+		}
+
+		try {
+			let response: Response;
+			try {
+				const pending = send(url, {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json',
+						...options.headers,
+						...(lease ? { Authorization: `Bearer ${lease.key}` } : {})
+					},
+					body,
+					signal: controller.signal
+				});
+				const first = await until(pending);
+				if (first === 'stopped') {
+					void pending.then(
+						(late) => void late.body?.cancel().catch(() => undefined),
+						() => undefined
+					);
+					return interruption();
+				}
+				response = first;
+			} catch (cause) {
+				if (interrupted()) return interruption(cause);
+				return stop('next-model', { code: 'UNAVAILABLE', cause }, 'unavailable');
+			}
+			status = response.status;
+			if (lease && ring) {
+				const recorded = await until(ring.record(lease, { status, headers: response.headers }));
+				if (recorded !== 'stopped') headroom = recorded;
+			}
+			if (interrupted()) {
+				void response.body?.cancel().catch(() => undefined);
+				return interruption();
+			}
+			if (status < 200 || status >= 300) {
+				void response.body?.cancel().catch(() => undefined);
+				const mapped = mapStatus(status, headroom);
+				return stop(mapped.end.kind, mapped.end.failure, mapped.outcome);
+			}
+			if (!response.body) return broken('no_body');
+
+			reader = response.body.getReader();
+			const parser = createSseParser({
+				maxLineChars: options.maxSseLineChars,
+				maxStreamBytes: options.maxStreamBytes
+			});
+			const state = createOpenAIStreamReader({ withTools, maxOutputChars });
+			let sawDone = false;
+			let sawFirst = false;
+			let sawText = false;
+
+			while (!sawDone) {
+				if (idleTimeoutMs !== undefined) {
+					idleTimer = setTimeout(() => trip('idle'), idleTimeoutMs);
+				}
+				let chunk: ReadableStreamReadResult<Uint8Array> | 'stopped';
+				try {
+					chunk = await until(reader.read());
+				} catch (cause) {
+					clearTimeout(idleTimer);
+					if (interrupted()) return interruption(cause);
+					return broken('read_error', cause);
+				}
+				clearTimeout(idleTimer);
+				if (chunk === 'stopped' || interrupted()) return interruption();
+				let messages: SseMessage[];
+				try {
+					messages = chunk.done ? parser.end() : parser.push(chunk.value);
+				} catch (cause) {
+					return broken(
+						cause instanceof SseLimitError
+							? cause.code === 'LINE_TOO_LONG'
+								? 'line_limit'
+								: 'stream_limit'
+							: 'bad_chunk',
+						cause
+					);
+				}
+				for (const message of messages) {
+					const step = state.push(message.data);
+					malformed = state.malformed;
+					if (step.failed) return broken('stream_error');
+					if (step.overLimit) return broken('output_limit');
+					if (step.parsed && !sawFirst) {
+						sawFirst = true;
+						clearTimeout(firstTimer);
+					}
+					if (step.text !== '') {
+						if (step.text.trim() !== '') sawText = true;
+						emitted = true;
+						yield { type: 'delta', text: step.text };
+						if (interrupted()) return interruption();
+					}
+					if (step.done) {
+						sawDone = true;
+						break;
+					}
+				}
+				if (chunk.done) break;
+			}
+
+			const summary = state.summary();
+			malformed = summary.malformed;
+			if (!sawDone && !summary.finished) return broken('truncated');
+			if (!sawText && summary.toolCalls.length === 0) return broken('empty');
+			report('ok', {
+				...(summary.inputTokens !== undefined ? { inputTokens: summary.inputTokens } : {}),
+				...(summary.outputTokens !== undefined ? { outputTokens: summary.outputTokens } : {})
+			});
+			close();
+			if (summary.toolCalls.length > 0) {
+				yield { type: 'tool_calls', calls: summary.toolCalls };
+			}
+			if (summary.inputTokens !== undefined || summary.outputTokens !== undefined) {
+				yield {
+					type: 'usage',
+					...(summary.inputTokens !== undefined ? { inputTokens: summary.inputTokens } : {}),
+					...(summary.outputTokens !== undefined ? { outputTokens: summary.outputTokens } : {})
+				};
+			}
+			yield {
+				type: 'done',
+				provider: name,
+				model,
+				...(lease ? { keyIndex: lease.index } : {})
+			};
+			return { kind: 'complete' };
+		} finally {
+			close();
+			if (!reported) report('aborted');
+		}
+	}
+
+	async function* stream(
+		request: ProviderRequest
+	): AsyncGenerator<ProviderStreamEvent, void, undefined> {
+		const signal = request.signal;
+		if (signal?.aborted) throw abortedError();
+		const toolRequest = readToolRequest(request);
+		if (toolRequest === 'invalid') throw new ProviderError('BAD_REQUEST', name);
+		const tools = toolRequest?.tools ?? null;
+		const rounds = toolRequest?.rounds ?? [];
+		const waits: number[] = [];
+		let attempts = 0;
+		let last: Failure | null = null;
+
+		search: for (const model of models) {
+			const body = buildBody(model, request, tools, rounds, true);
+			const exclude = new Set<number>();
+			for (;;) {
+				if (attempts >= maxAttempts) break search;
+				const taken = await obtain(model, exclude, signal);
+				if (!taken.lease && !taken.keyless) {
+					if (taken.retryAfterMs !== undefined) {
+						waits.push(taken.retryAfterMs);
+						last = { code: 'RATE_LIMITED', retryAfterMs: taken.retryAfterMs };
+						emit({
+							kind: 'exhausted',
+							provider: name,
+							model,
+							retryAfterMs: taken.retryAfterMs
+						});
+					}
+					break;
+				}
+				attempts += 1;
+				const lease = taken.lease;
+				if (lease) exclude.add(lease.index);
+				const outcome = yield* attemptStream(model, body, tools !== null, lease, signal);
+				if (outcome.kind === 'complete') return;
+				last = outcome.failure;
+				if (outcome.failure.retryAfterMs !== undefined) waits.push(outcome.failure.retryAfterMs);
+				if (outcome.kind === 'fatal') break search;
+				if (outcome.kind === 'next-model' || !lease) break;
+			}
+		}
+
+		const failure = last ?? { code: 'UNAVAILABLE' as const };
+		if (failure.code === 'ABORTED') throw abortedError(failure.cause);
+		const retryAfterMs =
+			failure.code === 'RATE_LIMITED' && waits.length > 0 ? Math.min(...waits) : undefined;
+		throw failureError({ ...failure, retryAfterMs });
+	}
+
+	return { name, generate, stream };
 }

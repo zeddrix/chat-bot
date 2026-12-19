@@ -1,4 +1,5 @@
 import { ProviderError } from './errors.js';
+import { streamOf } from './stream-fallback.js';
 const DEFAULT_RUNNING_METRIC = 'vllm:num_requests_running';
 const DEFAULT_WAITING_METRIC = 'vllm:num_requests_waiting';
 const DEFAULT_TIMEOUT_MS = 1500;
@@ -169,7 +170,7 @@ export function withHealthCheck(provider, health, options = {}) {
             return;
         }
     }
-    async function generate(request) {
+    async function gate(request) {
         if (request.signal?.aborted)
             throw new ProviderError('ABORTED', provider.name);
         const started = now();
@@ -190,7 +191,14 @@ export function withHealthCheck(provider, health, options = {}) {
             emit(event);
             throw new ProviderError('SKIPPED', provider.name, { category: reason });
         }
+    }
+    async function generate(request) {
+        await gate(request);
         return provider.generate(request);
     }
-    return { name: provider.name, generate };
+    async function* stream(request) {
+        await gate(request);
+        yield* streamOf(provider, request);
+    }
+    return { name: provider.name, generate, stream };
 }

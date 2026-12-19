@@ -1,4 +1,5 @@
 import { ProviderError } from './errors.js';
+import { streamOf } from './stream-fallback.js';
 const STOPPING_CODES = new Set(['BAD_REQUEST', 'REFUSED', 'ABORTED']);
 function isProvider(value) {
     if (typeof value !== 'object' || value === null)
@@ -39,5 +40,34 @@ export function chainProviders(providers, options = {}) {
             throw failure;
         throw new ProviderError('UNAVAILABLE', name, { cause: failure });
     }
-    return { name, generate };
+    async function* stream(request) {
+        let last;
+        let lastReal;
+        for (const member of members) {
+            if (request.signal?.aborted)
+                throw new ProviderError('ABORTED', name);
+            let yielded = false;
+            try {
+                for await (const event of streamOf(member, request)) {
+                    yielded = true;
+                    yield event;
+                }
+                return;
+            }
+            catch (error) {
+                if (yielded)
+                    throw error;
+                if (error instanceof ProviderError && STOPPING_CODES.has(error.code))
+                    throw error;
+                last = error;
+                if (!(error instanceof ProviderError && error.code === 'SKIPPED'))
+                    lastReal = error;
+            }
+        }
+        const failure = lastReal ?? last;
+        if (failure instanceof ProviderError)
+            throw failure;
+        throw new ProviderError('UNAVAILABLE', name, { cause: failure });
+    }
+    return { name, generate, stream };
 }

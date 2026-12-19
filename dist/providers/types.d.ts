@@ -41,16 +41,33 @@ export interface ProviderResult {
     toolCalls?: ProviderToolCall[];
     requests?: number;
 }
+export type ProviderStreamEvent = {
+    type: 'delta';
+    text: string;
+} | {
+    type: 'tool_calls';
+    calls: ProviderToolCall[];
+} | {
+    type: 'usage';
+    inputTokens?: number;
+    outputTokens?: number;
+} | {
+    type: 'done';
+    provider: string;
+    model: string;
+    keyIndex?: number;
+};
 export interface ChatProvider {
     name: string;
     generate(request: ProviderRequest): Promise<ProviderResult>;
+    stream?(request: ProviderRequest): AsyncIterable<ProviderStreamEvent>;
     forContext?(ctx: ChatContext): ChatProvider;
 }
 export type ProviderErrorCode = 'RATE_LIMITED' | 'TIMEOUT' | 'UNAVAILABLE' | 'BAD_REQUEST' | 'UNAUTHORIZED' | 'REFUSED' | 'ABORTED' | 'SDK_MISSING' | 'SKIPPED';
 export type ProviderAttemptOutcome = 'ok' | 'rate_limited' | 'unauthorized' | 'unavailable' | 'bad_request' | 'timeout' | 'aborted' | 'refused';
 export type ProviderEventKind = 'attempt' | 'exhausted' | 'skipped';
 export type ProviderSkipReason = 'busy' | 'unreachable' | 'slow' | 'invalid';
-export type ProviderTimeoutPhase = 'first_byte' | 'total';
+export type ProviderTimeoutPhase = 'first_byte' | 'first_chunk' | 'idle' | 'total';
 export interface ProviderEvent {
     kind: ProviderEventKind;
     provider: string;
@@ -74,6 +91,8 @@ export interface ProviderEvent {
     waiting?: number;
     cached?: boolean;
     phase?: ProviderTimeoutPhase;
+    streamed?: boolean;
+    malformedChunks?: number;
 }
 export interface ProviderErrorDetails {
     status?: number;
@@ -156,6 +175,10 @@ export interface OpenAICompatibleOptions {
     maxTokens?: number;
     timeoutMs?: number;
     firstByteTimeoutMs?: number;
+    idleTimeoutMs?: number;
+    maxOutputChars?: number;
+    maxSseLineChars?: number;
+    maxStreamBytes?: number;
     maxAttempts?: number;
     headers?: Record<string, string>;
     extraBody?: Record<string, unknown>;

@@ -6,7 +6,9 @@ export {
 	openAICompatible
 } from './openai-compatible.js';
 export { DEFAULT_ANTHROPIC_MODEL, anthropic } from './anthropic.js';
-export { generateWithProvider } from './generate.js';
+export { generateWithProvider, generateWithProviderStream } from './generate.js';
+export { SseLimitError, createSseParser, parseSse } from './sse.js';
+export type { SseLimitCode, SseMessage, SseParser, SseParserOptions } from './sse.js';
 export { chainProviders } from './chain.js';
 export { createMetricsHealth, parsePrometheusMetric, withHealthCheck } from './health.js';
 export type {
@@ -39,6 +41,7 @@ export type {
 	ProviderRequest,
 	ProviderResult,
 	ProviderSkipReason,
+	ProviderStreamEvent,
 	ProviderTimeoutPhase,
 	ProviderTool,
 	ProviderToolCall,
