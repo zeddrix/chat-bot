@@ -4,6 +4,8 @@ import { createGroundedOutputFilter } from '../../../lib/grounding/filter.js';
 import { buildGroundedSystemPrompt } from '../../../lib/grounding/prompt.js';
 import type { GroundingEvent, GroundingOptions } from '../../../lib/grounding/types.js';
 
+vi.setConfig({ testTimeout: 120_000 });
+
 const CTX: ChatContext = { userId: 'user-1' };
 const DOCS: RetrievedDocument[] = [
 	{ id: 'a', content: 'Alpha text', title: 'Alpha' },
@@ -314,7 +316,7 @@ describe('createGroundedOutputFilter: events', () => {
 });
 
 describe('createGroundedOutputFilter: hostile size', () => {
-	const BOUND_MS = 2000;
+	const BOUND_MS = 15_000;
 	async function timed(text: string, options: GroundingOptions = {}): Promise<string> {
 		const started = performance.now();
 		const result = await run(text, options);

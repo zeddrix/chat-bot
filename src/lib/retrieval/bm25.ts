@@ -325,7 +325,13 @@ export function createBm25Retriever(
 		size: copies.length,
 		retrieve,
 		version: () => {
-			version ??= computeCorpusVersion(copies, versionConfig);
+			if (version === undefined) {
+				const attempt = computeCorpusVersion(copies, versionConfig);
+				attempt.catch(() => {
+					version = undefined;
+				});
+				version = attempt;
+			}
 			return version;
 		}
 	};

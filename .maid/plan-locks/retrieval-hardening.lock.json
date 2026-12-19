@@ -1,0 +1,490 @@
+{
+  "manifest_path": "manifests/retrieval-hardening.manifest.yaml",
+  "manifest_hash": "sha256-contract:6d2a00f41e5fc1a9441b6170a47e230a1c46e414ec2a0e4f5d7d02d61703c0c0",
+  "test_hashes": {
+    "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts": "sha256:d2743818c5a3a5b58548453ac75798ccb313974afd5b304f611bbc9e0da43152",
+    "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts": "sha256:edf348f995f60804edeb9be81ebc615596350e5df0253d7c01ed1f67aad8c05a",
+    "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+    "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+    "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+    "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c",
+    "src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts": "sha256:d16b88f31b02a3afa91465928fcaf46cec335c4446bdc72b0c1a77e697b7d600",
+    "src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts": "sha256:8ddbbf6e39f9b704865260034dccc05b24d0f0b5cf2b6af9399f75d467028a5e",
+    "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce",
+    "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts": "sha256:39cad8ae7f91ea0d1286e1496e2b58241edfb66abbb95ad938635bcbb605bc94",
+    "src/__tests__/unit/tools/schema.unit.test.ts": "sha256:661923dde18ec94661b2d4af9287a059f835a1a33a8cd0b8b019a8aba88e42c8",
+    "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:149bb37bb7ebcafce98b6b41df08ab841012552a52381d6edf0596c373dcb835",
+    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+    "src/__tests__/unit/providers/tool-wire.unit.test.ts": "sha256:d9194631aac5d48a67ce25a8b5c68c9b74f2310db777a575284c907bab454dd7",
+    "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+    "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+    "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+    "src/__tests__/unit/retrieval/chunker.unit.test.ts": "sha256:edd22acaa9e3482c5777498fe516ae7c359300e0be6076f1850c8fdbd9814c06",
+    "src/__tests__/unit/retrieval/bm25.unit.test.ts": "sha256:f81f4ae8357695868e78e279bf258bf9c0575fd6f928dfbd0c15a0d744ac703b",
+    "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts": "sha256:71ca2fdd5ff17f664197ee0e40195540312e2135bf320a15cb96d2e3510184fd",
+    "src/__tests__/unit/retrieval/budget.unit.test.ts": "sha256:a480f593d84d4d0651cd1d784a7d22d16e461761a444e6e880ab1d343ced2100",
+    "src/__tests__/unit/retrieval/version.unit.test.ts": "sha256:e814d378ff9ac55e2b10e9de76ce3aa9cbad10c5c6914983265ed86c02d07dee",
+    "src/__tests__/unit/retrieval/sources.unit.test.ts": "sha256:1b8cd77d7d66541332fe59058b9c22f9e381001644f7dffed915c22af6367d4c",
+    "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+    "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+    "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+    "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+    "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+    "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+    "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+    "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+    "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+    "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+    "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+    "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+    "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+    "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+    "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+    "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+    "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+    "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+    "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+    "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+    "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+    "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+    "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+    "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+  },
+  "created_at": "2026-12-19T05:32:32.547991+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:e362b9f6050282e301f277e771fdd0c53f473f1f8d547f13e816bf9a34af9a18",
+      "prior_test_hashes": {
+        "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts": "sha256:d2743818c5a3a5b58548453ac75798ccb313974afd5b304f611bbc9e0da43152",
+        "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts": "sha256:edf348f995f60804edeb9be81ebc615596350e5df0253d7c01ed1f67aad8c05a",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+        "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c",
+        "src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts": "sha256:d16b88f31b02a3afa91465928fcaf46cec335c4446bdc72b0c1a77e697b7d600",
+        "src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts": "sha256:8ddbbf6e39f9b704865260034dccc05b24d0f0b5cf2b6af9399f75d467028a5e",
+        "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce",
+        "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts": "sha256:39cad8ae7f91ea0d1286e1496e2b58241edfb66abbb95ad938635bcbb605bc94",
+        "src/__tests__/unit/tools/schema.unit.test.ts": "sha256:661923dde18ec94661b2d4af9287a059f835a1a33a8cd0b8b019a8aba88e42c8",
+        "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:149bb37bb7ebcafce98b6b41df08ab841012552a52381d6edf0596c373dcb835",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/providers/tool-wire.unit.test.ts": "sha256:d9194631aac5d48a67ce25a8b5c68c9b74f2310db777a575284c907bab454dd7",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/retrieval/chunker.unit.test.ts": "sha256:edd22acaa9e3482c5777498fe516ae7c359300e0be6076f1850c8fdbd9814c06",
+        "src/__tests__/unit/retrieval/bm25.unit.test.ts": "sha256:f81f4ae8357695868e78e279bf258bf9c0575fd6f928dfbd0c15a0d744ac703b",
+        "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts": "sha256:71ca2fdd5ff17f664197ee0e40195540312e2135bf320a15cb96d2e3510184fd",
+        "src/__tests__/unit/retrieval/budget.unit.test.ts": "sha256:a480f593d84d4d0651cd1d784a7d22d16e461761a444e6e880ab1d343ced2100",
+        "src/__tests__/unit/retrieval/version.unit.test.ts": "sha256:e814d378ff9ac55e2b10e9de76ce3aa9cbad10c5c6914983265ed86c02d07dee",
+        "src/__tests__/unit/retrieval/sources.unit.test.ts": "sha256:1b8cd77d7d66541332fe59058b9c22f9e381001644f7dffed915c22af6367d4c",
+        "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+        "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+        "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+        "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+        "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+        "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-19T05:34:52.353174+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/retrieval-hardening.manifest.yaml -> manifests/retrieval-hardening.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T05:34:46.103458+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts src/__tests__/unit/core/abort-pipeline.unit.test.ts src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts src/__tests__/unit/sveltekit/abort-handler.unit.test.ts src/__tests__/unit/tools/schema.unit.test.ts src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/providers/tool-wire.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/retrieval/chunker.unit.test.ts src/__tests__/unit/retrieval/bm25.unit.test.ts src/__tests__/unit/retrieval/bm25-parity.unit.test.ts src/__tests__/unit/retrieval/budget.unit.test.ts src/__tests__/unit/retrieval/version.unit.test.ts src/__tests__/unit/retrieval/sources.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization",
+        "exit_code": 1,
+        "output_tail": "       |                                      ^\n     14|  return chunks;\n     15| }\n \u276f src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:56:11\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[9/10]\u23af\n\n FAIL  src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts > chunkMarkdown on one very long heading line > given a million spaces before a hash that is part of the title, when chunked, then the hash stays and nothing is stripped\nAssertionError: expected 10348.369552999997 to be less than 3000\n \u276f timedChunks src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:13:38\n     11|  const started = performance.now();\n     12|  const chunks = chunkMarkdown({ id: 'guide', title: 'Guide', content }\u2026\n     13|  expect(performance.now() - started).toBeLessThan(BOUND_MS);\n       |                                      ^\n     14|  return chunks;\n     15| }\n \u276f src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:65:11\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[10/10]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatMessage.svelte\n  24:5  warning  Each block should have a key  svelte/require-each-key\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatWidget.svelte\n  27:4   warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n  27:34  warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n\n\u2716 3 problems (0 errors, 3 warnings)\n",
+        "classification": "not_red"
+      },
+      {
+        "command": "pnpm check",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 check /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-check --tsconfig ./tsconfig.json\n\n1797658473591 START \"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\"\n1797658473597 COMPLETED 485 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS",
+        "classification": "not_red"
+      },
+      {
+        "command": "pnpm package",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 package /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-package\n\nsrc/lib -> dist",
+        "classification": "not_red"
+      },
+      {
+        "command": "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts:given a caller that retries inside its own rejection handler, when the first attempt rejects, then the retry already starts a fresh attempt",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts:given a caller that retries inside its own rejection handler, when the first attempt rejects, then the retry already starts a fresh attempt:kind=test_function",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts:given a first hash that fails, when version is called again, then the failure was not kept and the digest matches a fresh retriever",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts:given a first hash that fails, when version is called again, then the failure was not kept and the digest matches a fresh retriever:kind=test_function",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts:given a hash that succeeded after a failure, when version is called again, then the digest is kept and not hashed again",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts:given a hash that succeeded after a failure, when version is called again, then the digest is kept and not hashed again:kind=test_function",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts:given callers after a failed attempt, when two call at once, then they share one fresh attempt that succeeds and is kept",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts:given callers after a failed attempt, when two call at once, then they share one fresh attempt that succeeds and is kept:kind=test_function",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts:given retrievers over the same chunks, when one fails its first hash, then another retriever and retrieval are unaffected",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts:given retrievers over the same chunks, when one fails its first hash, then another retriever and retrieval are unaffected:kind=test_function",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts:given several callers during one failing hash, when it rejects, then they share that one attempt and all see its rejection",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts:given several callers during one failing hash, when it rejects, then they share that one attempt and all see its rejection:kind=test_function",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts:given two failures in a row, when version is called each time, then every failure propagates and only the later success is kept",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts:given two failures in a row, when version is called each time, then every failure propagates and only the later success is kept:kind=test_function",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given a heading with a million alternating spaces and tabs, when chunked, then it finishes quickly and the heading keeps all of them",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given a heading with a million alternating spaces and tabs, when chunked, then it finishes quickly and the heading keeps all of them:kind=test_function",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given a heading with a million spaces between words, when chunked, then it finishes quickly and the heading keeps every space",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given a heading with a million spaces between words, when chunked, then it finishes quickly and the heading keeps every space:kind=test_function",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given a heading with a million tabs between words, when chunked, then it finishes quickly and the heading keeps every tab",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given a heading with a million tabs between words, when chunked, then it finishes quickly and the heading keeps every tab:kind=test_function",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given a long whitespace line that is not a heading, when chunked, then it stays body text and no heading is created",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given a long whitespace line that is not a heading, when chunked, then it stays body text and no heading is created:kind=test_function",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given a million spaces before a hash that is part of the title, when chunked, then the hash stays and nothing is stripped",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given a million spaces before a hash that is part of the title, when chunked, then the hash stays and nothing is stripped:kind=test_function",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given a million spaces between the title and closing hashes, when chunked, then the closing hashes and the gap are stripped quickly",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given a million spaces between the title and closing hashes, when chunked, then the closing hashes and the gap are stripped quickly:kind=test_function",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given a million spaces or tabs and hashes around an otherwise empty heading, when chunked, then the line is dropped or trimmed exactly",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given a million spaces or tabs and hashes around an otherwise empty heading, when chunked, then the line is dropped or trimmed exactly:kind=test_function",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given carriage return and carriage return line feed line endings, when chunked, then headings split lines exactly like line feeds",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given carriage return and carriage return line feed line endings, when chunked, then headings split lines exactly like line feeds:kind=test_function",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given every short line over spaces, tabs, hashes, a letter, a line separator and a no-break space, when chunked, then each outcome equals the original pattern results",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given every short line over spaces, tabs, hashes, a letter, a line separator and a no-break space, when chunked, then each outcome equals the original pattern results:kind=test_function",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given nested headings of every level and seven hashes, when chunked, then the heading path follows the levels and seven hashes stay body text",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts:given nested headings of every level and seven hashes, when chunked, then the heading path follows the levels and seven hashes stay body text:kind=test_function",
+      "src/lib/retrieval/bm25.ts:function:createBm25Retriever",
+      "src/lib/retrieval/bm25.ts:function:createBm25Retriever:arg=chunks:type=ReadonlyArray<Chunk>:default=None",
+      "src/lib/retrieval/bm25.ts:function:createBm25Retriever:arg=options:type=Bm25Options:default={}",
+      "src/lib/retrieval/bm25.ts:function:createBm25Retriever:kind=function",
+      "src/lib/retrieval/bm25.ts:function:createBm25Retriever:returns=Bm25Retriever",
+      "src/lib/retrieval/chunker.ts:function:chunkDocuments",
+      "src/lib/retrieval/chunker.ts:function:chunkDocuments:arg=documents:type=ReadonlyArray<KnowledgeDocument>:default=None",
+      "src/lib/retrieval/chunker.ts:function:chunkDocuments:arg=options:type=ChunkOptions:default={}",
+      "src/lib/retrieval/chunker.ts:function:chunkDocuments:kind=function",
+      "src/lib/retrieval/chunker.ts:function:chunkDocuments:returns=Chunk[]",
+      "src/lib/retrieval/chunker.ts:function:chunkMarkdown",
+      "src/lib/retrieval/chunker.ts:function:chunkMarkdown:arg=document:type=KnowledgeDocument:default=None",
+      "src/lib/retrieval/chunker.ts:function:chunkMarkdown:arg=options:type=ChunkOptions:default={}",
+      "src/lib/retrieval/chunker.ts:function:chunkMarkdown:kind=function",
+      "src/lib/retrieval/chunker.ts:function:chunkMarkdown:returns=Chunk[]"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts",
+        "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts"
+      ],
+      "edit": [
+        "src/lib/retrieval/bm25.ts",
+        "src/lib/retrieval/chunker.ts"
+      ],
+      "read": [
+        "manifests/grounded-prompting.manifest.yaml",
+        "manifests/retrieval-bm25.manifest.yaml",
+        "src/lib/retrieval/util.ts",
+        "src/lib/retrieval/version.ts"
+      ],
+      "scope": [
+        ".maid/plan-locks/abort-forwarding.lock.json",
+        ".maid/plan-locks/grounded-prompting.lock.json",
+        ".maid/plan-locks/tool-calling.lock.json",
+        "dist/retrieval/bm25.js",
+        "dist/retrieval/chunker.js",
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "src/__tests__/unit/grounding/citations.unit.test.ts",
+        "src/__tests__/unit/grounding/filter.unit.test.ts",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a heading with a million spaces between words, when chunked, then it finishes quickly and the heading keeps every space"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a heading with a million tabs between words, when chunked, then it finishes quickly and the heading keeps every tab"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a heading with a million alternating spaces and tabs, when chunked, then it finishes quickly and the heading keeps all of them"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a million spaces between the title and closing hashes, when chunked, then the closing hashes and the gap are stripped quickly"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a million spaces before a hash that is part of the title, when chunked, then the hash stays and nothing is stripped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a million spaces or tabs and hashes around an otherwise empty heading, when chunked, then the line is dropped or trimmed exactly"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a long whitespace line that is not a heading, when chunked, then it stays body text and no heading is created"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every short line over spaces, tabs, hashes, a letter, a line separator and a no-break space, when chunked, then each outcome equals the original pattern results"
+            },
+            {
+              "kind": "test_function",
+              "name": "given nested headings of every level and seven hashes, when chunked, then the heading path follows the levels and seven hashes stay body text"
+            },
+            {
+              "kind": "test_function",
+              "name": "given carriage return and carriage return line feed line endings, when chunked, then headings split lines exactly like line feeds"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a first hash that fails, when version is called again, then the failure was not kept and the digest matches a fresh retriever"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hash that succeeded after a failure, when version is called again, then the digest is kept and not hashed again"
+            },
+            {
+              "kind": "test_function",
+              "name": "given several callers during one failing hash, when it rejects, then they share that one attempt and all see its rejection"
+            },
+            {
+              "kind": "test_function",
+              "name": "given callers after a failed attempt, when two call at once, then they share one fresh attempt that succeeds and is kept"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a caller that retries inside its own rejection handler, when the first attempt rejects, then the retry already starts a fresh attempt"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two failures in a row, when version is called each time, then every failure propagates and only the later success is kept"
+            },
+            {
+              "kind": "test_function",
+              "name": "given retrievers over the same chunks, when one fails its first hash, then another retriever and retrieval are unaffected"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "src/lib/retrieval/chunker.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "chunkMarkdown",
+              "args": [
+                {
+                  "name": "document",
+                  "type": "KnowledgeDocument"
+                },
+                {
+                  "name": "options",
+                  "type": "ChunkOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "Chunk[]"
+            },
+            {
+              "kind": "function",
+              "name": "chunkDocuments",
+              "args": [
+                {
+                  "name": "documents",
+                  "type": "ReadonlyArray<KnowledgeDocument>"
+                },
+                {
+                  "name": "options",
+                  "type": "ChunkOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "Chunk[]"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/retrieval/bm25.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createBm25Retriever",
+              "args": [
+                {
+                  "name": "chunks",
+                  "type": "ReadonlyArray<Chunk>"
+                },
+                {
+                  "name": "options",
+                  "type": "Bm25Options",
+                  "default": "{}"
+                }
+              ],
+              "returns": "Bm25Retriever"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/retrieval/util.ts",
+        "src/lib/retrieval/version.ts",
+        "manifests/retrieval-bm25.manifest.yaml",
+        "manifests/grounded-prompting.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "src/__tests__/unit/grounding/citations.unit.test.ts",
+          "reason": "C4-owned test pinned by three locks: BOUND_MS 2000 -> 15000 and a 120 s testTimeout; every assertion kept."
+        },
+        {
+          "path": "src/__tests__/unit/grounding/filter.unit.test.ts",
+          "reason": "C4-owned test pinned by three locks: BOUND_MS 2000 -> 15000 and a 120 s testTimeout; every assertion kept."
+        },
+        {
+          "path": "src/__tests__/unit/grounding/prompt.unit.test.ts",
+          "reason": "C4-owned test pinned by three locks: the million-character bound 2000 -> 30000, the 20000-document bound 2000 -> 15000 and a 120 s testTimeout; every assertion kept."
+        },
+        {
+          "path": ".maid/plan-locks/grounded-prompting.lock.json",
+          "reason": "C4 owner lock refreshed with plan revise --preserve-red-evidence after the shared test change above."
+        },
+        {
+          "path": ".maid/plan-locks/tool-calling.lock.json",
+          "reason": "C5 owner lock refreshed with plan revise --preserve-red-evidence: it pins the same three C4 test files."
+        },
+        {
+          "path": ".maid/plan-locks/abort-forwarding.lock.json",
+          "reason": "C6-1 owner lock refreshed with plan revise --preserve-red-evidence: it pins the same three C4 test files."
+        },
+        {
+          "path": "dist/retrieval/chunker.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/retrieval/bm25.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the C3b decisions (load-proof bounds, linear heading scan, memo cleared on rejection)."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C3b tracker line at closeout."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/characterization/client.unit.test.ts",
+      "src/__tests__/unit/characterization/exports.unit.test.ts",
+      "src/__tests__/unit/characterization/handler.unit.test.ts",
+      "src/__tests__/unit/characterization/prompt-builder.unit.test.ts",
+      "src/__tests__/unit/characterization/security.unit.test.ts",
+      "src/__tests__/unit/core/abort-pipeline.unit.test.ts",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts",
+      "src/__tests__/unit/core/client-history.unit.test.ts",
+      "src/__tests__/unit/core/history-caps.unit.test.ts",
+      "src/__tests__/unit/core/hmac.unit.test.ts",
+      "src/__tests__/unit/core/public-exports.unit.test.ts",
+      "src/__tests__/unit/core/signed-history.unit.test.ts",
+      "src/__tests__/unit/grounding/citations.unit.test.ts",
+      "src/__tests__/unit/grounding/filter.unit.test.ts",
+      "src/__tests__/unit/grounding/generate.unit.test.ts",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts",
+      "src/__tests__/unit/grounding/injection.unit.test.ts",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts",
+      "src/__tests__/unit/providers/abort-generate.unit.test.ts",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts",
+      "src/__tests__/unit/providers/health.unit.test.ts",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts",
+      "src/__tests__/unit/providers/keyring.unit.test.ts",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts",
+      "src/__tests__/unit/providers/tool-wire.unit.test.ts",
+      "src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts",
+      "src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts",
+      "src/__tests__/unit/retrieval/answer-cache.unit.test.ts",
+      "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts",
+      "src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts",
+      "src/__tests__/unit/retrieval/bm25.unit.test.ts",
+      "src/__tests__/unit/retrieval/budget.unit.test.ts",
+      "src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts",
+      "src/__tests__/unit/retrieval/chunker.unit.test.ts",
+      "src/__tests__/unit/retrieval/faq.unit.test.ts",
+      "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts",
+      "src/__tests__/unit/retrieval/sources.unit.test.ts",
+      "src/__tests__/unit/retrieval/version.unit.test.ts",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts",
+      "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts",
+      "src/__tests__/unit/tools/loop.unit.test.ts",
+      "src/__tests__/unit/tools/schema.unit.test.ts",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts src/__tests__/unit/core/abort-pipeline.unit.test.ts src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts src/__tests__/unit/sveltekit/abort-handler.unit.test.ts src/__tests__/unit/tools/schema.unit.test.ts src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/providers/tool-wire.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/retrieval/chunker.unit.test.ts src/__tests__/unit/retrieval/bm25.unit.test.ts src/__tests__/unit/retrieval/bm25-parity.unit.test.ts src/__tests__/unit/retrieval/budget.unit.test.ts src/__tests__/unit/retrieval/version.unit.test.ts src/__tests__/unit/retrieval/sources.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization",
+      "pnpm lint",
+      "pnpm check",
+      "pnpm package",
+      "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts src/__tests__/unit/core/abort-pipeline.unit.test.ts src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts src/__tests__/unit/providers/abort-generate.unit.test.ts src/__tests__/unit/sveltekit/abort-handler.unit.test.ts src/__tests__/unit/tools/schema.unit.test.ts src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/providers/tool-wire.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/retrieval/chunker.unit.test.ts src/__tests__/unit/retrieval/bm25.unit.test.ts src/__tests__/unit/retrieval/bm25-parity.unit.test.ts src/__tests__/unit/retrieval/budget.unit.test.ts src/__tests__/unit/retrieval/version.unit.test.ts src/__tests__/unit/retrieval/sources.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization"
+    ]
+  }
+}

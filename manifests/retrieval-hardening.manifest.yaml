@@ -1,0 +1,341 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'Retrieval is hardened and the suite is load-proof: the Markdown chunker handles one very long whitespace heading line in linear time, a failed corpus hash is retried instead of kept forever, and the wall-clock bounds in the C4 hostile-size tests clear under CI load while still catching a quadratic algorithm'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C3b
+  release:
+    none: 'internal hardening and test bounds for v1.0.0 (C9 prepares the tag); dist is regenerated only where emitted JS changes'
+description: |
+  Child C3b of manifests/drafts/v1-rag.epic.yaml. Start 1c61f13. Decisions log rows added at closeout. Prerequisites C3, C4, C6-1 done.
+  EVIDENCE (2026-12-19): (1) chunker.ts HEADING (^ {0,3}(#{1,6})(?:[ \t]+(.*?))?[ \t]*$) and the closing-hash strip ((?:^|[ \t]+)#+[ \t]*$)
+  backtrack quadratically on one long line of spaces or tabs inside a heading, measured on unfixed code: '# a' + N spaces + 'x' takes 0.7 s at 10k,
+  2.1 s at 20k, 9.0 s at 40k (minutes at 200k, hours at 1M); '# a' + 40k spaces + '#x' takes 25 s. (2) bm25.ts memoizes
+  `version ??= computeCorpusVersion(...)`, so a rejected hash is kept forever. (3) The C4 wall-clock bounds (BOUND_MS 2000 in citations
+  'hostile input' and filter 'hostile size', 2000 ms in the prompt 'huge input' test) and vitest's default 5 s test timeout flaked under load
+  (C6-1: 2043-2556 ms at load 14-50 even with one test job). Alone per call: filter max 0.6 s, citations max 0.75 s, prompt 1.1 s; the citations and
+  filter tests take 3.3 s as a whole. Same-class scan of C5 and C6-1: tools/schema and tools/loop bounds (1000-3000 ms) measure under 200 ms alone
+  (at least 15x headroom) and are left untouched, so the C5 test files stay as they are; the abort tests use event-loop turns and a 30 s testTimeout.
+  LOCKED DESIGN
+  - chunker.ts: parseHeading(line) scans linearly (up to 3 spaces, 1-6 hashes, then a space or tab or end, trims blanks, a line separator U+2028/2029
+    in the title means not a heading as before) and stripClosingHashes() trims closing hashes by index; no backtracking regex on heading text. Outputs
+    identical to the old regexes for every line: an exhaustive test over all lines up to 6 symbols of (space, tab, #, a, U+2028, U+00A0) compares
+    against the original patterns copied into the test as the oracle.
+  - bm25.ts: version() single flight stays; on rejection the memo is cleared (before any caller handler runs), the rejection still reaches every
+    caller of that attempt, and the next call starts a fresh attempt that is kept on success. No new seam: tests spy crypto.subtle.digest.
+  - Tests: new chunker-hostile-size (sizes 40k, 200k, 1M ascending so unfixed code fails fast at 40k; bound 3000 ms vs about 1-50 ms linear) and
+    bm25-version-retry. C4 tests keep every assertion; only BOUND_MS 2000 -> 15000 (citations, filter), 2000 -> 30000 (prompt 1M-character
+    test) and 2000 -> 15000 (prompt 20000-document test), plus vi.setConfig testTimeout 120000 in those three files. The 15 s and 30 s values are 20x or more of the slowest alone measurement; a
+    quadratic algorithm on those inputs needs minutes (the 300k-bracket case alone is about 9e10 steps); a mutation run in the Outcome shows it.
+  - dist: pnpm package changes exactly dist/retrieval/chunker.js and dist/retrieval/bm25.js (verified with a svelte-package dry run into the
+    scratchpad and a directory diff; no .d.ts changes).
+  - Locks refreshed by plan revise --preserve-red-evidence after the shared test edit: grounded-prompting (C4), tool-calling (C5), abort-forwarding
+    (C6-1), each pins the three edited files (plan dependents). No assertion removed or weakened.
+  EDGE CASES: heading, tab, mixed, closing hash, hash in title, empty heading, 4-space indent, 7 hashes, no space after hash, U+2028, all at 1M;
+  failing then succeeding digest, concurrent callers on a failing attempt, concurrent callers after it, retry inside the rejection handler, two
+  failures in a row, success kept, other retrievers unaffected.
+  RED: new chunker and bm25 tests fail on unfixed code (timing bound at 40k; memo kept after rejection); the single-flight, empty-heading and parity
+  cases are guards that pass on both sides. The C4 bound change is test-only: red run skipped (old failures not reproducible alone; seen only at load 30-50 in C6-1 handoff runs).
+temptations:
+  - risk: 'Weaken or delete an exact-result assertion in the C4 timing tests, or remove the bound altogether so a quadratic algorithm passes.'
+    instead: 'Keep every assertion; raise the bound to a value linear code clears 20x over and quadratic code exceeds by orders of magnitude, and add an explicit test timeout.'
+  - risk: 'Change what the chunker accepts as a heading while removing the regex.'
+    instead: 'Keep the exhaustive oracle test over the original patterns; every short line must produce the identical outcome.'
+  - risk: 'Clear the memo in a finally or on success, or let callers during a failing attempt start their own hashes.'
+    instead: 'Clear only on rejection, keep the single in-flight promise, and test concurrent callers, retry in the handler and success kept.'
+  - risk: 'Edit C3 pinned chunker or bm25 tests to fit the new code.'
+    instead: 'Add new test files only; the existing C3 tests pass unedited.'
+files:
+  create:
+    - path: src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a heading with a million spaces between words, when chunked, then it finishes quickly and the heading keeps every space'
+        - kind: test_function
+          name: 'given a heading with a million tabs between words, when chunked, then it finishes quickly and the heading keeps every tab'
+        - kind: test_function
+          name: 'given a heading with a million alternating spaces and tabs, when chunked, then it finishes quickly and the heading keeps all of them'
+        - kind: test_function
+          name: 'given a million spaces between the title and closing hashes, when chunked, then the closing hashes and the gap are stripped quickly'
+        - kind: test_function
+          name: 'given a million spaces before a hash that is part of the title, when chunked, then the hash stays and nothing is stripped'
+        - kind: test_function
+          name: 'given a million spaces or tabs and hashes around an otherwise empty heading, when chunked, then the line is dropped or trimmed exactly'
+        - kind: test_function
+          name: 'given a long whitespace line that is not a heading, when chunked, then it stays body text and no heading is created'
+        - kind: test_function
+          name: 'given every short line over spaces, tabs, hashes, a letter, a line separator and a no-break space, when chunked, then each outcome equals the original pattern results'
+        - kind: test_function
+          name: 'given nested headings of every level and seven hashes, when chunked, then the heading path follows the levels and seven hashes stay body text'
+        - kind: test_function
+          name: 'given carriage return and carriage return line feed line endings, when chunked, then headings split lines exactly like line feeds'
+    - path: src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a first hash that fails, when version is called again, then the failure was not kept and the digest matches a fresh retriever'
+        - kind: test_function
+          name: 'given a hash that succeeded after a failure, when version is called again, then the digest is kept and not hashed again'
+        - kind: test_function
+          name: 'given several callers during one failing hash, when it rejects, then they share that one attempt and all see its rejection'
+        - kind: test_function
+          name: 'given callers after a failed attempt, when two call at once, then they share one fresh attempt that succeeds and is kept'
+        - kind: test_function
+          name: 'given a caller that retries inside its own rejection handler, when the first attempt rejects, then the retry already starts a fresh attempt'
+        - kind: test_function
+          name: 'given two failures in a row, when version is called each time, then every failure propagates and only the later success is kept'
+        - kind: test_function
+          name: 'given retrievers over the same chunks, when one fails its first hash, then another retriever and retrieval are unaffected'
+  edit:
+    - path: src/lib/retrieval/chunker.ts
+      artifacts:
+        - kind: function
+          name: chunkMarkdown
+          args:
+            - name: document
+              type: 'KnowledgeDocument'
+            - name: options
+              type: 'ChunkOptions'
+              default: '{}'
+          returns: 'Chunk[]'
+        - kind: function
+          name: chunkDocuments
+          args:
+            - name: documents
+              type: 'ReadonlyArray<KnowledgeDocument>'
+            - name: options
+              type: 'ChunkOptions'
+              default: '{}'
+          returns: 'Chunk[]'
+    - path: src/lib/retrieval/bm25.ts
+      artifacts:
+        - kind: function
+          name: createBm25Retriever
+          args:
+            - name: chunks
+              type: 'ReadonlyArray<Chunk>'
+            - name: options
+              type: 'Bm25Options'
+              default: '{}'
+          returns: 'Bm25Retriever'
+  scope:
+    - path: src/__tests__/unit/grounding/citations.unit.test.ts
+      reason: 'C4-owned test pinned by three locks: BOUND_MS 2000 -> 15000 and a 120 s testTimeout; every assertion kept.'
+    - path: src/__tests__/unit/grounding/filter.unit.test.ts
+      reason: 'C4-owned test pinned by three locks: BOUND_MS 2000 -> 15000 and a 120 s testTimeout; every assertion kept.'
+    - path: src/__tests__/unit/grounding/prompt.unit.test.ts
+      reason: 'C4-owned test pinned by three locks: the million-character bound 2000 -> 30000, the 20000-document bound 2000 -> 15000 and a 120 s testTimeout; every assertion kept.'
+    - path: .maid/plan-locks/grounded-prompting.lock.json
+      reason: 'C4 owner lock refreshed with plan revise --preserve-red-evidence after the shared test change above.'
+    - path: .maid/plan-locks/tool-calling.lock.json
+      reason: 'C5 owner lock refreshed with plan revise --preserve-red-evidence: it pins the same three C4 test files.'
+    - path: .maid/plan-locks/abort-forwarding.lock.json
+      reason: 'C6-1 owner lock refreshed with plan revise --preserve-red-evidence: it pins the same three C4 test files.'
+    - path: dist/retrieval/chunker.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/bm25.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C3b decisions (load-proof bounds, linear heading scan, memo cleared on rejection).'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C3b tracker line at closeout.'
+  read:
+    - src/lib/retrieval/util.ts
+    - src/lib/retrieval/version.ts
+    - manifests/retrieval-bm25.manifest.yaml
+    - manifests/grounded-prompting.manifest.yaml
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts
+      - src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts
+      - src/__tests__/unit/core/abort-pipeline.unit.test.ts
+      - src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts
+      - src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts
+      - src/__tests__/unit/providers/abort-generate.unit.test.ts
+      - src/__tests__/unit/sveltekit/abort-handler.unit.test.ts
+      - src/__tests__/unit/tools/schema.unit.test.ts
+      - src/__tests__/unit/tools/loop.unit.test.ts
+      - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+      - src/__tests__/unit/providers/tool-wire.unit.test.ts
+      - src/__tests__/unit/grounding/prompt.unit.test.ts
+      - src/__tests__/unit/grounding/injection.unit.test.ts
+      - src/__tests__/unit/grounding/citations.unit.test.ts
+      - src/__tests__/unit/grounding/filter.unit.test.ts
+      - src/__tests__/unit/grounding/generate.unit.test.ts
+      - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+      - src/__tests__/unit/retrieval/chunker.unit.test.ts
+      - src/__tests__/unit/retrieval/bm25.unit.test.ts
+      - src/__tests__/unit/retrieval/bm25-parity.unit.test.ts
+      - src/__tests__/unit/retrieval/budget.unit.test.ts
+      - src/__tests__/unit/retrieval/version.unit.test.ts
+      - src/__tests__/unit/retrieval/sources.unit.test.ts
+      - src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+      - src/__tests__/unit/retrieval/faq.unit.test.ts
+      - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+      - src/__tests__/unit/providers/health.unit.test.ts
+      - src/__tests__/unit/providers/keyring-caps.unit.test.ts
+      - src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+      - src/__tests__/unit/providers/extra-body.unit.test.ts
+      - src/__tests__/unit/providers/keyring.unit.test.ts
+      - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+      - src/__tests__/unit/providers/anthropic.unit.test.ts
+      - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+      - src/__tests__/unit/core/history-caps.unit.test.ts
+      - src/__tests__/unit/core/hmac.unit.test.ts
+      - src/__tests__/unit/core/signed-history.unit.test.ts
+      - src/__tests__/unit/core/client-history.unit.test.ts
+      - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+      - src/__tests__/unit/core/public-exports.unit.test.ts
+      - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+      - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+      - src/__tests__/unit/characterization
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/retrieval/chunker-hostile-size.unit.test.ts
+    - src/__tests__/unit/retrieval/bm25-version-retry.unit.test.ts
+    - src/__tests__/unit/core/abort-pipeline.unit.test.ts
+    - src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts
+    - src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts
+    - src/__tests__/unit/providers/abort-generate.unit.test.ts
+    - src/__tests__/unit/sveltekit/abort-handler.unit.test.ts
+    - src/__tests__/unit/tools/schema.unit.test.ts
+    - src/__tests__/unit/tools/loop.unit.test.ts
+    - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+    - src/__tests__/unit/providers/tool-wire.unit.test.ts
+    - src/__tests__/unit/grounding/prompt.unit.test.ts
+    - src/__tests__/unit/grounding/injection.unit.test.ts
+    - src/__tests__/unit/grounding/citations.unit.test.ts
+    - src/__tests__/unit/grounding/filter.unit.test.ts
+    - src/__tests__/unit/grounding/generate.unit.test.ts
+    - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+    - src/__tests__/unit/retrieval/chunker.unit.test.ts
+    - src/__tests__/unit/retrieval/bm25.unit.test.ts
+    - src/__tests__/unit/retrieval/bm25-parity.unit.test.ts
+    - src/__tests__/unit/retrieval/budget.unit.test.ts
+    - src/__tests__/unit/retrieval/version.unit.test.ts
+    - src/__tests__/unit/retrieval/sources.unit.test.ts
+    - src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+    - src/__tests__/unit/retrieval/faq.unit.test.ts
+    - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+    - src/__tests__/unit/providers/health.unit.test.ts
+    - src/__tests__/unit/providers/keyring-caps.unit.test.ts
+    - src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+    - src/__tests__/unit/providers/extra-body.unit.test.ts
+    - src/__tests__/unit/providers/keyring.unit.test.ts
+    - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+    - src/__tests__/unit/providers/anthropic.unit.test.ts
+    - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+    - src/__tests__/unit/core/history-caps.unit.test.ts
+    - src/__tests__/unit/core/hmac.unit.test.ts
+    - src/__tests__/unit/core/signed-history.unit.test.ts
+    - src/__tests__/unit/core/client-history.unit.test.ts
+    - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+    - src/__tests__/unit/core/public-exports.unit.test.ts
+    - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+    - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+    - src/__tests__/unit/characterization
+  - [pnpm, lint]
+  - [pnpm, check]
+  - [pnpm, package]
+  - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
+created: '2026-12-19T05:34:52Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-19T13:55:00Z'
+  summary: >
+    Three small hardening fixes. (1) The Markdown chunker scans a heading line linearly (parseHeading and stripClosingHashes) instead of two backtracking regexes, so one very long
+    line of spaces or tabs inside a heading no longer takes seconds to minutes (unfixed: 9 s at 40k, 25 s with a hash after the run); outputs are identical to the old patterns,
+    pinned by an exhaustive oracle test over all lines up to 6 symbols of (space, tab, #, a, U+2028, U+00A0). (2) Bm25Retriever.version() clears its memo when the corpus hash
+    rejects, keeping single flight, so a transient failure is retried by the next call. (3) The C4 wall-clock bounds that flaked under load are loosened (filter and citations 15 s,
+    prompt 1M characters 30 s, prompt 20k documents 15 s) with a 120 s testTimeout; every assertion is kept. dist regenerated for chunker.js and bm25.js only; no exports, types or wire changes.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Plan review round 1 (Sonnet 5.5, Claude Code) APPROVED, no blockers: reproduced red on unfixed source (bm25-version-retry 5 failed with 2 guards; chunker first hostile test 8015 ms against 3000), confirmed the oracle test sound and the exactly three locks that pin the edited C4 tests. Adopted before the lock: a heading-level test (levels 1-6, seven hashes), a CR and CRLF test and the 20k-document prompt bound.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Implementation review round 1 (Sonnet 5.5, Claude Code) APPROVED, no blockers: a 300k-case differential of parseHeading and stripClosingHashes against the old regexes on a 20-symbol alphabet found 0 differences except a lone CR, which is unreachable because normalizeContent converts it first; C4 test hunks touch only bounds, config and the vi import; locks OK; whole suite 48 files and 1082 tests pass; 4 own mutants killed. It did not independently verify that --preserve-red-evidence was used (not visible in lock diffs).'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Red split. Fix 1 and fix 2: genuine red, the lock ran on unfixed source (red true; at draft time 10 of 15 new tests failed, 5 guards passed). Fix 3: test-only change, red run skipped (old failures not reproducible alone; seen only at load 30-50 in C6-1 handoff runs; the old bounds passed in a single-file run at load 34). Reviewer note: on the old chunker the whole chunker-hostile-size file produced no result within 400 s in the reviewer own run, because a synchronous quadratic regex cannot be interrupted by testTimeout, whereas the implementer lock-time red run showed fast failures (ascending 40k first); on old code the file can hang for minutes rather than fail quickly, and the recorded lock red evidence is the authoritative run.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Mutation checks (Claude Sonnet 5.5): 13 mutants all killed (chunker 9: no U+2028 check, start limit 4, level limit 7, closing hashes without gap, hash-only line, tab not blank, no space-after-hash check, no trim, level minimum; bm25 4: no clear, clear always, no single flight, late clear), plus the reviewer own 4. Fix 3: an n squared over 4 loop in removeUnknownCitations did not finish the citations file within 240 s (killed) against 3 s alone with linear code; per-call alone maxima filter 0.6 s, citations 0.75 s, prompt 1.1 s against bounds of 15 s and 30 s.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Revisions: lock revision 1, promote 2, no own post-lock revise (budget 2 unused). Owner-lock refreshes with plan revise --preserve-red-evidence because three locks pin the edited C4 tests: grounded-prompting 3 to 4, tool-calling 4 to 5, abort-forwarding 3 to 4. These are checklist line 41 work and do not count against C3b budget. plan status OK for all locks.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Same-class timing scan of C5 and C6-1 (left untouched): tools/schema bounds 2000, 2000, 1000 ms and tools/loop bounds 2000, 3000, 3000 ms measure under 200 ms alone (slowest 180 ms, at least 16x headroom); abort tests use event-loop turns and testTimeout 30 s. Advisory for a later child: health.unit.test.ts and openai-compatible.unit.test.ts within() are 2000 ms real-timer deadlock guards on promises that settle in milliseconds; they could be made turn-based like abort-pipeline.'
+      }
+  validation:
+    - {
+        command: [npx, vitest, run, <whole suite, 48 files>],
+        status: passed,
+        summary: '48 files, 1082 tests passed (46 s wall at load 37); includes the C3 and C4 tests unedited apart from the three bound edits'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            validate,
+            manifests/retrieval-hardening.manifest.yaml,
+            --mode,
+            implementation
+          ],
+        status: passed,
+        summary: 'PASS (10 s); behavioral with --check-assertions PASS at plan time (18.6 s)'
+      }
+    - {
+        command: [pnpm, 'quality:changed'],
+        status: passed,
+        summary: 'formatting complete and scoped lint clean (17 s); pnpm lint 0 errors, 3 pre-existing svelte warnings (10 s); pnpm check 0 errors 0 warnings (15 s); pnpm package 10 s, dist changed only in chunker.js and bm25.js'
+      }
+    - {
+        command: [./scripts/maid, plan, lock, manifests/drafts/retrieval-hardening.manifest.yaml],
+        status: passed,
+        summary: 'Locked at revision 1 with red evidence, 2:16 wall (over 60 s)'
+      }
+    - {
+        command: [python3, mutation-run, src/lib/grounding/citations.ts, quadratic mutant],
+        status: passed,
+        summary: 'Quadratic mutant did not finish the citations test file within 240 s (killed after 240 s, over 60 s); proves the 15 s bound still catches a quadratic algorithm'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            verify,
+            --profile,
+            handoff,
+            --since,
+            maid-baseline-2026-12,
+            --file-tracking-scope,
+            task,
+            --plan-lock-scope,
+            task
+          ],
+        status: passed,
+        summary: 'PASS 9 of 9 checks including tests, 3:41 wall (over 60 s) at load 13-28; rerun after the Outcome edit is recorded in the closeout report'
+      }

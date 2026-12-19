@@ -2,7 +2,6 @@ import { assertKnowledgeDocument, codePointLength, isRecord, takeLastCodePoints 
 const DEFAULT_MAX_CHUNK_CHARS = 1200;
 const DEFAULT_OVERLAP_CAP = 120;
 const MIN_MAX_CHUNK_CHARS = 20;
-const HEADING = /^ {0,3}(#{1,6})(?:[ \t]+(.*?))?[ \t]*$/;
 const FENCE_OPEN = /^ {0,3}(`{3,}|~{3,})/;
 const WHITESPACE = /\s/;
 function resolveOptions(options) {
@@ -19,6 +18,44 @@ function resolveOptions(options) {
         throw new TypeError('overlapChars must be an integer from 0 to half of maxChunkChars');
     }
     return { max, overlap };
+}
+function isBlank(code) {
+    return code === 0x20 || code === 0x09;
+}
+function parseHeading(line) {
+    let start = 0;
+    while (start < 3 && line.charCodeAt(start) === 0x20)
+        start += 1;
+    let level = 0;
+    while (line.charCodeAt(start + level) === 0x23)
+        level += 1;
+    if (level < 1 || level > 6)
+        return null;
+    let from = start + level;
+    let to = line.length;
+    if (from < to && !isBlank(line.charCodeAt(from)))
+        return null;
+    while (from < to && isBlank(line.charCodeAt(from)))
+        from += 1;
+    while (to > from && isBlank(line.charCodeAt(to - 1)))
+        to -= 1;
+    const raw = line.slice(from, to);
+    if (raw.includes('\u2028') || raw.includes('\u2029'))
+        return null;
+    return { level, text: stripClosingHashes(raw).trim() };
+}
+function stripClosingHashes(text) {
+    let hashes = text.length;
+    while (hashes > 0 && text.charCodeAt(hashes - 1) === 0x23)
+        hashes -= 1;
+    if (hashes === text.length)
+        return text;
+    if (hashes === 0)
+        return '';
+    let gap = hashes;
+    while (gap > 0 && isBlank(text.charCodeAt(gap - 1)))
+        gap -= 1;
+    return gap === hashes ? text : text.slice(0, gap);
 }
 function normalizeContent(content) {
     return content.split('\uFEFF').join('').split('\u0000').join('').replace(/\r\n?/g, '\n');
@@ -162,16 +199,15 @@ export function chunkMarkdown(document, options = {}) {
             lines.push(line);
             continue;
         }
-        const heading = HEADING.exec(line);
+        const heading = parseHeading(line);
         if (!heading) {
             lines.push(line);
             continue;
         }
-        const text = (heading[2] ?? '').replace(/(?:^|[ \t]+)#+[ \t]*$/, '').trim();
+        const { level, text } = heading;
         if (!text)
             continue;
         flush();
-        const level = heading[1]?.length ?? 1;
         while (stack.length > 0 && (stack[stack.length - 1]?.level ?? 0) >= level)
             stack.pop();
         stack.push({ level, text });

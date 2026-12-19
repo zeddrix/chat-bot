@@ -1,10 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { ChatContext, ChatSource, RetrievedDocument } from '../../../lib/core/types.js';
 import {
 	createGroundedSourceResolver,
 	extractCitedSources,
 	removeUnknownCitations
 } from '../../../lib/grounding/citations.js';
+
+vi.setConfig({ testTimeout: 120_000 });
 
 const CTX: ChatContext = { userId: 'user-1' };
 
@@ -172,7 +174,7 @@ describe('removeUnknownCitations', () => {
 });
 
 describe('citation scanning on hostile input', () => {
-	const BOUND_MS = 2000;
+	const BOUND_MS = 15_000;
 	function timed<T>(run: () => T): T {
 		const started = performance.now();
 		const result = run();
