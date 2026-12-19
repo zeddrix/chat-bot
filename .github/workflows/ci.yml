@@ -27,3 +27,4 @@ jobs:
         env:
           CHAT_BOT_REQUIRE_POSTGRES: '1'
       - run: pnpm package
+      - run: pnpm eval:retrieval

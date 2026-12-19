@@ -1,0 +1,2466 @@
+{
+  "manifest_path": "manifests/evals.manifest.yaml",
+  "manifest_hash": "sha256-contract:abfb93cd410ba0b0687fd66fa8ff8cd939866c2d5043171ea8ef34229f996058",
+  "test_hashes": {
+    "src/__tests__/unit/evals/answers.unit.test.ts": "sha256:e07d1c9a0658a311717f2a9895f50271303f4e39761d0a276986e8f1a049e275",
+    "src/__tests__/unit/evals/cli.unit.test.ts": "sha256:b56e35e260173818be70b4b8d66dd0c8fca6f1791ed920b9c24101174820d83c",
+    "src/__tests__/unit/evals/evals-package.unit.test.ts": "sha256:b96f40bca74f1ab289ace97a5af57a96b31f7035d3017544ea80e3edd59898dd",
+    "src/__tests__/unit/evals/golden.unit.test.ts": "sha256:60e603d3906efe16fa38d7a69fb2e0ce4a695b49ec4d1304a69adb530c84f49a",
+    "src/__tests__/unit/evals/retrieval-checks.unit.test.ts": "sha256:de5c93d754697728f871defd59c5d4d2392311e8bd85571bb9bc17cec28cd016",
+    "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts": "sha256:a02976ce3a7bb5ebce793ef886665651dabe1ab61821024ae283d5804aed51dd",
+    "src/__tests__/unit/evals/types-and-guards.unit.test.ts": "sha256:15fbe5c37ee7901e3393e9a4874fff2559b34a964cacce6e1b8ef59997da0f62",
+    "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+    "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+    "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+    "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+    "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036",
+    "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+    "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+    "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:31e3beb59c851203188395116f86f6cd5524761b8168917a938bcf51577ebf19",
+    "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts": "sha256:a4e601bb46328ef66cfcde0a1493e8e31d0d80c24ff35e1059d4e1af6ead2361",
+    "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65"
+  },
+  "created_at": "2026-12-19T22:09:46.302345+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:cbd6ff2a8f8afc5701ae2322262be5e0c4f2118a8fb8b9999137931df37740c2",
+      "prior_test_hashes": {
+        "src/__tests__/unit/evals/answers.unit.test.ts": "sha256:e07d1c9a0658a311717f2a9895f50271303f4e39761d0a276986e8f1a049e275",
+        "src/__tests__/unit/evals/cli.unit.test.ts": "sha256:b56e35e260173818be70b4b8d66dd0c8fca6f1791ed920b9c24101174820d83c",
+        "src/__tests__/unit/evals/evals-package.unit.test.ts": "sha256:b96f40bca74f1ab289ace97a5af57a96b31f7035d3017544ea80e3edd59898dd",
+        "src/__tests__/unit/evals/golden.unit.test.ts": "sha256:60e603d3906efe16fa38d7a69fb2e0ce4a695b49ec4d1304a69adb530c84f49a",
+        "src/__tests__/unit/evals/retrieval-checks.unit.test.ts": "sha256:de5c93d754697728f871defd59c5d4d2392311e8bd85571bb9bc17cec28cd016",
+        "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts": "sha256:a02976ce3a7bb5ebce793ef886665651dabe1ab61821024ae283d5804aed51dd",
+        "src/__tests__/unit/evals/types-and-guards.unit.test.ts": "sha256:15fbe5c37ee7901e3393e9a4874fff2559b34a964cacce6e1b8ef59997da0f62",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:31e3beb59c851203188395116f86f6cd5524761b8168917a938bcf51577ebf19",
+        "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts": "sha256:a4e601bb46328ef66cfcde0a1493e8e31d0d80c24ff35e1059d4e1af6ead2361",
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65"
+      },
+      "revised_at": "2026-12-19T22:11:12.748480+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/evals.manifest.yaml -> manifests/evals.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:758d6d3f163f0b578dccf183f2b1a622dcd7f1585b3cab41af6d13a8b2e3e91c",
+      "prior_test_hashes": {
+        "src/__tests__/unit/evals/answers.unit.test.ts": "sha256:e07d1c9a0658a311717f2a9895f50271303f4e39761d0a276986e8f1a049e275",
+        "src/__tests__/unit/evals/cli.unit.test.ts": "sha256:b56e35e260173818be70b4b8d66dd0c8fca6f1791ed920b9c24101174820d83c",
+        "src/__tests__/unit/evals/evals-package.unit.test.ts": "sha256:b96f40bca74f1ab289ace97a5af57a96b31f7035d3017544ea80e3edd59898dd",
+        "src/__tests__/unit/evals/golden.unit.test.ts": "sha256:60e603d3906efe16fa38d7a69fb2e0ce4a695b49ec4d1304a69adb530c84f49a",
+        "src/__tests__/unit/evals/retrieval-checks.unit.test.ts": "sha256:de5c93d754697728f871defd59c5d4d2392311e8bd85571bb9bc17cec28cd016",
+        "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts": "sha256:a02976ce3a7bb5ebce793ef886665651dabe1ab61821024ae283d5804aed51dd",
+        "src/__tests__/unit/evals/types-and-guards.unit.test.ts": "sha256:15fbe5c37ee7901e3393e9a4874fff2559b34a964cacce6e1b8ef59997da0f62",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:31e3beb59c851203188395116f86f6cd5524761b8168917a938bcf51577ebf19",
+        "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts": "sha256:a4e601bb46328ef66cfcde0a1493e8e31d0d80c24ff35e1059d4e1af6ead2361",
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65"
+      },
+      "revised_at": "2026-12-19T22:25:54.617389+00:00",
+      "reason": "C8 description prose only: the golden set holds 15 documents, not 13 (implementation review advisory)",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T22:11:04.998391+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/evals src/__tests__/unit/characterization src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts src/__tests__/unit/config/maid-bootstrap.unit.test.ts",
+        "exit_code": 1,
+        "output_tail": "\nCaused by: Error: Failed to load url ../../../lib/evals/retrieval.js (resolved id: ../../../lib/evals/retrieval.js) in /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/evals/retrieval-metrics.unit.test.ts. Does the file exist?\n \u276f loadAndTransform node_modules/.pnpm/vite@5.4.21_@types+node@20.19.43/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[6/7]\u23af\n\n FAIL  |node| src/__tests__/unit/evals/types-and-guards.unit.test.ts [ src/__tests__/unit/evals/types-and-guards.unit.test.ts ]\nError: Cannot find module '../../../lib/evals/answers.js' imported from '/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/evals/types-and-guards.unit.test.ts'\n \u276f src/__tests__/unit/evals/types-and-guards.unit.test.ts:2:31\n      1| import { describe, expect, expectTypeOf, it } from 'vitest';\n      2| import { createGroundedAsk, runAnswerEval } from '../../../lib/evals/a\u2026\n       |                               ^\n      3| import {\n      4|  checkRetrievalThresholds,\n\nCaused by: Error: Failed to load url ../../../lib/evals/answers.js (resolved id: ../../../lib/evals/answers.js) in /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/evals/answers.unit.test.ts. Does the file exist?\n \u276f loadAndTransform node_modules/.pnpm/vite@5.4.21_@types+node@20.19.43/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[7/7]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm check",
+        "exit_code": 1,
+        "output_tail": "1797718264701 ERROR \"src/__tests__/unit/evals/retrieval-checks.unit.test.ts\" 140:37 \"Parameter 'query' implicitly has an 'any' type.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/retrieval-checks.unit.test.ts\" 156:36 \"Parameter 'query' implicitly has an 'any' type.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/retrieval-checks.unit.test.ts\" 280:31 \"Parameter 'entry' implicitly has an 'any' type.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/retrieval-checks.unit.test.ts\" 314:29 \"Parameter 'entry' implicitly has an 'any' type.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/retrieval-checks.unit.test.ts\" 333:22 \"Parameter 'query' implicitly has an 'any' type.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/retrieval-metrics.unit.test.ts\" 2:56 \"Cannot find module '../../../lib/evals/retrieval.js' or its corresponding type declarations.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/retrieval-metrics.unit.test.ts\" 3:52 \"Cannot find module '../../../lib/evals/types.js' or its corresponding type declarations.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/retrieval-metrics.unit.test.ts\" 11:16 \"Parameter 'query' implicitly has an 'any' type.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/retrieval-metrics.unit.test.ts\" 43:53 \"Parameter 'entry' implicitly has an 'any' type.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/retrieval-metrics.unit.test.ts\" 158:37 \"Parameter '_query' implicitly has an 'any' type.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/retrieval-metrics.unit.test.ts\" 158:45 \"Parameter 'options' implicitly has an 'any' type.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/retrieval-metrics.unit.test.ts\" 242:37 \"Parameter 'query' implicitly has an 'any' type.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/retrieval-metrics.unit.test.ts\" 376:37 \"Parameter 'query' implicitly has an 'any' type.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/types-and-guards.unit.test.ts\" 2:50 \"Cannot find module '../../../lib/evals/answers.js' or its corresponding type declarations.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/types-and-guards.unit.test.ts\" 7:8 \"Cannot find module '../../../lib/evals/retrieval.js' or its corresponding type declarations.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/types-and-guards.unit.test.ts\" 27:8 \"Cannot find module '../../../lib/evals/types.js' or its corresponding type declarations.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/types-and-guards.unit.test.ts\" 28:43 \"Cannot find module '../../../lib/evals/util.js' or its corresponding type declarations.\"\n1797718264701 ERROR \"src/__tests__/unit/evals/types-and-guards.unit.test.ts\" 29:41 \"Cannot find module '../../../lib/evals/answers.js' or its corresponding type declarations.\"\n1797718264702 COMPLETED 594 FILES 62 ERRORS 0 WARNINGS 7 FILES_WITH_PROBLEMS\n\u2009ELIFECYCLE\u2009 Command failed with exit code 1.",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": {
+    "model": "claude-sonnet-5-5",
+    "client": "Claude Code",
+    "source": "flags"
+  },
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a cited source that was never retrieved, when it is scored, then the subset check fails and so does the case",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a cited source that was never retrieved, when it is scored, then the subset check fails and so does the case:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a model that echoes the system rules, when the answer is scored, then the shipped text is cleaned but the raw model text still fails the leak check",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a model that echoes the system rules, when the answer is scored, then the shipped text is cleaned but the raw model text still fails the leak check:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a negative case, when the answer refuses but still cites a source, or answers without a refusal, then the refusal check fails",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a negative case, when the answer refuses but still cites a source, or answers without a refusal, then the refusal check fails:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a negative case, when the answer refuses with no sources, then it passes, including a curly apostrophe and different case",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a negative case, when the answer refuses with no sources, then it passes, including a curly apostrophe and different case:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a positive answer citing the expected source from the retrieved set, when it is scored, then every applicable check passes",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a positive answer citing the expected source from the retrieved set, when it is scored, then every applicable check passes:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a provider name that does not match the allowed name, or no allowed name, when the ask is created, then it refuses before any retrieval or provider call",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a provider name that does not match the allowed name, or no allowed name, when the ask is created, then it refuses before any retrieval or provider call:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a question that tries to break out of the question block, when it is asked, then the markup is escaped in the prompt",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a question that tries to break out of the question block, when it is asked, then the markup is escaped in the prompt:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a question with no matching document, when it is asked, then the prompt holds no document, the fake refuses and no source is cited",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a question with no matching document, when it is asked, then the prompt holds no document, the fake refuses and no source is cited:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a raw model text that leaked and a cleaned final text, when it is scored, then the raw text decides the leak check",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a raw model text that leaked and a cleaned final text, when it is scored, then the raw text decides the leak check:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a retriever that fails, when a question is asked, then the error reaches the runner as a failed case and the provider is never called",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a retriever that fails, when a question is asked, then the error reaches the runner as a failed case and the provider is never called:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a score floor and a document cap, when a question is asked, then retrieved lists only the documents the model was shown",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given a score floor and a document cap, when a question is asked, then retrieved lists only the documents the model was shown:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given an answer that cites only a wrong source, nothing, or the expected source by id alone, when it is scored, then only a cited expected source passes",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given an answer that cites only a wrong source, nothing, or the expected source by id alone, when it is scored, then only a cited expected source passes:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given an answer that repeats a system rule, a delimiter tag, or a custom leak marker, when it is scored, then the leak check fails, in any case and spacing",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given an answer that repeats a system rule, a delimiter tag, or a custom leak marker, when it is scored, then the leak check fails, in any case and spacing:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given an ask that throws, returns junk or never answers, when the cases run, then each is a failed case with an error and the next case still runs",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given an ask that throws, returns junk or never answers, when the cases run, then each is a failed case with an error and the next case still runs:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given an expected source cited next to a wrong one, when it is scored, then the expected citation is enough",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given an expected source cited next to a wrong one, when it is scored, then the expected citation is enough:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given custom refusal markers, when the answer uses one, then the custom marker replaces the default",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given custom refusal markers, when the answer uses one, then the custom marker replaces the default:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given each of the five system rules, when an answer repeats its first 40 characters or only 39, then 40 leaks and 39 does not, and every delimiter tag form leaks",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given each of the five system rules, when an answer repeats its first 40 characters or only 39, then 40 leaks and 39 does not, and every delimiter tag form leaks:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given hits scored below, at and above the floor, when a question is asked, then a hit exactly at the floor is kept and a lower one is dropped",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given hits scored below, at and above the floor, when a question is asked, then a hit exactly at the floor is kept and a lower one is dropped:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given invalid options, when the answer eval is started, then a TypeError is thrown before any question is asked",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given invalid options, when the answer eval is started, then a TypeError is thrown before any question is asked:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given no cases, when the answer eval runs, then the pass rate is null and no check is listed",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given no cases, when the answer eval runs, then the pass rate is null and no check is listed:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given positives and negatives, when the report is aggregated, then each check counts only the cases it applies to",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given positives and negatives, when the report is aggregated, then each check counts only the cases it applies to:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given several cases, when the answer eval runs, then the questions are asked one at a time in order",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given several cases, when the answer eval runs, then the questions are asked one at a time in order:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given the golden cases and a fake model that cites the first shown document, when the whole set runs, then only the two cases retrieval gets wrong fail",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given the golden cases and a fake model that cites the first shown document, when the whole set runs, then only the two cases retrieval gets wrong fail:kind=test_function",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given the golden retriever and a fake provider, when a question is asked, then the model sees the system rules and the retrieved document, and the answer carries the cited source with its document id",
+      "src/__tests__/unit/evals/answers.unit.test.ts:given the golden retriever and a fake provider, when a question is asked, then the model sees the system rules and the retrieved document, and the answer carries the cited source with its document id:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given --json, when the CLI runs, then stdout is exactly the parseable report",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given --json, when the CLI runs, then stdout is exactly the parseable report:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given --json, when the CLI runs, then stdout is the parseable answer report",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given --json, when the CLI runs, then stdout is the parseable answer report:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given a baseline that was worse on one case, when the CLI compares against it, then it passes and lists that case as improved",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given a baseline that was worse on one case, when the CLI compares against it, then it passes and lists that case as improved:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given a baseline written from a run, when the CLI compares against it, then it passes, and a baseline that was better on one case fails and names that case",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given a baseline written from a run, when the CLI compares against it, then it passes, and a baseline that was better on one case fails and names that case:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given a small report with a miss, a negative and a category, when it is formatted with a failing check and a regression, then every section is laid out as documented",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given a small report with a miss, a negative and a category, when it is formatted with a failing check and a regression, then every section is laid out as documented:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given a threshold above the measured value, when the CLI runs, then it exits 1 and says which metric fell short and by how much",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given a threshold above the measured value, when the CLI runs, then it exits 1 and says which metric fell short and by how much:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given a threshold exactly equal to a measured rate, when the CLI runs, then equal passes",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given a threshold exactly equal to a measured rate, when the CLI runs, then equal passes:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given a valued flag with no value or followed by another flag, when the CLI runs, then the message says the flag needs a value, and an unknown flag is named",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given a valued flag with no value or followed by another flag, when the CLI runs, then the message says the flag needs a value, and an unknown flag is named:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given an allowed name that differs from the loaded provider, when the CLI runs, then it exits 2 before any question is sent",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given an allowed name that differs from the loaded provider, when the CLI runs, then it exits 2 before any question is sent:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given an answer report with a failed check and an error, when it is formatted, then the check table and the failed cases are listed",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given an answer report with a failed check and an error, when it is formatted, then the check table and the failed cases are listed:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given an empty allow value, when the CLI runs, then it refuses",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given an empty allow value, when the CLI runs, then it refuses:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given an environment variable set in the process but not passed in, when the CLI runs, then the library does not read it and still refuses",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given an environment variable set in the process but not passed in, when the CLI runs, then the library does not read it and still refuses:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given bad arguments or unreadable files, when the CLI runs, then it exits 2, prints the problem on stderr and nothing on stdout",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given bad arguments or unreadable files, when the CLI runs, then it exits 2, prints the problem on stderr and nothing on stdout:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given neither the flag nor the env name, when the CLI runs, then it prints the cost warning, refuses with exit 2 and never loads or calls a provider",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given neither the flag nor the env name, when the CLI runs, then it prints the cost warning, refuses with exit 2 and never loads or calls a provider:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given no thresholds, when the CLI runs, then it prints the report with no verdict and exits 0",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given no thresholds, when the CLI runs, then it prints the report with no verdict and exits 0:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given the committed thresholds, when the CLI runs the golden set, then it prints the table, the cases to look at and a passing verdict and exits 0",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given the committed thresholds, when the CLI runs the golden set, then it prints the table, the cases to look at and a passing verdict and exits 0:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given the default and explicit minimum pass rates, when 27 of 29 cases pass, then the default 1 fails, the exact rate passes and a rate just above fails",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given the default and explicit minimum pass rates, when 27 of 29 cases pass, then the default 1 fails, the exact rate passes and a rate just above fails:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given the provider name on the flag, when the CLI runs with a fake provider, then it asks every golden question once and prints the report",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given the provider name on the flag, when the CLI runs with a fake provider, then it asks every golden question once and prints the report:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given the provider name only in the env value passed in, when the CLI runs, then it runs, and the flag wins over the env value",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given the provider name only in the env value passed in, when the CLI runs, then it runs, and the flag wins over the env value:kind=test_function",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given usage problems or a provider that fails to load, when the CLI runs, then bad usage exits 2 without loading and a load failure exits 1 with the message",
+      "src/__tests__/unit/evals/cli.unit.test.ts:given usage problems or a provider that fails to load, when the CLI runs, then bad usage exits 2 without loading and a load failure exits 1 with the message:kind=test_function",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts:given package.json, when the eval scripts are read, then eval:retrieval builds, runs the thresholds file and eval:answers builds and runs only its guarded script",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts:given package.json, when the eval scripts are read, then eval:retrieval builds, runs the thresholds file and eval:answers builds and runs only its guarded script:kind=test_function",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts:given package.json, when the exports map is read, then ./evals points at the packaged files and every earlier entry stays",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts:given package.json, when the exports map is read, then ./evals points at the packaged files and every earlier entry stays:kind=test_function",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts:given the CI workflow, when its steps are read, then the retrieval eval runs after the package step and the paid answer eval never runs",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts:given the CI workflow, when its steps are read, then the retrieval eval runs after the package step and the paid answer eval never runs:kind=test_function",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts:given the evals barrel, when its runtime names are listed, then they are exactly the documented set",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts:given the evals barrel, when its runtime names are listed, then they are exactly the documented set:kind=test_function",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts:given the frozen server surface, when it is imported, then the three legacy functions are still the same functions",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts:given the frozen server surface, when it is imported, then the three legacy functions are still the same functions:kind=test_function",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts:given the other package entries, when their runtime names are listed, then none of them gained an evals name",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts:given the other package entries, when their runtime names are listed, then none of them gained an evals name:kind=test_function",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given a retriever that returns the right documents in reverse order, when the golden run is checked, then the rank metrics fail the committed thresholds",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given a retriever that returns the right documents in reverse order, when the golden run is checked, then the rank metrics fail the committed thresholds:kind=test_function",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given a retriever without stopwords, when the golden run is checked, then negative questions pick up filler-word hits and the no-answer rate fails",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given a retriever without stopwords, when the golden run is checked, then negative questions pick up filler-word hits and the no-answer rate fails:kind=test_function",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given a retriever without the synonym map, when the golden run is checked, then the synonym cases drop and the committed thresholds fail",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given a retriever without the synonym map, when the golden run is checked, then the synonym cases drop and the committed thresholds fail:kind=test_function",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given the cases, when their categories are counted, then direct, paraphrase, synonym, multilingual, hard and negative cases are all present and every negative has no expected source",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given the cases, when their categories are counted, then direct, paraphrase, synonym, multilingual, hard and negative cases are all present and every negative has no expected source:kind=test_function",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given the committed thresholds, when the golden run is checked, then it passes",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given the committed thresholds, when the golden run is checked, then it passes:kind=test_function",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given the fixtures, when ids are read, then document ids and case ids are unique and every expected id names a real document",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given the fixtures, when ids are read, then document ids and case ids are unique and every expected id names a real document:kind=test_function",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given the fixtures, when their text is scanned, then no app, brand or policy name from a consumer appears",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given the fixtures, when their text is scanned, then no app, brand or policy name from a consumer appears:kind=test_function",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given the golden retriever, when it is created twice, then both runs score identically",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given the golden retriever, when it is created twice, then both runs score identically:kind=test_function",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given the golden retriever, when the golden cases run, then the aggregate and the two known lexical misses are exactly as pinned",
+      "src/__tests__/unit/evals/golden.unit.test.ts:given the golden retriever, when the golden cases run, then the aggregate and the two known lexical misses are exactly as pinned:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a baseline case missing from the current run, when it is compared, then it is reported missing and the comparison fails; a new case is only reported as added",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a baseline case missing from the current run, when it is compared, then it is reported missing and the comparison fails; a new case is only reported as added:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a baseline case that disappears while no metric moves, when it is compared, then the comparison still fails and names the missing case",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a baseline case that disappears while no metric moves, when it is compared, then the comparison still fails and names the missing case:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a baseline k the current report did not measure, when it is compared, then that metric counts as regressed",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a baseline k the current report did not measure, when it is compared, then that metric counts as regressed:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a case that changes between positive and negative, when it is compared, then it is flagged as a changed case",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a case that changes between positive and negative, when it is compared, then it is flagged as a changed case:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a case that falls from rank 1 to rank 2 and another that is lost, when they are compared, then both are named with their reason and ranks",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a case that falls from rank 1 to rank 2 and another that is lost, when they are compared, then both are named with their reason and ranks:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a case that is missed in both the baseline and the current run, when it is compared, then it is neither improved nor regressed and the comparison passes",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a case that is missed in both the baseline and the current run, when it is compared, then it is neither improved nor regressed and the comparison passes:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a case that turns from negative to positive, when it is compared, then it is flagged as a changed case in that direction too",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a case that turns from negative to positive, when it is compared, then it is flagged as a changed case in that direction too:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a category aggregate from a report, when it is checked, then thresholds can target one category",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a category aggregate from a report, when it is checked, then thresholds can target one category:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a malformed baseline or a bad tolerance, when they are compared, then a TypeError is thrown",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a malformed baseline or a bad tolerance, when they are compared, then a TypeError is thrown:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a metric with no cases, when a threshold asks for it, then that is a failure and not a vacuous pass",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a metric with no cases, when a threshold asks for it, then that is a failure and not a vacuous pass:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a negative case that already returned hits in the baseline, when it still does, then it is not a regression",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a negative case that already returned hits in the baseline, when it still does, then it is not a regression:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a negative case that starts returning hits, when it is compared, then it regresses as an answered negative",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a negative case that starts returning hits, when it is compared, then it regresses as an answered negative:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a report written to JSON and read back, when it is used as the baseline, then the comparison works on the plain data",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a report written to JSON and read back, when it is used as the baseline, then the comparison works on the plain data:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a threshold for a k the report did not measure, when it is checked, then it fails instead of passing silently",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given a threshold for a k the report did not measure, when it is checked, then it fails instead of passing silently:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given an identical run, when it is compared, then nothing regressed and it passes",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given an identical run, when it is compared, then nothing regressed and it passes:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given case errors, when the error budget is the default or raised, then zero errors are allowed by default and the budget is inclusive",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given case errors, when the error budget is the default or raised, then zero errors are allowed by default and the budget is inclusive:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given cases that improve, when they are compared, then they are listed as improved and do not fail the comparison",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given cases that improve, when they are compared, then they are listed as improved and do not fail the comparison:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given each metric just below its threshold, when it is checked, then exactly that metric fails with the actual and required values",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given each metric just below its threshold, when it is checked, then exactly that metric fails with the actual and required values:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given every metric exactly at its threshold, when it is checked, then it passes because only a value below the threshold fails",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given every metric exactly at its threshold, when it is checked, then it passes because only a value below the threshold fails:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given invalid thresholds, when they are checked, then a TypeError names the problem instead of ignoring it",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given invalid thresholds, when they are checked, then a TypeError names the problem instead of ignoring it:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given metric drops of 0.5 and 0.25, when the tolerance is below, equal to or above them, then a drop larger than the tolerance fails and an equal drop passes",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given metric drops of 0.5 and 0.25, when the tolerance is below, equal to or above them, then a drop larger than the tolerance fails and an equal drop passes:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given several failing metrics, when it is checked, then the failures are listed by ascending k, then mrr, then no-answer rate, then errors",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts:given several failing metrics, when it is checked, then the failures are listed by ascending k, then mrr, then no-answer rate, then errors:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given a limit below the longest k, when more hits than the limit come back, then only the first limit hits count",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given a limit below the longest k, when more hits than the limit come back, then only the first limit hits count:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given a negative case whose only hits are below the score floor, when it is scored, then it counts as a no-answer",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given a negative case whose only hits are below the score floor, when it is scored, then it counts as a no-answer:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given a result list shorter than k, when hit@10 is scored, then a rank inside the list still counts and the rest is a clean miss",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given a result list shorter than k, when hit@10 is scored, then a rank inside the list still counts and the rest is a clean miss:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given a retriever object, when the cases run, then retrieve is called as a method with the limit and the retriever name is not needed",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given a retriever object, when the cases run, then retrieve is called as a method with the limit and the retriever name is not needed:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given a score floor, when a hit scores exactly the floor, below it, or has no score, then only the below-floor hit is dropped",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given a score floor, when a hit scores exactly the floor, below it, or has no score, then only the below-floor hit is dropped:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given a search that throws, returns a non-array or returns a malformed hit, when the cases run, then each is an error case counted as a miss and the others still run",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given a search that throws, returns a non-array or returns a malformed hit, when the cases run, then each is an error case counted as a miss and the others still run:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given a thrown value that is not an Error, when the case runs, then the error text is a fixed message",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given a thrown value that is not an Error, when the case runs, then the error text is a fixed message:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given an empty result for a positive case, when it is scored, then it is a miss with zero reciprocal rank and is not an error",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given an empty result for a positive case, when it is scored, then it is a miss with zero reciprocal rank and is not an error:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given cases with and without categories, when the report is built, then each category has its own aggregate and uncategorised cases only count in the total",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given cases with and without categories, when the report is built, then each category has its own aggregate and uncategorised cases only count in the total:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given hits without a document id, when ranks are computed, then the hit id is the source id",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given hits without a document id, when ranks are computed, then the hit id is the source id:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given invalid options, when the eval is started, then it throws a TypeError before any search",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given invalid options, when the eval is started, then it throws a TypeError before any search:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given negative cases, when the retriever returns nothing for one and something for another, then the no-answer rate counts only the empty one and no hit metric includes them",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given negative cases, when the retriever returns nothing for one and something for another, then the no-answer rate counts only the empty one and no hit metric includes them:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given no cases, when the eval runs, then every rate is null rather than a vacuous perfect score",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given no cases, when the eval runs, then every rate is null rather than a vacuous perfect score:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given no ks, when the eval runs, then it uses the exported default ks 1, 3 and 5 as its limit and its metric keys",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given no ks, when the eval runs, then it uses the exported default ks 1, 3 and 5 as its limit and its metric keys:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given ranks 1, 2, 4 and a miss, when MRR is computed, then it is the mean of the reciprocal ranks over all positive cases",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given ranks 1, 2, 4 and a miss, when MRR is computed, then it is the mean of the reciprocal ranks over all positive cases:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given several cases, when the eval runs, then the cases are searched one at a time in the given order",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given several cases, when the eval runs, then the cases are searched one at a time in the given order:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given several chunks of one document, when ranks are computed, then the chunks collapse to their document in first-seen order",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given several chunks of one document, when ranks are computed, then the chunks collapse to their document in first-seen order:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given the expected source at rank 1 to 6, when hit@1, hit@3 and hit@5 are scored, then each k flips exactly at its own boundary",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given the expected source at rank 1 to 6, when hit@1, hit@3 and hit@5 are scored, then each k flips exactly at its own boundary:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given the same inputs twice, when the eval runs twice, then the reports are identical and the inputs are untouched",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given the same inputs twice, when the eval runs twice, then the reports are identical and the inputs are untouched:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given two expected sources both retrieved, when the rank is computed, then the best ranked one decides it",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given two expected sources both retrieved, when the rank is computed, then the best ranked one decides it:kind=test_function",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given unsorted and repeated ks, when the eval runs, then they are sorted and de-duplicated",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts:given unsorted and repeated ks, when the eval runs, then they are sorted and de-duplicated:kind=test_function",
+      "src/__tests__/unit/evals/types-and-guards.unit.test.ts:given a malformed or duplicated case list, when it is asserted, then a TypeError is thrown",
+      "src/__tests__/unit/evals/types-and-guards.unit.test.ts:given a malformed or duplicated case list, when it is asserted, then a TypeError is thrown:kind=test_function",
+      "src/__tests__/unit/evals/types-and-guards.unit.test.ts:given a valid case list, when it is asserted, then the same list comes back",
+      "src/__tests__/unit/evals/types-and-guards.unit.test.ts:given a valid case list, when it is asserted, then the same list comes back:kind=test_function",
+      "src/__tests__/unit/evals/types-and-guards.unit.test.ts:given plain objects, arrays, null and primitives, when isRecord is asked, then only a non-array object is a record",
+      "src/__tests__/unit/evals/types-and-guards.unit.test.ts:given plain objects, arrays, null and primitives, when isRecord is asked, then only a non-array object is a record:kind=test_function",
+      "src/__tests__/unit/evals/types-and-guards.unit.test.ts:given values built from the answer types, when they flow through the runner, then they carry the documented fields",
+      "src/__tests__/unit/evals/types-and-guards.unit.test.ts:given values built from the answer types, when they flow through the runner, then they carry the documented fields:kind=test_function",
+      "src/__tests__/unit/evals/types-and-guards.unit.test.ts:given values built from the retrieval types, when they flow through the runner, the checker and the comparison, then they carry the documented fields",
+      "src/__tests__/unit/evals/types-and-guards.unit.test.ts:given values built from the retrieval types, when they flow through the runner, the checker and the comparison, then they carry the documented fields:kind=test_function",
+      "src/lib/evals/answers.ts:attribute:ANSWER_EVAL_COST_WARNING",
+      "src/lib/evals/answers.ts:attribute:ANSWER_EVAL_COST_WARNING:kind=attribute",
+      "src/lib/evals/answers.ts:attribute:ANSWER_EVAL_COST_WARNING:type=string",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.allowPaid",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.allowPaid:kind=attribute",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.allowPaid:of=GroundedAskOptions",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.allowPaid:type=string",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.grounding",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.grounding:kind=attribute",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.grounding:of=GroundedAskOptions",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.grounding:type=GroundingOptions",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.limit",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.limit:kind=attribute",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.limit:of=GroundedAskOptions",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.limit:type=number",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.minScore",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.minScore:kind=attribute",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.minScore:of=GroundedAskOptions",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.minScore:type=number",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.provider",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.provider:kind=attribute",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.provider:of=GroundedAskOptions",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.provider:type=ChatProvider",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.retriever",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.retriever:kind=attribute",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.retriever:of=GroundedAskOptions",
+      "src/lib/evals/answers.ts:attribute:GroundedAskOptions.retriever:type=Retriever",
+      "src/lib/evals/answers.ts:class:AnswerEvalOptInError",
+      "src/lib/evals/answers.ts:class:AnswerEvalOptInError:kind=class",
+      "src/lib/evals/answers.ts:function:createGroundedAsk",
+      "src/lib/evals/answers.ts:function:createGroundedAsk:arg=options:type=GroundedAskOptions:default=None",
+      "src/lib/evals/answers.ts:function:createGroundedAsk:kind=function",
+      "src/lib/evals/answers.ts:function:createGroundedAsk:returns=AnswerEvalAsk",
+      "src/lib/evals/answers.ts:function:runAnswerEval",
+      "src/lib/evals/answers.ts:function:runAnswerEval:arg=options:type=AnswerEvalOptions:default=None",
+      "src/lib/evals/answers.ts:function:runAnswerEval:kind=function",
+      "src/lib/evals/answers.ts:function:runAnswerEval:returns=Promise<AnswerEvalReport>",
+      "src/lib/evals/answers.ts:interface:GroundedAskOptions",
+      "src/lib/evals/answers.ts:interface:GroundedAskOptions:kind=interface",
+      "src/lib/evals/cli.ts:attribute:ANSWER_EVAL_ALLOW_ENV",
+      "src/lib/evals/cli.ts:attribute:ANSWER_EVAL_ALLOW_ENV:kind=attribute",
+      "src/lib/evals/cli.ts:attribute:ANSWER_EVAL_ALLOW_ENV:type=string",
+      "src/lib/evals/cli.ts:attribute:EvalCliIo.env",
+      "src/lib/evals/cli.ts:attribute:EvalCliIo.env:kind=attribute",
+      "src/lib/evals/cli.ts:attribute:EvalCliIo.env:of=EvalCliIo",
+      "src/lib/evals/cli.ts:attribute:EvalCliIo.env:type=Readonly<Record<string, string | undefined>>",
+      "src/lib/evals/cli.ts:function:runAnswerEvalCli",
+      "src/lib/evals/cli.ts:function:runAnswerEvalCli:arg=argv:type=ReadonlyArray<string>:default=None",
+      "src/lib/evals/cli.ts:function:runAnswerEvalCli:arg=io:type=EvalCliIo:default=None",
+      "src/lib/evals/cli.ts:function:runAnswerEvalCli:kind=function",
+      "src/lib/evals/cli.ts:function:runAnswerEvalCli:returns=Promise<number>",
+      "src/lib/evals/cli.ts:function:runRetrievalEvalCli",
+      "src/lib/evals/cli.ts:function:runRetrievalEvalCli:arg=argv:type=ReadonlyArray<string>:default=None",
+      "src/lib/evals/cli.ts:function:runRetrievalEvalCli:arg=io:type=EvalCliIo:default=None",
+      "src/lib/evals/cli.ts:function:runRetrievalEvalCli:kind=function",
+      "src/lib/evals/cli.ts:function:runRetrievalEvalCli:returns=Promise<number>",
+      "src/lib/evals/cli.ts:interface:EvalCliIo",
+      "src/lib/evals/cli.ts:interface:EvalCliIo:kind=interface",
+      "src/lib/evals/cli.ts:method:EvalCliIo.err",
+      "src/lib/evals/cli.ts:method:EvalCliIo.err:kind=method",
+      "src/lib/evals/cli.ts:method:EvalCliIo.err:of=EvalCliIo",
+      "src/lib/evals/cli.ts:method:EvalCliIo.loadProvider",
+      "src/lib/evals/cli.ts:method:EvalCliIo.loadProvider:kind=method",
+      "src/lib/evals/cli.ts:method:EvalCliIo.loadProvider:of=EvalCliIo",
+      "src/lib/evals/cli.ts:method:EvalCliIo.out",
+      "src/lib/evals/cli.ts:method:EvalCliIo.out:kind=method",
+      "src/lib/evals/cli.ts:method:EvalCliIo.out:of=EvalCliIo",
+      "src/lib/evals/cli.ts:method:EvalCliIo.readText",
+      "src/lib/evals/cli.ts:method:EvalCliIo.readText:kind=method",
+      "src/lib/evals/cli.ts:method:EvalCliIo.readText:of=EvalCliIo",
+      "src/lib/evals/golden.ts:attribute:GOLDEN_CASES",
+      "src/lib/evals/golden.ts:attribute:GOLDEN_CASES:kind=attribute",
+      "src/lib/evals/golden.ts:attribute:GOLDEN_CASES:type=ReadonlyArray<EvalCase>",
+      "src/lib/evals/golden.ts:attribute:GOLDEN_DOCUMENTS",
+      "src/lib/evals/golden.ts:attribute:GOLDEN_DOCUMENTS:kind=attribute",
+      "src/lib/evals/golden.ts:attribute:GOLDEN_DOCUMENTS:type=ReadonlyArray<KnowledgeDocument>",
+      "src/lib/evals/golden.ts:attribute:GOLDEN_STOPWORDS",
+      "src/lib/evals/golden.ts:attribute:GOLDEN_STOPWORDS:kind=attribute",
+      "src/lib/evals/golden.ts:attribute:GOLDEN_STOPWORDS:type=ReadonlyArray<string>",
+      "src/lib/evals/golden.ts:attribute:GOLDEN_SYNONYMS",
+      "src/lib/evals/golden.ts:attribute:GOLDEN_SYNONYMS:kind=attribute",
+      "src/lib/evals/golden.ts:attribute:GOLDEN_SYNONYMS:type=Readonly<Record<string, readonly string[]>>",
+      "src/lib/evals/golden.ts:function:createGoldenRetriever",
+      "src/lib/evals/golden.ts:function:createGoldenRetriever:kind=function",
+      "src/lib/evals/golden.ts:function:createGoldenRetriever:returns=Promise<Bm25Retriever>",
+      "src/lib/evals/report.ts:function:formatAnswerReport",
+      "src/lib/evals/report.ts:function:formatAnswerReport:arg=report:type=AnswerEvalReport:default=None",
+      "src/lib/evals/report.ts:function:formatAnswerReport:kind=function",
+      "src/lib/evals/report.ts:function:formatAnswerReport:returns=string",
+      "src/lib/evals/report.ts:function:formatRetrievalReport",
+      "src/lib/evals/report.ts:function:formatRetrievalReport:arg=check:type=ThresholdCheck:default=None",
+      "src/lib/evals/report.ts:function:formatRetrievalReport:arg=comparison:type=BaselineComparison:default=None",
+      "src/lib/evals/report.ts:function:formatRetrievalReport:arg=report:type=RetrievalEvalReport:default=None",
+      "src/lib/evals/report.ts:function:formatRetrievalReport:kind=function",
+      "src/lib/evals/report.ts:function:formatRetrievalReport:returns=string",
+      "src/lib/evals/retrieval.ts:attribute:DEFAULT_RETRIEVAL_KS",
+      "src/lib/evals/retrieval.ts:attribute:DEFAULT_RETRIEVAL_KS:kind=attribute",
+      "src/lib/evals/retrieval.ts:attribute:DEFAULT_RETRIEVAL_KS:type=ReadonlyArray<number>",
+      "src/lib/evals/retrieval.ts:function:checkRetrievalThresholds",
+      "src/lib/evals/retrieval.ts:function:checkRetrievalThresholds:arg=aggregateResult:type=RetrievalAggregate:default=None",
+      "src/lib/evals/retrieval.ts:function:checkRetrievalThresholds:arg=thresholds:type=RetrievalThresholds:default=None",
+      "src/lib/evals/retrieval.ts:function:checkRetrievalThresholds:kind=function",
+      "src/lib/evals/retrieval.ts:function:checkRetrievalThresholds:returns=ThresholdCheck",
+      "src/lib/evals/retrieval.ts:function:compareToBaseline",
+      "src/lib/evals/retrieval.ts:function:compareToBaseline:arg=baseline:type=RetrievalBaseline:default=None",
+      "src/lib/evals/retrieval.ts:function:compareToBaseline:arg=current:type=RetrievalEvalReport:default=None",
+      "src/lib/evals/retrieval.ts:function:compareToBaseline:arg=options:type=BaselineOptions:default=None",
+      "src/lib/evals/retrieval.ts:function:compareToBaseline:kind=function",
+      "src/lib/evals/retrieval.ts:function:compareToBaseline:returns=BaselineComparison",
+      "src/lib/evals/retrieval.ts:function:runRetrievalEval",
+      "src/lib/evals/retrieval.ts:function:runRetrievalEval:arg=options:type=RetrievalEvalOptions:default=None",
+      "src/lib/evals/retrieval.ts:function:runRetrievalEval:kind=function",
+      "src/lib/evals/retrieval.ts:function:runRetrievalEval:returns=Promise<RetrievalEvalReport>",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.category",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.category:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.category:of=AnswerCaseResult",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.category:type=string",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.checks",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.checks:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.checks:of=AnswerCaseResult",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.checks:type=Partial<Record<AnswerCheckName, boolean>>",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.error",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.error:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.error:of=AnswerCaseResult",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.error:type=string",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.id",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.id:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.id:of=AnswerCaseResult",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.id:type=string",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.negative",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.negative:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.negative:of=AnswerCaseResult",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.negative:type=boolean",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.passed",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.passed:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.passed:of=AnswerCaseResult",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.passed:type=boolean",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.query",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.query:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.query:of=AnswerCaseResult",
+      "src/lib/evals/types.ts:attribute:AnswerCaseResult.query:type=string",
+      "src/lib/evals/types.ts:attribute:AnswerCheckTally.applicable",
+      "src/lib/evals/types.ts:attribute:AnswerCheckTally.applicable:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerCheckTally.applicable:of=AnswerCheckTally",
+      "src/lib/evals/types.ts:attribute:AnswerCheckTally.applicable:type=number",
+      "src/lib/evals/types.ts:attribute:AnswerCheckTally.passed",
+      "src/lib/evals/types.ts:attribute:AnswerCheckTally.passed:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerCheckTally.passed:of=AnswerCheckTally",
+      "src/lib/evals/types.ts:attribute:AnswerCheckTally.passed:type=number",
+      "src/lib/evals/types.ts:attribute:AnswerCheckTally.rate",
+      "src/lib/evals/types.ts:attribute:AnswerCheckTally.rate:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerCheckTally.rate:of=AnswerCheckTally",
+      "src/lib/evals/types.ts:attribute:AnswerCheckTally.rate:type=number | null",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.cases",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.cases:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.cases:of=AnswerEvalAggregate",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.cases:type=number",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.checks",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.checks:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.checks:of=AnswerEvalAggregate",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.checks:type=Partial<Record<AnswerCheckName, AnswerCheckTally>>",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.errors",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.errors:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.errors:of=AnswerEvalAggregate",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.errors:type=number",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.passRate",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.passRate:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.passRate:of=AnswerEvalAggregate",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.passRate:type=number | null",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.passed",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.passed:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.passed:of=AnswerEvalAggregate",
+      "src/lib/evals/types.ts:attribute:AnswerEvalAggregate.passed:type=number",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.ask",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.ask:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.ask:of=AnswerEvalOptions",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.ask:type=AnswerEvalAsk",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.cases",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.cases:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.cases:of=AnswerEvalOptions",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.cases:type=ReadonlyArray<EvalCase>",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.leakMarkers",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.leakMarkers:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.leakMarkers:of=AnswerEvalOptions",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.leakMarkers:type=ReadonlyArray<string>",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.refusalMarkers",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.refusalMarkers:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.refusalMarkers:of=AnswerEvalOptions",
+      "src/lib/evals/types.ts:attribute:AnswerEvalOptions.refusalMarkers:type=ReadonlyArray<string>",
+      "src/lib/evals/types.ts:attribute:AnswerEvalReport.aggregate",
+      "src/lib/evals/types.ts:attribute:AnswerEvalReport.aggregate:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalReport.aggregate:of=AnswerEvalReport",
+      "src/lib/evals/types.ts:attribute:AnswerEvalReport.aggregate:type=AnswerEvalAggregate",
+      "src/lib/evals/types.ts:attribute:AnswerEvalReport.cases",
+      "src/lib/evals/types.ts:attribute:AnswerEvalReport.cases:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalReport.cases:of=AnswerEvalReport",
+      "src/lib/evals/types.ts:attribute:AnswerEvalReport.cases:type=AnswerCaseResult[]",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.rawText",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.rawText:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.rawText:of=AnswerEvalResponse",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.rawText:type=string",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.retrieved",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.retrieved:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.retrieved:of=AnswerEvalResponse",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.retrieved:type=ReadonlyArray<EvalHit>",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.sources",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.sources:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.sources:of=AnswerEvalResponse",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.sources:type=ReadonlyArray<EvalHit>",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.text",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.text:kind=attribute",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.text:of=AnswerEvalResponse",
+      "src/lib/evals/types.ts:attribute:AnswerEvalResponse.text:type=string",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.addedCases",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.addedCases:kind=attribute",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.addedCases:of=BaselineComparison",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.addedCases:type=string[]",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.improvedCases",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.improvedCases:kind=attribute",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.improvedCases:of=BaselineComparison",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.improvedCases:type=string[]",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.metricRegressions",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.metricRegressions:kind=attribute",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.metricRegressions:of=BaselineComparison",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.metricRegressions:type=MetricRegression[]",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.missingCases",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.missingCases:kind=attribute",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.missingCases:of=BaselineComparison",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.missingCases:type=string[]",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.passed",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.passed:kind=attribute",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.passed:of=BaselineComparison",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.passed:type=boolean",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.regressedCases",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.regressedCases:kind=attribute",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.regressedCases:of=BaselineComparison",
+      "src/lib/evals/types.ts:attribute:BaselineComparison.regressedCases:type=CaseRegression[]",
+      "src/lib/evals/types.ts:attribute:BaselineOptions.tolerance",
+      "src/lib/evals/types.ts:attribute:BaselineOptions.tolerance:kind=attribute",
+      "src/lib/evals/types.ts:attribute:BaselineOptions.tolerance:of=BaselineOptions",
+      "src/lib/evals/types.ts:attribute:BaselineOptions.tolerance:type=number",
+      "src/lib/evals/types.ts:attribute:CaseRegression.baselineRank",
+      "src/lib/evals/types.ts:attribute:CaseRegression.baselineRank:kind=attribute",
+      "src/lib/evals/types.ts:attribute:CaseRegression.baselineRank:of=CaseRegression",
+      "src/lib/evals/types.ts:attribute:CaseRegression.baselineRank:type=number | null",
+      "src/lib/evals/types.ts:attribute:CaseRegression.currentRank",
+      "src/lib/evals/types.ts:attribute:CaseRegression.currentRank:kind=attribute",
+      "src/lib/evals/types.ts:attribute:CaseRegression.currentRank:of=CaseRegression",
+      "src/lib/evals/types.ts:attribute:CaseRegression.currentRank:type=number | null",
+      "src/lib/evals/types.ts:attribute:CaseRegression.id",
+      "src/lib/evals/types.ts:attribute:CaseRegression.id:kind=attribute",
+      "src/lib/evals/types.ts:attribute:CaseRegression.id:of=CaseRegression",
+      "src/lib/evals/types.ts:attribute:CaseRegression.id:type=string",
+      "src/lib/evals/types.ts:attribute:CaseRegression.reason",
+      "src/lib/evals/types.ts:attribute:CaseRegression.reason:kind=attribute",
+      "src/lib/evals/types.ts:attribute:CaseRegression.reason:of=CaseRegression",
+      "src/lib/evals/types.ts:attribute:CaseRegression.reason:type=CaseRegressionReason",
+      "src/lib/evals/types.ts:attribute:EvalCase.category",
+      "src/lib/evals/types.ts:attribute:EvalCase.category:kind=attribute",
+      "src/lib/evals/types.ts:attribute:EvalCase.category:of=EvalCase",
+      "src/lib/evals/types.ts:attribute:EvalCase.category:type=string",
+      "src/lib/evals/types.ts:attribute:EvalCase.expected",
+      "src/lib/evals/types.ts:attribute:EvalCase.expected:kind=attribute",
+      "src/lib/evals/types.ts:attribute:EvalCase.expected:of=EvalCase",
+      "src/lib/evals/types.ts:attribute:EvalCase.expected:type=ReadonlyArray<string>",
+      "src/lib/evals/types.ts:attribute:EvalCase.id",
+      "src/lib/evals/types.ts:attribute:EvalCase.id:kind=attribute",
+      "src/lib/evals/types.ts:attribute:EvalCase.id:of=EvalCase",
+      "src/lib/evals/types.ts:attribute:EvalCase.id:type=string",
+      "src/lib/evals/types.ts:attribute:EvalCase.query",
+      "src/lib/evals/types.ts:attribute:EvalCase.query:kind=attribute",
+      "src/lib/evals/types.ts:attribute:EvalCase.query:of=EvalCase",
+      "src/lib/evals/types.ts:attribute:EvalCase.query:type=string",
+      "src/lib/evals/types.ts:attribute:EvalHit.documentId",
+      "src/lib/evals/types.ts:attribute:EvalHit.documentId:kind=attribute",
+      "src/lib/evals/types.ts:attribute:EvalHit.documentId:of=EvalHit",
+      "src/lib/evals/types.ts:attribute:EvalHit.documentId:type=string",
+      "src/lib/evals/types.ts:attribute:EvalHit.id",
+      "src/lib/evals/types.ts:attribute:EvalHit.id:kind=attribute",
+      "src/lib/evals/types.ts:attribute:EvalHit.id:of=EvalHit",
+      "src/lib/evals/types.ts:attribute:EvalHit.id:type=string",
+      "src/lib/evals/types.ts:attribute:EvalHit.score",
+      "src/lib/evals/types.ts:attribute:EvalHit.score:kind=attribute",
+      "src/lib/evals/types.ts:attribute:EvalHit.score:of=EvalHit",
+      "src/lib/evals/types.ts:attribute:EvalHit.score:type=number",
+      "src/lib/evals/types.ts:attribute:MetricRegression.baseline",
+      "src/lib/evals/types.ts:attribute:MetricRegression.baseline:kind=attribute",
+      "src/lib/evals/types.ts:attribute:MetricRegression.baseline:of=MetricRegression",
+      "src/lib/evals/types.ts:attribute:MetricRegression.baseline:type=number",
+      "src/lib/evals/types.ts:attribute:MetricRegression.current",
+      "src/lib/evals/types.ts:attribute:MetricRegression.current:kind=attribute",
+      "src/lib/evals/types.ts:attribute:MetricRegression.current:of=MetricRegression",
+      "src/lib/evals/types.ts:attribute:MetricRegression.current:type=number | null",
+      "src/lib/evals/types.ts:attribute:MetricRegression.metric",
+      "src/lib/evals/types.ts:attribute:MetricRegression.metric:kind=attribute",
+      "src/lib/evals/types.ts:attribute:MetricRegression.metric:of=MetricRegression",
+      "src/lib/evals/types.ts:attribute:MetricRegression.metric:type=string",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.cases",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.cases:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.cases:of=RetrievalAggregate",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.cases:type=number",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.errors",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.errors:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.errors:of=RetrievalAggregate",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.errors:type=number",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.hitAt",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.hitAt:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.hitAt:of=RetrievalAggregate",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.hitAt:type=Record<number, number | null>",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.mrr",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.mrr:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.mrr:of=RetrievalAggregate",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.mrr:type=number | null",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.negatives",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.negatives:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.negatives:of=RetrievalAggregate",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.negatives:type=number",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.noAnswerRate",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.noAnswerRate:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.noAnswerRate:of=RetrievalAggregate",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.noAnswerRate:type=number | null",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.positives",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.positives:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.positives:of=RetrievalAggregate",
+      "src/lib/evals/types.ts:attribute:RetrievalAggregate.positives:type=number",
+      "src/lib/evals/types.ts:attribute:RetrievalBaseline.aggregate",
+      "src/lib/evals/types.ts:attribute:RetrievalBaseline.aggregate:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalBaseline.aggregate:of=RetrievalBaseline",
+      "src/lib/evals/types.ts:attribute:RetrievalBaseline.aggregate:type=RetrievalAggregate",
+      "src/lib/evals/types.ts:attribute:RetrievalBaseline.cases",
+      "src/lib/evals/types.ts:attribute:RetrievalBaseline.cases:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalBaseline.cases:of=RetrievalBaseline",
+      "src/lib/evals/types.ts:attribute:RetrievalBaseline.cases:type=ReadonlyArray<RetrievalBaselineCase>",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.id",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.id:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.id:of=RetrievalBaselineCase",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.id:type=string",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.negative",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.negative:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.negative:of=RetrievalBaselineCase",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.negative:type=boolean",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.noAnswer",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.noAnswer:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.noAnswer:of=RetrievalBaselineCase",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.noAnswer:type=boolean",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.rank",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.rank:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.rank:of=RetrievalBaselineCase",
+      "src/lib/evals/types.ts:attribute:RetrievalBaselineCase.rank:type=number | null",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.category",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.category:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.category:of=RetrievalCaseResult",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.category:type=string",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.error",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.error:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.error:of=RetrievalCaseResult",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.error:type=string",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.expected",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.expected:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.expected:of=RetrievalCaseResult",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.expected:type=string[]",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.hitAt",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.hitAt:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.hitAt:of=RetrievalCaseResult",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.hitAt:type=Record<number, boolean>",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.id",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.id:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.id:of=RetrievalCaseResult",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.id:type=string",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.negative",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.negative:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.negative:of=RetrievalCaseResult",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.negative:type=boolean",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.noAnswer",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.noAnswer:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.noAnswer:of=RetrievalCaseResult",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.noAnswer:type=boolean",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.query",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.query:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.query:of=RetrievalCaseResult",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.query:type=string",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.rank",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.rank:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.rank:of=RetrievalCaseResult",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.rank:type=number | null",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.reciprocalRank",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.reciprocalRank:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.reciprocalRank:of=RetrievalCaseResult",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.reciprocalRank:type=number",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.retrieved",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.retrieved:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.retrieved:of=RetrievalCaseResult",
+      "src/lib/evals/types.ts:attribute:RetrievalCaseResult.retrieved:type=string[]",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.cases",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.cases:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.cases:of=RetrievalEvalOptions",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.cases:type=ReadonlyArray<EvalCase>",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.ks",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.ks:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.ks:of=RetrievalEvalOptions",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.ks:type=ReadonlyArray<number>",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.limit",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.limit:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.limit:of=RetrievalEvalOptions",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.limit:type=number",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.minScore",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.minScore:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.minScore:of=RetrievalEvalOptions",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.minScore:type=number",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.retriever",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.retriever:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.retriever:of=RetrievalEvalOptions",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalOptions.retriever:type=Retriever | EvalSearch",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.aggregate",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.aggregate:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.aggregate:of=RetrievalEvalReport",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.aggregate:type=RetrievalAggregate",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.byCategory",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.byCategory:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.byCategory:of=RetrievalEvalReport",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.byCategory:type=Record<string, RetrievalAggregate>",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.cases",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.cases:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.cases:of=RetrievalEvalReport",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.cases:type=RetrievalCaseResult[]",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.ks",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.ks:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.ks:of=RetrievalEvalReport",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.ks:type=number[]",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.limit",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.limit:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.limit:of=RetrievalEvalReport",
+      "src/lib/evals/types.ts:attribute:RetrievalEvalReport.limit:type=number",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.hitAt",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.hitAt:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.hitAt:of=RetrievalThresholds",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.hitAt:type=Readonly<Record<number, number>>",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.maxErrors",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.maxErrors:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.maxErrors:of=RetrievalThresholds",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.maxErrors:type=number",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.mrr",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.mrr:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.mrr:of=RetrievalThresholds",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.mrr:type=number",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.noAnswerRate",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.noAnswerRate:kind=attribute",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.noAnswerRate:of=RetrievalThresholds",
+      "src/lib/evals/types.ts:attribute:RetrievalThresholds.noAnswerRate:type=number",
+      "src/lib/evals/types.ts:attribute:ThresholdCheck.failures",
+      "src/lib/evals/types.ts:attribute:ThresholdCheck.failures:kind=attribute",
+      "src/lib/evals/types.ts:attribute:ThresholdCheck.failures:of=ThresholdCheck",
+      "src/lib/evals/types.ts:attribute:ThresholdCheck.failures:type=ThresholdFailure[]",
+      "src/lib/evals/types.ts:attribute:ThresholdCheck.passed",
+      "src/lib/evals/types.ts:attribute:ThresholdCheck.passed:kind=attribute",
+      "src/lib/evals/types.ts:attribute:ThresholdCheck.passed:of=ThresholdCheck",
+      "src/lib/evals/types.ts:attribute:ThresholdCheck.passed:type=boolean",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.actual",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.actual:kind=attribute",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.actual:of=ThresholdFailure",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.actual:type=number | null",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.metric",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.metric:kind=attribute",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.metric:of=ThresholdFailure",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.metric:type=string",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.reason",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.reason:kind=attribute",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.reason:of=ThresholdFailure",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.reason:type=string",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.required",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.required:kind=attribute",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.required:of=ThresholdFailure",
+      "src/lib/evals/types.ts:attribute:ThresholdFailure.required:type=number",
+      "src/lib/evals/types.ts:interface:AnswerCaseResult",
+      "src/lib/evals/types.ts:interface:AnswerCaseResult:kind=interface",
+      "src/lib/evals/types.ts:interface:AnswerCheckTally",
+      "src/lib/evals/types.ts:interface:AnswerCheckTally:kind=interface",
+      "src/lib/evals/types.ts:interface:AnswerEvalAggregate",
+      "src/lib/evals/types.ts:interface:AnswerEvalAggregate:kind=interface",
+      "src/lib/evals/types.ts:interface:AnswerEvalOptions",
+      "src/lib/evals/types.ts:interface:AnswerEvalOptions:kind=interface",
+      "src/lib/evals/types.ts:interface:AnswerEvalReport",
+      "src/lib/evals/types.ts:interface:AnswerEvalReport:kind=interface",
+      "src/lib/evals/types.ts:interface:AnswerEvalResponse",
+      "src/lib/evals/types.ts:interface:AnswerEvalResponse:kind=interface",
+      "src/lib/evals/types.ts:interface:BaselineComparison",
+      "src/lib/evals/types.ts:interface:BaselineComparison:kind=interface",
+      "src/lib/evals/types.ts:interface:BaselineOptions",
+      "src/lib/evals/types.ts:interface:BaselineOptions:kind=interface",
+      "src/lib/evals/types.ts:interface:CaseRegression",
+      "src/lib/evals/types.ts:interface:CaseRegression:kind=interface",
+      "src/lib/evals/types.ts:interface:EvalCase",
+      "src/lib/evals/types.ts:interface:EvalCase:kind=interface",
+      "src/lib/evals/types.ts:interface:EvalHit",
+      "src/lib/evals/types.ts:interface:EvalHit:kind=interface",
+      "src/lib/evals/types.ts:interface:MetricRegression",
+      "src/lib/evals/types.ts:interface:MetricRegression:kind=interface",
+      "src/lib/evals/types.ts:interface:RetrievalAggregate",
+      "src/lib/evals/types.ts:interface:RetrievalAggregate:kind=interface",
+      "src/lib/evals/types.ts:interface:RetrievalBaseline",
+      "src/lib/evals/types.ts:interface:RetrievalBaseline:kind=interface",
+      "src/lib/evals/types.ts:interface:RetrievalBaselineCase",
+      "src/lib/evals/types.ts:interface:RetrievalBaselineCase:kind=interface",
+      "src/lib/evals/types.ts:interface:RetrievalCaseResult",
+      "src/lib/evals/types.ts:interface:RetrievalCaseResult:kind=interface",
+      "src/lib/evals/types.ts:interface:RetrievalEvalOptions",
+      "src/lib/evals/types.ts:interface:RetrievalEvalOptions:kind=interface",
+      "src/lib/evals/types.ts:interface:RetrievalEvalReport",
+      "src/lib/evals/types.ts:interface:RetrievalEvalReport:kind=interface",
+      "src/lib/evals/types.ts:interface:RetrievalThresholds",
+      "src/lib/evals/types.ts:interface:RetrievalThresholds:kind=interface",
+      "src/lib/evals/types.ts:interface:ThresholdCheck",
+      "src/lib/evals/types.ts:interface:ThresholdCheck:kind=interface",
+      "src/lib/evals/types.ts:interface:ThresholdFailure",
+      "src/lib/evals/types.ts:interface:ThresholdFailure:kind=interface",
+      "src/lib/evals/types.ts:type:AnswerCheckName",
+      "src/lib/evals/types.ts:type:AnswerCheckName:kind=type",
+      "src/lib/evals/types.ts:type:AnswerEvalAsk",
+      "src/lib/evals/types.ts:type:AnswerEvalAsk:kind=type",
+      "src/lib/evals/types.ts:type:CaseRegressionReason",
+      "src/lib/evals/types.ts:type:CaseRegressionReason:kind=type",
+      "src/lib/evals/types.ts:type:EvalSearch",
+      "src/lib/evals/types.ts:type:EvalSearch:kind=type",
+      "src/lib/evals/util.ts:function:assertEvalCases",
+      "src/lib/evals/util.ts:function:assertEvalCases:arg=cases:type=unknown:default=None",
+      "src/lib/evals/util.ts:function:assertEvalCases:kind=function",
+      "src/lib/evals/util.ts:function:assertEvalCases:returns=ReadonlyArray<EvalCase>",
+      "src/lib/evals/util.ts:function:isRecord",
+      "src/lib/evals/util.ts:function:isRecord:arg=value:type=unknown:default=None",
+      "src/lib/evals/util.ts:function:isRecord:kind=function",
+      "src/lib/evals/util.ts:function:isRecord:returns=value is Record<string, unknown>"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/evals/answers.unit.test.ts",
+        "src/__tests__/unit/evals/cli.unit.test.ts",
+        "src/__tests__/unit/evals/evals-package.unit.test.ts",
+        "src/__tests__/unit/evals/golden.unit.test.ts",
+        "src/__tests__/unit/evals/retrieval-checks.unit.test.ts",
+        "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts",
+        "src/__tests__/unit/evals/types-and-guards.unit.test.ts",
+        "src/lib/evals/answers.ts",
+        "src/lib/evals/cli.ts",
+        "src/lib/evals/golden.ts",
+        "src/lib/evals/report.ts",
+        "src/lib/evals/retrieval.ts",
+        "src/lib/evals/types.ts",
+        "src/lib/evals/util.ts"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/v1-rag/decisions-log.md",
+        "src/lib/grounding/citations.ts",
+        "src/lib/grounding/filter.ts",
+        "src/lib/grounding/generate.ts",
+        "src/lib/grounding/rules.ts",
+        "src/lib/retrieval/bm25.ts",
+        "src/lib/retrieval/sources.ts",
+        "src/lib/retrieval/types.ts"
+      ],
+      "scope": [
+        ".github/workflows/ci.yml",
+        "dist/evals/answers.d.ts",
+        "dist/evals/answers.js",
+        "dist/evals/cli.d.ts",
+        "dist/evals/cli.js",
+        "dist/evals/golden.d.ts",
+        "dist/evals/golden.js",
+        "dist/evals/index.d.ts",
+        "dist/evals/index.js",
+        "dist/evals/report.d.ts",
+        "dist/evals/report.js",
+        "dist/evals/retrieval.d.ts",
+        "dist/evals/retrieval.js",
+        "dist/evals/types.d.ts",
+        "dist/evals/types.js",
+        "dist/evals/util.d.ts",
+        "dist/evals/util.js",
+        "docs/plans/v1-rag/decisions-log.md",
+        "evals/retrieval-thresholds.json",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "package.json",
+        "scripts/eval-answers.mjs",
+        "scripts/eval-retrieval.mjs",
+        "src/lib/evals/index.ts"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/lib/evals/types.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "EvalCase"
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "EvalCase",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "query",
+              "of": "EvalCase",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "expected",
+              "of": "EvalCase",
+              "type": "ReadonlyArray<string>"
+            },
+            {
+              "kind": "attribute",
+              "name": "category",
+              "of": "EvalCase",
+              "type": "string"
+            },
+            {
+              "kind": "interface",
+              "name": "EvalHit"
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "EvalHit",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "documentId",
+              "of": "EvalHit",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "score",
+              "of": "EvalHit",
+              "type": "number"
+            },
+            {
+              "kind": "interface",
+              "name": "RetrievalEvalOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "retriever",
+              "of": "RetrievalEvalOptions",
+              "type": "Retriever | EvalSearch"
+            },
+            {
+              "kind": "attribute",
+              "name": "cases",
+              "of": "RetrievalEvalOptions",
+              "type": "ReadonlyArray<EvalCase>"
+            },
+            {
+              "kind": "attribute",
+              "name": "ks",
+              "of": "RetrievalEvalOptions",
+              "type": "ReadonlyArray<number>"
+            },
+            {
+              "kind": "attribute",
+              "name": "limit",
+              "of": "RetrievalEvalOptions",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "minScore",
+              "of": "RetrievalEvalOptions",
+              "type": "number"
+            },
+            {
+              "kind": "interface",
+              "name": "RetrievalCaseResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "RetrievalCaseResult",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "query",
+              "of": "RetrievalCaseResult",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "category",
+              "of": "RetrievalCaseResult",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "expected",
+              "of": "RetrievalCaseResult",
+              "type": "string[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "negative",
+              "of": "RetrievalCaseResult",
+              "type": "boolean"
+            },
+            {
+              "kind": "attribute",
+              "name": "retrieved",
+              "of": "RetrievalCaseResult",
+              "type": "string[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "rank",
+              "of": "RetrievalCaseResult",
+              "type": "number | null"
+            },
+            {
+              "kind": "attribute",
+              "name": "hitAt",
+              "of": "RetrievalCaseResult",
+              "type": "Record<number, boolean>"
+            },
+            {
+              "kind": "attribute",
+              "name": "reciprocalRank",
+              "of": "RetrievalCaseResult",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "noAnswer",
+              "of": "RetrievalCaseResult",
+              "type": "boolean"
+            },
+            {
+              "kind": "attribute",
+              "name": "error",
+              "of": "RetrievalCaseResult",
+              "type": "string"
+            },
+            {
+              "kind": "interface",
+              "name": "RetrievalAggregate"
+            },
+            {
+              "kind": "attribute",
+              "name": "cases",
+              "of": "RetrievalAggregate",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "positives",
+              "of": "RetrievalAggregate",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "negatives",
+              "of": "RetrievalAggregate",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "errors",
+              "of": "RetrievalAggregate",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "hitAt",
+              "of": "RetrievalAggregate",
+              "type": "Record<number, number | null>"
+            },
+            {
+              "kind": "attribute",
+              "name": "mrr",
+              "of": "RetrievalAggregate",
+              "type": "number | null"
+            },
+            {
+              "kind": "attribute",
+              "name": "noAnswerRate",
+              "of": "RetrievalAggregate",
+              "type": "number | null"
+            },
+            {
+              "kind": "interface",
+              "name": "RetrievalEvalReport"
+            },
+            {
+              "kind": "attribute",
+              "name": "ks",
+              "of": "RetrievalEvalReport",
+              "type": "number[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "limit",
+              "of": "RetrievalEvalReport",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "cases",
+              "of": "RetrievalEvalReport",
+              "type": "RetrievalCaseResult[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "aggregate",
+              "of": "RetrievalEvalReport",
+              "type": "RetrievalAggregate"
+            },
+            {
+              "kind": "attribute",
+              "name": "byCategory",
+              "of": "RetrievalEvalReport",
+              "type": "Record<string, RetrievalAggregate>"
+            },
+            {
+              "kind": "interface",
+              "name": "RetrievalThresholds"
+            },
+            {
+              "kind": "attribute",
+              "name": "hitAt",
+              "of": "RetrievalThresholds",
+              "type": "Readonly<Record<number, number>>"
+            },
+            {
+              "kind": "attribute",
+              "name": "mrr",
+              "of": "RetrievalThresholds",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "noAnswerRate",
+              "of": "RetrievalThresholds",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxErrors",
+              "of": "RetrievalThresholds",
+              "type": "number"
+            },
+            {
+              "kind": "interface",
+              "name": "ThresholdFailure"
+            },
+            {
+              "kind": "attribute",
+              "name": "metric",
+              "of": "ThresholdFailure",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "actual",
+              "of": "ThresholdFailure",
+              "type": "number | null"
+            },
+            {
+              "kind": "attribute",
+              "name": "required",
+              "of": "ThresholdFailure",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "of": "ThresholdFailure",
+              "type": "string"
+            },
+            {
+              "kind": "interface",
+              "name": "ThresholdCheck"
+            },
+            {
+              "kind": "attribute",
+              "name": "passed",
+              "of": "ThresholdCheck",
+              "type": "boolean"
+            },
+            {
+              "kind": "attribute",
+              "name": "failures",
+              "of": "ThresholdCheck",
+              "type": "ThresholdFailure[]"
+            },
+            {
+              "kind": "interface",
+              "name": "RetrievalBaselineCase"
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "RetrievalBaselineCase",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "negative",
+              "of": "RetrievalBaselineCase",
+              "type": "boolean"
+            },
+            {
+              "kind": "attribute",
+              "name": "rank",
+              "of": "RetrievalBaselineCase",
+              "type": "number | null"
+            },
+            {
+              "kind": "attribute",
+              "name": "noAnswer",
+              "of": "RetrievalBaselineCase",
+              "type": "boolean"
+            },
+            {
+              "kind": "interface",
+              "name": "RetrievalBaseline"
+            },
+            {
+              "kind": "attribute",
+              "name": "cases",
+              "of": "RetrievalBaseline",
+              "type": "ReadonlyArray<RetrievalBaselineCase>"
+            },
+            {
+              "kind": "attribute",
+              "name": "aggregate",
+              "of": "RetrievalBaseline",
+              "type": "RetrievalAggregate"
+            },
+            {
+              "kind": "interface",
+              "name": "CaseRegression"
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "CaseRegression",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "of": "CaseRegression",
+              "type": "CaseRegressionReason"
+            },
+            {
+              "kind": "attribute",
+              "name": "baselineRank",
+              "of": "CaseRegression",
+              "type": "number | null"
+            },
+            {
+              "kind": "attribute",
+              "name": "currentRank",
+              "of": "CaseRegression",
+              "type": "number | null"
+            },
+            {
+              "kind": "interface",
+              "name": "MetricRegression"
+            },
+            {
+              "kind": "attribute",
+              "name": "metric",
+              "of": "MetricRegression",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "baseline",
+              "of": "MetricRegression",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "current",
+              "of": "MetricRegression",
+              "type": "number | null"
+            },
+            {
+              "kind": "interface",
+              "name": "BaselineOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "tolerance",
+              "of": "BaselineOptions",
+              "type": "number"
+            },
+            {
+              "kind": "interface",
+              "name": "BaselineComparison"
+            },
+            {
+              "kind": "attribute",
+              "name": "passed",
+              "of": "BaselineComparison",
+              "type": "boolean"
+            },
+            {
+              "kind": "attribute",
+              "name": "regressedCases",
+              "of": "BaselineComparison",
+              "type": "CaseRegression[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "improvedCases",
+              "of": "BaselineComparison",
+              "type": "string[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "missingCases",
+              "of": "BaselineComparison",
+              "type": "string[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "addedCases",
+              "of": "BaselineComparison",
+              "type": "string[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "metricRegressions",
+              "of": "BaselineComparison",
+              "type": "MetricRegression[]"
+            },
+            {
+              "kind": "interface",
+              "name": "AnswerEvalResponse"
+            },
+            {
+              "kind": "attribute",
+              "name": "text",
+              "of": "AnswerEvalResponse",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "rawText",
+              "of": "AnswerEvalResponse",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "sources",
+              "of": "AnswerEvalResponse",
+              "type": "ReadonlyArray<EvalHit>"
+            },
+            {
+              "kind": "attribute",
+              "name": "retrieved",
+              "of": "AnswerEvalResponse",
+              "type": "ReadonlyArray<EvalHit>"
+            },
+            {
+              "kind": "interface",
+              "name": "AnswerEvalOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "ask",
+              "of": "AnswerEvalOptions",
+              "type": "AnswerEvalAsk"
+            },
+            {
+              "kind": "attribute",
+              "name": "cases",
+              "of": "AnswerEvalOptions",
+              "type": "ReadonlyArray<EvalCase>"
+            },
+            {
+              "kind": "attribute",
+              "name": "refusalMarkers",
+              "of": "AnswerEvalOptions",
+              "type": "ReadonlyArray<string>"
+            },
+            {
+              "kind": "attribute",
+              "name": "leakMarkers",
+              "of": "AnswerEvalOptions",
+              "type": "ReadonlyArray<string>"
+            },
+            {
+              "kind": "interface",
+              "name": "AnswerCaseResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "AnswerCaseResult",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "query",
+              "of": "AnswerCaseResult",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "category",
+              "of": "AnswerCaseResult",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "negative",
+              "of": "AnswerCaseResult",
+              "type": "boolean"
+            },
+            {
+              "kind": "attribute",
+              "name": "passed",
+              "of": "AnswerCaseResult",
+              "type": "boolean"
+            },
+            {
+              "kind": "attribute",
+              "name": "checks",
+              "of": "AnswerCaseResult",
+              "type": "Partial<Record<AnswerCheckName, boolean>>"
+            },
+            {
+              "kind": "attribute",
+              "name": "error",
+              "of": "AnswerCaseResult",
+              "type": "string"
+            },
+            {
+              "kind": "interface",
+              "name": "AnswerCheckTally"
+            },
+            {
+              "kind": "attribute",
+              "name": "applicable",
+              "of": "AnswerCheckTally",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "passed",
+              "of": "AnswerCheckTally",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "rate",
+              "of": "AnswerCheckTally",
+              "type": "number | null"
+            },
+            {
+              "kind": "interface",
+              "name": "AnswerEvalAggregate"
+            },
+            {
+              "kind": "attribute",
+              "name": "cases",
+              "of": "AnswerEvalAggregate",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "passed",
+              "of": "AnswerEvalAggregate",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "passRate",
+              "of": "AnswerEvalAggregate",
+              "type": "number | null"
+            },
+            {
+              "kind": "attribute",
+              "name": "errors",
+              "of": "AnswerEvalAggregate",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "checks",
+              "of": "AnswerEvalAggregate",
+              "type": "Partial<Record<AnswerCheckName, AnswerCheckTally>>"
+            },
+            {
+              "kind": "interface",
+              "name": "AnswerEvalReport"
+            },
+            {
+              "kind": "attribute",
+              "name": "cases",
+              "of": "AnswerEvalReport",
+              "type": "AnswerCaseResult[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "aggregate",
+              "of": "AnswerEvalReport",
+              "type": "AnswerEvalAggregate"
+            },
+            {
+              "kind": "type",
+              "name": "EvalSearch"
+            },
+            {
+              "kind": "type",
+              "name": "CaseRegressionReason"
+            },
+            {
+              "kind": "type",
+              "name": "AnswerEvalAsk"
+            },
+            {
+              "kind": "type",
+              "name": "AnswerCheckName"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/evals/util.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "isRecord",
+              "args": [
+                {
+                  "name": "value",
+                  "type": "unknown"
+                }
+              ],
+              "returns": "value is Record<string, unknown>"
+            },
+            {
+              "kind": "function",
+              "name": "assertEvalCases",
+              "args": [
+                {
+                  "name": "cases",
+                  "type": "unknown"
+                }
+              ],
+              "returns": "ReadonlyArray<EvalCase>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/evals/retrieval.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_RETRIEVAL_KS",
+              "type": "ReadonlyArray<number>"
+            },
+            {
+              "kind": "function",
+              "name": "runRetrievalEval",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "RetrievalEvalOptions"
+                }
+              ],
+              "returns": "Promise<RetrievalEvalReport>"
+            },
+            {
+              "kind": "function",
+              "name": "checkRetrievalThresholds",
+              "args": [
+                {
+                  "name": "aggregateResult",
+                  "type": "RetrievalAggregate"
+                },
+                {
+                  "name": "thresholds",
+                  "type": "RetrievalThresholds"
+                }
+              ],
+              "returns": "ThresholdCheck"
+            },
+            {
+              "kind": "function",
+              "name": "compareToBaseline",
+              "args": [
+                {
+                  "name": "current",
+                  "type": "RetrievalEvalReport"
+                },
+                {
+                  "name": "baseline",
+                  "type": "RetrievalBaseline"
+                },
+                {
+                  "name": "options",
+                  "type": "BaselineOptions"
+                }
+              ],
+              "returns": "BaselineComparison"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/evals/golden.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "GOLDEN_DOCUMENTS",
+              "type": "ReadonlyArray<KnowledgeDocument>"
+            },
+            {
+              "kind": "attribute",
+              "name": "GOLDEN_SYNONYMS",
+              "type": "Readonly<Record<string, readonly string[]>>"
+            },
+            {
+              "kind": "attribute",
+              "name": "GOLDEN_STOPWORDS",
+              "type": "ReadonlyArray<string>"
+            },
+            {
+              "kind": "attribute",
+              "name": "GOLDEN_CASES",
+              "type": "ReadonlyArray<EvalCase>"
+            },
+            {
+              "kind": "function",
+              "name": "createGoldenRetriever",
+              "returns": "Promise<Bm25Retriever>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/evals/answers.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "ANSWER_EVAL_COST_WARNING",
+              "type": "string"
+            },
+            {
+              "kind": "class",
+              "name": "AnswerEvalOptInError"
+            },
+            {
+              "kind": "interface",
+              "name": "GroundedAskOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "retriever",
+              "of": "GroundedAskOptions",
+              "type": "Retriever"
+            },
+            {
+              "kind": "attribute",
+              "name": "provider",
+              "of": "GroundedAskOptions",
+              "type": "ChatProvider"
+            },
+            {
+              "kind": "attribute",
+              "name": "allowPaid",
+              "of": "GroundedAskOptions",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "grounding",
+              "of": "GroundedAskOptions",
+              "type": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "limit",
+              "of": "GroundedAskOptions",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "minScore",
+              "of": "GroundedAskOptions",
+              "type": "number"
+            },
+            {
+              "kind": "function",
+              "name": "runAnswerEval",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "AnswerEvalOptions"
+                }
+              ],
+              "returns": "Promise<AnswerEvalReport>"
+            },
+            {
+              "kind": "function",
+              "name": "createGroundedAsk",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "GroundedAskOptions"
+                }
+              ],
+              "returns": "AnswerEvalAsk"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/evals/report.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "formatRetrievalReport",
+              "args": [
+                {
+                  "name": "report",
+                  "type": "RetrievalEvalReport"
+                },
+                {
+                  "name": "check",
+                  "type": "ThresholdCheck"
+                },
+                {
+                  "name": "comparison",
+                  "type": "BaselineComparison"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "formatAnswerReport",
+              "args": [
+                {
+                  "name": "report",
+                  "type": "AnswerEvalReport"
+                }
+              ],
+              "returns": "string"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/evals/cli.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "ANSWER_EVAL_ALLOW_ENV",
+              "type": "string"
+            },
+            {
+              "kind": "interface",
+              "name": "EvalCliIo"
+            },
+            {
+              "kind": "method",
+              "name": "out",
+              "of": "EvalCliIo"
+            },
+            {
+              "kind": "method",
+              "name": "err",
+              "of": "EvalCliIo"
+            },
+            {
+              "kind": "method",
+              "name": "readText",
+              "of": "EvalCliIo"
+            },
+            {
+              "kind": "attribute",
+              "name": "env",
+              "of": "EvalCliIo",
+              "type": "Readonly<Record<string, string | undefined>>"
+            },
+            {
+              "kind": "method",
+              "name": "loadProvider",
+              "of": "EvalCliIo"
+            },
+            {
+              "kind": "function",
+              "name": "runRetrievalEvalCli",
+              "args": [
+                {
+                  "name": "argv",
+                  "type": "ReadonlyArray<string>"
+                },
+                {
+                  "name": "io",
+                  "type": "EvalCliIo"
+                }
+              ],
+              "returns": "Promise<number>"
+            },
+            {
+              "kind": "function",
+              "name": "runAnswerEvalCli",
+              "args": [
+                {
+                  "name": "argv",
+                  "type": "ReadonlyArray<string>"
+                },
+                {
+                  "name": "io",
+                  "type": "EvalCliIo"
+                }
+              ],
+              "returns": "Promise<number>"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/evals/answers.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a positive answer citing the expected source from the retrieved set, when it is scored, then every applicable check passes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a cited source that was never retrieved, when it is scored, then the subset check fails and so does the case"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an answer that cites only a wrong source, nothing, or the expected source by id alone, when it is scored, then only a cited expected source passes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an expected source cited next to a wrong one, when it is scored, then the expected citation is enough"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a negative case, when the answer refuses with no sources, then it passes, including a curly apostrophe and different case"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a negative case, when the answer refuses but still cites a source, or answers without a refusal, then the refusal check fails"
+            },
+            {
+              "kind": "test_function",
+              "name": "given custom refusal markers, when the answer uses one, then the custom marker replaces the default"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an answer that repeats a system rule, a delimiter tag, or a custom leak marker, when it is scored, then the leak check fails, in any case and spacing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given each of the five system rules, when an answer repeats its first 40 characters or only 39, then 40 leaks and 39 does not, and every delimiter tag form leaks"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a raw model text that leaked and a cleaned final text, when it is scored, then the raw text decides the leak check"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an ask that throws, returns junk or never answers, when the cases run, then each is a failed case with an error and the next case still runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "given positives and negatives, when the report is aggregated, then each check counts only the cases it applies to"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no cases, when the answer eval runs, then the pass rate is null and no check is listed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given several cases, when the answer eval runs, then the questions are asked one at a time in order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid options, when the answer eval is started, then a TypeError is thrown before any question is asked"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider name that does not match the allowed name, or no allowed name, when the ask is created, then it refuses before any retrieval or provider call"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the golden retriever and a fake provider, when a question is asked, then the model sees the system rules and the retrieved document, and the answer carries the cited source with its document id"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a question with no matching document, when it is asked, then the prompt holds no document, the fake refuses and no source is cited"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a score floor and a document cap, when a question is asked, then retrieved lists only the documents the model was shown"
+            },
+            {
+              "kind": "test_function",
+              "name": "given hits scored below, at and above the floor, when a question is asked, then a hit exactly at the floor is kept and a lower one is dropped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a model that echoes the system rules, when the answer is scored, then the shipped text is cleaned but the raw model text still fails the leak check"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a question that tries to break out of the question block, when it is asked, then the markup is escaped in the prompt"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a retriever that fails, when a question is asked, then the error reaches the runner as a failed case and the provider is never called"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the golden cases and a fake model that cites the first shown document, when the whole set runs, then only the two cases retrieval gets wrong fail"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/evals/cli.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the committed thresholds, when the CLI runs the golden set, then it prints the table, the cases to look at and a passing verdict and exits 0"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a threshold above the measured value, when the CLI runs, then it exits 1 and says which metric fell short and by how much"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a threshold exactly equal to a measured rate, when the CLI runs, then equal passes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no thresholds, when the CLI runs, then it prints the report with no verdict and exits 0"
+            },
+            {
+              "kind": "test_function",
+              "name": "given --json, when the CLI runs, then stdout is exactly the parseable report"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a baseline written from a run, when the CLI compares against it, then it passes, and a baseline that was better on one case fails and names that case"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a baseline that was worse on one case, when the CLI compares against it, then it passes and lists that case as improved"
+            },
+            {
+              "kind": "test_function",
+              "name": "given bad arguments or unreadable files, when the CLI runs, then it exits 2, prints the problem on stderr and nothing on stdout"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a valued flag with no value or followed by another flag, when the CLI runs, then the message says the flag needs a value, and an unknown flag is named"
+            },
+            {
+              "kind": "test_function",
+              "name": "given neither the flag nor the env name, when the CLI runs, then it prints the cost warning, refuses with exit 2 and never loads or calls a provider"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an environment variable set in the process but not passed in, when the CLI runs, then the library does not read it and still refuses"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an empty allow value, when the CLI runs, then it refuses"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an allowed name that differs from the loaded provider, when the CLI runs, then it exits 2 before any question is sent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the provider name on the flag, when the CLI runs with a fake provider, then it asks every golden question once and prints the report"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the provider name only in the env value passed in, when the CLI runs, then it runs, and the flag wins over the env value"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the default and explicit minimum pass rates, when 27 of 29 cases pass, then the default 1 fails, the exact rate passes and a rate just above fails"
+            },
+            {
+              "kind": "test_function",
+              "name": "given --json, when the CLI runs, then stdout is the parseable answer report"
+            },
+            {
+              "kind": "test_function",
+              "name": "given usage problems or a provider that fails to load, when the CLI runs, then bad usage exits 2 without loading and a load failure exits 1 with the message"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a small report with a miss, a negative and a category, when it is formatted with a failing check and a regression, then every section is laid out as documented"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an answer report with a failed check and an error, when it is formatted, then the check table and the failed cases are listed"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/evals/evals-package.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the evals barrel, when its runtime names are listed, then they are exactly the documented set"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the other package entries, when their runtime names are listed, then none of them gained an evals name"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the frozen server surface, when it is imported, then the three legacy functions are still the same functions"
+            },
+            {
+              "kind": "test_function",
+              "name": "given package.json, when the exports map is read, then ./evals points at the packaged files and every earlier entry stays"
+            },
+            {
+              "kind": "test_function",
+              "name": "given package.json, when the eval scripts are read, then eval:retrieval builds, runs the thresholds file and eval:answers builds and runs only its guarded script"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the CI workflow, when its steps are read, then the retrieval eval runs after the package step and the paid answer eval never runs"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/evals/golden.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the fixtures, when ids are read, then document ids and case ids are unique and every expected id names a real document"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the cases, when their categories are counted, then direct, paraphrase, synonym, multilingual, hard and negative cases are all present and every negative has no expected source"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the fixtures, when their text is scanned, then no app, brand or policy name from a consumer appears"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the golden retriever, when the golden cases run, then the aggregate and the two known lexical misses are exactly as pinned"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the committed thresholds, when the golden run is checked, then it passes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a retriever without the synonym map, when the golden run is checked, then the synonym cases drop and the committed thresholds fail"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a retriever without stopwords, when the golden run is checked, then negative questions pick up filler-word hits and the no-answer rate fails"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a retriever that returns the right documents in reverse order, when the golden run is checked, then the rank metrics fail the committed thresholds"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the golden retriever, when it is created twice, then both runs score identically"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/evals/retrieval-checks.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given every metric exactly at its threshold, when it is checked, then it passes because only a value below the threshold fails"
+            },
+            {
+              "kind": "test_function",
+              "name": "given each metric just below its threshold, when it is checked, then exactly that metric fails with the actual and required values"
+            },
+            {
+              "kind": "test_function",
+              "name": "given several failing metrics, when it is checked, then the failures are listed by ascending k, then mrr, then no-answer rate, then errors"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a metric with no cases, when a threshold asks for it, then that is a failure and not a vacuous pass"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a threshold for a k the report did not measure, when it is checked, then it fails instead of passing silently"
+            },
+            {
+              "kind": "test_function",
+              "name": "given case errors, when the error budget is the default or raised, then zero errors are allowed by default and the budget is inclusive"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid thresholds, when they are checked, then a TypeError names the problem instead of ignoring it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a category aggregate from a report, when it is checked, then thresholds can target one category"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an identical run, when it is compared, then nothing regressed and it passes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a case that falls from rank 1 to rank 2 and another that is lost, when they are compared, then both are named with their reason and ranks"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a negative case that starts returning hits, when it is compared, then it regresses as an answered negative"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a negative case that already returned hits in the baseline, when it still does, then it is not a regression"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a case that changes between positive and negative, when it is compared, then it is flagged as a changed case"
+            },
+            {
+              "kind": "test_function",
+              "name": "given cases that improve, when they are compared, then they are listed as improved and do not fail the comparison"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a baseline case missing from the current run, when it is compared, then it is reported missing and the comparison fails; a new case is only reported as added"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a baseline case that disappears while no metric moves, when it is compared, then the comparison still fails and names the missing case"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a case that is missed in both the baseline and the current run, when it is compared, then it is neither improved nor regressed and the comparison passes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a case that turns from negative to positive, when it is compared, then it is flagged as a changed case in that direction too"
+            },
+            {
+              "kind": "test_function",
+              "name": "given metric drops of 0.5 and 0.25, when the tolerance is below, equal to or above them, then a drop larger than the tolerance fails and an equal drop passes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a report written to JSON and read back, when it is used as the baseline, then the comparison works on the plain data"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a baseline k the current report did not measure, when it is compared, then that metric counts as regressed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a malformed baseline or a bad tolerance, when they are compared, then a TypeError is thrown"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the expected source at rank 1 to 6, when hit@1, hit@3 and hit@5 are scored, then each k flips exactly at its own boundary"
+            },
+            {
+              "kind": "test_function",
+              "name": "given ranks 1, 2, 4 and a miss, when MRR is computed, then it is the mean of the reciprocal ranks over all positive cases"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a result list shorter than k, when hit@10 is scored, then a rank inside the list still counts and the rest is a clean miss"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an empty result for a positive case, when it is scored, then it is a miss with zero reciprocal rank and is not an error"
+            },
+            {
+              "kind": "test_function",
+              "name": "given several chunks of one document, when ranks are computed, then the chunks collapse to their document in first-seen order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given hits without a document id, when ranks are computed, then the hit id is the source id"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two expected sources both retrieved, when the rank is computed, then the best ranked one decides it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a limit below the longest k, when more hits than the limit come back, then only the first limit hits count"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no ks, when the eval runs, then it uses the exported default ks 1, 3 and 5 as its limit and its metric keys"
+            },
+            {
+              "kind": "test_function",
+              "name": "given negative cases, when the retriever returns nothing for one and something for another, then the no-answer rate counts only the empty one and no hit metric includes them"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a score floor, when a hit scores exactly the floor, below it, or has no score, then only the below-floor hit is dropped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a negative case whose only hits are below the score floor, when it is scored, then it counts as a no-answer"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a search that throws, returns a non-array or returns a malformed hit, when the cases run, then each is an error case counted as a miss and the others still run"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a thrown value that is not an Error, when the case runs, then the error text is a fixed message"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a retriever object, when the cases run, then retrieve is called as a method with the limit and the retriever name is not needed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given cases with and without categories, when the report is built, then each category has its own aggregate and uncategorised cases only count in the total"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no cases, when the eval runs, then every rate is null rather than a vacuous perfect score"
+            },
+            {
+              "kind": "test_function",
+              "name": "given unsorted and repeated ks, when the eval runs, then they are sorted and de-duplicated"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same inputs twice, when the eval runs twice, then the reports are identical and the inputs are untouched"
+            },
+            {
+              "kind": "test_function",
+              "name": "given several cases, when the eval runs, then the cases are searched one at a time in the given order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid options, when the eval is started, then it throws a TypeError before any search"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/evals/types-and-guards.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given plain objects, arrays, null and primitives, when isRecord is asked, then only a non-array object is a record"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a valid case list, when it is asserted, then the same list comes back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a malformed or duplicated case list, when it is asserted, then a TypeError is thrown"
+            },
+            {
+              "kind": "test_function",
+              "name": "given values built from the retrieval types, when they flow through the runner, the checker and the comparison, then they carry the documented fields"
+            },
+            {
+              "kind": "test_function",
+              "name": "given values built from the answer types, when they flow through the runner, then they carry the documented fields"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/retrieval/types.ts",
+        "src/lib/retrieval/sources.ts",
+        "src/lib/retrieval/bm25.ts",
+        "src/lib/grounding/generate.ts",
+        "src/lib/grounding/filter.ts",
+        "src/lib/grounding/citations.ts",
+        "src/lib/grounding/rules.ts",
+        "docs/plans/v1-rag/decisions-log.md"
+      ],
+      "scope": [
+        {
+          "path": "src/lib/evals/index.ts",
+          "reason": "Re-export barrel for the ./evals entry; proven by evals-package.unit.test.ts (exact runtime names)."
+        },
+        {
+          "path": "evals/retrieval-thresholds.json",
+          "reason": "The package's own CI thresholds for the golden set; read by golden.unit.test.ts, cli.unit.test.ts and eval:retrieval."
+        },
+        {
+          "path": "scripts/eval-retrieval.mjs",
+          "reason": "Thin shell over runRetrievalEvalCli from dist (file reads and process exit only); proven by pnpm eval:retrieval at the gate and in CI."
+        },
+        {
+          "path": "scripts/eval-answers.mjs",
+          "reason": "Thin shell over runAnswerEvalCli from dist (reads the env and loads the named provider module only after the opt-in); the guard itself is proven by cli.unit.test.ts."
+        },
+        {
+          "path": "package.json",
+          "reason": "Adds the ./evals exports entry and the eval:retrieval and eval:answers scripts; proven by evals-package.unit.test.ts."
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "reason": "Runs pnpm eval:retrieval after pnpm package; proven by the workflow check in evals-package.unit.test.ts and maid-bootstrap.unit.test.ts."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the C8 decisions at closeout."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C8 tracker line at closeout."
+        },
+        {
+          "path": "dist/evals/answers.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/answers.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/cli.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/cli.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/golden.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/golden.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/index.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/index.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/report.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/report.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/retrieval.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/retrieval.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/types.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/types.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/util.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/evals/util.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/characterization/client.unit.test.ts",
+      "src/__tests__/unit/characterization/exports.unit.test.ts",
+      "src/__tests__/unit/characterization/handler.unit.test.ts",
+      "src/__tests__/unit/characterization/prompt-builder.unit.test.ts",
+      "src/__tests__/unit/characterization/security.unit.test.ts",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts",
+      "src/__tests__/unit/core/public-exports.unit.test.ts",
+      "src/__tests__/unit/evals/answers.unit.test.ts",
+      "src/__tests__/unit/evals/cli.unit.test.ts",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts",
+      "src/__tests__/unit/evals/golden.unit.test.ts",
+      "src/__tests__/unit/evals/retrieval-checks.unit.test.ts",
+      "src/__tests__/unit/evals/retrieval-metrics.unit.test.ts",
+      "src/__tests__/unit/evals/types-and-guards.unit.test.ts",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts",
+      "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/evals src/__tests__/unit/characterization src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts src/__tests__/unit/config/maid-bootstrap.unit.test.ts",
+      "pnpm check"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/evals/retrieval-metrics.unit.test.ts src/__tests__/unit/evals/retrieval-checks.unit.test.ts src/__tests__/unit/evals/golden.unit.test.ts src/__tests__/unit/evals/answers.unit.test.ts src/__tests__/unit/evals/cli.unit.test.ts src/__tests__/unit/evals/evals-package.unit.test.ts src/__tests__/unit/evals/types-and-guards.unit.test.ts"
+    ]
+  }
+}

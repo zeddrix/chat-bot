@@ -41,6 +41,10 @@
 			"types": "./dist/sveltekit/index.d.ts",
 			"default": "./dist/sveltekit/index.js"
 		},
+		"./evals": {
+			"types": "./dist/evals/index.d.ts",
+			"default": "./dist/evals/index.js"
+		},
 		"./stream": {
 			"types": "./dist/stream/index.d.ts",
 			"svelte": "./dist/stream/index.js",
@@ -62,6 +66,8 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"test": "vitest run",
 		"test:unit": "vitest run src/__tests__/unit",
+		"eval:retrieval": "pnpm package && node scripts/eval-retrieval.mjs --thresholds evals/retrieval-thresholds.json",
+		"eval:answers": "pnpm package && node scripts/eval-answers.mjs",
 		"lint": "eslint .",
 		"lint:changed": "node ./scripts/changed-quality-files.mjs lint",
 		"lint:changed:fix": "node ./scripts/changed-quality-files.mjs lint --fix",

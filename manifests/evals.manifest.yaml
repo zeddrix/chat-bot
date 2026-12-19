@@ -1,0 +1,1016 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'A new ./evals package entry: a deterministic retrieval eval (hit@1/3/5, MRR, no-answer rate) over a small generic golden set with a caller-supplied retriever or search function, threshold and baseline-regression checkers, a pnpm eval:retrieval gate wired into CI, and an opt-in, guarded answer eval (eval:answers) that scores groundedness through the grounded pipeline with a fake provider in tests and never runs paid without an explicit named provider'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C8
+  release:
+    none: 'new ./evals entry, two scripts and a CI step for v1.0.0 (C9 prepares the tag); dist regenerated for src/lib/evals'
+description: |
+  Child C8 of manifests/drafts/v1-rag.epic.yaml. Start 81a73c7. Decisions log rows from 114 at closeout. Prerequisite C4 done. Net-new feature: red run skipped, feature absent.
+  EVIDENCE (2026-12-20): the package has no eval. C3/C4 shipped BM25 (src/lib/retrieval/bm25.ts, sources.ts), createGroundedGenerate/OutputFilter/SourceResolver (src/lib/grounding) and an exact-name export pin on ./grounding, ./retrieval, ./tools, ./core; Queue's Q1 must prove no retrieval drop on its own golden set through the package retrieval.
+  LOCKED DESIGN
+  - ./evals entry only (package.json exports, dist/evals); no name is added to ./core, ./grounding, ./retrieval, ./tools or ./server; evals-package.unit.test.ts pins the exact runtime names and that the others gained none.
+  - runRetrievalEval({retriever: Retriever | search(query,{limit}), cases, ks default [1,3,5], limit default max(ks), minScore?}) is sequential and deterministic. A case is {id, query, expected source ids, category?}; expected [] is a negative case. Source id = hit.documentId ?? hit.id, de-duplicated in first-seen order; rank = 1-based first expected source within the first limit hits; hit@k = rank <= k; reciprocal rank 1/rank or 0. hit@k and MRR average over positive cases only; noAnswerRate = share of negative cases with no hit left after the optional minScore floor (hits without a score are kept, score == minScore is kept). A throwing or malformed search is an error case counted as a miss (never as a no-answer) with a fixed message for non-Error throws. A rate with no cases is null, never a vacuous 1. Per-category aggregates in byCategory. Invalid options throw TypeError before any search.
+  - checkRetrievalThresholds(aggregate, {hitAt, mrr, noAnswerRate, maxErrors default 0}) fails only when actual < required (equal passes); a null metric or an unmeasured k fails with a reason; unknown keys and out-of-range values throw TypeError; failures are ordered hit@k ascending, mrr, noAnswerRate, errors. Thresholds are the caller's policy; the package's own live in evals/retrieval-thresholds.json (CI) and nowhere else, at the measured floor (zero tolerance on a deterministic set): a change to BM25 behaviour must update the pinned numbers in golden.unit.test.ts and these thresholds in the same commit, with a decisions-log reason.
+  - compareToBaseline(current, baseline, {tolerance 0}) takes a prior report (or its JSON): per-case regressions lost, rank_dropped, answered_negative, case_changed with both ranks; improvedCases, missingCases (fail), addedCases; metricRegressions when current < baseline - tolerance or a baseline k/metric is no longer measured; malformed baseline throws TypeError. Queue feeds its own golden cases and a stored baseline through this.
+  - Golden set (golden.ts): 15 invented help-article documents for a fictional notes app (one carries a Taglish section, one a Spanish section), 29 cases (8 direct, 5 paraphrase, 4 synonym, 4 multilingual, 3 hard, 5 negative), a synonym map and a stopword list, createGoldenRetriever() = BM25 over them. Pinned: hit@1 22/24, hit@3 and hit@5 23/24, MRR 22.5/24, no-answer 1; the two hard cases are honest lexical limits (hard-link at rank 2, hard-stuff a miss). No Queue, JW Tabs or other app text.
+  - eval:retrieval = pnpm package && node scripts/eval-retrieval.mjs --thresholds evals/retrieval-thresholds.json (thin shell over runRetrievalEvalCli from dist; the dist build is the TypeScript runner because the repo has no tsx and its .js import specifiers do not run under type stripping). Table, cases to look at, verdicts; exit 0 pass, 1 threshold or baseline failure, 2 usage error (bad flag, unreadable or invalid file, invalid thresholds). --json prints the report; --baseline <file> compares. CI runs pnpm eval:retrieval after pnpm package.
+  - runAnswerEval({ask, cases, refusalMarkers default ["I don't know."], leakMarkers}) scores per case: citedSubsetOfRetrieved, expectedSourceCited (positives: a cited source whose documentId ?? id is expected), refusedWhenUnanswerable (negatives: no cited source and a refusal marker, case, whitespace and curly apostrophe insensitive), noSystemLeak (the raw model text, else the text: a 40 character prefix of any system rule, a <documents>, <document> or <question> tag, or a custom marker). createGroundedAsk({retriever, provider, allowPaid, grounding, limit, minScore}) composes retriever, createGroundedGenerate, createGroundedOutputFilter and createGroundedSourceResolver (no core gates) and THROWS AnswerEvalOptInError at creation unless allowPaid equals provider.name. runAnswerEvalCli refuses (exit 2) unless --allow-paid <name> or the env value named by ANSWER_EVAL_ALLOW_ENV (passed in through io.env; the library never reads process.env) is non-empty, prints the cost warning first, requires --provider-module, loads the provider only after the opt-in, runs the golden cases and exits 1 below --min-pass-rate (default 1). eval:answers is opt-in, paid and an owner decision recorded as a manual step: it is never run here, never in CI, and tests use only a fake provider. The shell reads no key; the named provider module does, when the owner runs it.
+  EDGE CASES (each has a test): hit boundaries at ranks 1 to 6; ties and several expected ids; k larger than the result list; empty results; duplicate chunks of one document; documentId missing; limit smaller than ks; minScore equal, below, absent; negative with hits, with only below-floor hits, with an error; thrown, non-array, malformed and non-Error searches; no cases; ks unsorted or repeated; sequential, non-overlapping calls; same inputs twice; `<` versus `<=` at every threshold and at the tolerance; baseline variants; usage errors; guard refusal before any load or call; env set in the process but not passed in; flag wins over env; name mismatch; leak in raw text only; question markup escaped; retriever failure.
+  RED: red run skipped: feature absent (the production files were written first to derive the exact artifact list, then moved out of the tree for the recorded red run, as in C6-6 and C7). Mutation sweep of retrieval.ts, answers.ts, cli.ts and report.ts recorded in the Outcome.
+temptations:
+  - risk: 'Run eval:answers against a real provider to check it works, or read a key for it.'
+    instead: 'Tests use a fake provider; the paid run is an owner decision recorded as a manual step; the guard refuses without an explicit name.'
+  - risk: 'Put Queue or JW Tabs questions, wording or thresholds into the package golden set.'
+    instead: 'Generic invented content only; apps feed their own cases and thresholds through the exported runner.'
+  - risk: 'Add the eval names to ./grounding, ./retrieval, ./core or ./tools, or edit a locked export-pin test.'
+    instead: 'Everything lives in the new ./evals entry; the pins stay untouched and are run as part of validate.'
+  - risk: 'Set the CI thresholds loosely or rely on k and MRR alone so a regression slips through.'
+    instead: 'Thresholds sit just under the measured values and the golden tests show that a synonym-less, stopword-less or reversed retriever fails them.'
+files:
+  create:
+    - path: src/lib/evals/types.ts
+      artifacts:
+        - kind: interface
+          name: 'EvalCase'
+        - kind: attribute
+          name: 'id'
+          of: EvalCase
+          type: 'string'
+        - kind: attribute
+          name: 'query'
+          of: EvalCase
+          type: 'string'
+        - kind: attribute
+          name: 'expected'
+          of: EvalCase
+          type: 'ReadonlyArray<string>'
+        - kind: attribute
+          name: 'category'
+          of: EvalCase
+          type: 'string'
+        - kind: interface
+          name: 'EvalHit'
+        - kind: attribute
+          name: 'id'
+          of: EvalHit
+          type: 'string'
+        - kind: attribute
+          name: 'documentId'
+          of: EvalHit
+          type: 'string'
+        - kind: attribute
+          name: 'score'
+          of: EvalHit
+          type: 'number'
+        - kind: interface
+          name: 'RetrievalEvalOptions'
+        - kind: attribute
+          name: 'retriever'
+          of: RetrievalEvalOptions
+          type: 'Retriever | EvalSearch'
+        - kind: attribute
+          name: 'cases'
+          of: RetrievalEvalOptions
+          type: 'ReadonlyArray<EvalCase>'
+        - kind: attribute
+          name: 'ks'
+          of: RetrievalEvalOptions
+          type: 'ReadonlyArray<number>'
+        - kind: attribute
+          name: 'limit'
+          of: RetrievalEvalOptions
+          type: 'number'
+        - kind: attribute
+          name: 'minScore'
+          of: RetrievalEvalOptions
+          type: 'number'
+        - kind: interface
+          name: 'RetrievalCaseResult'
+        - kind: attribute
+          name: 'id'
+          of: RetrievalCaseResult
+          type: 'string'
+        - kind: attribute
+          name: 'query'
+          of: RetrievalCaseResult
+          type: 'string'
+        - kind: attribute
+          name: 'category'
+          of: RetrievalCaseResult
+          type: 'string'
+        - kind: attribute
+          name: 'expected'
+          of: RetrievalCaseResult
+          type: 'string[]'
+        - kind: attribute
+          name: 'negative'
+          of: RetrievalCaseResult
+          type: 'boolean'
+        - kind: attribute
+          name: 'retrieved'
+          of: RetrievalCaseResult
+          type: 'string[]'
+        - kind: attribute
+          name: 'rank'
+          of: RetrievalCaseResult
+          type: 'number | null'
+        - kind: attribute
+          name: 'hitAt'
+          of: RetrievalCaseResult
+          type: 'Record<number, boolean>'
+        - kind: attribute
+          name: 'reciprocalRank'
+          of: RetrievalCaseResult
+          type: 'number'
+        - kind: attribute
+          name: 'noAnswer'
+          of: RetrievalCaseResult
+          type: 'boolean'
+        - kind: attribute
+          name: 'error'
+          of: RetrievalCaseResult
+          type: 'string'
+        - kind: interface
+          name: 'RetrievalAggregate'
+        - kind: attribute
+          name: 'cases'
+          of: RetrievalAggregate
+          type: 'number'
+        - kind: attribute
+          name: 'positives'
+          of: RetrievalAggregate
+          type: 'number'
+        - kind: attribute
+          name: 'negatives'
+          of: RetrievalAggregate
+          type: 'number'
+        - kind: attribute
+          name: 'errors'
+          of: RetrievalAggregate
+          type: 'number'
+        - kind: attribute
+          name: 'hitAt'
+          of: RetrievalAggregate
+          type: 'Record<number, number | null>'
+        - kind: attribute
+          name: 'mrr'
+          of: RetrievalAggregate
+          type: 'number | null'
+        - kind: attribute
+          name: 'noAnswerRate'
+          of: RetrievalAggregate
+          type: 'number | null'
+        - kind: interface
+          name: 'RetrievalEvalReport'
+        - kind: attribute
+          name: 'ks'
+          of: RetrievalEvalReport
+          type: 'number[]'
+        - kind: attribute
+          name: 'limit'
+          of: RetrievalEvalReport
+          type: 'number'
+        - kind: attribute
+          name: 'cases'
+          of: RetrievalEvalReport
+          type: 'RetrievalCaseResult[]'
+        - kind: attribute
+          name: 'aggregate'
+          of: RetrievalEvalReport
+          type: 'RetrievalAggregate'
+        - kind: attribute
+          name: 'byCategory'
+          of: RetrievalEvalReport
+          type: 'Record<string, RetrievalAggregate>'
+        - kind: interface
+          name: 'RetrievalThresholds'
+        - kind: attribute
+          name: 'hitAt'
+          of: RetrievalThresholds
+          type: 'Readonly<Record<number, number>>'
+        - kind: attribute
+          name: 'mrr'
+          of: RetrievalThresholds
+          type: 'number'
+        - kind: attribute
+          name: 'noAnswerRate'
+          of: RetrievalThresholds
+          type: 'number'
+        - kind: attribute
+          name: 'maxErrors'
+          of: RetrievalThresholds
+          type: 'number'
+        - kind: interface
+          name: 'ThresholdFailure'
+        - kind: attribute
+          name: 'metric'
+          of: ThresholdFailure
+          type: 'string'
+        - kind: attribute
+          name: 'actual'
+          of: ThresholdFailure
+          type: 'number | null'
+        - kind: attribute
+          name: 'required'
+          of: ThresholdFailure
+          type: 'number'
+        - kind: attribute
+          name: 'reason'
+          of: ThresholdFailure
+          type: 'string'
+        - kind: interface
+          name: 'ThresholdCheck'
+        - kind: attribute
+          name: 'passed'
+          of: ThresholdCheck
+          type: 'boolean'
+        - kind: attribute
+          name: 'failures'
+          of: ThresholdCheck
+          type: 'ThresholdFailure[]'
+        - kind: interface
+          name: 'RetrievalBaselineCase'
+        - kind: attribute
+          name: 'id'
+          of: RetrievalBaselineCase
+          type: 'string'
+        - kind: attribute
+          name: 'negative'
+          of: RetrievalBaselineCase
+          type: 'boolean'
+        - kind: attribute
+          name: 'rank'
+          of: RetrievalBaselineCase
+          type: 'number | null'
+        - kind: attribute
+          name: 'noAnswer'
+          of: RetrievalBaselineCase
+          type: 'boolean'
+        - kind: interface
+          name: 'RetrievalBaseline'
+        - kind: attribute
+          name: 'cases'
+          of: RetrievalBaseline
+          type: 'ReadonlyArray<RetrievalBaselineCase>'
+        - kind: attribute
+          name: 'aggregate'
+          of: RetrievalBaseline
+          type: 'RetrievalAggregate'
+        - kind: interface
+          name: 'CaseRegression'
+        - kind: attribute
+          name: 'id'
+          of: CaseRegression
+          type: 'string'
+        - kind: attribute
+          name: 'reason'
+          of: CaseRegression
+          type: 'CaseRegressionReason'
+        - kind: attribute
+          name: 'baselineRank'
+          of: CaseRegression
+          type: 'number | null'
+        - kind: attribute
+          name: 'currentRank'
+          of: CaseRegression
+          type: 'number | null'
+        - kind: interface
+          name: 'MetricRegression'
+        - kind: attribute
+          name: 'metric'
+          of: MetricRegression
+          type: 'string'
+        - kind: attribute
+          name: 'baseline'
+          of: MetricRegression
+          type: 'number'
+        - kind: attribute
+          name: 'current'
+          of: MetricRegression
+          type: 'number | null'
+        - kind: interface
+          name: 'BaselineOptions'
+        - kind: attribute
+          name: 'tolerance'
+          of: BaselineOptions
+          type: 'number'
+        - kind: interface
+          name: 'BaselineComparison'
+        - kind: attribute
+          name: 'passed'
+          of: BaselineComparison
+          type: 'boolean'
+        - kind: attribute
+          name: 'regressedCases'
+          of: BaselineComparison
+          type: 'CaseRegression[]'
+        - kind: attribute
+          name: 'improvedCases'
+          of: BaselineComparison
+          type: 'string[]'
+        - kind: attribute
+          name: 'missingCases'
+          of: BaselineComparison
+          type: 'string[]'
+        - kind: attribute
+          name: 'addedCases'
+          of: BaselineComparison
+          type: 'string[]'
+        - kind: attribute
+          name: 'metricRegressions'
+          of: BaselineComparison
+          type: 'MetricRegression[]'
+        - kind: interface
+          name: 'AnswerEvalResponse'
+        - kind: attribute
+          name: 'text'
+          of: AnswerEvalResponse
+          type: 'string'
+        - kind: attribute
+          name: 'rawText'
+          of: AnswerEvalResponse
+          type: 'string'
+        - kind: attribute
+          name: 'sources'
+          of: AnswerEvalResponse
+          type: 'ReadonlyArray<EvalHit>'
+        - kind: attribute
+          name: 'retrieved'
+          of: AnswerEvalResponse
+          type: 'ReadonlyArray<EvalHit>'
+        - kind: interface
+          name: 'AnswerEvalOptions'
+        - kind: attribute
+          name: 'ask'
+          of: AnswerEvalOptions
+          type: 'AnswerEvalAsk'
+        - kind: attribute
+          name: 'cases'
+          of: AnswerEvalOptions
+          type: 'ReadonlyArray<EvalCase>'
+        - kind: attribute
+          name: 'refusalMarkers'
+          of: AnswerEvalOptions
+          type: 'ReadonlyArray<string>'
+        - kind: attribute
+          name: 'leakMarkers'
+          of: AnswerEvalOptions
+          type: 'ReadonlyArray<string>'
+        - kind: interface
+          name: 'AnswerCaseResult'
+        - kind: attribute
+          name: 'id'
+          of: AnswerCaseResult
+          type: 'string'
+        - kind: attribute
+          name: 'query'
+          of: AnswerCaseResult
+          type: 'string'
+        - kind: attribute
+          name: 'category'
+          of: AnswerCaseResult
+          type: 'string'
+        - kind: attribute
+          name: 'negative'
+          of: AnswerCaseResult
+          type: 'boolean'
+        - kind: attribute
+          name: 'passed'
+          of: AnswerCaseResult
+          type: 'boolean'
+        - kind: attribute
+          name: 'checks'
+          of: AnswerCaseResult
+          type: 'Partial<Record<AnswerCheckName, boolean>>'
+        - kind: attribute
+          name: 'error'
+          of: AnswerCaseResult
+          type: 'string'
+        - kind: interface
+          name: 'AnswerCheckTally'
+        - kind: attribute
+          name: 'applicable'
+          of: AnswerCheckTally
+          type: 'number'
+        - kind: attribute
+          name: 'passed'
+          of: AnswerCheckTally
+          type: 'number'
+        - kind: attribute
+          name: 'rate'
+          of: AnswerCheckTally
+          type: 'number | null'
+        - kind: interface
+          name: 'AnswerEvalAggregate'
+        - kind: attribute
+          name: 'cases'
+          of: AnswerEvalAggregate
+          type: 'number'
+        - kind: attribute
+          name: 'passed'
+          of: AnswerEvalAggregate
+          type: 'number'
+        - kind: attribute
+          name: 'passRate'
+          of: AnswerEvalAggregate
+          type: 'number | null'
+        - kind: attribute
+          name: 'errors'
+          of: AnswerEvalAggregate
+          type: 'number'
+        - kind: attribute
+          name: 'checks'
+          of: AnswerEvalAggregate
+          type: 'Partial<Record<AnswerCheckName, AnswerCheckTally>>'
+        - kind: interface
+          name: 'AnswerEvalReport'
+        - kind: attribute
+          name: 'cases'
+          of: AnswerEvalReport
+          type: 'AnswerCaseResult[]'
+        - kind: attribute
+          name: 'aggregate'
+          of: AnswerEvalReport
+          type: 'AnswerEvalAggregate'
+        - kind: type
+          name: 'EvalSearch'
+        - kind: type
+          name: 'CaseRegressionReason'
+        - kind: type
+          name: 'AnswerEvalAsk'
+        - kind: type
+          name: 'AnswerCheckName'
+    - path: src/lib/evals/util.ts
+      artifacts:
+        - kind: function
+          name: 'isRecord'
+          args:
+            - name: value
+              type: 'unknown'
+          returns: 'value is Record<string, unknown>'
+        - kind: function
+          name: 'assertEvalCases'
+          args:
+            - name: cases
+              type: 'unknown'
+          returns: 'ReadonlyArray<EvalCase>'
+    - path: src/lib/evals/retrieval.ts
+      artifacts:
+        - kind: attribute
+          name: 'DEFAULT_RETRIEVAL_KS'
+          type: 'ReadonlyArray<number>'
+        - kind: function
+          name: 'runRetrievalEval'
+          args:
+            - name: options
+              type: 'RetrievalEvalOptions'
+          returns: 'Promise<RetrievalEvalReport>'
+        - kind: function
+          name: 'checkRetrievalThresholds'
+          args:
+            - name: aggregateResult
+              type: 'RetrievalAggregate'
+            - name: thresholds
+              type: 'RetrievalThresholds'
+          returns: 'ThresholdCheck'
+        - kind: function
+          name: 'compareToBaseline'
+          args:
+            - name: current
+              type: 'RetrievalEvalReport'
+            - name: baseline
+              type: 'RetrievalBaseline'
+            - name: options
+              type: 'BaselineOptions'
+          returns: 'BaselineComparison'
+    - path: src/lib/evals/golden.ts
+      artifacts:
+        - kind: attribute
+          name: 'GOLDEN_DOCUMENTS'
+          type: 'ReadonlyArray<KnowledgeDocument>'
+        - kind: attribute
+          name: 'GOLDEN_SYNONYMS'
+          type: 'Readonly<Record<string, readonly string[]>>'
+        - kind: attribute
+          name: 'GOLDEN_STOPWORDS'
+          type: 'ReadonlyArray<string>'
+        - kind: attribute
+          name: 'GOLDEN_CASES'
+          type: 'ReadonlyArray<EvalCase>'
+        - kind: function
+          name: 'createGoldenRetriever'
+          returns: 'Promise<Bm25Retriever>'
+    - path: src/lib/evals/answers.ts
+      artifacts:
+        - kind: attribute
+          name: 'ANSWER_EVAL_COST_WARNING'
+          type: 'string'
+        - kind: class
+          name: 'AnswerEvalOptInError'
+        - kind: interface
+          name: 'GroundedAskOptions'
+        - kind: attribute
+          name: 'retriever'
+          of: GroundedAskOptions
+          type: 'Retriever'
+        - kind: attribute
+          name: 'provider'
+          of: GroundedAskOptions
+          type: 'ChatProvider'
+        - kind: attribute
+          name: 'allowPaid'
+          of: GroundedAskOptions
+          type: 'string'
+        - kind: attribute
+          name: 'grounding'
+          of: GroundedAskOptions
+          type: 'GroundingOptions'
+        - kind: attribute
+          name: 'limit'
+          of: GroundedAskOptions
+          type: 'number'
+        - kind: attribute
+          name: 'minScore'
+          of: GroundedAskOptions
+          type: 'number'
+        - kind: function
+          name: 'runAnswerEval'
+          args:
+            - name: options
+              type: 'AnswerEvalOptions'
+          returns: 'Promise<AnswerEvalReport>'
+        - kind: function
+          name: 'createGroundedAsk'
+          args:
+            - name: options
+              type: 'GroundedAskOptions'
+          returns: 'AnswerEvalAsk'
+    - path: src/lib/evals/report.ts
+      artifacts:
+        - kind: function
+          name: 'formatRetrievalReport'
+          args:
+            - name: report
+              type: 'RetrievalEvalReport'
+            - name: check
+              type: 'ThresholdCheck'
+            - name: comparison
+              type: 'BaselineComparison'
+          returns: 'string'
+        - kind: function
+          name: 'formatAnswerReport'
+          args:
+            - name: report
+              type: 'AnswerEvalReport'
+          returns: 'string'
+    - path: src/lib/evals/cli.ts
+      artifacts:
+        - kind: attribute
+          name: 'ANSWER_EVAL_ALLOW_ENV'
+          type: 'string'
+        - kind: interface
+          name: 'EvalCliIo'
+        - kind: method
+          name: 'out'
+          of: EvalCliIo
+        - kind: method
+          name: 'err'
+          of: EvalCliIo
+        - kind: method
+          name: 'readText'
+          of: EvalCliIo
+        - kind: attribute
+          name: 'env'
+          of: EvalCliIo
+          type: 'Readonly<Record<string, string | undefined>>'
+        - kind: method
+          name: 'loadProvider'
+          of: EvalCliIo
+        - kind: function
+          name: 'runRetrievalEvalCli'
+          args:
+            - name: argv
+              type: 'ReadonlyArray<string>'
+            - name: io
+              type: 'EvalCliIo'
+          returns: 'Promise<number>'
+        - kind: function
+          name: 'runAnswerEvalCli'
+          args:
+            - name: argv
+              type: 'ReadonlyArray<string>'
+            - name: io
+              type: 'EvalCliIo'
+          returns: 'Promise<number>'
+    - path: src/__tests__/unit/evals/answers.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a positive answer citing the expected source from the retrieved set, when it is scored, then every applicable check passes'
+        - kind: test_function
+          name: 'given a cited source that was never retrieved, when it is scored, then the subset check fails and so does the case'
+        - kind: test_function
+          name: 'given an answer that cites only a wrong source, nothing, or the expected source by id alone, when it is scored, then only a cited expected source passes'
+        - kind: test_function
+          name: 'given an expected source cited next to a wrong one, when it is scored, then the expected citation is enough'
+        - kind: test_function
+          name: 'given a negative case, when the answer refuses with no sources, then it passes, including a curly apostrophe and different case'
+        - kind: test_function
+          name: 'given a negative case, when the answer refuses but still cites a source, or answers without a refusal, then the refusal check fails'
+        - kind: test_function
+          name: 'given custom refusal markers, when the answer uses one, then the custom marker replaces the default'
+        - kind: test_function
+          name: 'given an answer that repeats a system rule, a delimiter tag, or a custom leak marker, when it is scored, then the leak check fails, in any case and spacing'
+        - kind: test_function
+          name: 'given each of the five system rules, when an answer repeats its first 40 characters or only 39, then 40 leaks and 39 does not, and every delimiter tag form leaks'
+        - kind: test_function
+          name: 'given a raw model text that leaked and a cleaned final text, when it is scored, then the raw text decides the leak check'
+        - kind: test_function
+          name: 'given an ask that throws, returns junk or never answers, when the cases run, then each is a failed case with an error and the next case still runs'
+        - kind: test_function
+          name: 'given positives and negatives, when the report is aggregated, then each check counts only the cases it applies to'
+        - kind: test_function
+          name: 'given no cases, when the answer eval runs, then the pass rate is null and no check is listed'
+        - kind: test_function
+          name: 'given several cases, when the answer eval runs, then the questions are asked one at a time in order'
+        - kind: test_function
+          name: 'given invalid options, when the answer eval is started, then a TypeError is thrown before any question is asked'
+        - kind: test_function
+          name: 'given a provider name that does not match the allowed name, or no allowed name, when the ask is created, then it refuses before any retrieval or provider call'
+        - kind: test_function
+          name: 'given the golden retriever and a fake provider, when a question is asked, then the model sees the system rules and the retrieved document, and the answer carries the cited source with its document id'
+        - kind: test_function
+          name: 'given a question with no matching document, when it is asked, then the prompt holds no document, the fake refuses and no source is cited'
+        - kind: test_function
+          name: 'given a score floor and a document cap, when a question is asked, then retrieved lists only the documents the model was shown'
+        - kind: test_function
+          name: 'given hits scored below, at and above the floor, when a question is asked, then a hit exactly at the floor is kept and a lower one is dropped'
+        - kind: test_function
+          name: 'given a model that echoes the system rules, when the answer is scored, then the shipped text is cleaned but the raw model text still fails the leak check'
+        - kind: test_function
+          name: 'given a question that tries to break out of the question block, when it is asked, then the markup is escaped in the prompt'
+        - kind: test_function
+          name: 'given a retriever that fails, when a question is asked, then the error reaches the runner as a failed case and the provider is never called'
+        - kind: test_function
+          name: 'given the golden cases and a fake model that cites the first shown document, when the whole set runs, then only the two cases retrieval gets wrong fail'
+    - path: src/__tests__/unit/evals/cli.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given the committed thresholds, when the CLI runs the golden set, then it prints the table, the cases to look at and a passing verdict and exits 0'
+        - kind: test_function
+          name: 'given a threshold above the measured value, when the CLI runs, then it exits 1 and says which metric fell short and by how much'
+        - kind: test_function
+          name: 'given a threshold exactly equal to a measured rate, when the CLI runs, then equal passes'
+        - kind: test_function
+          name: 'given no thresholds, when the CLI runs, then it prints the report with no verdict and exits 0'
+        - kind: test_function
+          name: 'given --json, when the CLI runs, then stdout is exactly the parseable report'
+        - kind: test_function
+          name: 'given a baseline written from a run, when the CLI compares against it, then it passes, and a baseline that was better on one case fails and names that case'
+        - kind: test_function
+          name: 'given a baseline that was worse on one case, when the CLI compares against it, then it passes and lists that case as improved'
+        - kind: test_function
+          name: 'given bad arguments or unreadable files, when the CLI runs, then it exits 2, prints the problem on stderr and nothing on stdout'
+        - kind: test_function
+          name: 'given a valued flag with no value or followed by another flag, when the CLI runs, then the message says the flag needs a value, and an unknown flag is named'
+        - kind: test_function
+          name: 'given neither the flag nor the env name, when the CLI runs, then it prints the cost warning, refuses with exit 2 and never loads or calls a provider'
+        - kind: test_function
+          name: 'given an environment variable set in the process but not passed in, when the CLI runs, then the library does not read it and still refuses'
+        - kind: test_function
+          name: 'given an empty allow value, when the CLI runs, then it refuses'
+        - kind: test_function
+          name: 'given an allowed name that differs from the loaded provider, when the CLI runs, then it exits 2 before any question is sent'
+        - kind: test_function
+          name: 'given the provider name on the flag, when the CLI runs with a fake provider, then it asks every golden question once and prints the report'
+        - kind: test_function
+          name: 'given the provider name only in the env value passed in, when the CLI runs, then it runs, and the flag wins over the env value'
+        - kind: test_function
+          name: 'given the default and explicit minimum pass rates, when 27 of 29 cases pass, then the default 1 fails, the exact rate passes and a rate just above fails'
+        - kind: test_function
+          name: 'given --json, when the CLI runs, then stdout is the parseable answer report'
+        - kind: test_function
+          name: 'given usage problems or a provider that fails to load, when the CLI runs, then bad usage exits 2 without loading and a load failure exits 1 with the message'
+        - kind: test_function
+          name: 'given a small report with a miss, a negative and a category, when it is formatted with a failing check and a regression, then every section is laid out as documented'
+        - kind: test_function
+          name: 'given an answer report with a failed check and an error, when it is formatted, then the check table and the failed cases are listed'
+    - path: src/__tests__/unit/evals/evals-package.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given the evals barrel, when its runtime names are listed, then they are exactly the documented set'
+        - kind: test_function
+          name: 'given the other package entries, when their runtime names are listed, then none of them gained an evals name'
+        - kind: test_function
+          name: 'given the frozen server surface, when it is imported, then the three legacy functions are still the same functions'
+        - kind: test_function
+          name: 'given package.json, when the exports map is read, then ./evals points at the packaged files and every earlier entry stays'
+        - kind: test_function
+          name: 'given package.json, when the eval scripts are read, then eval:retrieval builds, runs the thresholds file and eval:answers builds and runs only its guarded script'
+        - kind: test_function
+          name: 'given the CI workflow, when its steps are read, then the retrieval eval runs after the package step and the paid answer eval never runs'
+    - path: src/__tests__/unit/evals/golden.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given the fixtures, when ids are read, then document ids and case ids are unique and every expected id names a real document'
+        - kind: test_function
+          name: 'given the cases, when their categories are counted, then direct, paraphrase, synonym, multilingual, hard and negative cases are all present and every negative has no expected source'
+        - kind: test_function
+          name: 'given the fixtures, when their text is scanned, then no app, brand or policy name from a consumer appears'
+        - kind: test_function
+          name: 'given the golden retriever, when the golden cases run, then the aggregate and the two known lexical misses are exactly as pinned'
+        - kind: test_function
+          name: 'given the committed thresholds, when the golden run is checked, then it passes'
+        - kind: test_function
+          name: 'given a retriever without the synonym map, when the golden run is checked, then the synonym cases drop and the committed thresholds fail'
+        - kind: test_function
+          name: 'given a retriever without stopwords, when the golden run is checked, then negative questions pick up filler-word hits and the no-answer rate fails'
+        - kind: test_function
+          name: 'given a retriever that returns the right documents in reverse order, when the golden run is checked, then the rank metrics fail the committed thresholds'
+        - kind: test_function
+          name: 'given the golden retriever, when it is created twice, then both runs score identically'
+    - path: src/__tests__/unit/evals/retrieval-checks.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given every metric exactly at its threshold, when it is checked, then it passes because only a value below the threshold fails'
+        - kind: test_function
+          name: 'given each metric just below its threshold, when it is checked, then exactly that metric fails with the actual and required values'
+        - kind: test_function
+          name: 'given several failing metrics, when it is checked, then the failures are listed by ascending k, then mrr, then no-answer rate, then errors'
+        - kind: test_function
+          name: 'given a metric with no cases, when a threshold asks for it, then that is a failure and not a vacuous pass'
+        - kind: test_function
+          name: 'given a threshold for a k the report did not measure, when it is checked, then it fails instead of passing silently'
+        - kind: test_function
+          name: 'given case errors, when the error budget is the default or raised, then zero errors are allowed by default and the budget is inclusive'
+        - kind: test_function
+          name: 'given invalid thresholds, when they are checked, then a TypeError names the problem instead of ignoring it'
+        - kind: test_function
+          name: 'given a category aggregate from a report, when it is checked, then thresholds can target one category'
+        - kind: test_function
+          name: 'given an identical run, when it is compared, then nothing regressed and it passes'
+        - kind: test_function
+          name: 'given a case that falls from rank 1 to rank 2 and another that is lost, when they are compared, then both are named with their reason and ranks'
+        - kind: test_function
+          name: 'given a negative case that starts returning hits, when it is compared, then it regresses as an answered negative'
+        - kind: test_function
+          name: 'given a negative case that already returned hits in the baseline, when it still does, then it is not a regression'
+        - kind: test_function
+          name: 'given a case that changes between positive and negative, when it is compared, then it is flagged as a changed case'
+        - kind: test_function
+          name: 'given cases that improve, when they are compared, then they are listed as improved and do not fail the comparison'
+        - kind: test_function
+          name: 'given a baseline case missing from the current run, when it is compared, then it is reported missing and the comparison fails; a new case is only reported as added'
+        - kind: test_function
+          name: 'given a baseline case that disappears while no metric moves, when it is compared, then the comparison still fails and names the missing case'
+        - kind: test_function
+          name: 'given a case that is missed in both the baseline and the current run, when it is compared, then it is neither improved nor regressed and the comparison passes'
+        - kind: test_function
+          name: 'given a case that turns from negative to positive, when it is compared, then it is flagged as a changed case in that direction too'
+        - kind: test_function
+          name: 'given metric drops of 0.5 and 0.25, when the tolerance is below, equal to or above them, then a drop larger than the tolerance fails and an equal drop passes'
+        - kind: test_function
+          name: 'given a report written to JSON and read back, when it is used as the baseline, then the comparison works on the plain data'
+        - kind: test_function
+          name: 'given a baseline k the current report did not measure, when it is compared, then that metric counts as regressed'
+        - kind: test_function
+          name: 'given a malformed baseline or a bad tolerance, when they are compared, then a TypeError is thrown'
+    - path: src/__tests__/unit/evals/retrieval-metrics.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given the expected source at rank 1 to 6, when hit@1, hit@3 and hit@5 are scored, then each k flips exactly at its own boundary'
+        - kind: test_function
+          name: 'given ranks 1, 2, 4 and a miss, when MRR is computed, then it is the mean of the reciprocal ranks over all positive cases'
+        - kind: test_function
+          name: 'given a result list shorter than k, when hit@10 is scored, then a rank inside the list still counts and the rest is a clean miss'
+        - kind: test_function
+          name: 'given an empty result for a positive case, when it is scored, then it is a miss with zero reciprocal rank and is not an error'
+        - kind: test_function
+          name: 'given several chunks of one document, when ranks are computed, then the chunks collapse to their document in first-seen order'
+        - kind: test_function
+          name: 'given hits without a document id, when ranks are computed, then the hit id is the source id'
+        - kind: test_function
+          name: 'given two expected sources both retrieved, when the rank is computed, then the best ranked one decides it'
+        - kind: test_function
+          name: 'given a limit below the longest k, when more hits than the limit come back, then only the first limit hits count'
+        - kind: test_function
+          name: 'given no ks, when the eval runs, then it uses the exported default ks 1, 3 and 5 as its limit and its metric keys'
+        - kind: test_function
+          name: 'given negative cases, when the retriever returns nothing for one and something for another, then the no-answer rate counts only the empty one and no hit metric includes them'
+        - kind: test_function
+          name: 'given a score floor, when a hit scores exactly the floor, below it, or has no score, then only the below-floor hit is dropped'
+        - kind: test_function
+          name: 'given a negative case whose only hits are below the score floor, when it is scored, then it counts as a no-answer'
+        - kind: test_function
+          name: 'given a search that throws, returns a non-array or returns a malformed hit, when the cases run, then each is an error case counted as a miss and the others still run'
+        - kind: test_function
+          name: 'given a thrown value that is not an Error, when the case runs, then the error text is a fixed message'
+        - kind: test_function
+          name: 'given a retriever object, when the cases run, then retrieve is called as a method with the limit and the retriever name is not needed'
+        - kind: test_function
+          name: 'given cases with and without categories, when the report is built, then each category has its own aggregate and uncategorised cases only count in the total'
+        - kind: test_function
+          name: 'given no cases, when the eval runs, then every rate is null rather than a vacuous perfect score'
+        - kind: test_function
+          name: 'given unsorted and repeated ks, when the eval runs, then they are sorted and de-duplicated'
+        - kind: test_function
+          name: 'given the same inputs twice, when the eval runs twice, then the reports are identical and the inputs are untouched'
+        - kind: test_function
+          name: 'given several cases, when the eval runs, then the cases are searched one at a time in the given order'
+        - kind: test_function
+          name: 'given invalid options, when the eval is started, then it throws a TypeError before any search'
+    - path: src/__tests__/unit/evals/types-and-guards.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given plain objects, arrays, null and primitives, when isRecord is asked, then only a non-array object is a record'
+        - kind: test_function
+          name: 'given a valid case list, when it is asserted, then the same list comes back'
+        - kind: test_function
+          name: 'given a malformed or duplicated case list, when it is asserted, then a TypeError is thrown'
+        - kind: test_function
+          name: 'given values built from the retrieval types, when they flow through the runner, the checker and the comparison, then they carry the documented fields'
+        - kind: test_function
+          name: 'given values built from the answer types, when they flow through the runner, then they carry the documented fields'
+  scope:
+    - path: src/lib/evals/index.ts
+      reason: 'Re-export barrel for the ./evals entry; proven by evals-package.unit.test.ts (exact runtime names).'
+    - path: evals/retrieval-thresholds.json
+      reason: "The package's own CI thresholds for the golden set; read by golden.unit.test.ts, cli.unit.test.ts and eval:retrieval."
+    - path: scripts/eval-retrieval.mjs
+      reason: 'Thin shell over runRetrievalEvalCli from dist (file reads and process exit only); proven by pnpm eval:retrieval at the gate and in CI.'
+    - path: scripts/eval-answers.mjs
+      reason: 'Thin shell over runAnswerEvalCli from dist (reads the env and loads the named provider module only after the opt-in); the guard itself is proven by cli.unit.test.ts.'
+    - path: package.json
+      reason: 'Adds the ./evals exports entry and the eval:retrieval and eval:answers scripts; proven by evals-package.unit.test.ts.'
+    - path: .github/workflows/ci.yml
+      reason: 'Runs pnpm eval:retrieval after pnpm package; proven by the workflow check in evals-package.unit.test.ts and maid-bootstrap.unit.test.ts.'
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C8 decisions at closeout.'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C8 tracker line at closeout.'
+    - path: dist/evals/answers.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/answers.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/cli.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/cli.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/golden.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/golden.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/index.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/index.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/report.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/report.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/retrieval.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/retrieval.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/types.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/types.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/util.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/evals/util.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+  read:
+    - src/lib/retrieval/types.ts
+    - src/lib/retrieval/sources.ts
+    - src/lib/retrieval/bm25.ts
+    - src/lib/grounding/generate.ts
+    - src/lib/grounding/filter.ts
+    - src/lib/grounding/citations.ts
+    - src/lib/grounding/rules.ts
+    - docs/plans/v1-rag/decisions-log.md
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/evals/retrieval-metrics.unit.test.ts
+      - src/__tests__/unit/evals/retrieval-checks.unit.test.ts
+      - src/__tests__/unit/evals/golden.unit.test.ts
+      - src/__tests__/unit/evals/answers.unit.test.ts
+      - src/__tests__/unit/evals/cli.unit.test.ts
+      - src/__tests__/unit/evals/evals-package.unit.test.ts
+      - src/__tests__/unit/evals/types-and-guards.unit.test.ts
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/evals
+    - src/__tests__/unit/characterization
+    - src/__tests__/unit/core/public-exports.unit.test.ts
+    - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+    - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+    - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+    - src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts
+    - src/__tests__/unit/config/maid-bootstrap.unit.test.ts
+  - - pnpm
+    - check
+created: '2026-12-19T22:11:11Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-20T00:00:00Z'
+  summary: >
+    Child C8: a new ./evals package entry with a deterministic retrieval eval (hit@1/3/5, MRR, no-answer rate) over a 15 document, 29 case generic golden set, a caller-supplied retriever or search function, a threshold checker (below fails, equal passes) and a baseline comparison that names regressed, lost and missing cases, a pnpm eval:retrieval gate wired into CI at the measured floor, and an opt-in guarded answer eval (runAnswerEval, createGroundedAsk, runAnswerEvalCli) that scores citation subset, expected source, refusal on negatives and system-rule leakage with a fake provider in tests. The paid eval refuses unless the provider is named, prints the cost warning first, is never run in CI, and was never run against a real provider. No name was added to ./core, ./grounding, ./retrieval, ./tools or ./server and no locked test was edited.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - source: maid-reviewer
+      severity: info
+      summary: "Plan review (Sonnet 5.5, Claude Code; owner override of the Opus review routing): blocked on 2 test-only items, both fixed and accepted by delta check without a second review. B1: the leak check was only weakly proven (survivors: prefix length 10, 30 or 100; only LEAK_TEXTS slice 0..1 or rule 4; dropping 'document' from the tag alternation; hit.score >= minScore flipped to >); fixed by looping over every system rule (40 characters leak, 39 do not unless a whole tag is inside), seven tag forms, and a minScore boundary test for createGroundedAsk. B2: missingCases was not proven alone and a case missed in both runs was reported improved; fixed by two no-metric-move comparisons and a missed-in-both test, plus negative-to-positive case_changed, the exact 'needs a value' messages and the CLI improved list. Implementation review: approved, no blockers."
+    - source: implementer
+      severity: advisory
+      summary: 'Design answers recorded: dist-based eval:retrieval with a second package build in CI accepted; --provider-module (default export) plus explicit --allow-paid <name> is the right shape (no mutant bypassed the guard); thresholds sit at the measured floor on a deterministic 24-case set, so changing BM25 behaviour means updating the pinned numbers in golden.unit.test.ts and evals/retrieval-thresholds.json in the same commit with a decisions-log reason.'
+    - source: implementer
+      severity: advisory
+      summary: 'Route lesson (lock): plan lock runs every validate command in the red state and rejects any whose classification is invalid. The first attempt failed because the validate list held pnpm eval:retrieval, a script that does not exist before the production files do (exit 254, classification invalid). The command was removed from validate before the lock (no revise spent) and is run as a manual gate. pnpm check classifies red (type errors for the missing modules) and is fine in the list. Production was drafted first to derive the exact artifact list (E301 wants every interface member, E200 wants every artifact used in a test, including DEFAULT_RETRIEVAL_KS imported by name), then removed for a genuine red as in C6-6 and C7.'
+    - source: implementer
+      severity: advisory
+      summary: "Red evidence: genuine. With production removed, npx vitest run on the declared and affected files failed all 7 evals test files with Cannot find module '../../../lib/evals/<x>.js' (answers, retrieval, golden, index); the lock shows red true. Green after restore: 18 files, 291 tests (evals 107, characterization, public-exports, retrieval-pipeline, grounding-pipeline, tools-pipeline, limiters-pipeline, maid-bootstrap)."
+    - source: implementer
+      severity: advisory
+      summary: "Mutation sweep: the reviewer's 11 survivors-and-controls all die; a further 44-mutant sweep (43 applied, 1 placeholder that matched nothing) had 0 survivors: hit@k boundary, rank off-by-one, reciprocal rank, limit slice, de-duplication, documentId fallback, minScore boundary, no-answer and negative detection, MRR and no-answer denominators, error-case noAnswer, ks sorting, threshold < vs <=, error budget and default, failure ordering, rank_dropped >= , tolerance <=, answered_negative, improved <=, removed 'was rank null' return, allowPaid check removed, every vs some, expected-cited, refusal with sources, raw text leak input, passed rule, pass-rate denominators, min-pass-rate <= and range, flag vs env precedence, opt-in refusal removed, cost warning removed, TypeError exit mapping, report rank !== 1, toFixed precision."
+    - source: implementer
+      severity: advisory
+      summary: 'Manual gate pnpm eval:retrieval (13.1 s including a second package build; no network): 29 cases (24 positive, 5 negative); hit@1 0.917, hit@3 0.958, hit@5 0.958, mrr 0.938, noAnswerRate 1.000, errors 0; direct, paraphrase, synonym and multilingual all 1.000; hard 0.333 / 0.667 / 0.667 / 0.500; Thresholds: PASS; cases to look at are exactly hard-link (rank 2) and hard-stuff (miss). After pnpm package and the second build, git status dist shows only dist/evals/ (16 files). node scripts/eval-answers.mjs with no opt-in prints the cost warning and refuses with exit 2 without loading a module; a bad thresholds path exits 2.'
+    - source: implementer
+      severity: advisory
+      summary: 'Golden set facts: 15 invented help-article documents (one Taglish section, one Spanish section), 29 cases (8 direct, 5 paraphrase, 4 synonym, 4 multilingual, 3 hard, 5 negative). The earlier plan prose that said 13 documents was wrong and was corrected with plan revise --preserve-red-evidence (post-lock revise 1 of 2 used, lock revision 3: the promote counts as one).'
+    - source: implementer
+      severity: advisory
+      summary: 'Advisories from reviews and the build: the provider module is imported after the opt-in but before the name check, so the owner runbook must say never load an untrusted module; error redaction prints only error.message, so a custom provider that puts upstream detail in its message would show it under Failed cases; --json prints the raw report without the verdict text (the exit code still reflects it); a case with an empty-string category is skipped in byCategory; CI builds the package twice (pnpm package, then eval:retrieval); --min-pass-rate accepts forms such as 0x1 because it uses Number(); the .mjs shells are covered only by the CLI unit tests and the manual gate (a dist-based smoke test in validate is a possible later child); tsx is not installed, so TypeScript runs through the dist build.'
+    - source: implementer
+      severity: advisory
+      summary: "Process: eval:answers was never run against any provider and no key was read; tests use a fake provider only. The paid run is the owner's manual step: node scripts/eval-answers.mjs --allow-paid <provider name> --provider-module <path>, never in CI. Heavy gates ran one at a time (load 6 to 9 except during the lock and first affected-test run at 21 to 26)."
+  validation:
+    - command: ['npx', 'vitest', 'run', 'src/__tests__/unit/evals']
+      status: passed
+      summary: '7 files, 107 tests passed'
+    - command: ['npx', 'vitest', 'run', '<18 declared and affected files>', '--maxWorkers=3']
+      status: passed
+      summary: '18 files, 291 tests passed (15.3 s; maid-bootstrap 12.4 s runs the MAID wrapper)'
+    - command:
+        [
+          './scripts/maid',
+          'plan',
+          'lock',
+          'manifests/drafts/evals.manifest.yaml',
+          '--agent-model',
+          'claude-sonnet-5-5'
+        ]
+      status: passed
+      summary: 'Locked at revision 1, red true (7 evals files cannot import src/lib/evals); the first attempt was refused because pnpm eval:retrieval classified invalid in the red state'
+    - command:
+        [
+          './scripts/maid',
+          'plan',
+          'revise',
+          'manifests/evals.manifest.yaml',
+          '--preserve-red-evidence'
+        ]
+      status: passed
+      summary: 'Revision 3: description prose 13 to 15 documents; plan status OK'
+    - command: ['python3', 'mutation-sweep', '44 mutants']
+      status: passed
+      summary: '43 applied, 0 survivors, source identical to the reviewed backup afterwards'
+    - command:
+        [
+          'npx',
+          'eslint',
+          'src/lib/evals',
+          'src/__tests__/unit/evals',
+          'scripts/eval-answers.mjs',
+          'scripts/eval-retrieval.mjs'
+        ]
+      status: passed
+      summary: 'clean'
+    - command: ['pnpm', 'package']
+      status: passed
+      summary: '11.9 s; git status dist shows only dist/evals/'
+    - command: ['pnpm', 'eval:retrieval']
+      status: passed
+      summary: '13.1 s including a second package build; hit@1 0.917, hit@3 0.958, hit@5 0.958, mrr 0.938, noAnswerRate 1.000, Thresholds PASS'
+    - command: ['pnpm', 'check']
+      status: passed
+      summary: '27.9 s, 602 files, 0 errors, 0 warnings'
+    - command: ['pnpm', 'quality:changed']
+      status: passed
+      summary: '16.7 s, format unchanged, lint clean'
+    - command:
+        ['./scripts/maid', 'validate', 'manifests/evals.manifest.yaml', '--mode', 'implementation']
+      status: passed
+      summary: '26.3 s'
