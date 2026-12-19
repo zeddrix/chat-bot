@@ -1,0 +1,637 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'With ChatPipeline.stream() and a configured generateStream, the answer cache and the FAQ short circuit are consulted: withAnswerCacheStream and withFaqShortCircuitStream wrap a generateStream function with parity to the generate wrappers (same keys, invalidation, events, FAQ matching, store conditions); a hit streams one delta plus done, a miss streams live and stores only a completed stream, and identical concurrent streams share one reference counted, abort safe flight; pipeline.ts and handle() are unchanged'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C6-4b
+  release:
+    none: 'library feature for v1.0.0 (C9 prepares the tag); dist is regenerated and committed'
+description: |
+  Child C6-4b of manifests/drafts/v1-rag.epic.yaml. Start 22def1b (C6-4 376cef9). Decisions log rows 12-75 (new rows from 76 at closeout). Prerequisite C6-4 done. Retrieval wrappers only: no pipeline.ts, stream.ts, run.ts or handle() change, no SvelteKit, no UI.
+  EVIDENCE (2026-12-19): with generateStream configured ChatPipeline.stream() never calls the generate level withAnswerCache and withFaqShortCircuit (decision 69), so a live stream always pays for a model call. withAnswerCache stores the RAW generate text (the pipeline filter runs after generate and again on a hit); retrieval-pipeline.unit.test.ts pins the exact runtime names of ./retrieval, so the new names are exported from ./server only (decisions 56 and 67).
+  LOCKED DESIGN (additive; every existing test passes unedited)
+  - API: withAnswerCacheStream(generateStream, AnswerCacheOptions) and withFaqShortCircuitStream(generateStream, matcher, FaqShortCircuitOptions) return (input) => AsyncIterableIterator<ProviderStreamEvent>. Same options, keys (buildAnswerCacheKey), version and variant, bypass rules (follow ups, empty questions), events and creation checks as the generate wrappers; shouldCache(input, result) gets {text, last finite usage values, requests} as the pipeline builds it. Lazy: nothing runs and no event is sent before the first next().
+  - Hit (cache or FAQ): exactly one delta with the stored text (none when empty) and one done {provider, model}; no usage, requests or sources because the cache stores only the text (decision 27); the pipeline charges 1 request as for a generate hit. Order is FAQ, cache, model: withFaqShortCircuitStream(withAnswerCacheStream(stream), matcher). Wrappers emit raw text and never filter: cached text is the raw provider text exactly as in generate, and the pipeline filters progressively and finally on a hit as on a miss (hold-back stays the pipeline's job).
+  - Miss: provider events pass through live in order, events after done are dropped and the provider iterator is returned. Only a stream that ends with done, whose flight is not aborted and that shouldCache accepts, stores the joined deltas, once, BEFORE done is delivered (as generate: a finished stream means stored). Failure, a plain end without done, abort, a consumer that left, empty or blank text, shouldCache false or throwing: nothing is stored.
+  - Single flight (decision 42 for streams): per key one flight owns an AbortController, a buffered event log (capped 262144 chars and 100000 events, RangeError) and an eager pump of the provider stream; the cache read is inside the flight, so a hit is shared too. A concurrent identical stream joins as a follower (coalesced), replays the log from the start and then follows live. Members are reference counted: a consumer leaves by return(), throw(), failure, completion or its own signal aborting (listener lives for the membership, removed on leave, leaving is idempotent). Only when the LAST member leaves a running flight is it deleted from the map at once, aborted with the last leaver's reason and its provider iterator returned; an aborted flight never stores and its late events are dropped. A leader leaving never aborts followers. Unlike generate, a consumer without a signal can leave through return(), so every flight has its own controller and generateStream gets the flight signal, never a caller's.
+  - Failure: the flight fails once, every member sees the events already delivered and then the SAME error object (generate waiters share one rejection), the flight leaves the map so the next request starts fresh; followers never retry on their own (no multiplied load on a failing provider).
+  - input.onToolEvent is fanned out to the members currently joined (a left member gets none, a throwing sink does not stop the others); late followers get no replay of tool events.
+  EDGE CASES (each has a test): concurrent identical streams, late follower replay, join during the cache read, leave orders 3 members x return/signal/mixed, leader leaves and follower stays and the reverse, abort during a suspended read, return() during a pending read, overlapping next(), re-entry from onEvent, stale events after abort, failure before and after events, end without done, exactly-once store with a slow set, idempotent close, close during key computation, 24 seeded interleavings against a model, parity tables against the generate wrappers (23 cache scenarios, concurrency, key options, FAQ, FAQ plus cache), pipeline handle versus stream parity, filter on a hit, leakage of events and keys, no timer scheduled, no unhandled rejection.
+  No wall-clock bounds: deferred promises, controlled streams and bounded flush loops; a fake clock only for the ttl test.
+  RED: feature absent (the three source modules do not exist); the new test files fail on unfixed code because the modules cannot be imported. The user visible gap is closed by the pipeline stream tests that stack the wrappers on generateStream.
+temptations:
+  - risk: 'Edit pipeline.ts, stream.ts, run.ts or a locked test so the pipeline itself consults the cache, or add the new names to ./retrieval.'
+    instead: 'Add wrappers around generateStream in new files, export them from ./server only, and leave every existing test unedited.'
+  - risk: 'Abort the shared flight when the first consumer leaves, or keep an aborted or failed flight in the map so the next request joins a dead stream.'
+    instead: 'Count members, abort only when the last one leaves while the flight runs, delete the flight from the map at that moment and on settle, and never store an aborted flight.'
+  - risk: 'Store a partial, aborted, failed or empty stream, or store before checking that done arrived.'
+    instead: 'Store the joined deltas only after done with the same shouldCache rule as generate, before delivering done.'
+  - risk: 'Filter the cached text in the wrapper, or send cached text past the pipeline filter.'
+    instead: 'Store and serve the raw provider text as generate does; the pipeline filters progressive and final text on a hit exactly as on a miss.'
+files:
+  create:
+    - path: src/lib/retrieval/stream-support.ts
+      artifacts:
+        - kind: type
+          name: GenerateStreamFunction
+        - kind: interface
+          name: StreamHandle
+        - kind: method
+          name: isClosed
+          of: StreamHandle
+        - kind: method
+          name: close
+          of: StreamHandle
+        - kind: method
+          name: onClose
+          of: StreamHandle
+        - kind: function
+          name: createStreamHandle
+          returns: 'StreamHandle'
+        - kind: function
+          name: openStream
+          args:
+            - name: iterable
+              type: 'unknown'
+          returns: 'AsyncIterator<ProviderStreamEvent>'
+        - kind: function
+          name: releaseStream
+          args:
+            - name: iterator
+              type: 'AsyncIterator<ProviderStreamEvent> | undefined'
+          returns: 'void'
+        - kind: function
+          name: forwardStream
+          args:
+            - name: start
+              type: '() => AsyncIterable<ProviderStreamEvent> | Promise<AsyncIterable<ProviderStreamEvent>>'
+            - name: handle
+              type: 'StreamHandle'
+          returns: 'AsyncGenerator<ProviderStreamEvent, void, undefined>'
+        - kind: function
+          name: hitEvents
+          args:
+            - name: text
+              type: 'string'
+            - name: provider
+              type: 'string'
+          returns: 'ProviderStreamEvent[]'
+        - kind: function
+          name: emitSafely
+          args:
+            - name: onEvent
+              type: '((event: E) => void | Promise<void>) | undefined'
+            - name: event
+              type: 'E'
+          returns: 'void'
+        - kind: function
+          name: closableStream
+          args:
+            - name: body
+              type: 'AsyncGenerator<ProviderStreamEvent, void, undefined>'
+            - name: handle
+              type: 'StreamHandle'
+          returns: 'AsyncIterableIterator<ProviderStreamEvent>'
+    - path: src/lib/retrieval/stream-cache.ts
+      artifacts:
+        - kind: function
+          name: withAnswerCacheStream
+          args:
+            - name: generateStream
+              type: 'GenerateStreamFunction'
+            - name: options
+              type: 'AnswerCacheOptions'
+          returns: '(input: GenerateInput) => AsyncIterableIterator<ProviderStreamEvent>'
+    - path: src/lib/retrieval/stream-faq.ts
+      artifacts:
+        - kind: function
+          name: withFaqShortCircuitStream
+          args:
+            - name: generateStream
+              type: 'GenerateStreamFunction'
+            - name: matcher
+              type: 'FaqMatcher'
+            - name: options
+              type: 'FaqShortCircuitOptions'
+              default: '{}'
+          returns: '(input: GenerateInput) => AsyncIterableIterator<ProviderStreamEvent>'
+    - path: src/__tests__/unit/retrieval/stream-cache-harness.ts
+      artifacts:
+        - kind: attribute
+          name: QUESTION
+          type: 'string'
+        - kind: attribute
+          name: CTX
+          type: 'ChatContext'
+        - kind: function
+          name: request
+          args:
+            - name: overrides
+              type: 'Partial<GenerateInput>'
+              default: '{}'
+            - name: question
+              type: 'string'
+              default: 'QUESTION'
+          returns: 'GenerateInput'
+        - kind: function
+          name: upstream
+          returns: 'Upstream'
+        - kind: function
+          name: finish
+          args:
+            - name: call
+              type: 'UpstreamCall'
+            - name: pieces
+              type: 'ReadonlyArray<string>'
+            - name: extra
+              type: 'ReadonlyArray<ProviderStreamEvent>'
+              default: '[]'
+          returns: 'void'
+        - kind: function
+          name: scripted
+          args:
+            - name: pieces
+              type: 'ReadonlyArray<string>'
+            - name: extra
+              type: 'ReadonlyArray<ProviderStreamEvent>'
+              default: '[]'
+          returns: 'AsyncIterable<ProviderStreamEvent>'
+        - kind: function
+          name: drain
+          args:
+            - name: source
+              type: 'AsyncIterable<ProviderStreamEvent>'
+          returns: 'Promise<ProviderStreamEvent[]>'
+        - kind: function
+          name: textOfEvents
+          args:
+            - name: events
+              type: 'ReadonlyArray<ProviderStreamEvent>'
+          returns: 'string'
+        - kind: function
+          name: typesOfEvents
+          args:
+            - name: events
+              type: 'ReadonlyArray<ProviderStreamEvent>'
+          returns: 'string[]'
+        - kind: function
+          name: settle
+          args:
+            - name: promise
+              type: 'Promise<T>'
+          returns: 'Promise<{ ok: true; value: T } | { ok: false; error: unknown }>'
+        - kind: function
+          name: listeners
+          args:
+            - name: signal
+              type: 'AbortSignal'
+          returns: 'number'
+        - kind: interface
+          name: CacheRig
+        - kind: attribute
+          name: cache
+          of: CacheRig
+        - kind: attribute
+          name: events
+          of: CacheRig
+        - kind: attribute
+          name: wrapped
+          of: CacheRig
+        - kind: function
+          name: cacheRig
+          args:
+            - name: options
+              type: 'Partial<AnswerCacheOptions>'
+              default: '{}'
+          returns: 'CacheRig'
+        - kind: function
+          name: kinds
+          args:
+            - name: events
+              type: 'ReadonlyArray<AnswerCacheEvent>'
+          returns: 'string[]'
+        - kind: function
+          name: unhandled
+          returns: '{ seen: unknown[]; stop(): void }'
+        - kind: function
+          name: settleAll
+          returns: 'Promise<void>'
+    - path: src/__tests__/unit/retrieval/stream-answer-cache-flight.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given two concurrent identical streams, when the provider streams, then one provider call answers both with the same events and one store'
+        - kind: test_function
+          name: 'given two streams on one flight, when one consumer changes the events it received, then the other consumer and a later hit are unaffected'
+        - kind: test_function
+          name: 'given a follower that joins after two deltas, when it reads, then it first receives the buffered deltas and then the live ones'
+        - kind: test_function
+          name: 'given a cache read in flight, when a second stream joins, then one read answers both as a hit and the provider is never called'
+        - kind: test_function
+          name: 'given different questions, when they stream at once, then each has its own flight and provider call'
+        - kind: test_function
+          name: 'given a flight, when a provider call is made, then it gets the flight signal, never a caller signal, and no caller listener remains after completion'
+        - kind: test_function
+          name: 'given six streams on one flight and a slow cache write, when the provider finishes, then the answer is written once and done is delivered only after the write'
+        - kind: test_function
+          name: 'given every stream leaving while the cache write is pending, when the write finishes, then done is never delivered, the provider was returned once and the flight is gone'
+        - kind: test_function
+          name: 'given consumers that read at different speeds, when events arrive, then every consumer sees the same order'
+        - kind: test_function
+          name: 'given three streams on one flight leaving in order %s by %s, when the first two leave, then the flight lives and when the last leaves it is aborted, its provider returned once and a late answer is never stored'
+        - kind: test_function
+          name: 'given a leader that leaves and a follower that stays, when the provider finishes, then the follower gets the full text, the flight was never aborted and the answer is stored'
+        - kind: test_function
+          name: 'given a follower that leaves and a leader that stays, when the provider finishes, then the leader gets the full text and the answer is stored'
+        - kind: test_function
+          name: 'given a stream waiting for the next event, when its signal aborts, then the pending read rejects with the reason, its listener is removed and a remaining stream keeps the flight'
+        - kind: test_function
+          name: 'given a sole stream waiting for the first event, when its signal aborts, then the read rejects with the reason and the flight signal carries the same reason'
+        - kind: test_function
+          name: 'given a stream waiting on a provider that never speaks, when return is called, then it resolves done at once and the pending read ends done'
+        - kind: test_function
+          name: 'given repeated and late closes, when return is called three times and the signal then aborts, then the leaving is counted once and a second stream keeps the flight'
+        - kind: test_function
+          name: 'given a signal that is already aborted, when a stream joins a running flight, then it rejects with the reason, is not counted and the others keep the flight'
+        - kind: test_function
+          name: 'given a stream that is closed while its key is being computed, when the key arrives, then it never joins and the provider is not called'
+        - kind: test_function
+          name: 'given the only stream leaving while the cache read is pending, when the read comes back as a miss, then the provider is never called'
+        - kind: test_function
+          name: 'given a signal that aborts while the corpus version is pending, when the version arrives, then the read rejects with the reason, the provider is never called and a new stream starts a fresh flight'
+        - kind: test_function
+          name: 'given the only stream leaving by %s while generateStream is still pending, when the provider stream arrives, then it is returned once, nothing is forwarded or stored'
+        - kind: test_function
+          name: 'given overlapping next calls, when events arrive one at a time, then the results come in order and the read after the end is done'
+        - kind: test_function
+          name: 'given an onEvent that starts the same question again on miss, when both stream, then the second joins the first flight'
+        - kind: test_function
+          name: 'given an onEvent that closes the follower when it is told it coalesced, when the flight finishes, then the leader still completes'
+        - kind: test_function
+          name: 'given a flight that fails after a delta, when two streams read it, then both see the delta and then the same error object, nothing is stored and the next question starts fresh'
+        - kind: test_function
+          name: 'given a flight that fails before any event, when two streams read it, then both reject with the same error and a retry is possible'
+        - kind: test_function
+          name: 'given a provider that ends without done, when two streams read it, then both end plainly and nothing is stored'
+        - kind: test_function
+          name: 'given an aborted flight, when its provider keeps talking and then fails, then nothing is forwarded, stored or left unhandled'
+        - kind: test_function
+          name: 'given a flight that fails after its only stream left, when the failure arrives, then it is swallowed and a new request starts fresh'
+        - kind: test_function
+          name: 'given streams on one flight, when the provider reports tool events, then every current stream sink gets them, a closed stream does not and a throwing sink does not break the rest'
+        - kind: test_function
+          name: 'given seed %i, when streams join, leave, push and finish in a random order, then provider calls, aborts, stores and replies match the model'
+    - path: src/__tests__/unit/retrieval/stream-answer-cache.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given %s, when the wrapper is created, then it throws a TypeError'
+        - kind: test_function
+          name: 'given valid arguments, when the wrapper is created, then it returns a function and nothing runs'
+        - kind: test_function
+          name: 'given a cold cache, when a question streams, then the provider events pass through in order, the joined text is stored once and the events are miss then stored'
+        - kind: test_function
+          name: 'given a stored answer, when the same question streams, then exactly one delta with the stored text and one done come out, the provider is not called and the event is hit'
+        - kind: test_function
+          name: 'given a stored answer, when a differently worded but equal question streams, then the normalized key hits'
+        - kind: test_function
+          name: 'given a stored empty string from a custom shouldCache, when it hits, then only done comes out'
+        - kind: test_function
+          name: 'given a provider that sends events after done, when streamed, then they are neither forwarded nor stored and the provider iterator is returned'
+        - kind: test_function
+          name: 'given events of unknown shape from the provider, when streamed, then they pass through untouched and only string deltas build the stored text'
+        - kind: test_function
+          name: 'given a stream that is created but never read, when it is closed, then nothing runs and no event is sent'
+        - kind: test_function
+          name: 'given a provider that sends %s events counting done, when it streams, then the stream %s'
+        - kind: test_function
+          name: 'given a long answer, when the provider exceeds the buffer limit, then the stream fails with a RangeError and nothing is stored'
+        - kind: test_function
+          name: 'given a provider that throws after two deltas, when streamed, then the consumer sees the deltas then the same error, nothing is stored and the next question calls the provider again'
+        - kind: test_function
+          name: 'given a provider that ends without done, when streamed, then the consumer sees a plain end and nothing is stored'
+        - kind: test_function
+          name: 'given %s, when the stream completes, then it is not stored'
+        - kind: test_function
+          name: 'given shouldCache that returns false, true and throws, when streams complete, then only a strict true stores'
+        - kind: test_function
+          name: 'given shouldCache, when a stream with usage and a request count completes, then it receives the input and a result with the joined text and the last usage values'
+        - kind: test_function
+          name: 'given a consumer that leaves before done, when the provider finishes later, then nothing is stored and the provider iterator was returned once'
+        - kind: test_function
+          name: 'given a caller signal that aborts mid stream, when the provider finishes later, then the consumer rejects with the reason and nothing is stored'
+        - kind: test_function
+          name: 'given a cache that fails on set, when the stream completes, then the consumer still gets done and the event is error set'
+        - kind: test_function
+          name: 'given a cache that fails on get, when a question streams, then the event is error get then miss and the answer is stored'
+        - kind: test_function
+          name: 'given a cache that returns a non string, when a question streams, then it counts as a miss'
+        - kind: test_function
+          name: 'given an onEvent that throws or returns a rejected promise, when a stream runs, then the stream is unaffected and nothing is unhandled'
+        - kind: test_function
+          name: 'given a follow up with history, when it streams, then it bypasses the cache and passes the same input object to the provider'
+        - kind: test_function
+          name: 'given cacheFollowUps, when a follow up streams, then it is cached'
+        - kind: test_function
+          name: 'given a question with %s, when it streams, then it bypasses the cache'
+        - kind: test_function
+          name: 'given a corpus version function that throws, when a question streams, then the event is error version, the provider answers and nothing is stored'
+        - kind: test_function
+          name: 'given an async corpus version, when the version changes, then the old answer is not served'
+        - kind: test_function
+          name: 'given configVersion, namespace, variant and maxQuestionChars, when answers are stored, then each isolates its own key and the key never holds the question text'
+        - kind: test_function
+          name: 'given a ttl, when it passes on a fake clock, then the entry expires and the question is asked again'
+        - kind: test_function
+          name: 'given a signal that is already aborted, when the stream is read, then it rejects with the reason before any lookup or provider call'
+        - kind: test_function
+          name: 'given fake timers, when a miss and a hit run, then the wrapper schedules no timer'
+        - kind: test_function
+          name: 'given a provider that returns a promise of a stream, when it streams, then the wrapper accepts it'
+        - kind: test_function
+          name: 'given a provider that returns something that is not iterable, when it streams, then the consumer fails and nothing is stored'
+        - kind: test_function
+          name: 'given a provider function that throws, when it streams, then the consumer gets the error and a later request starts fresh'
+        - kind: test_function
+          name: 'given all of the above, when the file ends, then no rejection went unhandled'
+    - path: src/__tests__/unit/retrieval/stream-cache-pipeline.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given an answer cache around generateStream, when the same question streams twice, then the first is live and stored and the second is meta, one delta and done with no provider call'
+        - kind: test_function
+          name: 'given an FAQ in front of generateStream, when a matching question streams, then it is meta, one delta and done and the provider is never called'
+        - kind: test_function
+          name: 'given a stack of FAQ, cache and model, when questions repeat, then the order is FAQ first, cache second and model last'
+        - kind: test_function
+          name: 'given the same requests, when they run through handle with the generate wrappers and through stream with the stream wrappers, then the replies, the remaining count, the documents and the events are identical'
+        - kind: test_function
+          name: 'given a filterOutput, when a stored raw answer is served again, then the cache holds the raw text and every reply and every delta is the filtered text'
+        - kind: test_function
+          name: 'given a long stored answer and the default hold back, when it is served again, then the deltas never run ahead of what the final reply holds and they join to it'
+        - kind: test_function
+          name: 'given two concurrent pipeline streams of one question, when the provider answers, then one provider call serves both and the answer is cached'
+        - kind: test_function
+          name: 'given two pipeline streams on one flight, when the first consumer leaves, then the second completes and the answer is cached; when both leave, the provider is aborted and nothing is cached'
+        - kind: test_function
+          name: 'given a request signal that aborts mid stream, when the wrapper streams for it, then the pipeline reports an error, nothing is cached and the provider is returned'
+        - kind: test_function
+          name: 'given the cache and FAQ events, when questions and answers pass through, then no event, key or hit carries the question, the answer, the user or the session'
+        - kind: test_function
+          name: 'given a stored answer for one user, when another user asks, then the default shares it as the generate wrapper does and a variant keeps them apart'
+        - kind: test_function
+          name: 'given a hit, when it is served, then the provider event it emits carries no usage, source, session or user data'
+        - kind: test_function
+          name: 'given the server entry, when its exports are read, then both stream wrappers are the same functions as the modules'
+    - path: src/__tests__/unit/retrieval/stream-faq.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given %s, when the wrapper is created, then it throws a TypeError'
+        - kind: test_function
+          name: 'given valid arguments, when the wrapper is created, then nothing runs until the stream is read'
+        - kind: test_function
+          name: 'given a question that matches an entry, when it streams, then exactly one delta with the answer and one done come out, the provider is not called and the event is faq with id and score'
+        - kind: test_function
+          name: 'given an alias and a fuzzy rewording, when they stream, then the matcher decides exactly as it does for generate'
+        - kind: test_function
+          name: 'given a question without a match, when it streams, then the provider events pass through unchanged and the event is miss'
+        - kind: test_function
+          name: 'given a miss, when the same input is given, then the provider receives that very input object'
+        - kind: test_function
+          name: 'given a matcher that throws, when a question streams, then the event is error and the provider answers'
+        - kind: test_function
+          name: 'given an onEvent that throws or rejects, when a hit and a miss stream, then both still answer and nothing is unhandled'
+        - kind: test_function
+          name: 'given the matcher, when a question streams, then it receives the user message'
+        - kind: test_function
+          name: 'given a provider that fails, when a miss streams, then the consumer gets the same error'
+        - kind: test_function
+          name: 'given a miss that is closed while the provider is silent, when return is called, then it resolves at once, the pending read ends and the provider iterator is returned once'
+        - kind: test_function
+          name: 'given a miss that is closed before the provider function resolves, when it resolves later, then the late iterator is returned and no event is forwarded'
+        - kind: test_function
+          name: 'given a provider that has sent one event, when the consumer returns between events, then the provider is returned exactly once'
+        - kind: test_function
+          name: 'given a hit that is read twice after the end, when next is called again, then it stays done'
+        - kind: test_function
+          name: 'given the composition, when a FAQ question streams, then neither the cache nor the provider is touched'
+        - kind: test_function
+          name: 'given the composition, when an unmatched question streams twice, then the first goes to the provider and is stored and the second is a cache hit'
+        - kind: test_function
+          name: 'given the composition, when a consumer leaves a miss early, then the provider is returned once and nothing is stored'
+    - path: src/__tests__/unit/retrieval/stream-parity.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given %s, when the same inputs run through both wrappers, then outcomes, cache operations, events, provider inputs and judged results are identical'
+        - kind: test_function
+          name: 'given two identical questions at once, when both wrappers coalesce them, then the events, the provider call count and the stored entries match'
+        - kind: test_function
+          name: 'given a signal that aborts while the corpus version is pending, when it arrives, then both wrappers reject with the reason and never call the provider'
+        - kind: test_function
+          name: 'given the key inputs, when the same answer is stored by both wrappers, then the stored keys and values are identical for every option combination'
+        - kind: test_function
+          name: 'given the question %j, when both wrappers answer it, then the text, the event and the provider calls are identical'
+        - kind: test_function
+          name: 'given a matcher that throws and an onEvent that throws, when both wrappers answer, then both fall back to the model and report the same events'
+        - kind: test_function
+          name: 'given FAQ in front of the cache, when the same three questions run through both stacks, then the answers, FAQ events, cache events and provider calls are identical'
+    - path: src/__tests__/unit/retrieval/stream-support.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a new handle, when it is read, then it is open, and close marks it closed'
+        - kind: test_function
+          name: 'given callbacks, when the handle closes twice, then each runs once in order and a throwing one does not stop the rest'
+        - kind: test_function
+          name: 'given a closed handle, when a callback is added, then it runs at once'
+        - kind: test_function
+          name: 'given an async iterable, when it is opened, then its own iterator comes back'
+        - kind: test_function
+          name: 'given %s, when it is opened, then it throws a TypeError'
+        - kind: test_function
+          name: 'given an iterator, when it is released, then return is called once per release and nothing else happens'
+        - kind: test_function
+          name: 'given no iterator, an iterator without return, a return that throws and one that rejects, when released, then nothing throws and nothing is unhandled'
+        - kind: test_function
+          name: 'given a provider with three events, when forwarded, then they come out in order and the provider is not returned after its natural end'
+        - kind: test_function
+          name: 'given a handle that is already closed, when forwarded, then the provider function is never called'
+        - kind: test_function
+          name: 'given a handle that closes while the provider function is pending, when it resolves later, then the late iterator is returned and nothing is forwarded'
+        - kind: test_function
+          name: 'given a provider function that throws or a provider that fails, when forwarded, then the error reaches the consumer and the provider is not returned'
+        - kind: test_function
+          name: 'given a consumer that stops between events, when the generator is returned, then the provider is returned once'
+        - kind: test_function
+          name: 'given a text, when the hit events are built, then they are one delta and one done named after the provider, and an empty text gives only done'
+        - kind: test_function
+          name: 'given handlers that return, throw or reject and no handler, when events are emitted, then the event is delivered and nothing escapes'
+        - kind: test_function
+          name: 'given a body and a handle, when the stream is read, then the events come out and return during a pending read closes the handle once and resolves at once'
+        - kind: test_function
+          name: 'given a generate stream function type, when a provider function is typed with it, then both sync and promised iterables fit'
+  scope:
+    - path: src/lib/server.ts
+      reason: 'Adds withAnswerCacheStream, withFaqShortCircuitStream and the GenerateStreamFunction type; the retrieval entry itself is not touched because its locked test pins the exact runtime names (decisions 56 and 67).'
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C6-4b decisions at closeout.'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C6-4b tracker line at closeout.'
+    - path: dist/retrieval/stream-cache.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/stream-cache.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/stream-faq.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/stream-faq.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/stream-support.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/stream-support.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/server.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/server.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+  read:
+    - src/lib/retrieval/answer-cache.ts
+    - src/lib/retrieval/faq.ts
+    - src/lib/retrieval/types.ts
+    - src/lib/retrieval/util.ts
+    - src/lib/core/stream-iterator.ts
+    - src/lib/core/stream.ts
+    - src/lib/core/run.ts
+    - src/lib/providers/types.ts
+    - src/__tests__/unit/core/stream-harness.ts
+    - docs/plans/v1-rag/decisions-log.md
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/retrieval/stream-answer-cache.unit.test.ts
+      - src/__tests__/unit/retrieval/stream-answer-cache-flight.unit.test.ts
+      - src/__tests__/unit/retrieval/stream-faq.unit.test.ts
+      - src/__tests__/unit/retrieval/stream-support.unit.test.ts
+      - src/__tests__/unit/retrieval/stream-parity.unit.test.ts
+      - src/__tests__/unit/retrieval/stream-cache-pipeline.unit.test.ts
+      - src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+      - src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts
+      - src/__tests__/unit/retrieval/faq.unit.test.ts
+      - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+      - src/__tests__/unit/core/stream-iterator.unit.test.ts
+      - src/__tests__/unit/core/pipeline-stream.unit.test.ts
+      - src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts
+      - src/__tests__/unit/core/public-exports.unit.test.ts
+      - src/__tests__/unit/characterization/exports.unit.test.ts
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/retrieval/stream-answer-cache.unit.test.ts
+    - src/__tests__/unit/retrieval/stream-answer-cache-flight.unit.test.ts
+    - src/__tests__/unit/retrieval/stream-faq.unit.test.ts
+    - src/__tests__/unit/retrieval/stream-support.unit.test.ts
+    - src/__tests__/unit/retrieval/stream-parity.unit.test.ts
+    - src/__tests__/unit/retrieval/stream-cache-pipeline.unit.test.ts
+    - src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+    - src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts
+    - src/__tests__/unit/retrieval/faq.unit.test.ts
+    - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+    - src/__tests__/unit/core/stream-iterator.unit.test.ts
+    - src/__tests__/unit/core/pipeline-stream.unit.test.ts
+    - src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts
+    - src/__tests__/unit/core/public-exports.unit.test.ts
+    - src/__tests__/unit/characterization/exports.unit.test.ts
+created: '2026-12-19T11:51:37Z'
+
+outcome:
+  status: completed
+  completed_at: '2026-12-19T12:30:00Z'
+  summary: >
+    withAnswerCacheStream and withFaqShortCircuitStream wrap a generateStream function so ChatPipeline.stream() with generateStream configured consults the answer cache and the FAQ (closes the C6-4 deviation). Same options, keys, invalidation, events, bypass rules and store rule as the generate wrappers (parity tables); a hit streams one delta plus done, a miss streams live and stores the raw joined text only after done and before delivering done; identical concurrent streams share one reference counted flight (buffered log, eager pump, replay then live follow, abort only when the last member leaves, an aborted or failed flight leaves the map and never stores, shared error object on failure). New names are exported from ./server only because the locked retrieval test pins the exact ./retrieval runtime names. pipeline.ts, stream.ts, run.ts and handle() are untouched.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Plan review round 1 (Sonnet 5.5, owner override of the Opus review routing) BLOCKED on two test gaps: no test aborted a caller signal while the key was pending, and none left while generateStream was still returning a promise. Both fixed with tests (mutants killed), plus advisories: exact event-limit boundary, shouldCache input identity asserted. Round 2 (delta) APPROVED; design decisions D1 to D9 accepted.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Implementation review round 1 (Sonnet 5.5) APPROVED, no blockers: ran the six stream test files (202 tests), read stream-cache.ts, stream-support.ts, stream-faq.ts and generate answer-cache.ts for parity; no contract change needed; did not spot-mutate and did not read stream-iterator.ts, faq.ts or the test sources.'
+      }
+    - {
+        source: reviewer,
+        severity: advisory,
+        summary: 'A cache.set already in flight when the last member leaves still lands and done is then dropped: a harmless extra cache entry, the same window as generate.'
+      }
+    - {
+        source: reviewer,
+        severity: advisory,
+        summary: 'shouldCache receives the flight input (flight signal and fan-out onToolEvent), not the leader original input; same shape as generate.'
+      }
+    - {
+        source: reviewer,
+        severity: advisory,
+        summary: 'The 262144 character cap counts string deltas only; other event types are bounded by the 100000 event cap. The cap was 300000 first and was lowered because the 300k event test timed out under load.'
+      }
+    - {
+        source: reviewer,
+        severity: advisory,
+        summary: 'The reviewer did not read stream-iterator.ts, faq.ts or the test sources, so iterator behaviour and FAQ parity rest on the tests and the implementer mutation pass (52 mutants, 0 survivors; 4 equivalent or redundant guards removed from the code before lock).'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Lesson: a first mutation pass hung for minutes because failing flight tests awaited consumers until a 60 s test timeout; use --bail=1 and a short testTimeout for mutation runs, and never put a 300k event test on the controlled-stream helper (quadratic queue shift); use a generator. Plan revise budget: promote counted as one migration entry, my two mechanical E304 revises (harness annotations) used the budget.'
+      }
+  validation:
+    - {
+        command: [npx, vitest, run, '(manifest validate list, 15 files)'],
+        status: passed,
+        summary: '15 files, 436 tests passed (7 s wall); full unit run earlier: 71 files, 1881 tests passed'
+      }
+    - { command: [pnpm, 'quality:changed'], status: passed, summary: 'exit 0 (14 s)' }
+    - { command: [pnpm, check], status: passed, summary: '525 files, 0 errors, 0 warnings (14 s)' }
+    - {
+        command: [pnpm, package],
+        status: passed,
+        summary: 'dist regenerated (about 1 min): exactly the 8 declared files'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            validate,
+            manifests/stream-cache-faq.manifest.yaml,
+            --mode,
+            implementation
+          ],
+        status: passed,
+        summary: 'PASS (14 s), no warnings after the mechanical harness revise'
+      }
+    - {
+        command: [python3, mutate.py],
+        status: passed,
+        summary: '52 mutants, all killed; 4 equivalent guards removed beforehand (about 15 min wall, background)'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            verify,
+            --profile,
+            handoff,
+            --since,
+            maid-baseline-2026-12,
+            --file-tracking-scope,
+            task,
+            --plan-lock-scope,
+            task
+          ],
+        status: passed,
+        summary: 'PASS 0 blocking, 9 passed (about 4 min, over 60 s); rerun after this Outcome at closeout'
+      }

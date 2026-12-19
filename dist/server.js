@@ -15,6 +15,8 @@ export { buildSystemPrompt } from './server/prompt-builder.js';
 export * from './core/index.js';
 export * from './providers/index.js';
 export * from './retrieval/index.js';
+export { withAnswerCacheStream } from './retrieval/stream-cache.js';
+export { withFaqShortCircuitStream } from './retrieval/stream-faq.js';
 export * from './grounding/index.js';
 export { createGroundedGenerateStream } from './grounding/generate-stream.js';
 export { createGroundedStreamHoldBack } from './grounding/hold-back.js';
