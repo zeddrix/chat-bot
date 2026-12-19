@@ -11,6 +11,7 @@ import type {
 import { TOOL_SYSTEM_RULES } from '../../../lib/tools/constants.js';
 import { ToolLoopError } from '../../../lib/tools/errors.js';
 import { runToolLoop } from '../../../lib/tools/loop.js';
+import { createGates } from './gates.js';
 import { withTools } from '../../../lib/tools/with-tools.js';
 import type { ChatTool, ToolContext, ToolEvent } from '../../../lib/tools/types.js';
 
@@ -1275,12 +1276,6 @@ describe('events, re-entry and isolation', () => {
 	});
 
 	it('given two concurrent loops on one wrapper with different contexts, when they interleave, then each tool call sees its own context and results never cross', async () => {
-		const seen: Array<[string | null, string]> = [];
-		const { tool } = songTool(async (args, context) => {
-			await new Promise((resolve) => setTimeout(resolve, context.ctx.userId === 'slow' ? 20 : 1));
-			seen.push([context.ctx.userId, String(args.query)]);
-			return { for: context.ctx.userId };
-		});
 		const provider: ChatProvider = {
 			name: 'shared',
 			generate: vi.fn(async (request: ProviderRequest) => {
@@ -1292,20 +1287,48 @@ describe('events, re-entry and isolation', () => {
 				return callsOf(['a', 'find_song', JSON.stringify({ query: asked })]);
 			})
 		};
-		const wrapped = withTools(provider, [tool]);
-		const bound = (id: string) => wrapped.forContext?.({ userId: id });
 
-		const [slow, fast] = await Promise.all([
-			bound('slow')?.generate({ messages: [{ role: 'user', content: 'Q-slow' }] }),
-			bound('fast')?.generate({ messages: [{ role: 'user', content: 'Q-fast' }] })
-		]);
+		async function interleave(releaseOrder: readonly ['fast', 'slow'] | readonly ['slow', 'fast']) {
+			const gates = createGates();
+			const seen: Array<[string | null, string]> = [];
+			const { tool } = songTool(async (args, context) => {
+				await gates.enter(String(context.ctx.userId));
+				seen.push([context.ctx.userId, String(args.query)]);
+				return { for: context.ctx.userId };
+			});
+			const wrapped = withTools(provider, [tool]);
+			const bound = (id: string) => wrapped.forContext?.({ userId: id });
+			const runs = {
+				slow: bound('slow')?.generate({ messages: [{ role: 'user', content: 'Q-slow' }] }),
+				fast: bound('fast')?.generate({ messages: [{ role: 'user', content: 'Q-fast' }] })
+			};
 
-		expect(slow?.text).toBe('Q-slow:slow');
-		expect(fast?.text).toBe('Q-fast:fast');
-		expect(seen).toStrictEqual([
-			['fast', 'Q-fast'],
-			['slow', 'Q-slow']
-		]);
+			try {
+				await Promise.all([gates.entered('slow'), gates.entered('fast')]);
+				expect([...gates.log()].sort()).toStrictEqual(['fast', 'slow']);
+				expect(seen).toStrictEqual([]);
+
+				const [first, second] = releaseOrder;
+				gates.release(first);
+				const firstResult = await runs[first];
+				expect(seen).toStrictEqual([[first, `Q-${first}`]]);
+				gates.release(second);
+				const secondResult = await runs[second];
+
+				expect(firstResult?.text).toBe(`Q-${first}:${first}`);
+				expect(secondResult?.text).toBe(`Q-${second}:${second}`);
+				expect(seen).toStrictEqual([
+					[first, `Q-${first}`],
+					[second, `Q-${second}`]
+				]);
+				expect([...gates.log()].sort()).toStrictEqual(['fast', 'slow']);
+			} finally {
+				gates.releaseAll();
+			}
+		}
+
+		await interleave(['fast', 'slow']);
+		await interleave(['slow', 'fast']);
 	});
 
 	it('given a wrapped provider, when generate is called without a context, then tools see the default anonymous context and forContext gives the app context', async () => {

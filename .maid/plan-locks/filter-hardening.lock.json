@@ -14,11 +14,11 @@
     "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
     "src/__tests__/unit/core/stream-hold-back.unit.test.ts": "sha256:dc16688cfc4645d08661533c66beeefdd2f4d6e5e6d6d767dbb35a74cbaa2efe",
     "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
-    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:31e3beb59c851203188395116f86f6cd5524761b8168917a938bcf51577ebf19",
     "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce"
   },
   "created_at": "2026-12-19T15:08:21.246370+00:00",
-  "revision": 3,
+  "revision": 5,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:f0879577eba7f105a40d887295861a8add39c5385032f11666c15d2f71fb01d3",
@@ -76,6 +76,66 @@
           "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given $words number words before a rule head split by a marker or a tag and $count shown documents, when the raw text is cut inside the head, then the emitted text is a prefix of the final reply, never shows the start of the rule, and many number words hold everything back",
           "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts:given $words number words before a rule head split by a marker or a tag and $count shown documents, when the raw text is cut inside the head, then the emitted text is a prefix of the final reply, never shows the start of the rule, and many number words hold everything back:kind=test_function"
         ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ba9321233d61407b15c61875b78a1ee0262e39a4cdfaba02a5757722b293574c",
+      "prior_test_hashes": {
+        "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts": "sha256:04e733f6a4320505bc9706fe38835bef0195cd8b52d25f80d8f72f68da0b1b4d",
+        "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts": "sha256:aee358908056e8baf0c7575e72dfe98b3c2cca5122c29ac095f076872526a451",
+        "src/__tests__/unit/grounding/leaks.unit.test.ts": "sha256:dcb85c493c076cb953ed3c0e5e34f38088f459c42c75af718147fd227e4921d9",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/generate-stream.unit.test.ts": "sha256:abcdabb534586c6ce7f8b998f60f2b30a4e1a069bcd143224a9362ba71ebd65c",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/core/stream-hold-back.unit.test.ts": "sha256:dc16688cfc4645d08661533c66beeefdd2f4d6e5e6d6d767dbb35a74cbaa2efe",
+        "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce"
+      },
+      "revised_at": "2026-12-19T20:59:53.843809+00:00",
+      "reason": "C5b tools-loop-deflake: loop.unit.test.ts and tools-pipeline.unit.test.ts interleave tests gated on promises (owner approved 2026-12-20)",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ba9321233d61407b15c61875b78a1ee0262e39a4cdfaba02a5757722b293574c",
+      "prior_test_hashes": {
+        "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts": "sha256:04e733f6a4320505bc9706fe38835bef0195cd8b52d25f80d8f72f68da0b1b4d",
+        "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts": "sha256:aee358908056e8baf0c7575e72dfe98b3c2cca5122c29ac095f076872526a451",
+        "src/__tests__/unit/grounding/leaks.unit.test.ts": "sha256:dcb85c493c076cb953ed3c0e5e34f38088f459c42c75af718147fd227e4921d9",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/generate-stream.unit.test.ts": "sha256:abcdabb534586c6ce7f8b998f60f2b30a4e1a069bcd143224a9362ba71ebd65c",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/core/stream-hold-back.unit.test.ts": "sha256:dc16688cfc4645d08661533c66beeefdd2f4d6e5e6d6d767dbb35a74cbaa2efe",
+        "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:fe374e35d98e446ec2d923c87dd2d63eed1b908c50cce4440d655fad8b1dedc3",
+        "src/__tests__/unit/providers/abort-generate.unit.test.ts": "sha256:fed21de385f2db60716faaf88e135d98636877344d2b20a22165ba2ded3a5fce"
+      },
+      "revised_at": "2026-12-19T21:17:59.952885+00:00",
+      "reason": "C5b tools-loop-deflake: loop.unit.test.ts and tools-pipeline.unit.test.ts interleave tests now use the shared promise gates helper (owner approved 2026-12-20, second mechanical round after the E705 correction)",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
         "artifacts_removed": [],
         "files_added": [],
         "files_removed": [],

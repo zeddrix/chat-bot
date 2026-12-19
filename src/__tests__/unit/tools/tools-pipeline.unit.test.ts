@@ -29,6 +29,7 @@ import { TOOL_SYSTEM_RULES } from '../../../lib/tools/constants.js';
 import * as tools from '../../../lib/tools/index.js';
 import { ToolLoopError } from '../../../lib/tools/errors.js';
 import { withTools } from '../../../lib/tools/with-tools.js';
+import { createGates } from './gates.js';
 import type {
 	BoundedJsonLimits,
 	BoundedJsonResult,
@@ -507,33 +508,56 @@ describe('the pipeline around a tool loop', () => {
 	});
 
 	it('given two pipelines running at once, when they share one tool set, then each answer uses only its own context and script', async () => {
-		const seen: string[] = [];
-		const { tool } = songTool(async (_args, context) => {
-			await new Promise((resolve) => setTimeout(resolve, context.ctx.userId === 'a' ? 15 : 1));
-			seen.push(String(context.ctx.userId));
-			return { user: context.ctx.userId };
-		});
-		const mk = (label: string) => {
-			const steps: Step[] = [
-				toolCall(label, label),
-				(request) =>
-					reply(
-						`${label}:${String(request.toolRounds?.[0]?.results[0]?.content.includes(`user&quot;:&quot;${label}`))}`
-					)
-			];
-			return createChatPipeline({
-				generate: generateWithProvider(withTools(scripted(steps).provider, [tool])),
-				now: () => NOW
+		async function interleave(releaseOrder: readonly ['a', 'b'] | readonly ['b', 'a']) {
+			const gates = createGates();
+			const seen: string[] = [];
+			const { tool } = songTool(async (_args, context) => {
+				const id = String(context.ctx.userId);
+				await gates.enter(id);
+				seen.push(id);
+				return { user: id };
 			});
-		};
+			const mk = (label: string) => {
+				const steps: Step[] = [
+					toolCall(label, label),
+					(request) =>
+						reply(
+							`${label}:${String(request.toolRounds?.[0]?.results[0]?.content.includes(`user&quot;:&quot;${label}`))}`
+						)
+				];
+				return createChatPipeline({
+					generate: generateWithProvider(withTools(scripted(steps).provider, [tool])),
+					now: () => NOW
+				});
+			};
+			const runs = {
+				a: mk('a').handle({ body: { message: 'hi' } }, { userId: 'a' }),
+				b: mk('b').handle({ body: { message: 'hi' } }, { userId: 'b' })
+			};
 
-		const [a, b] = await Promise.all([
-			mk('a').handle({ body: { message: 'hi' } }, { userId: 'a' }),
-			mk('b').handle({ body: { message: 'hi' } }, { userId: 'b' })
-		]);
+			try {
+				await Promise.all([gates.entered('a'), gates.entered('b')]);
+				expect([...gates.log()].sort()).toStrictEqual(['a', 'b']);
+				expect(seen).toStrictEqual([]);
 
-		expect([ok(a).reply, ok(b).reply]).toStrictEqual(['a:true', 'b:true']);
-		expect(seen).toStrictEqual(['b', 'a']);
+				const [first, second] = releaseOrder;
+				gates.release(first);
+				const firstResult = await runs[first];
+				expect(seen).toStrictEqual([first]);
+				gates.release(second);
+				const secondResult = await runs[second];
+
+				expect(ok(firstResult).reply).toBe(`${first}:true`);
+				expect(ok(secondResult).reply).toBe(`${second}:true`);
+				expect(seen).toStrictEqual([first, second]);
+				expect([...gates.log()].sort()).toStrictEqual(['a', 'b']);
+			} finally {
+				gates.releaseAll();
+			}
+		}
+
+		await interleave(['b', 'a']);
+		await interleave(['a', 'b']);
 	});
 });
 

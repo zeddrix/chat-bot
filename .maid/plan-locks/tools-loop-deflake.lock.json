@@ -1,0 +1,382 @@
+{
+  "manifest_path": "manifests/tools-loop-deflake.manifest.yaml",
+  "manifest_hash": "sha256-contract:059eaed2fbb7602fd233a5753f76197351aadc568c17e80ca573e515e382c685",
+  "test_hashes": {
+    "src/__tests__/unit/tools/gates.unit.test.ts": "sha256:6f9eb16331659c6bbc63e281707e6e1d64d01f43e1661f9ba20c3a530d2fe8a6",
+    "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:160d42ca452f41df5fb9d97835c81ba23ba2f16d76a12897505acbe4124e0771",
+    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:31e3beb59c851203188395116f86f6cd5524761b8168917a938bcf51577ebf19"
+  },
+  "created_at": "2026-12-19T20:53:58.998614+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:501e2beb43ce7465ca746e8bf6f5b7d04c38bbf6b31f802614dae98854bdaebd",
+      "prior_test_hashes": {
+        "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:59b348154e2120d36557bc67402187fbfdc9f0c6e07ed3ac82e4a27f4bb249ec",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:fe374e35d98e446ec2d923c87dd2d63eed1b908c50cce4440d655fad8b1dedc3"
+      },
+      "revised_at": "2026-12-19T20:54:00.149741+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/tools-loop-deflake.manifest.yaml -> manifests/tools-loop-deflake.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:1c4ed88120dcb278e39dffc2e89d599c57802750a2ccc9e2f0671d21a05046c2",
+      "prior_test_hashes": {
+        "src/__tests__/unit/tools/loop.unit.test.ts": "sha256:59b348154e2120d36557bc67402187fbfdc9f0c6e07ed3ac82e4a27f4bb249ec",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:fe374e35d98e446ec2d923c87dd2d63eed1b908c50cce4440d655fad8b1dedc3"
+      },
+      "revised_at": "2026-12-19T21:15:35.958495+00:00",
+      "reason": "C5b: E705 rejected the --no-run lock; adds the gates helper and its test as the declared implementation, hidden for a genuine red run (feature absent)",
+      "agent": {
+        "model": "claude-sonnet-5-5",
+        "client": "claude-code",
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.enter",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.enter:kind=attribute",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.enter:of=Gates",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.enter:type=(key: string) => Promise<void>",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.entered",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.entered:kind=attribute",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.entered:of=Gates",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.entered:type=(key: string) => Promise<void>",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.log",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.log:kind=attribute",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.log:of=Gates",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.log:type=() => readonly string[]",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.release",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.release:kind=attribute",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.release:of=Gates",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.release:type=(key: string) => void",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.releaseAll",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.releaseAll:kind=attribute",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.releaseAll:of=Gates",
+          "src/__tests__/unit/tools/gates.ts:attribute:Gates.releaseAll:type=() => void",
+          "src/__tests__/unit/tools/gates.ts:function:createGates",
+          "src/__tests__/unit/tools/gates.ts:function:createGates:kind=function",
+          "src/__tests__/unit/tools/gates.ts:function:createGates:returns=Gates",
+          "src/__tests__/unit/tools/gates.ts:interface:Gates",
+          "src/__tests__/unit/tools/gates.ts:interface:Gates:kind=interface",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given a key released before it is entered, when it is entered, then it passes straight through",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given a key released before it is entered, when it is entered, then it passes straight through:kind=test_function",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given a key that is never entered, when other keys are entered and released, then its entered promise stays pending",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given a key that is never entered, when other keys are entered and released, then its entered promise stays pending:kind=test_function",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given a key whose tool body was not reached, when entered is awaited, then it stays pending until enter is called and the gate then holds the body until release",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given a key whose tool body was not reached, when entered is awaited, then it stays pending until enter is called and the gate then holds the body until release:kind=test_function",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given a release for one key, when another key is entered, then the other key stays held",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given a release for one key, when another key is entered, then the other key stays held:kind=test_function",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given a released key, when it is released again, then nothing changes and nothing throws",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given a released key, when it is released again, then nothing changes and nothing throws:kind=test_function",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given entries over time, when the log is read, then it lists every entry in order and is a copy",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given entries over time, when the log is read, then it lists every entry in order and is a copy:kind=test_function",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given two entered keys, when they are released in a chosen order, then the continuations run in exactly that order",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given two entered keys, when they are released in a chosen order, then the continuations run in exactly that order:kind=test_function",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given unreleased gates, when releaseAll runs in a finally, then every held gate and every later entry is released",
+          "src/__tests__/unit/tools/gates.unit.test.ts:given unreleased gates, when releaseAll runs in a finally, then every held gate and every later entry is released:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [
+          "create:src/__tests__/unit/tools/gates.ts",
+          "create:src/__tests__/unit/tools/gates.unit.test.ts"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [
+          "npx vitest run src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/tools/gates.unit.test.ts"
+        ],
+        "validate_commands_removed": [
+          "npx vitest run src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T21:15:53.947595+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/tools/gates.unit.test.ts",
+        "exit_code": 1,
+        "output_tail": "Caused by: Error: Failed to load url ./gates.js (resolved id: ./gates.js) in /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/tools/gates.unit.test.ts. Does the file exist?\n \u276f loadAndTransform node_modules/.pnpm/vite@5.4.21_@types+node@20.19.43/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/3]\u23af\n\n FAIL  |node| src/__tests__/unit/tools/tools-pipeline.unit.test.ts [ src/__tests__/unit/tools/tools-pipeline.unit.test.ts ]\nError: Cannot find module './gates.js' imported from '/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/tools/tools-pipeline.unit.test.ts'\n \u276f src/__tests__/unit/tools/tools-pipeline.unit.test.ts:17:32\n     15| import { anthropic } from '../../../lib/providers/anthropic.js';\n     16| import { chainProviders } from '../../../lib/providers/chain.js';\n     17| import { openAICompatible } from '../../../lib/providers/openai-compat\u2026\n       |                                ^\n     18| import { generateWithProvider } from '../../../lib/providers/generate.\u2026\n     19| import type {\n\nCaused by: Error: Failed to load url ./gates.js (resolved id: ./gates.js) in /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/tools/gates.unit.test.ts. Does the file exist?\n \u276f loadAndTransform node_modules/.pnpm/vite@5.4.21_@types+node@20.19.43/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/3]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n",
+        "classification": "not_red"
+      },
+      {
+        "command": "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": {
+    "model": "claude-sonnet-5-5",
+    "client": "claude-code",
+    "source": "flags"
+  },
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.enter",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.enter:kind=attribute",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.enter:of=Gates",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.enter:type=(key: string) => Promise<void>",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.entered",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.entered:kind=attribute",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.entered:of=Gates",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.entered:type=(key: string) => Promise<void>",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.log",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.log:kind=attribute",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.log:of=Gates",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.log:type=() => readonly string[]",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.release",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.release:kind=attribute",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.release:of=Gates",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.release:type=(key: string) => void",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.releaseAll",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.releaseAll:kind=attribute",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.releaseAll:of=Gates",
+      "src/__tests__/unit/tools/gates.ts:attribute:Gates.releaseAll:type=() => void",
+      "src/__tests__/unit/tools/gates.ts:function:createGates",
+      "src/__tests__/unit/tools/gates.ts:function:createGates:kind=function",
+      "src/__tests__/unit/tools/gates.ts:function:createGates:returns=Gates",
+      "src/__tests__/unit/tools/gates.ts:interface:Gates",
+      "src/__tests__/unit/tools/gates.ts:interface:Gates:kind=interface",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given a key released before it is entered, when it is entered, then it passes straight through",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given a key released before it is entered, when it is entered, then it passes straight through:kind=test_function",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given a key that is never entered, when other keys are entered and released, then its entered promise stays pending",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given a key that is never entered, when other keys are entered and released, then its entered promise stays pending:kind=test_function",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given a key whose tool body was not reached, when entered is awaited, then it stays pending until enter is called and the gate then holds the body until release",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given a key whose tool body was not reached, when entered is awaited, then it stays pending until enter is called and the gate then holds the body until release:kind=test_function",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given a release for one key, when another key is entered, then the other key stays held",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given a release for one key, when another key is entered, then the other key stays held:kind=test_function",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given a released key, when it is released again, then nothing changes and nothing throws",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given a released key, when it is released again, then nothing changes and nothing throws:kind=test_function",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given entries over time, when the log is read, then it lists every entry in order and is a copy",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given entries over time, when the log is read, then it lists every entry in order and is a copy:kind=test_function",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given two entered keys, when they are released in a chosen order, then the continuations run in exactly that order",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given two entered keys, when they are released in a chosen order, then the continuations run in exactly that order:kind=test_function",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given unreleased gates, when releaseAll runs in a finally, then every held gate and every later entry is released",
+      "src/__tests__/unit/tools/gates.unit.test.ts:given unreleased gates, when releaseAll runs in a finally, then every held gate and every later entry is released:kind=test_function",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given two concurrent loops on one wrapper with different contexts, when they interleave, then each tool call sees its own context and results never cross",
+      "src/__tests__/unit/tools/loop.unit.test.ts:given two concurrent loops on one wrapper with different contexts, when they interleave, then each tool call sees its own context and results never cross:kind=test_function",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given two pipelines running at once, when they share one tool set, then each answer uses only its own context and script",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts:given two pipelines running at once, when they share one tool set, then each answer uses only its own context and script:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/tools/gates.ts",
+        "src/__tests__/unit/tools/gates.unit.test.ts"
+      ],
+      "edit": [
+        "src/__tests__/unit/tools/loop.unit.test.ts",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts"
+      ],
+      "read": [
+        "manifests/tool-calling.manifest.yaml",
+        "src/lib/providers/generate.ts",
+        "src/lib/tools/engine.ts",
+        "src/lib/tools/with-tools.ts"
+      ],
+      "scope": [
+        ".maid/plan-locks/abort-forwarding.lock.json",
+        ".maid/plan-locks/filter-hardening.lock.json",
+        ".maid/plan-locks/pipeline-stream.lock.json",
+        ".maid/plan-locks/provider-stream-anthropic-tools.lock.json",
+        ".maid/plan-locks/provider-stream-openai.lock.json",
+        ".maid/plan-locks/rate-limits-secure.lock.json",
+        ".maid/plan-locks/retrieval-hardening.lock.json",
+        ".maid/plan-locks/sveltekit-sse.lock.json",
+        ".maid/plan-locks/tool-calling.lock.json",
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/drafts/v1-rag.epic.yaml"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/__tests__/unit/tools/gates.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "Gates"
+            },
+            {
+              "kind": "attribute",
+              "name": "enter",
+              "of": "Gates",
+              "type": "(key: string) => Promise<void>"
+            },
+            {
+              "kind": "attribute",
+              "name": "entered",
+              "of": "Gates",
+              "type": "(key: string) => Promise<void>"
+            },
+            {
+              "kind": "attribute",
+              "name": "release",
+              "of": "Gates",
+              "type": "(key: string) => void"
+            },
+            {
+              "kind": "attribute",
+              "name": "releaseAll",
+              "of": "Gates",
+              "type": "() => void"
+            },
+            {
+              "kind": "attribute",
+              "name": "log",
+              "of": "Gates",
+              "type": "() => readonly string[]"
+            },
+            {
+              "kind": "function",
+              "name": "createGates",
+              "returns": "Gates"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/tools/gates.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a key whose tool body was not reached, when entered is awaited, then it stays pending until enter is called and the gate then holds the body until release"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two entered keys, when they are released in a chosen order, then the continuations run in exactly that order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a released key, when it is released again, then nothing changes and nothing throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a release for one key, when another key is entered, then the other key stays held"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a key released before it is entered, when it is entered, then it passes straight through"
+            },
+            {
+              "kind": "test_function",
+              "name": "given unreleased gates, when releaseAll runs in a finally, then every held gate and every later entry is released"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a key that is never entered, when other keys are entered and released, then its entered promise stays pending"
+            },
+            {
+              "kind": "test_function",
+              "name": "given entries over time, when the log is read, then it lists every entry in order and is a copy"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "src/__tests__/unit/tools/loop.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given two concurrent loops on one wrapper with different contexts, when they interleave, then each tool call sees its own context and results never cross"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/tools/tools-pipeline.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given two pipelines running at once, when they share one tool set, then each answer uses only its own context and script"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/tools/engine.ts",
+        "src/lib/tools/with-tools.ts",
+        "src/lib/providers/generate.ts",
+        "manifests/tool-calling.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": ".maid/plan-locks/tool-calling.lock.json",
+          "reason": "Owner lock of both edited tests, refreshed with plan revise --preserve-red-evidence after the final edits."
+        },
+        {
+          "path": ".maid/plan-locks/abort-forwarding.lock.json",
+          "reason": "Pins both edited tests in its acceptance list; refreshed with plan revise --preserve-red-evidence."
+        },
+        {
+          "path": ".maid/plan-locks/retrieval-hardening.lock.json",
+          "reason": "Pins both edited tests in its acceptance list; refreshed with plan revise --preserve-red-evidence."
+        },
+        {
+          "path": ".maid/plan-locks/provider-stream-openai.lock.json",
+          "reason": "Pins both edited tests in its acceptance list; refreshed with plan revise --preserve-red-evidence."
+        },
+        {
+          "path": ".maid/plan-locks/provider-stream-anthropic-tools.lock.json",
+          "reason": "Pins both edited tests in its acceptance list; refreshed with plan revise --preserve-red-evidence."
+        },
+        {
+          "path": ".maid/plan-locks/pipeline-stream.lock.json",
+          "reason": "Pins tools-pipeline.unit.test.ts; refreshed with plan revise --preserve-red-evidence."
+        },
+        {
+          "path": ".maid/plan-locks/sveltekit-sse.lock.json",
+          "reason": "Pins tools-pipeline.unit.test.ts; refreshed with plan revise --preserve-red-evidence."
+        },
+        {
+          "path": ".maid/plan-locks/filter-hardening.lock.json",
+          "reason": "Pins tools-pipeline.unit.test.ts; refreshed with plan revise --preserve-red-evidence."
+        },
+        {
+          "path": ".maid/plan-locks/rate-limits-secure.lock.json",
+          "reason": "Pins tools-pipeline.unit.test.ts; refreshed with plan revise --preserve-red-evidence."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the C5b decisions at closeout."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C5b tracker line at closeout."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/tools/gates.unit.test.ts",
+      "src/__tests__/unit/tools/loop.unit.test.ts",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/tools/gates.unit.test.ts",
+      "pnpm lint",
+      "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/tools/loop.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/tools/gates.unit.test.ts"
+    ]
+  }
+}

@@ -17,12 +17,12 @@
     "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
     "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
     "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
-    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:31e3beb59c851203188395116f86f6cd5524761b8168917a938bcf51577ebf19",
     "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
     "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe"
   },
   "created_at": "2026-12-19T13:22:32.223020+00:00",
-  "revision": 2,
+  "revision": 4,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:f96c8476387f6af902adcec3efc180aa667339d1db557025c2f0e07785929ef1",
@@ -48,6 +48,74 @@
       },
       "revised_at": "2026-12-19T13:23:17.620155+00:00",
       "reason": "Migrated by maid manifest promote: manifests/drafts/sveltekit-sse.manifest.yaml -> manifests/sveltekit-sse.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:a1475b3502c9b3f8fbad51cf468a5c757af8dceb213b57af27622da04e8447b5",
+      "prior_test_hashes": {
+        "src/__tests__/unit/retrieval/stream-cache-pipeline.unit.test.ts": "sha256:fc42efaeb9f67a6ed762acc9f08070c261cdd4846dc8b1713392f2e1757972ee",
+        "src/__tests__/unit/sveltekit/sse-wire.unit.test.ts": "sha256:82f588d9cc5e37b5c221ebab0de3a6c188af97a7de426248c389d7b6cdc83d12",
+        "src/__tests__/unit/sveltekit/sse-stream.unit.test.ts": "sha256:695e08fd076b79f63da35c3c677791a896c9513a59c6db9f129acdae11c95efe",
+        "src/__tests__/unit/sveltekit/sse-handler.unit.test.ts": "sha256:ea3f8c4fca79ac2450ee9683f9b439673a7551bd2479128e3251ede537d63163",
+        "src/__tests__/unit/sveltekit/sse-handler-disconnect.unit.test.ts": "sha256:52f564010b69d1822d00ab57b919aeb3d3c02e7a6d92122bf74a27f59a6cd193",
+        "src/__tests__/unit/sveltekit/sse-handler-stub.unit.test.ts": "sha256:e7b901bf4ddd96aac16a1c6d0090a83e2a794735828e09b1ac52a365c2231c60",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts": "sha256:39cad8ae7f91ea0d1286e1496e2b58241edfb66abbb95ad938635bcbb605bc94",
+        "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+        "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts": "sha256:ac869d03b49631adb8ccddc114b4e448418ffdc4a14218c19177ba221ae7ba90",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe"
+      },
+      "revised_at": "2026-12-19T20:59:52.495568+00:00",
+      "reason": "C5b tools-loop-deflake: loop.unit.test.ts and tools-pipeline.unit.test.ts interleave tests gated on promises (owner approved 2026-12-20)",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:a1475b3502c9b3f8fbad51cf468a5c757af8dceb213b57af27622da04e8447b5",
+      "prior_test_hashes": {
+        "src/__tests__/unit/retrieval/stream-cache-pipeline.unit.test.ts": "sha256:fc42efaeb9f67a6ed762acc9f08070c261cdd4846dc8b1713392f2e1757972ee",
+        "src/__tests__/unit/sveltekit/sse-wire.unit.test.ts": "sha256:82f588d9cc5e37b5c221ebab0de3a6c188af97a7de426248c389d7b6cdc83d12",
+        "src/__tests__/unit/sveltekit/sse-stream.unit.test.ts": "sha256:695e08fd076b79f63da35c3c677791a896c9513a59c6db9f129acdae11c95efe",
+        "src/__tests__/unit/sveltekit/sse-handler.unit.test.ts": "sha256:ea3f8c4fca79ac2450ee9683f9b439673a7551bd2479128e3251ede537d63163",
+        "src/__tests__/unit/sveltekit/sse-handler-disconnect.unit.test.ts": "sha256:52f564010b69d1822d00ab57b919aeb3d3c02e7a6d92122bf74a27f59a6cd193",
+        "src/__tests__/unit/sveltekit/sse-handler-stub.unit.test.ts": "sha256:e7b901bf4ddd96aac16a1c6d0090a83e2a794735828e09b1ac52a365c2231c60",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/sveltekit/abort-handler.unit.test.ts": "sha256:39cad8ae7f91ea0d1286e1496e2b58241edfb66abbb95ad938635bcbb605bc94",
+        "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+        "src/__tests__/unit/core/pipeline-stream-matrix.unit.test.ts": "sha256:ac869d03b49631adb8ccddc114b4e448418ffdc4a14218c19177ba221ae7ba90",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/abort-pipeline.unit.test.ts": "sha256:8b02f93edd825b832005dee9e525bb24bb82f776f4ae0a93bfa1018452ec7f5c",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:fe374e35d98e446ec2d923c87dd2d63eed1b908c50cce4440d655fad8b1dedc3",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe"
+      },
+      "revised_at": "2026-12-19T21:17:57.904525+00:00",
+      "reason": "C5b tools-loop-deflake: loop.unit.test.ts and tools-pipeline.unit.test.ts interleave tests now use the shared promise gates helper (owner approved 2026-12-20, second mechanical round after the E705 correction)",
       "agent": null,
       "contract_delta": {
         "artifacts_added": [],

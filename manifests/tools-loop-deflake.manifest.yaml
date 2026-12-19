@@ -1,0 +1,231 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'The two locked tests that interleave concurrent tool loops (loop.unit.test.ts and tools-pipeline.unit.test.ts) no longer depend on real timers: the order in which the two tool calls finish is set by promise gates the test controls, asserted exactly for both release orders, and each still fails for every way the loop or pipeline could cross contexts, cross results or serialise the loops'
+type: refactor
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C5b
+  release:
+    none: 'test-only change for v1.0.0; test files and one test helper only, no src/lib and no dist change'
+description: |
+  Child C5b of manifests/drafts/v1-rag.epic.yaml. Start 3bc1ef5. Owner requirement 2026-12-20: a released package must not carry a known real-timer flake. Decisions log rows from 111 at closeout.
+  EVIDENCE (2026-12-20): src/__tests__/unit/tools/loop.unit.test.ts (owner manifest tool-calling, C5, 105afe9) test 'given two concurrent loops on one wrapper with different contexts, ...'
+  slept 20 ms in the slow tool and 1 ms in the fast tool and asserted the arrival order fast then slow. Under load the fast loop reaches its timer more than 19 ms after the slow loop set
+  its own, so the slow call finishes first; it failed in the C7 handoff verify at load 16 to 34 and passes alone (114 of 114). The same pattern (15 ms vs 1 ms, expected ['b','a']) existed in
+  tools-pipeline.unit.test.ts 'given two pipelines running at once, ...' (owner decision 2026-12-20: fixed in this child).
+  ROOT CAUSE: the order is decided by wall-clock timers that start at different moments, not by the test.
+  LOCKED DESIGN (test only; no file under src/lib changes)
+  - New test helper src/__tests__/unit/tools/gates.ts: createGates() gives each key a promise gate. The tool body calls enter(key) (records the entry, resolves entered(key), then holds until released); the test awaits
+    entered(key) for every key, so 'both tools are inside execute' is awaited by construction with no timer and no event-loop yield; release(key) frees one key (also before it is entered), releaseAll() frees every held and later
+    gate (used in a finally so a failing assertion leaves nothing dangling), log() copies the entries in order. gates.unit.test.ts tests the helper (8 tests).
+  - The tool entered by each loop awaits its gate keyed by user id. Nothing waits for time. The test releases the gates in a chosen order, awaits the first loop, asserts the exact interim record, releases the second,
+    and asserts the exact final record, texts, entry log and per-loop contexts. It runs the whole scenario twice, release order fast then slow and slow then fast, so the recorded order always equals the gate order.
+  - The pipeline test uses the same gates keyed by the request user id, two pipelines each with its own wrapper over one shared tool, release orders b then a and a then b, exact interim and final seen records and replies.
+  - Both titles stay word for word, so the owner manifest's test_function artifacts are unchanged.
+  - Lock handling (owner approved 2026-12-20): loop.unit.test.ts is pinned by 5 active locks and tools-pipeline.unit.test.ts by 9; the union is the same 9 (tool-calling, abort-forwarding, retrieval-hardening,
+    provider-stream-openai, provider-stream-anthropic-tools, pipeline-stream, sveltekit-sse, filter-hardening, rate-limits-secure). One mechanical round of plan revise --preserve-red-evidence on each, after the final test bytes,
+    with plan dependents rerun for both files and the gates test; each pinning owner's acceptance tests run green first and no assertion elsewhere in either file changes.
+  EDGE CASES: fast released first; slow released first; both tools inside execute before any release; contexts per tool call; reply text per loop; tool executed twice (log); helper: pending until entered, release order,
+  double release, release of another key, release before enter, releaseAll in a finally, never-entered key stays pending, log is a copy. A mutant that stops a tool from being entered, or serialises or crosses the loops,
+  dies by a failed assertion or by the vitest default test timeout (the awaited entry never happens); no assertion is time based.
+  RED: genuine, by hiding the helper (plan revise --stash-implementation hides gates.ts as the declared implementation): gates.unit.test.ts and the two rewritten interleave tests cannot import it and fail (feature absent).
+  A first lock with --no-run was rejected by the handoff gate (E705 RED_PHASE_EVIDENCE_INVALID) and replaced by this. Proof of the old defect: each old test with a 40 ms synchronous stall injected after the slow timer is created
+  fails (loop: expected fast then slow, received slow then fast; pipeline: expected ['b','a'] received ['a','b']) and each new test with the same stall passes. Mutants of src/lib and of the helper die on the new tests
+  (loop: shared last ctx, ignored per-call ctx, shared rounds, serialised loops, sticky first ctx, tool run twice, tool never run; pipeline: the same minus serialised and sticky, plus generateWithProvider binding the last ctx; helper: wrong key released).
+  AUDIT (report only, Outcome advisories): settle sleeps and waitFor polls (low); wall-clock bounds (loop 2000/3000 ms vs 2 to 51 ms, schema, prompt, 15 s citations and filter) accepted as low risk and left.
+temptations:
+  - risk: 'Raise the sleep gap, switch to fake timers or loosen the expected order to make the test pass at load.'
+    instead: 'Gate the two tool calls on promises the test releases, and assert the exact order for both release orders.'
+  - risk: 'Edit other tests, the source or the owner manifest artifacts while in this file.'
+    instead: 'Change the two test bodies, keep their titles, refresh the pinning locks with plan revise and list every other finding as an advisory.'
+files:
+  create:
+    - path: src/__tests__/unit/tools/gates.ts
+      artifacts:
+        - kind: interface
+          name: Gates
+        - kind: attribute
+          name: enter
+          of: Gates
+          type: '(key: string) => Promise<void>'
+        - kind: attribute
+          name: entered
+          of: Gates
+          type: '(key: string) => Promise<void>'
+        - kind: attribute
+          name: release
+          of: Gates
+          type: '(key: string) => void'
+        - kind: attribute
+          name: releaseAll
+          of: Gates
+          type: '() => void'
+        - kind: attribute
+          name: log
+          of: Gates
+          type: '() => readonly string[]'
+        - kind: function
+          name: createGates
+          returns: 'Gates'
+    - path: src/__tests__/unit/tools/gates.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a key whose tool body was not reached, when entered is awaited, then it stays pending until enter is called and the gate then holds the body until release'
+        - kind: test_function
+          name: 'given two entered keys, when they are released in a chosen order, then the continuations run in exactly that order'
+        - kind: test_function
+          name: 'given a released key, when it is released again, then nothing changes and nothing throws'
+        - kind: test_function
+          name: 'given a release for one key, when another key is entered, then the other key stays held'
+        - kind: test_function
+          name: 'given a key released before it is entered, when it is entered, then it passes straight through'
+        - kind: test_function
+          name: 'given unreleased gates, when releaseAll runs in a finally, then every held gate and every later entry is released'
+        - kind: test_function
+          name: 'given a key that is never entered, when other keys are entered and released, then its entered promise stays pending'
+        - kind: test_function
+          name: 'given entries over time, when the log is read, then it lists every entry in order and is a copy'
+  edit:
+    - path: src/__tests__/unit/tools/loop.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given two concurrent loops on one wrapper with different contexts, when they interleave, then each tool call sees its own context and results never cross'
+    - path: src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given two pipelines running at once, when they share one tool set, then each answer uses only its own context and script'
+  scope:
+    - path: .maid/plan-locks/tool-calling.lock.json
+      reason: 'Owner lock of both edited tests, refreshed with plan revise --preserve-red-evidence after the final edits.'
+    - path: .maid/plan-locks/abort-forwarding.lock.json
+      reason: 'Pins both edited tests in its acceptance list; refreshed with plan revise --preserve-red-evidence.'
+    - path: .maid/plan-locks/retrieval-hardening.lock.json
+      reason: 'Pins both edited tests in its acceptance list; refreshed with plan revise --preserve-red-evidence.'
+    - path: .maid/plan-locks/provider-stream-openai.lock.json
+      reason: 'Pins both edited tests in its acceptance list; refreshed with plan revise --preserve-red-evidence.'
+    - path: .maid/plan-locks/provider-stream-anthropic-tools.lock.json
+      reason: 'Pins both edited tests in its acceptance list; refreshed with plan revise --preserve-red-evidence.'
+    - path: .maid/plan-locks/pipeline-stream.lock.json
+      reason: 'Pins tools-pipeline.unit.test.ts; refreshed with plan revise --preserve-red-evidence.'
+    - path: .maid/plan-locks/sveltekit-sse.lock.json
+      reason: 'Pins tools-pipeline.unit.test.ts; refreshed with plan revise --preserve-red-evidence.'
+    - path: .maid/plan-locks/filter-hardening.lock.json
+      reason: 'Pins tools-pipeline.unit.test.ts; refreshed with plan revise --preserve-red-evidence.'
+    - path: .maid/plan-locks/rate-limits-secure.lock.json
+      reason: 'Pins tools-pipeline.unit.test.ts; refreshed with plan revise --preserve-red-evidence.'
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C5b decisions at closeout.'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C5b tracker line at closeout.'
+  read:
+    - src/lib/tools/engine.ts
+    - src/lib/tools/with-tools.ts
+    - src/lib/providers/generate.ts
+    - manifests/tool-calling.manifest.yaml
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/tools/loop.unit.test.ts
+      - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+      - src/__tests__/unit/tools/gates.unit.test.ts
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/tools/loop.unit.test.ts
+    - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+    - src/__tests__/unit/tools/gates.unit.test.ts
+  - [pnpm, lint]
+  - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
+created: '2026-12-19T20:54:00Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-19T21:18:48Z'
+  summary: >
+    The two locked tests that interleave concurrent tool loops (loop.unit.test.ts 'given two concurrent loops on one wrapper ...' and tools-pipeline.unit.test.ts 'given two pipelines running at once ...') no longer depend on real timers.
+    A new test helper (src/__tests__/unit/tools/gates.ts, tested by gates.unit.test.ts) gives each tool call a promise gate keyed by user id with an explicit entered promise; each test awaits both tools being inside execute, asserts the entry log, releases the gates in a chosen order and asserts the exact interim and final records, replies and contexts, for both release orders, and releases every gate in a finally.
+    Titles are unchanged, no file under src/lib or dist changed, no assertion elsewhere in either file changed, and the 9 pinning owner locks were refreshed. The old tests fail under an injected 40 ms stall while the new ones pass; every mutant of the loop, pipeline and helper dies.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: "Plan review: 1 round on the first design, approved with no blockers (Sonnet 5.5, Claude Code; owner override of the Opus review routing); its note that the single setImmediate yield is deterministic only while the start-up path stays microtask-only is closed by the second design (explicit entered promises). A delta plan check and a delta implementation check of the E705 correction are requested of the orchestrator's reviewers before the final verify and commit."
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: "Route finding (E705): the first lock was created with plan lock --no-run (orchestrator accepted it as a refactor-type route). The final handoff verify then failed with plan_lock E705 RED_PHASE_EVIDENCE_INVALID because --require-red-evidence does not accept a --no-run lock; the orchestrator withdrew the approval of that route (the red gate has no bypass). Corrected route (1 of 2 post-lock revises): a shared test helper src/__tests__/unit/tools/gates.ts plus gates.unit.test.ts, declared in files.create; plan revise --stash-implementation hid gates.ts and recaptured genuine red (red true: all three test files fail with 'Failed to load url ./gates.js', feature absent), and the helper was restored. MAID also offers plan revise --test-only-green for contracts whose every writable path is a test file, but this manifest's scope lists lock files, the decisions log and the epic (non-test paths), so it was not used."
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Design change from the first version: the tests no longer yield once with setImmediate; each tool body calls gates.enter(user id) and the test awaits gates.entered(key) for both keys (explicit per-tool entered promise), asserts the entry log, releases in a chosen order, asserts the exact interim and final records, and releases every gate in a finally so a failing assertion leaves nothing dangling. Trade-off: a mutant that keeps a tool from being entered (serialised loops, crossed or sticky contexts that make both tools use one key, a tool never run) cannot satisfy the awaited entry, so it dies by the vitest default 5 s test timeout and not by a named assertion; mutants that run or answer wrongly die by exact assertions.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: "Skew experiment (a 40 ms synchronous busy-wait injected in the slow tool right after its timer is created, mimicking a load stall between the two timer creations). OLD loop test FAILS: expected [[fast,Q-fast],[slow,Q-slow]] received [[slow,Q-slow],...] (the C7 verify failure reproduced). OLD pipeline test FAILS: expected ['b','a'] received ['a','b']. The NEW tests (gates helper), with the same 40 ms stall placed before the tool enters its gate, PASS. Variants are in the session scratchpad."
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: "Mutant sweep on the final tests (each applied alone and restored; src/lib untouched afterwards). Loop test, all FAIL: shared last ctx used by tools (timeout), forContext ignores its argument (timeout), shared rounds array ('Q-slow:fast' vs 'Q-slow:slow'), loops serialised on one wrapper (timeout), first bound ctx sticks (timeout), tool executed twice (exact seen record), tool never run (timeout), helper release frees the wrong key (timeout), helper entered resolves early (passes the loop test by design, killed by gates.unit.test.ts). Pipeline test, all FAIL: shared last ctx (timeout), ignored ctx (timeout), shared rounds ('a:false' vs 'a:true'), generateWithProvider binds the last seen ctx (timeout), tool executed twice (['b','b'] vs ['b']), tool never run (timeout), helper wrong key (timeout). gates.unit.test.ts kills: release frees the wrong key (timeout), releaseAll that does not close later entries ('expected false to be true'), entered that resolves before enter ('expected true to be false'). The earlier setImmediate version also died on M1 to M5 and M6 with named assertions, kept in the scratchpad."
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: "Origin: owner requirement (other session, 2026-12-20): a released package must not carry a known real-timer flake. The loop test failed in the C7 handoff verify at load 16 to 34 (passes alone, 114 of 114). The owner approved including the same defect in tools-pipeline.unit.test.ts (15 ms vs 1 ms, expected ['b','a']) in this child, and later chose the shared gates helper route."
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: "Lock refresh (owner approved, one mechanical round after the final test bytes, plan revise --preserve-red-evidence): two rounds were needed because the E705 correction changed both test files again. Final revisions: tool-calling 7, abort-forwarding 6, retrieval-hardening 4, provider-stream-openai 5, provider-stream-anthropic-tools 5, pipeline-stream 8, sveltekit-sse 4, filter-hardening 5, rate-limits-secure 6. plan dependents afterwards: loop 6 of 6 match, tools-pipeline 10 of 10 match, gates 1 of 1 match, zero mismatches. Each owner's acceptance files plus gates.unit.test.ts (82 files, 2088 tests) passed first with --maxWorkers=3 (85 s, over 60 s); an earlier default-workers run at load 13 to 27 had shown one vitest 'Timeout calling onTaskUpdate' worker RPC error while the heavy split-leak files ran (none at 3 workers). Post-lock plan revise budget of this manifest: 1 of 2 used."
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Audit of src/__tests__ (grep setTimeout, Date.now, performance.now, waitFor, sleeps, toBeLessThan on elapsed time). Real-timer ordering assertions: loop.unit.test.ts and tools-pipeline.unit.test.ts (both fixed here, HIGH); grounding/generate.unit.test.ts:182 uses 2 ms sleeps to force out-of-order completion but asserts reply/request pairing only (LOW). Settle sleeps (fixed wait then assert nothing happened; can only false-green): loop.unit.test.ts:1011, abort-pipeline 383/472/502/685/798, chat-pipeline 969, abort-generate 241/290, openai-compatible 533, health 512, abort-answer-cache 102, stream-tools setTimeout(0) yields (LOW; advisory for a later cleanup, they conflict with the no-wall-clock rule in principle). vi.waitFor polls with the default 1000 ms timeout: loop:402, openai-compatible 370/437/480/525/576, health 446/468/597, answer-cache 639/670/703/824 (LOW to LOW-MEDIUM, advisory). Wall-clock bounds, measured alone: loop.unit.test.ts 644/887/907 (2000, 3000, 3000 ms vs 2, 26, 51 ms), schema 519/530/613 (2000, 2000, 1000 ms vs 14 and 2 ms), prompt 550/576 (30 s and 15 s vs 392 ms), citations 181 and filter 323 (15 s vs about 2 s whole test, 7x), chunker-hostile-size (3000 ms per case, whole test 3240 ms over many cases): accepted as low risk and left. Fake timers and length/count comparisons are deterministic.'
+      }
+  validation:
+    - {
+        command:
+          [./scripts/maid, plan, lock, manifests/drafts/tools-loop-deflake.manifest.yaml, --no-run],
+        status: passed,
+        summary: 'First lock at revision 1 without red; rejected later by the handoff gate (E705)'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            plan,
+            revise,
+            manifests/tools-loop-deflake.manifest.yaml,
+            --stash-implementation
+          ],
+        status: passed,
+        summary: 'Revision 3, red true: gates.ts hidden, all three test files failed to load ./gates.js (20 s)'
+      }
+    - {
+        command:
+          [
+            npx,
+            vitest,
+            run,
+            '--maxWorkers=3',
+            '<79 owner acceptance files plus gates.unit.test.ts>'
+          ],
+        status: passed,
+        summary: '82 files, 2088 tests passed (85 s, over 60 s)'
+      }
+    - {
+        command: [./scripts/maid, plan, revise, '<9 owner manifests>', --preserve-red-evidence],
+        status: passed,
+        summary: '9 refreshed once each (1 to 2 s each); plan dependents: loop 6 of 6, tools-pipeline 10 of 10, gates 1 of 1 match'
+      }
