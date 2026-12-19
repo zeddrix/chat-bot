@@ -90,6 +90,7 @@ export function createSvelteKitChatHandler(config) {
         return jsonResponse({
             success: true,
             message: result.reply,
+            ...(result.sources ? { sources: result.sources } : {}),
             ...(result.remaining !== undefined ? { remaining: result.remaining } : {}),
             ...(result.sessionToken ? { sessionToken: result.sessionToken } : {}),
             ...(result.turns ? { turns: result.turns } : {})

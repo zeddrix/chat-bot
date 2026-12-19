@@ -136,6 +136,14 @@ export interface RetrievedDocument {
 	score?: number;
 }
 
+export interface ChatSource {
+	marker: number;
+	id: string;
+	title: string;
+	url?: string;
+	score?: number;
+}
+
 export interface GenerateInput {
 	messages: ChatTurn[];
 	userMessage: string;
@@ -212,6 +220,11 @@ export interface ChatPipelineConfig {
 		documents: RetrievedDocument[];
 		ctx: ChatContext;
 	}): string | Promise<string>;
+	resolveSources?(input: {
+		reply: string;
+		documents: RetrievedDocument[];
+		ctx: ChatContext;
+	}): ChatSource[] | Promise<ChatSource[]>;
 	onEvent?(event: ChatEvent): void | Promise<void>;
 	includeContent?: boolean;
 	now?(): number;
@@ -226,6 +239,7 @@ export interface ChatPipelineSuccess {
 	reply: string;
 	userMessage: string;
 	documents: RetrievedDocument[];
+	sources?: ChatSource[];
 	remaining?: number;
 	sessionToken?: string;
 	turns?: SignedTurn[];

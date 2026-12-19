@@ -1,0 +1,1930 @@
+{
+  "manifest_path": "manifests/grounded-prompting.manifest.yaml",
+  "manifest_hash": "sha256-contract:98e5236dff7e4cd29ed7693b503613b92338725df14e65f76df35c1635cc4715",
+  "test_hashes": {
+    "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:f7fc284fdb90027ef1e0ba5ccf0d4d45079cc66f018e3fd9d28837df5415527f",
+    "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+    "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:1d649e16b97c540c1c00250a3f660bdf529261166867efece81bafd91b949870",
+    "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:b67ae4ca23cdae78c44b76753b28e92e9f88dde89bb5578fb1de0d496e81baf7",
+    "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+    "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+    "src/__tests__/unit/retrieval/chunker.unit.test.ts": "sha256:edd22acaa9e3482c5777498fe516ae7c359300e0be6076f1850c8fdbd9814c06",
+    "src/__tests__/unit/retrieval/bm25.unit.test.ts": "sha256:f81f4ae8357695868e78e279bf258bf9c0575fd6f928dfbd0c15a0d744ac703b",
+    "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts": "sha256:71ca2fdd5ff17f664197ee0e40195540312e2135bf320a15cb96d2e3510184fd",
+    "src/__tests__/unit/retrieval/budget.unit.test.ts": "sha256:a480f593d84d4d0651cd1d784a7d22d16e461761a444e6e880ab1d343ced2100",
+    "src/__tests__/unit/retrieval/version.unit.test.ts": "sha256:e814d378ff9ac55e2b10e9de76ce3aa9cbad10c5c6914983265ed86c02d07dee",
+    "src/__tests__/unit/retrieval/sources.unit.test.ts": "sha256:1b8cd77d7d66541332fe59058b9c22f9e381001644f7dffed915c22af6367d4c",
+    "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+    "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+    "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+    "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+    "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+    "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+    "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+    "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+    "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+    "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+    "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+    "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+    "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+    "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+    "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+    "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+    "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+    "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+    "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+    "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+    "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+    "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+    "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+    "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+  },
+  "created_at": "2026-12-19T01:13:55.873365+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:1ad10b2607f35c6b7934851359f4d28be0294f3c993adf5d3a35054c833797fa",
+      "prior_test_hashes": {
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:f826973d16616701a904671a4174bf8735a7933daa295974f8181e6aa8cf4058",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:1d649e16b97c540c1c00250a3f660bdf529261166867efece81bafd91b949870",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:064d8824c94aa36be3a9632cecb00e106764a8e024ea0533235af8b362862540",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/retrieval/chunker.unit.test.ts": "sha256:edd22acaa9e3482c5777498fe516ae7c359300e0be6076f1850c8fdbd9814c06",
+        "src/__tests__/unit/retrieval/bm25.unit.test.ts": "sha256:f81f4ae8357695868e78e279bf258bf9c0575fd6f928dfbd0c15a0d744ac703b",
+        "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts": "sha256:71ca2fdd5ff17f664197ee0e40195540312e2135bf320a15cb96d2e3510184fd",
+        "src/__tests__/unit/retrieval/budget.unit.test.ts": "sha256:a480f593d84d4d0651cd1d784a7d22d16e461761a444e6e880ab1d343ced2100",
+        "src/__tests__/unit/retrieval/version.unit.test.ts": "sha256:e814d378ff9ac55e2b10e9de76ce3aa9cbad10c5c6914983265ed86c02d07dee",
+        "src/__tests__/unit/retrieval/sources.unit.test.ts": "sha256:1b8cd77d7d66541332fe59058b9c22f9e381001644f7dffed915c22af6367d4c",
+        "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+        "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+        "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+        "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+        "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+        "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-19T01:15:16.288353+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/grounded-prompting.manifest.yaml -> manifests/grounded-prompting.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5773124ee1a6fbea65a02983167d2b01153ba0dcaba129bc33d6fedc9340ae4d",
+      "prior_test_hashes": {
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:f826973d16616701a904671a4174bf8735a7933daa295974f8181e6aa8cf4058",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:1d649e16b97c540c1c00250a3f660bdf529261166867efece81bafd91b949870",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:064d8824c94aa36be3a9632cecb00e106764a8e024ea0533235af8b362862540",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/retrieval/chunker.unit.test.ts": "sha256:edd22acaa9e3482c5777498fe516ae7c359300e0be6076f1850c8fdbd9814c06",
+        "src/__tests__/unit/retrieval/bm25.unit.test.ts": "sha256:f81f4ae8357695868e78e279bf258bf9c0575fd6f928dfbd0c15a0d744ac703b",
+        "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts": "sha256:71ca2fdd5ff17f664197ee0e40195540312e2135bf320a15cb96d2e3510184fd",
+        "src/__tests__/unit/retrieval/budget.unit.test.ts": "sha256:a480f593d84d4d0651cd1d784a7d22d16e461761a444e6e880ab1d343ced2100",
+        "src/__tests__/unit/retrieval/version.unit.test.ts": "sha256:e814d378ff9ac55e2b10e9de76ce3aa9cbad10c5c6914983265ed86c02d07dee",
+        "src/__tests__/unit/retrieval/sources.unit.test.ts": "sha256:1b8cd77d7d66541332fe59058b9c22f9e381001644f7dffed915c22af6367d4c",
+        "src/__tests__/unit/retrieval/answer-cache.unit.test.ts": "sha256:0ed8b789e8901a0e55c4bd77f70819e428c895ea96772fd9949bd998032b6c69",
+        "src/__tests__/unit/retrieval/faq.unit.test.ts": "sha256:422b44c43bde1b04fa4c315762955c1d1d216b90aa11e515fdc1cec6ef15e803",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+        "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+        "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+        "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+        "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-19T01:44:56.749206+00:00",
+      "reason": "C4 review: add four tests closing mutation survivors (url double quote rejection, url ampersand attribute escape, answer-length boundary, exact pass-limit boundary); tests and manifest test artifacts only",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "src/__tests__/unit/grounding/filter.unit.test.ts:given an answer of exactly maxAnswerChars code points and one of one more, when filtered, then only the longer one is cut and reported truncated",
+          "src/__tests__/unit/grounding/filter.unit.test.ts:given an answer of exactly maxAnswerChars code points and one of one more, when filtered, then only the longer one is cut and reported truncated:kind=test_function",
+          "src/__tests__/unit/grounding/filter.unit.test.ts:given tags nested exactly at and just past the pass limit, when filtered, then the deepest cleanable nesting is cleaned and the next one fails closed",
+          "src/__tests__/unit/grounding/filter.unit.test.ts:given tags nested exactly at and just past the pass limit, when filtered, then the deepest cleanable nesting is cleaned and the next one fails closed:kind=test_function",
+          "src/__tests__/unit/grounding/prompt.unit.test.ts:given a link with an ampersand, when the prompt is built, then the source keeps the raw link and the url attribute carries it escaped",
+          "src/__tests__/unit/grounding/prompt.unit.test.ts:given a link with an ampersand, when the prompt is built, then the source keeps the raw link and the url attribute carries it escaped:kind=test_function",
+          "src/__tests__/unit/grounding/prompt.unit.test.ts:given links containing a double quote or another attribute-breaking character, when selected, then each is dropped and the document stays",
+          "src/__tests__/unit/grounding/prompt.unit.test.ts:given links containing a double quote or another attribute-breaking character, when selected, then each is dropped and the document stays:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T01:45:35.351189+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/retrieval/chunker.unit.test.ts src/__tests__/unit/retrieval/bm25.unit.test.ts src/__tests__/unit/retrieval/bm25-parity.unit.test.ts src/__tests__/unit/retrieval/budget.unit.test.ts src/__tests__/unit/retrieval/version.unit.test.ts src/__tests__/unit/retrieval/sources.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization",
+        "exit_code": 1,
+        "output_tail": "\nCaused by: Error: Failed to load url ../../../lib/grounding/prompt.js (resolved id: ../../../lib/grounding/prompt.js) in /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/grounding/injection.unit.test.ts. Does the file exist?\n \u276f loadAndTransform node_modules/.pnpm/vite@5.4.21_@types+node@20.19.43/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[5/6]\u23af\n\n FAIL  src/__tests__/unit/grounding/prompt.unit.test.ts [ src/__tests__/unit/grounding/prompt.unit.test.ts ]\nError: Cannot find module '../../../lib/grounding/constants.js' imported from '/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/grounding/prompt.unit.test.ts'\n \u276f src/__tests__/unit/grounding/prompt.unit.test.ts:2:31\n      1| import { describe, expect, expectTypeOf, it } from 'vitest';\n      2| import type { RetrievedDocument } from '../../../lib/core/types.js';\n       |                               ^\n      3| import {\n      4|  DEFAULT_GROUNDING_ASSISTANT_NAME,\n\nCaused by: Error: Failed to load url ../../../lib/grounding/constants.js (resolved id: ../../../lib/grounding/constants.js) in /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/grounding/prompt.unit.test.ts. Does the file exist?\n \u276f loadAndTransform node_modules/.pnpm/vite@5.4.21_@types+node@20.19.43/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[6/6]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatMessage.svelte\n  24:5  warning  Each block should have a key  svelte/require-each-key\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatWidget.svelte\n  27:4   warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n  27:34  warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n\n\u2716 3 problems (0 errors, 3 warnings)\n",
+        "classification": "not_red"
+      },
+      {
+        "command": "pnpm check",
+        "exit_code": 1,
+        "output_tail": "1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 334:27 \"Parameter 'index' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 338:31 \"Parameter 'source' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 349:65 \"Parameter 'd' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 364:22 \"Parameter 'd' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 366:69 \"Parameter 'd' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 385:22 \"Parameter 'd' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 387:77 \"Parameter 'd' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 420:22 \"Parameter 'd' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 437:22 \"Parameter 'd' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 445:22 \"Parameter 'd' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 477:22 \"Parameter 'd' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 478:24 \"Parameter 'd' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 489:22 \"Parameter 'd' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 497:18 \"Parameter 'd' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 508:22 \"Parameter 'd' implicitly has an 'any' type.\"\n1797644727581 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 509:30 \"Parameter 'source' implicitly has an 'any' type.\"\n1797644727582 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 576:30 \"Parameter 'source' implicitly has an 'any' type.\"\n1797644727582 ERROR \"src/__tests__/unit/grounding/prompt.unit.test.ts\" 598:22 \"Parameter 'd' implicitly has an 'any' type.\"\n1797644727582 COMPLETED 449 FILES 88 ERRORS 0 WARNINGS 6 FILES_WITH_PROBLEMS\n\u2009ELIFECYCLE\u2009 Command failed with exit code 1.",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm package",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 package /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-package\n\nsrc/lib -> dist",
+        "classification": "not_red"
+      },
+      {
+        "command": "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given a reply that cites two documents, when resolved, then those sources come back in marker order with sanitized fields",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given a reply that cites two documents, when resolved, then those sources come back in marker order with sanitized fields:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given a single marker, when extracted, then the matching source comes back with its marker",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given a single marker, when extracted, then the matching source comes back with its marker:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given a table of texts, when unknown citations are removed, then each result is exactly its golden string",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given a table of texts, when unknown citations are removed, then each result is exactly its golden string:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given adjacent markers, grouped markers and spaced markers, when extracted, then every known number counts",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given adjacent markers, grouped markers and spaced markers, when extracted, then every known number counts:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given an invalid count or a non-string, when called, then the count is treated as zero and non-strings give an empty string",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given an invalid count or a non-string, when called, then the count is treated as zero and non-strings give an empty string:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given any of the cases, when the removal runs twice, then the second pass changes nothing",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given any of the cases, when the removal runs twice, then the second pass changes nothing:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given brackets that are not citations, when extracted, then indexing, links and code are ignored",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given brackets that are not citations, when extracted, then indexing, links and code are ignored:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given empty, odd or missing inputs, when extracted, then the result is an empty list and nothing throws",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given empty, odd or missing inputs, when extracted, then the result is an empty list and nothing throws:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given garbage inputs, when resolved, then it never throws and answers an empty list",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given garbage inputs, when resolved, then it never throws and answers an empty list:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given huge runs of spaces, fences and removable markers, when scanned, then removal stays linear and exact",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given huge runs of spaces, fences and removable markers, when scanned, then removal stays linear and exact:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given hundreds of thousands of brackets, partial groups and markers, when scanned, then each finishes quickly with the exact result",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given hundreds of thousands of brackets, partial groups and markers, when scanned, then each finishes quickly with the exact result:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given invalid options, when the resolver is created, then it throws a TypeError at creation",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given invalid options, when the resolver is created, then it throws a TypeError at creation:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given markers after punctuation, at line starts and at the end, when extracted, then they count",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given markers after punctuation, at line starts and at the end, when extracted, then they count:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given markers out of order and repeated, when extracted, then each source appears once in ascending marker order",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given markers out of order and repeated, when extracted, then each source appears once in ascending marker order:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given nested or doubled brackets, when extracted, then only a bracket group of plain numbers counts",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given nested or doubled brackets, when extracted, then only a bracket group of plain numbers counts:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given no documents or no citations, when resolved, then the result is an empty list",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given no documents or no citations, when resolved, then the result is an empty list:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given prototype names as ids and concurrent calls, when resolved, then each call is independent and the results are plain data",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given prototype names as ids and concurrent calls, when resolved, then each call is independent and the results are plain data:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given prototype names as ids, when extracted, then they are ordinary values",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given prototype names as ids, when extracted, then they are ordinary values:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given skipped blank documents, when resolved, then numbering follows the documents that were actually shown",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given skipped blank documents, when resolved, then numbering follows the documents that were actually shown:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given sources whose marker field disagrees with their position, when extracted, then the position wins and the marker is set from it",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given sources whose marker field disagrees with their position, when extracted, then the position wins and the marker is set from it:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given the result, when it is changed, then the input sources are untouched and a second call is equal",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given the result, when it is changed, then the input sources are untouched and a second call is equal:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given the same options as the prompt builder, when documents overflow maxDocuments, then a marker past the cut is unknown",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given the same options as the prompt builder, when documents overflow maxDocuments, then a marker past the cut is unknown:kind=test_function",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given unknown, zero, padded or oversize markers, when extracted, then they are dropped and known ones in the same text stay",
+      "src/__tests__/unit/grounding/citations.unit.test.ts:given unknown, zero, padded or oversize markers, when extracted, then they are dropped and known ones in the same text stay:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a blocked pattern that reappears after removal, when filtered, then removal repeats to a stable result",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a blocked pattern that reappears after removal, when filtered, then removal repeats to a stable result:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a clean grounded answer, when filtered, then it comes back byte-identical including odd whitespace",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a clean grounded answer, when filtered, then it comes back byte-identical including odd whitespace:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a cut that lands inside a marker, when filtered, then the cut stays and no half marker is treated as a citation",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a cut that lands inside a marker, when filtered, then the cut stays and no half marker is treated as a citation:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a hostile answer that mixes every removal, when filtered, then the result is the exact golden string",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a hostile answer that mixes every removal, when filtered, then the result is the exact golden string:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a megabyte of entities, brackets, backticks and tag fragments, when filtered, then each finishes quickly with the exact result",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a megabyte of entities, brackets, backticks and tag fragments, when filtered, then each finishes quickly with the exact result:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a reply that repeats system rules, when filtered, then the leaked rule text and its number are removed and other text stays",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a reply that repeats system rules, when filtered, then the leaked rule text and its number are removed and other text stays:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a sink that throws, rejects or re-enters, when filtered, then the answer is unaffected",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a sink that throws, rejects or re-enters, when filtered, then the answer is unaffected:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a table of inputs, when filtered twice in a row, then the second pass changes nothing (idempotent)",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given a table of inputs, when filtered twice in a row, then the second pass changes nothing (idempotent):kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given an answer exactly at the limit, when filtered, then it is unchanged",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given an answer exactly at the limit, when filtered, then it is unchanged:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given an answer longer than maxAnswerChars, when filtered, then it is cut at a code point and trailing space is trimmed",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given an answer longer than maxAnswerChars, when filtered, then it is cut at a code point and trailing space is trimmed:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given an answer of exactly maxAnswerChars code points and one of one more, when filtered, then only the longer one is cut and reported truncated",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given an answer of exactly maxAnswerChars code points and one of one more, when filtered, then only the longer one is cut and reported truncated:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given an answer that needed cleaning, when filtered, then one content-free event carries only counts",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given an answer that needed cleaning, when filtered, then one content-free event carries only counts:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given an answer that needed nothing, when filtered, then no event is emitted",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given an answer that needed nothing, when filtered, then no event is emitted:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given an internal failure, when filtered, then an error event with zero counts is emitted and the text is empty",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given an internal failure, when filtered, then an error event with zero counts is emitted and the text is empty:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given blocked regexes with flags, when the filter is created, then the app regex objects are not mutated and global state is not shared",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given blocked regexes with flags, when the filter is created, then the app regex objects are not mutated and global state is not shared:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given blocked strings and patterns from the app, when filtered, then every match is removed, string patterns ignore case and the filter is reusable",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given blocked strings and patterns from the app, when filtered, then every match is removed, string patterns ignore case and the filter is reusable:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given concurrent filter calls with different documents, when they interleave, then each answer is judged against its own documents",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given concurrent filter calls with different documents, when they interleave, then each answer is judged against its own documents:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given delimiter tags in any case or escaped form, when filtered, then they are removed and plain angle brackets stay",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given delimiter tags in any case or escaped form, when filtered, then they are removed and plain angle brackets stay:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given garbage or throwing documents, when filtered, then it answers an empty string",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given garbage or throwing documents, when filtered, then it answers an empty string:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given invalid options, when the filter is created, then it throws a TypeError at creation and not later",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given invalid options, when the filter is created, then it throws a TypeError at creation and not later:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given markers for documents that were not shown, when filtered, then they are removed against the number of shown documents",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given markers for documents that were not shown, when filtered, then they are removed against the number of shown documents:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given no limit option, when a very long answer is filtered, then the 4000 code point default applies",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given no limit option, when a very long answer is filtered, then the 4000 code point default applies:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given non-string text, when filtered, then it answers an empty string",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given non-string text, when filtered, then it answers an empty string:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given prototype names in the answer and the blocked list, when filtered, then they are ordinary text",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given prototype names in the answer and the blocked list, when filtered, then they are ordinary text:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given tags nested deeper than the pass limit, when filtered, then it fails closed with an empty string and an error event, and shallow nesting is still cleaned exactly",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given tags nested deeper than the pass limit, when filtered, then it fails closed with an empty string and an error event, and shallow nesting is still cleaned exactly:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given tags nested exactly at and just past the pass limit, when filtered, then the deepest cleanable nesting is cleaned and the next one fails closed",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given tags nested exactly at and just past the pass limit, when filtered, then the deepest cleanable nesting is cleaned and the next one fails closed:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given tags rebuilt by removing the middle, when filtered, then removal repeats until nothing is left",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given tags rebuilt by removing the middle, when filtered, then removal repeats until nothing is left:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given text whose cut exposes a blocked pattern, when filtered, then removal runs again after the cut",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given text whose cut exposes a blocked pattern, when filtered, then removal runs again after the cut:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given the escalation text the model was told to say, when it appears in the reply, then it is kept because only fixed rule text counts as a leak",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given the escalation text the model was told to say, when it appears in the reply, then it is kept because only fixed rule text counts as a leak:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given the filter composed after another hook, when both run, then the grounded filter result is what the pipeline slot would receive",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given the filter composed after another hook, when both run, then the grounded filter result is what the pipeline slot would receive:kind=test_function",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given the same input many times, when filtered, then the output is identical every time even across filter instances",
+      "src/__tests__/unit/grounding/filter.unit.test.ts:given the same input many times, when filtered, then the output is identical every time even across filter instances:kind=test_function",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given a provider that calls the generate function again, when generated, then the nested call is independent",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given a provider that calls the generate function again, when generated, then the nested call is independent:kind=test_function",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given a provider that fails once, when the same input is retried, then the error is the provider error and the retry sends an identical request",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given a provider that fails once, when the same input is retried, then the error is the provider error and the retry sends an identical request:kind=test_function",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given concurrent requests that finish out of order, when generated, then each reply is paired with its own request",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given concurrent requests that finish out of order, when generated, then each reply is paired with its own request:kind=test_function",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given documents and a question, when generated, then the provider gets the fixed system prompt and the grounded user message and the text and tokens come back",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given documents and a question, when generated, then the provider gets the fixed system prompt and the grounded user message and the text and tokens come back:kind=test_function",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given frozen inputs, when generated, then nothing is mutated and the request matches buildGroundedPrompt",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given frozen inputs, when generated, then nothing is mutated and the request matches buildGroundedPrompt:kind=test_function",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given hostile documents and a hostile message, when generated, then the request carries the exact escaped message and the system prompt is unchanged",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given hostile documents and a hostile message, when generated, then the request carries the exact escaped message and the system prompt is unchanged:kind=test_function",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given invalid providers or options, when created, then it throws a TypeError before any request",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given invalid providers or options, when created, then it throws a TypeError before any request:kind=test_function",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given no documents, when generated, then the user message carries an empty documents block and no maxTokens key is sent",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given no documents, when generated, then the user message carries an empty documents block and no maxTokens key is sent:kind=test_function",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given options changed after creation, when generated, then the creation snapshot is used",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given options changed after creation, when generated, then the creation snapshot is used:kind=test_function",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given prior turns, when generated, then they are sent verbatim and in order before the grounded message and are not wrapped or escaped",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given prior turns, when generated, then they are sent verbatim and in order before the grounded message and are not wrapped or escaped:kind=test_function",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given prototype names as the question and document fields, when generated, then they are plain text",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given prototype names as the question and document fields, when generated, then they are plain text:kind=test_function",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given the same options, when the generate function is used for many requests, then the system prompt is the very same string every time",
+      "src/__tests__/unit/grounding/generate.unit.test.ts:given the same options, when the generate function is used for many requests, then the system prompt is the very same string every time:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given a client that sends sources inside its history, when signed history is on, then the forged field never reaches the model or the signed turns",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given a client that sends sources inside its history, when signed history is on, then the forged field never reaches the model or the signed turns:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given a resolver that returns a malformed list, when answered, then the pipeline answers CHAT_UNAVAILABLE at the output stage and charges nothing",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given a resolver that returns a malformed list, when answered, then the pipeline answers CHAT_UNAVAILABLE at the output stage and charges nothing:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given a resolver that returns extra fields, when answered, then only the typed fields are returned and the resolver array is not shared",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given a resolver that returns extra fields, when answered, then only the typed fields are returned and the resolver array is not shared:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given a resolver that throws or rejects, when answered, then the stage is output and the cause is the thrown error",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given a resolver that throws or rejects, when answered, then the stage is output and the cause is the thrown error:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given a resolver, when answered, then it receives the final reply, the pipeline documents and the context once per request",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given a resolver, when answered, then it receives the final reply, the pipeline documents and the context once per request:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given a session cap that cuts the reply, when sources are resolved, then they come from the final capped reply",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given a session cap that cuts the reply, when sources are resolved, then they come from the final capped reply:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given a session, when a grounded reply is signed, then the turns keep the exact wire format, hold no sources and verify on the next request",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given a session, when a grounded reply is signed, then the turns keep the exact wire format, hold no sources and verify on the next request:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given an FAQ entry, when its answer short-circuits the model, then sources is an empty array",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given an FAQ entry, when its answer short-circuits the model, then sources is an empty array:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given grounded hooks, when a request is refused, then the error body has no sources",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given grounded hooks, when a request is refused, then the error body has no sources:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given many concurrent questions, when answered, then each result carries its own reply and sources and results share no arrays",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given many concurrent questions, when answered, then each result carries its own reply and sources and results share no arrays:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given no resolveSources hook, when answered, then the result has no sources key at all",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given no resolveSources hook, when answered, then the result has no sources key at all:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given no resolveSources, when posted, then the JSON has no sources key and the old shape is unchanged",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given no resolveSources, when posted, then the JSON has no sources key and the old shape is unchanged:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given no retrieval hook, when the model cites anyway, then the markers are removed and sources is an empty array",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given no retrieval hook, when the model cites anyway, then the markers are removed and sources is an empty array:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given package.json, when its exports map is read, then ./grounding points at the packaged files and the earlier entries stay",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given package.json, when its exports map is read, then ./grounding points at the packaged files and the earlier entries stay:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given retrieval that finds nothing, when answered, then the prompt has an empty documents block and sources is empty",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given retrieval that finds nothing, when answered, then the prompt has an empty documents block and sources is empty:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given retrieval, the grounded generate, filter and resolver, when a question is answered, then the reply is filtered and sources list the cited document",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given retrieval, the grounded generate, filter and resolver, when a question is answered, then the reply is filtered and sources list the cited document:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given the answer cache around the grounded generate, when the same question repeats, then the provider runs once and sources are still resolved for the cached reply",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given the answer cache around the grounded generate, when the same question repeats, then the provider runs once and sources are still resolved for the cached reply:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given the filter removed the only citation of a document, when sources are resolved, then it is not listed",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given the filter removed the only citation of a document, when sources are resolved, then it is not listed:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given the grounded hooks, when posted, then the JSON carries sources beside the existing fields",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given the grounded hooks, when posted, then the JSON carries sources beside the existing fields:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given the grounding entry, when its runtime exports are listed, then exactly the documented names are exported",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given the grounding entry, when its runtime exports are listed, then exactly the documented names are exported:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given the legacy prompt builder, when it is still imported from the server entry, then it is the same function as before",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given the legacy prompt builder, when it is still imported from the server entry, then it is the same function as before:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given the public types, when imported, then ChatSource and the pipeline additions have their documented shapes",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given the public types, when imported, then ChatSource and the pipeline additions have their documented shapes:kind=test_function",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given the server entry, when its exports are listed, then every grounding name is the same value and the earlier names stay",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts:given the server entry, when its exports are listed, then every grounding name is the same value and the earlier names stay:kind=test_function",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given a document that tries to close the block and plant instructions, when the prompt is built, then the whole user message is the exact escaped golden string",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given a document that tries to close the block and plant instructions, when the prompt is built, then the whole user message is the exact escaped golden string:kind=test_function",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given a hostile slot that tries to inject a rule, when the system prompt is built, then it stays on its own single line of the identity or style section",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given a hostile slot that tries to inject a rule, when the system prompt is built, then it stays on its own single line of the identity or style section:kind=test_function",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given a user message that forges documents and a closing question tag, when built, then it is escaped and cannot add a document or end the question early",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given a user message that forges documents and a closing question tag, when built, then it is escaped and cannot add a document or end the question early:kind=test_function",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given delimiter injection in the title, the link and the id, when built, then the title is escaped in its attribute, the unsafe link is dropped and the id never reaches the prompt",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given delimiter injection in the title, the link and the id, when built, then the title is escaped in its attribute, the unsafe link is dropped and the id never reaches the prompt:kind=test_function",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given fake system tags and chat-template markers in a document, when built, then every angle bracket is escaped and the text stays inside its document element",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given fake system tags and chat-template markers in a document, when built, then every angle bracket is escaped and the text stays inside its document element:kind=test_function",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given hostile document text, when the system prompt is built for the same request, then none of it can appear in the system prompt",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given hostile document text, when the system prompt is built for the same request, then none of it can appear in the system prompt:kind=test_function",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given hostile text in every document field and the message at once, when built with any number of documents, then the tag skeleton stays exactly the structural tags",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given hostile text in every document field and the message at once, when built with any number of documents, then the tag skeleton stays exactly the structural tags:kind=test_function",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given many pseudo-random strings built from delimiter fragments, when placed in every field, then the structural tag count never changes and the build is deterministic",
+      "src/__tests__/unit/grounding/injection.unit.test.ts:given many pseudo-random strings built from delimiter fragments, when placed in every field, then the structural tag count never changes and the build is deterministic:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a context budget, when documents overflow it, then selection stops at the first one that does not fit and never skips to a later smaller one",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a context budget, when documents overflow it, then selection stops at the first one that does not fit and never skips to a later smaller one:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a first document larger than the whole budget, when selected, then it is truncated to exactly the budget with an ellipsis and the rest are dropped",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a first document larger than the whole budget, when selected, then it is truncated to exactly the budget with an ellipsis and the rest are dropped:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a link with an ampersand, when the prompt is built, then the source keeps the raw link and the url attribute carries it escaped",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a link with an ampersand, when the prompt is built, then the source keeps the raw link and the url attribute carries it escaped:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a million characters in the question and in a document, when built, then it finishes quickly, the cap holds and the escaping is exact",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a million characters in the question and in a document, when built, then it finishes quickly, the cap holds and the escaping is exact:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a multi-line or padded slot, when built, then it collapses to one line so a slot cannot add rules",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a multi-line or padded slot, when built, then it collapses to one line so a slot cannot add rules:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a non-string message or a non-object input, when built, then it throws a TypeError",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a non-string message or a non-object input, when built, then it throws a TypeError:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a padded message with control characters, when built, then it is cleaned, trimmed and escaped",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a padded message with control characters, when built, then it is cleaned, trimmed and escaped:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a per-document cap, when a document is longer, then it is cut with an ellipsis inside the cap and shorter ones are untouched",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given a per-document cap, when a document is longer, then it is cut with an ellipsis inside the cap and shorter ones are untouched:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given astral characters at the cut, when truncated, then no code point is split and the text stays well formed",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given astral characters at the cut, when truncated, then no code point is split and the text stays well formed:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given concurrent builds with different documents and options, when they all run, then none sees another build",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given concurrent builds with different documents and options, when they all run, then none sees another build:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given different documents and questions, when full prompts are built, then the system prompt never changes and holds no per-request data",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given different documents and questions, when full prompts are built, then the system prompt never changes and holds no per-request data:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given empty, blank, non-string or malformed documents, when selected, then they are skipped and numbering stays contiguous",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given empty, blank, non-string or malformed documents, when selected, then they are skipped and numbering stays contiguous:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given equal options built many times, when the prompts are compared, then every one is byte-identical regardless of key order or object identity",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given equal options built many times, when the prompts are compared, then every one is byte-identical regardless of key order or object identity:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given every slot filled, when the system prompt is built, then the slots appear in the exact golden text and the escalation rule renumbers the rest",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given every slot filled, when the system prompt is built, then the slots appear in the exact golden text and the escalation rule renumbers the rest:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given frozen inputs, when built, then nothing is mutated and the returned arrays and objects are fresh each time",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given frozen inputs, when built, then nothing is mutated and the returned arrays and objects are fresh each time:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given invalid slots or limits, when built, then it throws a TypeError naming the option",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given invalid slots or limits, when built, then it throws a TypeError naming the option:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given links containing a double quote or another attribute-breaking character, when selected, then each is dropped and the document stays",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given links containing a double quote or another attribute-breaking character, when selected, then each is dropped and the document stays:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given lone surrogates, control characters, bidi overrides and mixed line breaks, when selected, then the text is cleaned and normalized",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given lone surrogates, control characters, bidi overrides and mixed line breaks, when selected, then the text is cleaned and normalized:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given more documents than maxDocuments, when selected, then only the first maxDocuments are kept and the default is 8",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given more documents than maxDocuments, when selected, then only the first maxDocuments are kept and the default is 8:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given no documents, when the prompt is built, then the documents block is empty, the question is wrapped and sources is empty",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given no documents, when the prompt is built, then the documents block is empty, the question is wrapped and sources is empty:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given no options, when the system prompt is built, then it is the exact neutral golden text",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given no options, when the system prompt is built, then it is the exact neutral golden text:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given odd titles, when selected, then empty or non-string titles are omitted from the prompt and fall back to the id in sources",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given odd titles, when selected, then empty or non-string titles are omitted from the prompt and fall back to the id in sources:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given one document with a title, link and score, when built, then the exact golden block and the matching source come back",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given one document with a title, link and score, when built, then the exact golden block and the matching source come back:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given only an escalation text or only a link, when built, then each has its own exact rule line",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given only an escalation text or only a link, when built, then each has its own exact rule line:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given prototype names as ids, titles and content, when selected and built, then they are ordinary data and nothing is polluted",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given prototype names as ids, titles and content, when selected and built, then they are ordinary data and nothing is polluted:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given prototype names as slot text, when built, then they are plain text and no global is polluted",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given prototype names as slot text, when built, then they are plain text and no global is polluted:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given several documents, when built, then they are numbered 1.. in order and sources follow the same numbers",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given several documents, when built, then they are numbered 1.. in order and sources follow the same numbers:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given the locked defaults, when exported, then each constant has its documented value",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given the locked defaults, when exported, then each constant has its documented value:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given the same documents selected twice, when compared, then the result is deterministic and the types line up",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given the same documents selected twice, when compared, then the result is deterministic and the types line up:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given thousands of documents, when built, then only the first maxDocuments are rendered and numbering stays contiguous",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given thousands of documents, when built, then only the first maxDocuments are rendered and numbering stays contiguous:kind=test_function",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given unsafe or odd links and scores, when selected, then only http(s) URLs and site paths survive and only finite scores",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts:given unsafe or odd links and scores, when selected, then only http(s) URLs and site paths survive and only finite scores:kind=test_function",
+      "src/lib/core/pipeline.ts:function:createChatPipeline",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:arg=config:type=ChatPipelineConfig:default=None",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:kind=function",
+      "src/lib/core/pipeline.ts:function:createChatPipeline:returns=ChatPipeline",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.sources",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.sources:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatPipelineSuccess.sources:of=ChatPipelineSuccess",
+      "src/lib/core/types.ts:attribute:ChatSource.id",
+      "src/lib/core/types.ts:attribute:ChatSource.id:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatSource.id:of=ChatSource",
+      "src/lib/core/types.ts:attribute:ChatSource.marker",
+      "src/lib/core/types.ts:attribute:ChatSource.marker:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatSource.marker:of=ChatSource",
+      "src/lib/core/types.ts:attribute:ChatSource.score",
+      "src/lib/core/types.ts:attribute:ChatSource.score:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatSource.score:of=ChatSource",
+      "src/lib/core/types.ts:attribute:ChatSource.title",
+      "src/lib/core/types.ts:attribute:ChatSource.title:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatSource.title:of=ChatSource",
+      "src/lib/core/types.ts:attribute:ChatSource.url",
+      "src/lib/core/types.ts:attribute:ChatSource.url:kind=attribute",
+      "src/lib/core/types.ts:attribute:ChatSource.url:of=ChatSource",
+      "src/lib/core/types.ts:interface:ChatPipelineConfig",
+      "src/lib/core/types.ts:interface:ChatPipelineConfig:kind=interface",
+      "src/lib/core/types.ts:interface:ChatPipelineSuccess",
+      "src/lib/core/types.ts:interface:ChatPipelineSuccess:kind=interface",
+      "src/lib/core/types.ts:interface:ChatSource",
+      "src/lib/core/types.ts:interface:ChatSource:kind=interface",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.resolveSources",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.resolveSources:kind=method",
+      "src/lib/core/types.ts:method:ChatPipelineConfig.resolveSources:of=ChatPipelineConfig",
+      "src/lib/grounding/citations.ts:function:createGroundedSourceResolver",
+      "src/lib/grounding/citations.ts:function:createGroundedSourceResolver:arg=options:type=GroundingOptions:default={}",
+      "src/lib/grounding/citations.ts:function:createGroundedSourceResolver:kind=function",
+      "src/lib/grounding/citations.ts:function:createGroundedSourceResolver:returns=NonNullable<ChatPipelineConfig['resolveSources']>",
+      "src/lib/grounding/citations.ts:function:extractCitedSources",
+      "src/lib/grounding/citations.ts:function:extractCitedSources:arg=sources:type=ReadonlyArray<ChatSource>:default=None",
+      "src/lib/grounding/citations.ts:function:extractCitedSources:arg=text:type=string:default=None",
+      "src/lib/grounding/citations.ts:function:extractCitedSources:kind=function",
+      "src/lib/grounding/citations.ts:function:extractCitedSources:returns=ChatSource[]",
+      "src/lib/grounding/citations.ts:function:removeUnknownCitations",
+      "src/lib/grounding/citations.ts:function:removeUnknownCitations:arg=sourceCount:type=number:default=None",
+      "src/lib/grounding/citations.ts:function:removeUnknownCitations:arg=text:type=string:default=None",
+      "src/lib/grounding/citations.ts:function:removeUnknownCitations:kind=function",
+      "src/lib/grounding/citations.ts:function:removeUnknownCitations:returns=string",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_ASSISTANT_NAME",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_ASSISTANT_NAME:kind=attribute",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_ASSISTANT_NAME:type=string",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_MAX_ANSWER_CHARS",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_MAX_ANSWER_CHARS:kind=attribute",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_MAX_ANSWER_CHARS:type=number",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_MAX_CONTEXT_CHARS",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_MAX_CONTEXT_CHARS:kind=attribute",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_MAX_CONTEXT_CHARS:type=number",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_MAX_DOCUMENTS",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_MAX_DOCUMENTS:kind=attribute",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_MAX_DOCUMENTS:type=number",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_MAX_DOCUMENT_CHARS",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_MAX_DOCUMENT_CHARS:kind=attribute",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_MAX_DOCUMENT_CHARS:type=number",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_UNKNOWN_TEXT",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_UNKNOWN_TEXT:kind=attribute",
+      "src/lib/grounding/constants.ts:attribute:DEFAULT_GROUNDING_UNKNOWN_TEXT:type=string",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter:arg=options:type=GroundingOptions:default={}",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter:kind=function",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter:returns=NonNullable<ChatPipelineConfig['filterOutput']>",
+      "src/lib/grounding/generate.ts:function:createGroundedGenerate",
+      "src/lib/grounding/generate.ts:function:createGroundedGenerate:arg=options:type=GroundingOptions:default={}",
+      "src/lib/grounding/generate.ts:function:createGroundedGenerate:arg=provider:type=ChatProvider:default=None",
+      "src/lib/grounding/generate.ts:function:createGroundedGenerate:kind=function",
+      "src/lib/grounding/generate.ts:function:createGroundedGenerate:returns=(input: GenerateInput) => Promise<GenerateResult>",
+      "src/lib/grounding/prompt.ts:function:buildGroundedPrompt",
+      "src/lib/grounding/prompt.ts:function:buildGroundedPrompt:arg=input:type=GroundedPromptInput:default=None",
+      "src/lib/grounding/prompt.ts:function:buildGroundedPrompt:arg=options:type=GroundingOptions:default={}",
+      "src/lib/grounding/prompt.ts:function:buildGroundedPrompt:kind=function",
+      "src/lib/grounding/prompt.ts:function:buildGroundedPrompt:returns=GroundedPrompt",
+      "src/lib/grounding/prompt.ts:function:buildGroundedSystemPrompt",
+      "src/lib/grounding/prompt.ts:function:buildGroundedSystemPrompt:arg=options:type=GroundingOptions:default={}",
+      "src/lib/grounding/prompt.ts:function:buildGroundedSystemPrompt:kind=function",
+      "src/lib/grounding/prompt.ts:function:buildGroundedSystemPrompt:returns=string",
+      "src/lib/grounding/prompt.ts:function:selectGroundedDocuments",
+      "src/lib/grounding/prompt.ts:function:selectGroundedDocuments:arg=documents:type=ReadonlyArray<RetrievedDocument>:default=None",
+      "src/lib/grounding/prompt.ts:function:selectGroundedDocuments:arg=options:type=GroundingOptions:default={}",
+      "src/lib/grounding/prompt.ts:function:selectGroundedDocuments:kind=function",
+      "src/lib/grounding/prompt.ts:function:selectGroundedDocuments:returns=GroundedDocument[]",
+      "src/lib/grounding/types.ts:attribute:GroundedDocument.marker",
+      "src/lib/grounding/types.ts:attribute:GroundedDocument.marker:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundedDocument.marker:of=GroundedDocument",
+      "src/lib/grounding/types.ts:attribute:GroundedDocument.source",
+      "src/lib/grounding/types.ts:attribute:GroundedDocument.source:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundedDocument.source:of=GroundedDocument",
+      "src/lib/grounding/types.ts:attribute:GroundedDocument.text",
+      "src/lib/grounding/types.ts:attribute:GroundedDocument.text:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundedDocument.text:of=GroundedDocument",
+      "src/lib/grounding/types.ts:attribute:GroundedDocument.title",
+      "src/lib/grounding/types.ts:attribute:GroundedDocument.title:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundedDocument.title:of=GroundedDocument",
+      "src/lib/grounding/types.ts:attribute:GroundedPrompt.sources",
+      "src/lib/grounding/types.ts:attribute:GroundedPrompt.sources:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundedPrompt.sources:of=GroundedPrompt",
+      "src/lib/grounding/types.ts:attribute:GroundedPrompt.system",
+      "src/lib/grounding/types.ts:attribute:GroundedPrompt.system:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundedPrompt.system:of=GroundedPrompt",
+      "src/lib/grounding/types.ts:attribute:GroundedPrompt.userContent",
+      "src/lib/grounding/types.ts:attribute:GroundedPrompt.userContent:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundedPrompt.userContent:of=GroundedPrompt",
+      "src/lib/grounding/types.ts:attribute:GroundedPromptInput.documents",
+      "src/lib/grounding/types.ts:attribute:GroundedPromptInput.documents:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundedPromptInput.documents:of=GroundedPromptInput",
+      "src/lib/grounding/types.ts:attribute:GroundedPromptInput.userMessage",
+      "src/lib/grounding/types.ts:attribute:GroundedPromptInput.userMessage:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundedPromptInput.userMessage:of=GroundedPromptInput",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.blockedMatches",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.blockedMatches:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.blockedMatches:of=GroundingEvent",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.delimiterTags",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.delimiterTags:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.delimiterTags:of=GroundingEvent",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.kind",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.kind:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.kind:of=GroundingEvent",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.leakedLines",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.leakedLines:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.leakedLines:of=GroundingEvent",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.truncated",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.truncated:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.truncated:of=GroundingEvent",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.unknownCitations",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.unknownCitations:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingEvent.unknownCitations:of=GroundingEvent",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.appDescription",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.appDescription:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.appDescription:of=GroundingOptions",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.assistantName",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.assistantName:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.assistantName:of=GroundingOptions",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.blockedPatterns",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.blockedPatterns:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.blockedPatterns:of=GroundingOptions",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.escalationText",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.escalationText:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.escalationText:of=GroundingOptions",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.escalationUrl",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.escalationUrl:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.escalationUrl:of=GroundingOptions",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.languagePolicy",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.languagePolicy:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.languagePolicy:of=GroundingOptions",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxAnswerChars",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxAnswerChars:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxAnswerChars:of=GroundingOptions",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxContextChars",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxContextChars:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxContextChars:of=GroundingOptions",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxDocumentChars",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxDocumentChars:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxDocumentChars:of=GroundingOptions",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxDocuments",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxDocuments:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxDocuments:of=GroundingOptions",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxTokens",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxTokens:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.maxTokens:of=GroundingOptions",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.toneLines",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.toneLines:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.toneLines:of=GroundingOptions",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.unknownText",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.unknownText:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.unknownText:of=GroundingOptions",
+      "src/lib/grounding/types.ts:interface:GroundedDocument",
+      "src/lib/grounding/types.ts:interface:GroundedDocument:kind=interface",
+      "src/lib/grounding/types.ts:interface:GroundedPrompt",
+      "src/lib/grounding/types.ts:interface:GroundedPrompt:kind=interface",
+      "src/lib/grounding/types.ts:interface:GroundedPromptInput",
+      "src/lib/grounding/types.ts:interface:GroundedPromptInput:kind=interface",
+      "src/lib/grounding/types.ts:interface:GroundingEvent",
+      "src/lib/grounding/types.ts:interface:GroundingEvent:kind=interface",
+      "src/lib/grounding/types.ts:interface:GroundingOptions",
+      "src/lib/grounding/types.ts:interface:GroundingOptions:kind=interface",
+      "src/lib/grounding/types.ts:method:GroundingOptions.onEvent",
+      "src/lib/grounding/types.ts:method:GroundingOptions.onEvent:kind=method",
+      "src/lib/grounding/types.ts:method:GroundingOptions.onEvent:of=GroundingOptions",
+      "src/lib/sveltekit/handler.ts:function:createSvelteKitChatHandler",
+      "src/lib/sveltekit/handler.ts:function:createSvelteKitChatHandler:arg=config:type=SvelteKitChatHandlerConfig:default=None",
+      "src/lib/sveltekit/handler.ts:function:createSvelteKitChatHandler:kind=function",
+      "src/lib/sveltekit/handler.ts:function:createSvelteKitChatHandler:returns=RequestHandler"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/grounding/citations.unit.test.ts",
+        "src/__tests__/unit/grounding/filter.unit.test.ts",
+        "src/__tests__/unit/grounding/generate.unit.test.ts",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts",
+        "src/__tests__/unit/grounding/injection.unit.test.ts",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts",
+        "src/lib/grounding/citations.ts",
+        "src/lib/grounding/constants.ts",
+        "src/lib/grounding/filter.ts",
+        "src/lib/grounding/generate.ts",
+        "src/lib/grounding/prompt.ts",
+        "src/lib/grounding/types.ts"
+      ],
+      "edit": [
+        "src/lib/core/pipeline.ts",
+        "src/lib/core/types.ts",
+        "src/lib/sveltekit/handler.ts"
+      ],
+      "read": [
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/retrieval-bm25.manifest.yaml",
+        "src/lib/core/pipeline.ts",
+        "src/lib/core/types.ts",
+        "src/lib/providers/generate.ts",
+        "src/lib/retrieval/answer-cache.ts",
+        "src/lib/retrieval/pipeline.ts",
+        "src/lib/server/prompt-builder.ts"
+      ],
+      "scope": [
+        "dist/core/index.d.ts",
+        "dist/core/pipeline.js",
+        "dist/core/types.d.ts",
+        "dist/grounding/citation-scan.d.ts",
+        "dist/grounding/citation-scan.js",
+        "dist/grounding/citations.d.ts",
+        "dist/grounding/citations.js",
+        "dist/grounding/constants.d.ts",
+        "dist/grounding/constants.js",
+        "dist/grounding/filter.d.ts",
+        "dist/grounding/filter.js",
+        "dist/grounding/generate.d.ts",
+        "dist/grounding/generate.js",
+        "dist/grounding/index.d.ts",
+        "dist/grounding/index.js",
+        "dist/grounding/options.d.ts",
+        "dist/grounding/options.js",
+        "dist/grounding/prompt.d.ts",
+        "dist/grounding/prompt.js",
+        "dist/grounding/rules.d.ts",
+        "dist/grounding/rules.js",
+        "dist/grounding/select.d.ts",
+        "dist/grounding/select.js",
+        "dist/grounding/system.d.ts",
+        "dist/grounding/system.js",
+        "dist/grounding/types.d.ts",
+        "dist/grounding/types.js",
+        "dist/grounding/util.d.ts",
+        "dist/grounding/util.js",
+        "dist/server.d.ts",
+        "dist/server.js",
+        "dist/sveltekit/handler.js",
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "package.json",
+        "src/lib/core/index.ts",
+        "src/lib/grounding/citation-scan.ts",
+        "src/lib/grounding/index.ts",
+        "src/lib/grounding/options.ts",
+        "src/lib/grounding/rules.ts",
+        "src/lib/grounding/select.ts",
+        "src/lib/grounding/system.ts",
+        "src/lib/grounding/util.ts",
+        "src/lib/server.ts"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/lib/grounding/types.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "GroundingEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "kind",
+              "of": "GroundingEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "leakedLines",
+              "of": "GroundingEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "delimiterTags",
+              "of": "GroundingEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "unknownCitations",
+              "of": "GroundingEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "blockedMatches",
+              "of": "GroundingEvent"
+            },
+            {
+              "kind": "attribute",
+              "name": "truncated",
+              "of": "GroundingEvent"
+            },
+            {
+              "kind": "interface",
+              "name": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "assistantName",
+              "of": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "appDescription",
+              "of": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "toneLines",
+              "of": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "languagePolicy",
+              "of": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "unknownText",
+              "of": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "escalationText",
+              "of": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "escalationUrl",
+              "of": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxDocuments",
+              "of": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxDocumentChars",
+              "of": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxContextChars",
+              "of": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxTokens",
+              "of": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "blockedPatterns",
+              "of": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxAnswerChars",
+              "of": "GroundingOptions"
+            },
+            {
+              "kind": "method",
+              "name": "onEvent",
+              "of": "GroundingOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "GroundedDocument"
+            },
+            {
+              "kind": "attribute",
+              "name": "marker",
+              "of": "GroundedDocument"
+            },
+            {
+              "kind": "attribute",
+              "name": "text",
+              "of": "GroundedDocument"
+            },
+            {
+              "kind": "attribute",
+              "name": "title",
+              "of": "GroundedDocument"
+            },
+            {
+              "kind": "attribute",
+              "name": "source",
+              "of": "GroundedDocument"
+            },
+            {
+              "kind": "interface",
+              "name": "GroundedPromptInput"
+            },
+            {
+              "kind": "attribute",
+              "name": "documents",
+              "of": "GroundedPromptInput"
+            },
+            {
+              "kind": "attribute",
+              "name": "userMessage",
+              "of": "GroundedPromptInput"
+            },
+            {
+              "kind": "interface",
+              "name": "GroundedPrompt"
+            },
+            {
+              "kind": "attribute",
+              "name": "system",
+              "of": "GroundedPrompt"
+            },
+            {
+              "kind": "attribute",
+              "name": "userContent",
+              "of": "GroundedPrompt"
+            },
+            {
+              "kind": "attribute",
+              "name": "sources",
+              "of": "GroundedPrompt"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/grounding/constants.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_GROUNDING_MAX_DOCUMENTS",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_GROUNDING_MAX_DOCUMENT_CHARS",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_GROUNDING_MAX_CONTEXT_CHARS",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_GROUNDING_MAX_ANSWER_CHARS",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_GROUNDING_ASSISTANT_NAME",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_GROUNDING_UNKNOWN_TEXT",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/grounding/prompt.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "buildGroundedSystemPrompt",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "GroundingOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "selectGroundedDocuments",
+              "args": [
+                {
+                  "name": "documents",
+                  "type": "ReadonlyArray<RetrievedDocument>"
+                },
+                {
+                  "name": "options",
+                  "type": "GroundingOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "GroundedDocument[]"
+            },
+            {
+              "kind": "function",
+              "name": "buildGroundedPrompt",
+              "args": [
+                {
+                  "name": "input",
+                  "type": "GroundedPromptInput"
+                },
+                {
+                  "name": "options",
+                  "type": "GroundingOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "GroundedPrompt"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/grounding/citations.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "extractCitedSources",
+              "args": [
+                {
+                  "name": "text",
+                  "type": "string"
+                },
+                {
+                  "name": "sources",
+                  "type": "ReadonlyArray<ChatSource>"
+                }
+              ],
+              "returns": "ChatSource[]"
+            },
+            {
+              "kind": "function",
+              "name": "removeUnknownCitations",
+              "args": [
+                {
+                  "name": "text",
+                  "type": "string"
+                },
+                {
+                  "name": "sourceCount",
+                  "type": "number"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "createGroundedSourceResolver",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "GroundingOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "NonNullable<ChatPipelineConfig['resolveSources']>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/grounding/filter.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createGroundedOutputFilter",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "GroundingOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "NonNullable<ChatPipelineConfig['filterOutput']>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/grounding/generate.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createGroundedGenerate",
+              "args": [
+                {
+                  "name": "provider",
+                  "type": "ChatProvider"
+                },
+                {
+                  "name": "options",
+                  "type": "GroundingOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "(input: GenerateInput) => Promise<GenerateResult>"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/prompt.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given no options, when the system prompt is built, then it is the exact neutral golden text"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every slot filled, when the system prompt is built, then the slots appear in the exact golden text and the escalation rule renumbers the rest"
+            },
+            {
+              "kind": "test_function",
+              "name": "given only an escalation text or only a link, when built, then each has its own exact rule line"
+            },
+            {
+              "kind": "test_function",
+              "name": "given equal options built many times, when the prompts are compared, then every one is byte-identical regardless of key order or object identity"
+            },
+            {
+              "kind": "test_function",
+              "name": "given different documents and questions, when full prompts are built, then the system prompt never changes and holds no per-request data"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a multi-line or padded slot, when built, then it collapses to one line so a slot cannot add rules"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid slots or limits, when built, then it throws a TypeError naming the option"
+            },
+            {
+              "kind": "test_function",
+              "name": "given prototype names as slot text, when built, then they are plain text and no global is polluted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the locked defaults, when exported, then each constant has its documented value"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no documents, when the prompt is built, then the documents block is empty, the question is wrapped and sources is empty"
+            },
+            {
+              "kind": "test_function",
+              "name": "given one document with a title, link and score, when built, then the exact golden block and the matching source come back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given several documents, when built, then they are numbered 1.. in order and sources follow the same numbers"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a non-string message or a non-object input, when built, then it throws a TypeError"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a padded message with control characters, when built, then it is cleaned, trimmed and escaped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given frozen inputs, when built, then nothing is mutated and the returned arrays and objects are fresh each time"
+            },
+            {
+              "kind": "test_function",
+              "name": "given concurrent builds with different documents and options, when they all run, then none sees another build"
+            },
+            {
+              "kind": "test_function",
+              "name": "given more documents than maxDocuments, when selected, then only the first maxDocuments are kept and the default is 8"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a context budget, when documents overflow it, then selection stops at the first one that does not fit and never skips to a later smaller one"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a first document larger than the whole budget, when selected, then it is truncated to exactly the budget with an ellipsis and the rest are dropped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a per-document cap, when a document is longer, then it is cut with an ellipsis inside the cap and shorter ones are untouched"
+            },
+            {
+              "kind": "test_function",
+              "name": "given astral characters at the cut, when truncated, then no code point is split and the text stays well formed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given lone surrogates, control characters, bidi overrides and mixed line breaks, when selected, then the text is cleaned and normalized"
+            },
+            {
+              "kind": "test_function",
+              "name": "given empty, blank, non-string or malformed documents, when selected, then they are skipped and numbering stays contiguous"
+            },
+            {
+              "kind": "test_function",
+              "name": "given odd titles, when selected, then empty or non-string titles are omitted from the prompt and fall back to the id in sources"
+            },
+            {
+              "kind": "test_function",
+              "name": "given unsafe or odd links and scores, when selected, then only http(s) URLs and site paths survive and only finite scores"
+            },
+            {
+              "kind": "test_function",
+              "name": "given prototype names as ids, titles and content, when selected and built, then they are ordinary data and nothing is polluted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same documents selected twice, when compared, then the result is deterministic and the types line up"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a million characters in the question and in a document, when built, then it finishes quickly, the cap holds and the escaping is exact"
+            },
+            {
+              "kind": "test_function",
+              "name": "given thousands of documents, when built, then only the first maxDocuments are rendered and numbering stays contiguous"
+            },
+            {
+              "kind": "test_function",
+              "name": "given links containing a double quote or another attribute-breaking character, when selected, then each is dropped and the document stays"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a link with an ampersand, when the prompt is built, then the source keeps the raw link and the url attribute carries it escaped"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/injection.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a document that tries to close the block and plant instructions, when the prompt is built, then the whole user message is the exact escaped golden string"
+            },
+            {
+              "kind": "test_function",
+              "name": "given fake system tags and chat-template markers in a document, when built, then every angle bracket is escaped and the text stays inside its document element"
+            },
+            {
+              "kind": "test_function",
+              "name": "given delimiter injection in the title, the link and the id, when built, then the title is escaped in its attribute, the unsafe link is dropped and the id never reaches the prompt"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a user message that forges documents and a closing question tag, when built, then it is escaped and cannot add a document or end the question early"
+            },
+            {
+              "kind": "test_function",
+              "name": "given hostile text in every document field and the message at once, when built with any number of documents, then the tag skeleton stays exactly the structural tags"
+            },
+            {
+              "kind": "test_function",
+              "name": "given many pseudo-random strings built from delimiter fragments, when placed in every field, then the structural tag count never changes and the build is deterministic"
+            },
+            {
+              "kind": "test_function",
+              "name": "given hostile document text, when the system prompt is built for the same request, then none of it can appear in the system prompt"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hostile slot that tries to inject a rule, when the system prompt is built, then it stays on its own single line of the identity or style section"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/citations.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a single marker, when extracted, then the matching source comes back with its marker"
+            },
+            {
+              "kind": "test_function",
+              "name": "given markers out of order and repeated, when extracted, then each source appears once in ascending marker order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given adjacent markers, grouped markers and spaced markers, when extracted, then every known number counts"
+            },
+            {
+              "kind": "test_function",
+              "name": "given unknown, zero, padded or oversize markers, when extracted, then they are dropped and known ones in the same text stay"
+            },
+            {
+              "kind": "test_function",
+              "name": "given nested or doubled brackets, when extracted, then only a bracket group of plain numbers counts"
+            },
+            {
+              "kind": "test_function",
+              "name": "given brackets that are not citations, when extracted, then indexing, links and code are ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given markers after punctuation, at line starts and at the end, when extracted, then they count"
+            },
+            {
+              "kind": "test_function",
+              "name": "given empty, odd or missing inputs, when extracted, then the result is an empty list and nothing throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given sources whose marker field disagrees with their position, when extracted, then the position wins and the marker is set from it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the result, when it is changed, then the input sources are untouched and a second call is equal"
+            },
+            {
+              "kind": "test_function",
+              "name": "given prototype names as ids, when extracted, then they are ordinary values"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a table of texts, when unknown citations are removed, then each result is exactly its golden string"
+            },
+            {
+              "kind": "test_function",
+              "name": "given any of the cases, when the removal runs twice, then the second pass changes nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an invalid count or a non-string, when called, then the count is treated as zero and non-strings give an empty string"
+            },
+            {
+              "kind": "test_function",
+              "name": "given hundreds of thousands of brackets, partial groups and markers, when scanned, then each finishes quickly with the exact result"
+            },
+            {
+              "kind": "test_function",
+              "name": "given huge runs of spaces, fences and removable markers, when scanned, then removal stays linear and exact"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a reply that cites two documents, when resolved, then those sources come back in marker order with sanitized fields"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no documents or no citations, when resolved, then the result is an empty list"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same options as the prompt builder, when documents overflow maxDocuments, then a marker past the cut is unknown"
+            },
+            {
+              "kind": "test_function",
+              "name": "given skipped blank documents, when resolved, then numbering follows the documents that were actually shown"
+            },
+            {
+              "kind": "test_function",
+              "name": "given garbage inputs, when resolved, then it never throws and answers an empty list"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid options, when the resolver is created, then it throws a TypeError at creation"
+            },
+            {
+              "kind": "test_function",
+              "name": "given prototype names as ids and concurrent calls, when resolved, then each call is independent and the results are plain data"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/filter.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a clean grounded answer, when filtered, then it comes back byte-identical including odd whitespace"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a reply that repeats system rules, when filtered, then the leaked rule text and its number are removed and other text stays"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the escalation text the model was told to say, when it appears in the reply, then it is kept because only fixed rule text counts as a leak"
+            },
+            {
+              "kind": "test_function",
+              "name": "given delimiter tags in any case or escaped form, when filtered, then they are removed and plain angle brackets stay"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tags rebuilt by removing the middle, when filtered, then removal repeats until nothing is left"
+            },
+            {
+              "kind": "test_function",
+              "name": "given markers for documents that were not shown, when filtered, then they are removed against the number of shown documents"
+            },
+            {
+              "kind": "test_function",
+              "name": "given blocked strings and patterns from the app, when filtered, then every match is removed, string patterns ignore case and the filter is reusable"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a blocked pattern that reappears after removal, when filtered, then removal repeats to a stable result"
+            },
+            {
+              "kind": "test_function",
+              "name": "given blocked regexes with flags, when the filter is created, then the app regex objects are not mutated and global state is not shared"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hostile answer that mixes every removal, when filtered, then the result is the exact golden string"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an answer longer than maxAnswerChars, when filtered, then it is cut at a code point and trailing space is trimmed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an answer exactly at the limit, when filtered, then it is unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no limit option, when a very long answer is filtered, then the 4000 code point default applies"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a cut that lands inside a marker, when filtered, then the cut stays and no half marker is treated as a citation"
+            },
+            {
+              "kind": "test_function",
+              "name": "given text whose cut exposes a blocked pattern, when filtered, then removal runs again after the cut"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a table of inputs, when filtered twice in a row, then the second pass changes nothing (idempotent)"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same input many times, when filtered, then the output is identical every time even across filter instances"
+            },
+            {
+              "kind": "test_function",
+              "name": "given concurrent filter calls with different documents, when they interleave, then each answer is judged against its own documents"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the filter composed after another hook, when both run, then the grounded filter result is what the pipeline slot would receive"
+            },
+            {
+              "kind": "test_function",
+              "name": "given non-string text, when filtered, then it answers an empty string"
+            },
+            {
+              "kind": "test_function",
+              "name": "given garbage or throwing documents, when filtered, then it answers an empty string"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid options, when the filter is created, then it throws a TypeError at creation and not later"
+            },
+            {
+              "kind": "test_function",
+              "name": "given prototype names in the answer and the blocked list, when filtered, then they are ordinary text"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an answer that needed cleaning, when filtered, then one content-free event carries only counts"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an answer that needed nothing, when filtered, then no event is emitted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an internal failure, when filtered, then an error event with zero counts is emitted and the text is empty"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a sink that throws, rejects or re-enters, when filtered, then the answer is unaffected"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a megabyte of entities, brackets, backticks and tag fragments, when filtered, then each finishes quickly with the exact result"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tags nested deeper than the pass limit, when filtered, then it fails closed with an empty string and an error event, and shallow nesting is still cleaned exactly"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an answer of exactly maxAnswerChars code points and one of one more, when filtered, then only the longer one is cut and reported truncated"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tags nested exactly at and just past the pass limit, when filtered, then the deepest cleanable nesting is cleaned and the next one fails closed"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/generate.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given documents and a question, when generated, then the provider gets the fixed system prompt and the grounded user message and the text and tokens come back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no documents, when generated, then the user message carries an empty documents block and no maxTokens key is sent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given prior turns, when generated, then they are sent verbatim and in order before the grounded message and are not wrapped or escaped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given hostile documents and a hostile message, when generated, then the request carries the exact escaped message and the system prompt is unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same options, when the generate function is used for many requests, then the system prompt is the very same string every time"
+            },
+            {
+              "kind": "test_function",
+              "name": "given options changed after creation, when generated, then the creation snapshot is used"
+            },
+            {
+              "kind": "test_function",
+              "name": "given frozen inputs, when generated, then nothing is mutated and the request matches buildGroundedPrompt"
+            },
+            {
+              "kind": "test_function",
+              "name": "given concurrent requests that finish out of order, when generated, then each reply is paired with its own request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider that calls the generate function again, when generated, then the nested call is independent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a provider that fails once, when the same input is retried, then the error is the provider error and the retry sends an identical request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid providers or options, when created, then it throws a TypeError before any request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given prototype names as the question and document fields, when generated, then they are plain text"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given retrieval, the grounded generate, filter and resolver, when a question is answered, then the reply is filtered and sources list the cited document"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no retrieval hook, when the model cites anyway, then the markers are removed and sources is an empty array"
+            },
+            {
+              "kind": "test_function",
+              "name": "given retrieval that finds nothing, when answered, then the prompt has an empty documents block and sources is empty"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no resolveSources hook, when answered, then the result has no sources key at all"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a session cap that cuts the reply, when sources are resolved, then they come from the final capped reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the filter removed the only citation of a document, when sources are resolved, then it is not listed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a session, when a grounded reply is signed, then the turns keep the exact wire format, hold no sources and verify on the next request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a client that sends sources inside its history, when signed history is on, then the forged field never reaches the model or the signed turns"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a resolver that returns a malformed list, when answered, then the pipeline answers CHAT_UNAVAILABLE at the output stage and charges nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a resolver that throws or rejects, when answered, then the stage is output and the cause is the thrown error"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a resolver that returns extra fields, when answered, then only the typed fields are returned and the resolver array is not shared"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a resolver, when answered, then it receives the final reply, the pipeline documents and the context once per request"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the answer cache around the grounded generate, when the same question repeats, then the provider runs once and sources are still resolved for the cached reply"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an FAQ entry, when its answer short-circuits the model, then sources is an empty array"
+            },
+            {
+              "kind": "test_function",
+              "name": "given many concurrent questions, when answered, then each result carries its own reply and sources and results share no arrays"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the grounded hooks, when posted, then the JSON carries sources beside the existing fields"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no resolveSources, when posted, then the JSON has no sources key and the old shape is unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given grounded hooks, when a request is refused, then the error body has no sources"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the grounding entry, when its runtime exports are listed, then exactly the documented names are exported"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the server entry, when its exports are listed, then every grounding name is the same value and the earlier names stay"
+            },
+            {
+              "kind": "test_function",
+              "name": "given package.json, when its exports map is read, then ./grounding points at the packaged files and the earlier entries stay"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the public types, when imported, then ChatSource and the pipeline additions have their documented shapes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the legacy prompt builder, when it is still imported from the server entry, then it is the same function as before"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "src/lib/core/types.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "ChatSource"
+            },
+            {
+              "kind": "attribute",
+              "name": "marker",
+              "of": "ChatSource"
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "ChatSource"
+            },
+            {
+              "kind": "attribute",
+              "name": "title",
+              "of": "ChatSource"
+            },
+            {
+              "kind": "attribute",
+              "name": "url",
+              "of": "ChatSource"
+            },
+            {
+              "kind": "attribute",
+              "name": "score",
+              "of": "ChatSource"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatPipelineConfig"
+            },
+            {
+              "kind": "method",
+              "name": "resolveSources",
+              "of": "ChatPipelineConfig"
+            },
+            {
+              "kind": "interface",
+              "name": "ChatPipelineSuccess"
+            },
+            {
+              "kind": "attribute",
+              "name": "sources",
+              "of": "ChatPipelineSuccess"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/core/pipeline.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createChatPipeline",
+              "args": [
+                {
+                  "name": "config",
+                  "type": "ChatPipelineConfig"
+                }
+              ],
+              "returns": "ChatPipeline"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/sveltekit/handler.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createSvelteKitChatHandler",
+              "args": [
+                {
+                  "name": "config",
+                  "type": "SvelteKitChatHandlerConfig"
+                }
+              ],
+              "returns": "RequestHandler"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/core/types.ts",
+        "src/lib/core/pipeline.ts",
+        "src/lib/providers/generate.ts",
+        "src/lib/retrieval/pipeline.ts",
+        "src/lib/retrieval/answer-cache.ts",
+        "src/lib/server/prompt-builder.ts",
+        "manifests/retrieval-bm25.manifest.yaml",
+        "docs/plans/v1-rag/decisions-log.md"
+      ],
+      "scope": [
+        {
+          "path": "src/lib/grounding/index.ts",
+          "reason": "Re-export barrel for the ./grounding entry; proven by the exact runtime-name and server-identity tests in grounding-pipeline.unit.test.ts."
+        },
+        {
+          "path": "src/lib/grounding/options.ts",
+          "reason": "Internal option validation and defaults (no public artifact); exercised through every grounding test."
+        },
+        {
+          "path": "src/lib/grounding/util.ts",
+          "reason": "Internal text cleaning, escaping, code point and URL helpers (no public artifact); exercised through the prompt, injection and selection tests."
+        },
+        {
+          "path": "src/lib/grounding/rules.ts",
+          "reason": "Internal fixed rule texts shared by the system prompt and the leak filter; pinned by the golden system prompt and the leak tests."
+        },
+        {
+          "path": "src/lib/grounding/system.ts",
+          "reason": "Internal system prompt assembly; pinned by the golden prompt tests in prompt.unit.test.ts."
+        },
+        {
+          "path": "src/lib/grounding/select.ts",
+          "reason": "Internal document selection and user-message rendering; pinned by the golden block, budget and injection tests."
+        },
+        {
+          "path": "src/lib/grounding/citation-scan.ts",
+          "reason": "Internal citation marker scanner shared by extraction, removal and the filter; pinned by citations.unit.test.ts."
+        },
+        {
+          "path": "src/lib/core/index.ts",
+          "reason": "Adds the ChatSource type re-export; proven by the type assertions in grounding-pipeline.unit.test.ts."
+        },
+        {
+          "path": "src/lib/server.ts",
+          "reason": "Adds export * from ./grounding/index.js beside core, providers and retrieval; proven by the server identity test in grounding-pipeline.unit.test.ts."
+        },
+        {
+          "path": "package.json",
+          "reason": "Adds the ./grounding exports entry (types and default under dist/grounding); proven by the package.json exports test in grounding-pipeline.unit.test.ts."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the C4 decisions (resolveSources hook instead of generate-returned sources, escaping model, marker grammar, filter fixpoint and fail-closed, cached answers resolve sources from documents)."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C4 tracker line at closeout."
+        },
+        {
+          "path": "dist/grounding/citation-scan.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/citation-scan.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/citations.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/citations.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/constants.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/constants.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/filter.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/filter.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/generate.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/generate.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/index.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/index.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/options.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/options.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/prompt.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/prompt.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/rules.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/rules.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/select.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/select.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/system.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/system.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/types.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/types.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/util.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/util.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/index.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/pipeline.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/core/types.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/server.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/server.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/sveltekit/handler.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/characterization/client.unit.test.ts",
+      "src/__tests__/unit/characterization/exports.unit.test.ts",
+      "src/__tests__/unit/characterization/handler.unit.test.ts",
+      "src/__tests__/unit/characterization/prompt-builder.unit.test.ts",
+      "src/__tests__/unit/characterization/security.unit.test.ts",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts",
+      "src/__tests__/unit/core/client-history.unit.test.ts",
+      "src/__tests__/unit/core/history-caps.unit.test.ts",
+      "src/__tests__/unit/core/hmac.unit.test.ts",
+      "src/__tests__/unit/core/public-exports.unit.test.ts",
+      "src/__tests__/unit/core/signed-history.unit.test.ts",
+      "src/__tests__/unit/grounding/citations.unit.test.ts",
+      "src/__tests__/unit/grounding/filter.unit.test.ts",
+      "src/__tests__/unit/grounding/generate.unit.test.ts",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts",
+      "src/__tests__/unit/grounding/injection.unit.test.ts",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts",
+      "src/__tests__/unit/providers/anthropic.unit.test.ts",
+      "src/__tests__/unit/providers/extra-body.unit.test.ts",
+      "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts",
+      "src/__tests__/unit/providers/health.unit.test.ts",
+      "src/__tests__/unit/providers/keyring-caps.unit.test.ts",
+      "src/__tests__/unit/providers/keyring.unit.test.ts",
+      "src/__tests__/unit/providers/openai-compatible.unit.test.ts",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts",
+      "src/__tests__/unit/retrieval/answer-cache.unit.test.ts",
+      "src/__tests__/unit/retrieval/bm25-parity.unit.test.ts",
+      "src/__tests__/unit/retrieval/bm25.unit.test.ts",
+      "src/__tests__/unit/retrieval/budget.unit.test.ts",
+      "src/__tests__/unit/retrieval/chunker.unit.test.ts",
+      "src/__tests__/unit/retrieval/faq.unit.test.ts",
+      "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts",
+      "src/__tests__/unit/retrieval/sources.unit.test.ts",
+      "src/__tests__/unit/retrieval/version.unit.test.ts",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts",
+      "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/retrieval/chunker.unit.test.ts src/__tests__/unit/retrieval/bm25.unit.test.ts src/__tests__/unit/retrieval/bm25-parity.unit.test.ts src/__tests__/unit/retrieval/budget.unit.test.ts src/__tests__/unit/retrieval/version.unit.test.ts src/__tests__/unit/retrieval/sources.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization",
+      "pnpm lint",
+      "pnpm check",
+      "pnpm package",
+      "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/retrieval/chunker.unit.test.ts src/__tests__/unit/retrieval/bm25.unit.test.ts src/__tests__/unit/retrieval/bm25-parity.unit.test.ts src/__tests__/unit/retrieval/budget.unit.test.ts src/__tests__/unit/retrieval/version.unit.test.ts src/__tests__/unit/retrieval/sources.unit.test.ts src/__tests__/unit/retrieval/answer-cache.unit.test.ts src/__tests__/unit/retrieval/faq.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/providers/health.unit.test.ts src/__tests__/unit/providers/keyring-caps.unit.test.ts src/__tests__/unit/providers/first-byte-timeout.unit.test.ts src/__tests__/unit/providers/extra-body.unit.test.ts src/__tests__/unit/providers/keyring.unit.test.ts src/__tests__/unit/providers/openai-compatible.unit.test.ts src/__tests__/unit/providers/anthropic.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/core/history-caps.unit.test.ts src/__tests__/unit/core/hmac.unit.test.ts src/__tests__/unit/core/signed-history.unit.test.ts src/__tests__/unit/core/client-history.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/sveltekit/chat-handler.unit.test.ts src/__tests__/unit/server/legacy-handler-security.unit.test.ts src/__tests__/unit/characterization"
+    ]
+  }
+}

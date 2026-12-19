@@ -20,6 +20,7 @@ export type {
 	ChatPipelineSuccess,
 	ChatSession,
 	ChatSessionConfig,
+	ChatSource,
 	ChatTurn,
 	ChatTurnRole,
 	ChatUsage,

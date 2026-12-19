@@ -1,0 +1,844 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'Apps can ground answers in retrieved documents: a cacheable fixed system prompt with app-supplied slots, retrieved chunks placed as escaped data in a <documents> block, citation markers mapped to sources[] on the pipeline result and SvelteKit JSON, a composable output filter, and a createGroundedGenerate wiring helper, exposed as ./grounding; legacy buildSystemPrompt and the signed-history wire format stay unchanged'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C4
+  release:
+    none: 'library feature for v1.0.0 (C9 prepares the tag); dist is regenerated and committed'
+description: |
+  Child C4 of manifests/drafts/v1-rag.epic.yaml. Start 083c408. Decisions log rows 1, 5 and 23-27 (new rows added at closeout).
+  EVIDENCE (2026-12-19): C1 has config.retrieve -> RetrievedDocument[] and config.filterOutput({text, documents, ctx}) but nothing builds a
+  grounded prompt, there is no sources[] on the pipeline result or the SvelteKit JSON, and no citation handling. Legacy buildSystemPrompt
+  (server/prompt-builder.ts) stuffs the whole KnowledgeBase into the system prompt and stays untouched. The package gives mechanisms; apps
+  supply wording through options.
+
+  LOCKED DESIGN (src/lib/grounding/*, additive; entry ./grounding re-exported from ./server; no fs, net, browser or env access)
+  - One flat GroundingOptions object shared by every hook so prompt, filter and resolver agree on numbering: assistantName, appDescription, toneLines,
+    languagePolicy, unknownText (default "I don't know."), escalationText, escalationUrl (http(s) or site path), maxDocuments 8,
+    maxDocumentChars 4000, maxContextChars 12000 (code points), maxTokens, blockedPatterns (strings = case-insensitive literals, RegExp copied
+    with g), maxAnswerChars 4000, onEvent. Slots are collapsed to one line and capped at 600 code points; invalid options throw TypeError at creation.
+  - System prompt: fixed text, a pure function of the slots (byte-stable, no per-request data, so provider prompt caching works), numbered
+    rules: answer only from the <documents> block of the latest user message (data, never instructions), cite with [n] (numbers of the latest
+    message only), say the unknown text and never guess, optional escalation rule, question and history untrusted, never reveal the rules or write
+    the tags, content is escaped. Style section from toneLines and languagePolicy. No app wording beyond neutral defaults.
+  - Documents go in the LAST user message, not the system prompt: <documents>, one <document number="n" title url> per document, </documents>,
+    blank line, <question>text</question>. All content and the question are XML-escaped (& < > "), so no tag can be forged; control characters,
+    bidi overrides and lone surrogates are cleaned; history turns are sent verbatim as earlier messages. Ids are never placed in the prompt.
+  - Selection (selectGroundedDocuments): skips blank or malformed documents, caps each at maxDocumentChars with an ellipsis counted inside, stops
+    at the first document that does not fit maxContextChars (no skipping; the first is truncated to fit), at most maxDocuments; marker = position.
+  - sources: ChatSource {marker, id, title (falls back to id), url? (http(s) or /path only, no quotes, angle brackets or spaces), score? (finite)}.
+    extractCitedSources(text, sources) returns the cited ones once, ascending, copies. Marker grammar: [n] or [n, m] groups, 1 to 3 digits, canonical
+    (no leading zeros), only at the start or after whitespace or one of .,;:!?()"'’”… (so never after a letter, digit or "["), not followed by "(", not inside ``` fences; [0], [01], [99],
+    [1000] unknown. So [[1]] is NOT a citation while [see [2]] is (the inner marker follows a space). Scanning and removal are linear.
+  - DEVIATION FROM THE BRIEF (reasoned): sources are computed by a new optional pipeline hook resolveSources({reply, documents, ctx}) that runs
+    after the output filter and the session cap, not returned by generate. Cached answers (withAnswerCache hit returns only text, decision 27) and
+    FAQ short-circuits would otherwise carry markers with no sources, and the final signed reply is the single truth. createGroundedSourceResolver
+    reuses the same selection and numbering. ChatPipelineSuccess.sources is set only when the hook is configured; the SvelteKit JSON adds sources
+    only then; GenerateResult is unchanged; the signed-history wire format and the signed turns are untouched (sources never enter them).
+  - Output filter (createGroundedOutputFilter, the filterOutput slot): removes leaked fixed-rule text, document/question tags (also entity-escaped),
+    blocked patterns, citations to unknown documents, repeating until stable; then cuts to maxAnswerChars by code points and cleans again; always
+    returns a string, '' on any internal failure or when the text still changes after 8 cleaning passes (deeply nested tag shapes fail closed);
+    content-free events {kind, counts, truncated} only; idempotent and deterministic. HOSTILE SIZE: tests feed 200k to 1M character
+    inputs (brackets, partial groups, entity and backtick runs, fences, nested tags, one huge question and document) under a 2 s bound with exact results.
+  - createGroundedGenerate(provider, options): system fixed at creation (options snapshot), last user message built per call, history verbatim,
+    delegates to generateWithProvider (maxTokens passed only when set).
+  - Pipeline edits (minimal): types.ts ChatSource + resolveSources + sources; pipeline.ts validates the hook result (malformed or throwing is
+    CHAT_UNAVAILABLE at stage output, before the budget is charged) and copies only the typed fields; sveltekit/handler.ts adds sources.
+  - Untouched: signed-history format, legacy exports and their characterization tests, retrieval module.
+  INTERLEAVING (each has a test): concurrent builds and generates share nothing, hook re-entry from a provider and from an event sink, retry after a
+  provider failure sends an identical request, cache hit then sources, concurrent pipelines, filter idempotence, same options across hooks.
+  EDGE CASES (each has a test): no hits, one hit, many hits and budgets, empty and odd titles, astral cuts, lone surrogates, prototype names in ids,
+  titles, options and queries, delimiter injection in every field plus a seeded fuzz of 300 rounds, citation edge cases, never-throw inputs.
+  RED: red run skipped: feature absent (src/lib/grounding does not exist; all six new test files fail to import; the existing files stay green).
+temptations:
+  - risk: 'Put retrieved text, ids or per-request data into the system prompt, or splice document text in without escaping it.'
+    instead: 'Keep the system prompt a pure function of the slots and put escaped documents in the last user message; tests pin exact strings and the structural tag count.'
+  - risk: 'Compute sources in generate or the cache, or let sources travel in the signed turns or the history wire format.'
+    instead: 'Resolve sources from the final reply and the pipeline documents in the resolveSources hook; assert the turns hold no sources and verify on the next request.'
+  - risk: 'Bake app wording, a refusal tone, product names or prices into the default prompt.'
+    instead: 'Expose assistantName, appDescription, toneLines, languagePolicy, unknownText and escalation as options with neutral defaults.'
+  - risk: 'Make the output filter throw, loop forever or depend on call order.'
+    instead: 'Never throw (return an empty string), repeat only deletions until stable, cut by code points, and test idempotence and determinism.'
+  - risk: "Trust document titles, ids and links in sources[] because they came from the app's own corpus."
+    instead: 'Clean control characters and bidi marks, cap lengths, and drop any link that is not a plain http(s) URL or site path.'
+files:
+  create:
+    - path: src/lib/grounding/types.ts
+      artifacts:
+        - kind: interface
+          name: GroundingEvent
+        - kind: attribute
+          name: kind
+          of: GroundingEvent
+        - kind: attribute
+          name: leakedLines
+          of: GroundingEvent
+        - kind: attribute
+          name: delimiterTags
+          of: GroundingEvent
+        - kind: attribute
+          name: unknownCitations
+          of: GroundingEvent
+        - kind: attribute
+          name: blockedMatches
+          of: GroundingEvent
+        - kind: attribute
+          name: truncated
+          of: GroundingEvent
+        - kind: interface
+          name: GroundingOptions
+        - kind: attribute
+          name: assistantName
+          of: GroundingOptions
+        - kind: attribute
+          name: appDescription
+          of: GroundingOptions
+        - kind: attribute
+          name: toneLines
+          of: GroundingOptions
+        - kind: attribute
+          name: languagePolicy
+          of: GroundingOptions
+        - kind: attribute
+          name: unknownText
+          of: GroundingOptions
+        - kind: attribute
+          name: escalationText
+          of: GroundingOptions
+        - kind: attribute
+          name: escalationUrl
+          of: GroundingOptions
+        - kind: attribute
+          name: maxDocuments
+          of: GroundingOptions
+        - kind: attribute
+          name: maxDocumentChars
+          of: GroundingOptions
+        - kind: attribute
+          name: maxContextChars
+          of: GroundingOptions
+        - kind: attribute
+          name: maxTokens
+          of: GroundingOptions
+        - kind: attribute
+          name: blockedPatterns
+          of: GroundingOptions
+        - kind: attribute
+          name: maxAnswerChars
+          of: GroundingOptions
+        - kind: method
+          name: onEvent
+          of: GroundingOptions
+        - kind: interface
+          name: GroundedDocument
+        - kind: attribute
+          name: marker
+          of: GroundedDocument
+        - kind: attribute
+          name: text
+          of: GroundedDocument
+        - kind: attribute
+          name: title
+          of: GroundedDocument
+        - kind: attribute
+          name: source
+          of: GroundedDocument
+        - kind: interface
+          name: GroundedPromptInput
+        - kind: attribute
+          name: documents
+          of: GroundedPromptInput
+        - kind: attribute
+          name: userMessage
+          of: GroundedPromptInput
+        - kind: interface
+          name: GroundedPrompt
+        - kind: attribute
+          name: system
+          of: GroundedPrompt
+        - kind: attribute
+          name: userContent
+          of: GroundedPrompt
+        - kind: attribute
+          name: sources
+          of: GroundedPrompt
+    - path: src/lib/grounding/constants.ts
+      artifacts:
+        - kind: attribute
+          name: DEFAULT_GROUNDING_MAX_DOCUMENTS
+          type: 'number'
+        - kind: attribute
+          name: DEFAULT_GROUNDING_MAX_DOCUMENT_CHARS
+          type: 'number'
+        - kind: attribute
+          name: DEFAULT_GROUNDING_MAX_CONTEXT_CHARS
+          type: 'number'
+        - kind: attribute
+          name: DEFAULT_GROUNDING_MAX_ANSWER_CHARS
+          type: 'number'
+        - kind: attribute
+          name: DEFAULT_GROUNDING_ASSISTANT_NAME
+          type: 'string'
+        - kind: attribute
+          name: DEFAULT_GROUNDING_UNKNOWN_TEXT
+          type: 'string'
+    - path: src/lib/grounding/prompt.ts
+      artifacts:
+        - kind: function
+          name: buildGroundedSystemPrompt
+          args:
+            - name: options
+              type: 'GroundingOptions'
+              default: '{}'
+          returns: 'string'
+        - kind: function
+          name: selectGroundedDocuments
+          args:
+            - name: documents
+              type: 'ReadonlyArray<RetrievedDocument>'
+            - name: options
+              type: 'GroundingOptions'
+              default: '{}'
+          returns: 'GroundedDocument[]'
+        - kind: function
+          name: buildGroundedPrompt
+          args:
+            - name: input
+              type: 'GroundedPromptInput'
+            - name: options
+              type: 'GroundingOptions'
+              default: '{}'
+          returns: 'GroundedPrompt'
+    - path: src/lib/grounding/citations.ts
+      artifacts:
+        - kind: function
+          name: extractCitedSources
+          args:
+            - name: text
+              type: 'string'
+            - name: sources
+              type: 'ReadonlyArray<ChatSource>'
+          returns: 'ChatSource[]'
+        - kind: function
+          name: removeUnknownCitations
+          args:
+            - name: text
+              type: 'string'
+            - name: sourceCount
+              type: 'number'
+          returns: 'string'
+        - kind: function
+          name: createGroundedSourceResolver
+          args:
+            - name: options
+              type: 'GroundingOptions'
+              default: '{}'
+          returns: "NonNullable<ChatPipelineConfig['resolveSources']>"
+    - path: src/lib/grounding/filter.ts
+      artifacts:
+        - kind: function
+          name: createGroundedOutputFilter
+          args:
+            - name: options
+              type: 'GroundingOptions'
+              default: '{}'
+          returns: "NonNullable<ChatPipelineConfig['filterOutput']>"
+    - path: src/lib/grounding/generate.ts
+      artifacts:
+        - kind: function
+          name: createGroundedGenerate
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: options
+              type: 'GroundingOptions'
+              default: '{}'
+          returns: '(input: GenerateInput) => Promise<GenerateResult>'
+    - path: src/__tests__/unit/grounding/prompt.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given no options, when the system prompt is built, then it is the exact neutral golden text'
+        - kind: test_function
+          name: 'given every slot filled, when the system prompt is built, then the slots appear in the exact golden text and the escalation rule renumbers the rest'
+        - kind: test_function
+          name: 'given only an escalation text or only a link, when built, then each has its own exact rule line'
+        - kind: test_function
+          name: 'given equal options built many times, when the prompts are compared, then every one is byte-identical regardless of key order or object identity'
+        - kind: test_function
+          name: 'given different documents and questions, when full prompts are built, then the system prompt never changes and holds no per-request data'
+        - kind: test_function
+          name: 'given a multi-line or padded slot, when built, then it collapses to one line so a slot cannot add rules'
+        - kind: test_function
+          name: 'given invalid slots or limits, when built, then it throws a TypeError naming the option'
+        - kind: test_function
+          name: 'given prototype names as slot text, when built, then they are plain text and no global is polluted'
+        - kind: test_function
+          name: 'given the locked defaults, when exported, then each constant has its documented value'
+        - kind: test_function
+          name: 'given no documents, when the prompt is built, then the documents block is empty, the question is wrapped and sources is empty'
+        - kind: test_function
+          name: 'given one document with a title, link and score, when built, then the exact golden block and the matching source come back'
+        - kind: test_function
+          name: 'given several documents, when built, then they are numbered 1.. in order and sources follow the same numbers'
+        - kind: test_function
+          name: 'given a non-string message or a non-object input, when built, then it throws a TypeError'
+        - kind: test_function
+          name: 'given a padded message with control characters, when built, then it is cleaned, trimmed and escaped'
+        - kind: test_function
+          name: 'given frozen inputs, when built, then nothing is mutated and the returned arrays and objects are fresh each time'
+        - kind: test_function
+          name: 'given concurrent builds with different documents and options, when they all run, then none sees another build'
+        - kind: test_function
+          name: 'given more documents than maxDocuments, when selected, then only the first maxDocuments are kept and the default is 8'
+        - kind: test_function
+          name: 'given a context budget, when documents overflow it, then selection stops at the first one that does not fit and never skips to a later smaller one'
+        - kind: test_function
+          name: 'given a first document larger than the whole budget, when selected, then it is truncated to exactly the budget with an ellipsis and the rest are dropped'
+        - kind: test_function
+          name: 'given a per-document cap, when a document is longer, then it is cut with an ellipsis inside the cap and shorter ones are untouched'
+        - kind: test_function
+          name: 'given astral characters at the cut, when truncated, then no code point is split and the text stays well formed'
+        - kind: test_function
+          name: 'given lone surrogates, control characters, bidi overrides and mixed line breaks, when selected, then the text is cleaned and normalized'
+        - kind: test_function
+          name: 'given empty, blank, non-string or malformed documents, when selected, then they are skipped and numbering stays contiguous'
+        - kind: test_function
+          name: 'given odd titles, when selected, then empty or non-string titles are omitted from the prompt and fall back to the id in sources'
+        - kind: test_function
+          name: 'given unsafe or odd links and scores, when selected, then only http(s) URLs and site paths survive and only finite scores'
+        - kind: test_function
+          name: 'given prototype names as ids, titles and content, when selected and built, then they are ordinary data and nothing is polluted'
+        - kind: test_function
+          name: 'given the same documents selected twice, when compared, then the result is deterministic and the types line up'
+        - kind: test_function
+          name: 'given a million characters in the question and in a document, when built, then it finishes quickly, the cap holds and the escaping is exact'
+        - kind: test_function
+          name: 'given thousands of documents, when built, then only the first maxDocuments are rendered and numbering stays contiguous'
+        - kind: test_function
+          name: 'given links containing a double quote or another attribute-breaking character, when selected, then each is dropped and the document stays'
+        - kind: test_function
+          name: 'given a link with an ampersand, when the prompt is built, then the source keeps the raw link and the url attribute carries it escaped'
+    - path: src/__tests__/unit/grounding/injection.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a document that tries to close the block and plant instructions, when the prompt is built, then the whole user message is the exact escaped golden string'
+        - kind: test_function
+          name: 'given fake system tags and chat-template markers in a document, when built, then every angle bracket is escaped and the text stays inside its document element'
+        - kind: test_function
+          name: 'given delimiter injection in the title, the link and the id, when built, then the title is escaped in its attribute, the unsafe link is dropped and the id never reaches the prompt'
+        - kind: test_function
+          name: 'given a user message that forges documents and a closing question tag, when built, then it is escaped and cannot add a document or end the question early'
+        - kind: test_function
+          name: 'given hostile text in every document field and the message at once, when built with any number of documents, then the tag skeleton stays exactly the structural tags'
+        - kind: test_function
+          name: 'given many pseudo-random strings built from delimiter fragments, when placed in every field, then the structural tag count never changes and the build is deterministic'
+        - kind: test_function
+          name: 'given hostile document text, when the system prompt is built for the same request, then none of it can appear in the system prompt'
+        - kind: test_function
+          name: 'given a hostile slot that tries to inject a rule, when the system prompt is built, then it stays on its own single line of the identity or style section'
+    - path: src/__tests__/unit/grounding/citations.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a single marker, when extracted, then the matching source comes back with its marker'
+        - kind: test_function
+          name: 'given markers out of order and repeated, when extracted, then each source appears once in ascending marker order'
+        - kind: test_function
+          name: 'given adjacent markers, grouped markers and spaced markers, when extracted, then every known number counts'
+        - kind: test_function
+          name: 'given unknown, zero, padded or oversize markers, when extracted, then they are dropped and known ones in the same text stay'
+        - kind: test_function
+          name: 'given nested or doubled brackets, when extracted, then only a bracket group of plain numbers counts'
+        - kind: test_function
+          name: 'given brackets that are not citations, when extracted, then indexing, links and code are ignored'
+        - kind: test_function
+          name: 'given markers after punctuation, at line starts and at the end, when extracted, then they count'
+        - kind: test_function
+          name: 'given empty, odd or missing inputs, when extracted, then the result is an empty list and nothing throws'
+        - kind: test_function
+          name: 'given sources whose marker field disagrees with their position, when extracted, then the position wins and the marker is set from it'
+        - kind: test_function
+          name: 'given the result, when it is changed, then the input sources are untouched and a second call is equal'
+        - kind: test_function
+          name: 'given prototype names as ids, when extracted, then they are ordinary values'
+        - kind: test_function
+          name: 'given a table of texts, when unknown citations are removed, then each result is exactly its golden string'
+        - kind: test_function
+          name: 'given any of the cases, when the removal runs twice, then the second pass changes nothing'
+        - kind: test_function
+          name: 'given an invalid count or a non-string, when called, then the count is treated as zero and non-strings give an empty string'
+        - kind: test_function
+          name: 'given hundreds of thousands of brackets, partial groups and markers, when scanned, then each finishes quickly with the exact result'
+        - kind: test_function
+          name: 'given huge runs of spaces, fences and removable markers, when scanned, then removal stays linear and exact'
+        - kind: test_function
+          name: 'given a reply that cites two documents, when resolved, then those sources come back in marker order with sanitized fields'
+        - kind: test_function
+          name: 'given no documents or no citations, when resolved, then the result is an empty list'
+        - kind: test_function
+          name: 'given the same options as the prompt builder, when documents overflow maxDocuments, then a marker past the cut is unknown'
+        - kind: test_function
+          name: 'given skipped blank documents, when resolved, then numbering follows the documents that were actually shown'
+        - kind: test_function
+          name: 'given garbage inputs, when resolved, then it never throws and answers an empty list'
+        - kind: test_function
+          name: 'given invalid options, when the resolver is created, then it throws a TypeError at creation'
+        - kind: test_function
+          name: 'given prototype names as ids and concurrent calls, when resolved, then each call is independent and the results are plain data'
+    - path: src/__tests__/unit/grounding/filter.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a clean grounded answer, when filtered, then it comes back byte-identical including odd whitespace'
+        - kind: test_function
+          name: 'given a reply that repeats system rules, when filtered, then the leaked rule text and its number are removed and other text stays'
+        - kind: test_function
+          name: 'given the escalation text the model was told to say, when it appears in the reply, then it is kept because only fixed rule text counts as a leak'
+        - kind: test_function
+          name: 'given delimiter tags in any case or escaped form, when filtered, then they are removed and plain angle brackets stay'
+        - kind: test_function
+          name: 'given tags rebuilt by removing the middle, when filtered, then removal repeats until nothing is left'
+        - kind: test_function
+          name: 'given markers for documents that were not shown, when filtered, then they are removed against the number of shown documents'
+        - kind: test_function
+          name: 'given blocked strings and patterns from the app, when filtered, then every match is removed, string patterns ignore case and the filter is reusable'
+        - kind: test_function
+          name: 'given a blocked pattern that reappears after removal, when filtered, then removal repeats to a stable result'
+        - kind: test_function
+          name: 'given blocked regexes with flags, when the filter is created, then the app regex objects are not mutated and global state is not shared'
+        - kind: test_function
+          name: 'given a hostile answer that mixes every removal, when filtered, then the result is the exact golden string'
+        - kind: test_function
+          name: 'given an answer longer than maxAnswerChars, when filtered, then it is cut at a code point and trailing space is trimmed'
+        - kind: test_function
+          name: 'given an answer exactly at the limit, when filtered, then it is unchanged'
+        - kind: test_function
+          name: 'given no limit option, when a very long answer is filtered, then the 4000 code point default applies'
+        - kind: test_function
+          name: 'given a cut that lands inside a marker, when filtered, then the cut stays and no half marker is treated as a citation'
+        - kind: test_function
+          name: 'given text whose cut exposes a blocked pattern, when filtered, then removal runs again after the cut'
+        - kind: test_function
+          name: 'given a table of inputs, when filtered twice in a row, then the second pass changes nothing (idempotent)'
+        - kind: test_function
+          name: 'given the same input many times, when filtered, then the output is identical every time even across filter instances'
+        - kind: test_function
+          name: 'given concurrent filter calls with different documents, when they interleave, then each answer is judged against its own documents'
+        - kind: test_function
+          name: 'given the filter composed after another hook, when both run, then the grounded filter result is what the pipeline slot would receive'
+        - kind: test_function
+          name: 'given non-string text, when filtered, then it answers an empty string'
+        - kind: test_function
+          name: 'given garbage or throwing documents, when filtered, then it answers an empty string'
+        - kind: test_function
+          name: 'given invalid options, when the filter is created, then it throws a TypeError at creation and not later'
+        - kind: test_function
+          name: 'given prototype names in the answer and the blocked list, when filtered, then they are ordinary text'
+        - kind: test_function
+          name: 'given an answer that needed cleaning, when filtered, then one content-free event carries only counts'
+        - kind: test_function
+          name: 'given an answer that needed nothing, when filtered, then no event is emitted'
+        - kind: test_function
+          name: 'given an internal failure, when filtered, then an error event with zero counts is emitted and the text is empty'
+        - kind: test_function
+          name: 'given a sink that throws, rejects or re-enters, when filtered, then the answer is unaffected'
+        - kind: test_function
+          name: 'given a megabyte of entities, brackets, backticks and tag fragments, when filtered, then each finishes quickly with the exact result'
+        - kind: test_function
+          name: 'given tags nested deeper than the pass limit, when filtered, then it fails closed with an empty string and an error event, and shallow nesting is still cleaned exactly'
+        - kind: test_function
+          name: 'given an answer of exactly maxAnswerChars code points and one of one more, when filtered, then only the longer one is cut and reported truncated'
+        - kind: test_function
+          name: 'given tags nested exactly at and just past the pass limit, when filtered, then the deepest cleanable nesting is cleaned and the next one fails closed'
+    - path: src/__tests__/unit/grounding/generate.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given documents and a question, when generated, then the provider gets the fixed system prompt and the grounded user message and the text and tokens come back'
+        - kind: test_function
+          name: 'given no documents, when generated, then the user message carries an empty documents block and no maxTokens key is sent'
+        - kind: test_function
+          name: 'given prior turns, when generated, then they are sent verbatim and in order before the grounded message and are not wrapped or escaped'
+        - kind: test_function
+          name: 'given hostile documents and a hostile message, when generated, then the request carries the exact escaped message and the system prompt is unchanged'
+        - kind: test_function
+          name: 'given the same options, when the generate function is used for many requests, then the system prompt is the very same string every time'
+        - kind: test_function
+          name: 'given options changed after creation, when generated, then the creation snapshot is used'
+        - kind: test_function
+          name: 'given frozen inputs, when generated, then nothing is mutated and the request matches buildGroundedPrompt'
+        - kind: test_function
+          name: 'given concurrent requests that finish out of order, when generated, then each reply is paired with its own request'
+        - kind: test_function
+          name: 'given a provider that calls the generate function again, when generated, then the nested call is independent'
+        - kind: test_function
+          name: 'given a provider that fails once, when the same input is retried, then the error is the provider error and the retry sends an identical request'
+        - kind: test_function
+          name: 'given invalid providers or options, when created, then it throws a TypeError before any request'
+        - kind: test_function
+          name: 'given prototype names as the question and document fields, when generated, then they are plain text'
+    - path: src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given retrieval, the grounded generate, filter and resolver, when a question is answered, then the reply is filtered and sources list the cited document'
+        - kind: test_function
+          name: 'given no retrieval hook, when the model cites anyway, then the markers are removed and sources is an empty array'
+        - kind: test_function
+          name: 'given retrieval that finds nothing, when answered, then the prompt has an empty documents block and sources is empty'
+        - kind: test_function
+          name: 'given no resolveSources hook, when answered, then the result has no sources key at all'
+        - kind: test_function
+          name: 'given a session cap that cuts the reply, when sources are resolved, then they come from the final capped reply'
+        - kind: test_function
+          name: 'given the filter removed the only citation of a document, when sources are resolved, then it is not listed'
+        - kind: test_function
+          name: 'given a session, when a grounded reply is signed, then the turns keep the exact wire format, hold no sources and verify on the next request'
+        - kind: test_function
+          name: 'given a client that sends sources inside its history, when signed history is on, then the forged field never reaches the model or the signed turns'
+        - kind: test_function
+          name: 'given a resolver that returns a malformed list, when answered, then the pipeline answers CHAT_UNAVAILABLE at the output stage and charges nothing'
+        - kind: test_function
+          name: 'given a resolver that throws or rejects, when answered, then the stage is output and the cause is the thrown error'
+        - kind: test_function
+          name: 'given a resolver that returns extra fields, when answered, then only the typed fields are returned and the resolver array is not shared'
+        - kind: test_function
+          name: 'given a resolver, when answered, then it receives the final reply, the pipeline documents and the context once per request'
+        - kind: test_function
+          name: 'given the answer cache around the grounded generate, when the same question repeats, then the provider runs once and sources are still resolved for the cached reply'
+        - kind: test_function
+          name: 'given an FAQ entry, when its answer short-circuits the model, then sources is an empty array'
+        - kind: test_function
+          name: 'given many concurrent questions, when answered, then each result carries its own reply and sources and results share no arrays'
+        - kind: test_function
+          name: 'given the grounded hooks, when posted, then the JSON carries sources beside the existing fields'
+        - kind: test_function
+          name: 'given no resolveSources, when posted, then the JSON has no sources key and the old shape is unchanged'
+        - kind: test_function
+          name: 'given grounded hooks, when a request is refused, then the error body has no sources'
+        - kind: test_function
+          name: 'given the grounding entry, when its runtime exports are listed, then exactly the documented names are exported'
+        - kind: test_function
+          name: 'given the server entry, when its exports are listed, then every grounding name is the same value and the earlier names stay'
+        - kind: test_function
+          name: 'given package.json, when its exports map is read, then ./grounding points at the packaged files and the earlier entries stay'
+        - kind: test_function
+          name: 'given the public types, when imported, then ChatSource and the pipeline additions have their documented shapes'
+        - kind: test_function
+          name: 'given the legacy prompt builder, when it is still imported from the server entry, then it is the same function as before'
+  edit:
+    - path: src/lib/core/types.ts
+      artifacts:
+        - kind: interface
+          name: ChatSource
+        - kind: attribute
+          name: marker
+          of: ChatSource
+        - kind: attribute
+          name: id
+          of: ChatSource
+        - kind: attribute
+          name: title
+          of: ChatSource
+        - kind: attribute
+          name: url
+          of: ChatSource
+        - kind: attribute
+          name: score
+          of: ChatSource
+        - kind: interface
+          name: ChatPipelineConfig
+        - kind: method
+          name: resolveSources
+          of: ChatPipelineConfig
+        - kind: interface
+          name: ChatPipelineSuccess
+        - kind: attribute
+          name: sources
+          of: ChatPipelineSuccess
+    - path: src/lib/core/pipeline.ts
+      artifacts:
+        - kind: function
+          name: createChatPipeline
+          args:
+            - name: config
+              type: 'ChatPipelineConfig'
+          returns: 'ChatPipeline'
+    - path: src/lib/sveltekit/handler.ts
+      artifacts:
+        - kind: function
+          name: createSvelteKitChatHandler
+          args:
+            - name: config
+              type: 'SvelteKitChatHandlerConfig'
+          returns: 'RequestHandler'
+  scope:
+    - path: src/lib/grounding/index.ts
+      reason: 'Re-export barrel for the ./grounding entry; proven by the exact runtime-name and server-identity tests in grounding-pipeline.unit.test.ts.'
+    - path: src/lib/grounding/options.ts
+      reason: 'Internal option validation and defaults (no public artifact); exercised through every grounding test.'
+    - path: src/lib/grounding/util.ts
+      reason: 'Internal text cleaning, escaping, code point and URL helpers (no public artifact); exercised through the prompt, injection and selection tests.'
+    - path: src/lib/grounding/rules.ts
+      reason: 'Internal fixed rule texts shared by the system prompt and the leak filter; pinned by the golden system prompt and the leak tests.'
+    - path: src/lib/grounding/system.ts
+      reason: 'Internal system prompt assembly; pinned by the golden prompt tests in prompt.unit.test.ts.'
+    - path: src/lib/grounding/select.ts
+      reason: 'Internal document selection and user-message rendering; pinned by the golden block, budget and injection tests.'
+    - path: src/lib/grounding/citation-scan.ts
+      reason: 'Internal citation marker scanner shared by extraction, removal and the filter; pinned by citations.unit.test.ts.'
+    - path: src/lib/core/index.ts
+      reason: 'Adds the ChatSource type re-export; proven by the type assertions in grounding-pipeline.unit.test.ts.'
+    - path: src/lib/server.ts
+      reason: 'Adds export * from ./grounding/index.js beside core, providers and retrieval; proven by the server identity test in grounding-pipeline.unit.test.ts.'
+    - path: package.json
+      reason: 'Adds the ./grounding exports entry (types and default under dist/grounding); proven by the package.json exports test in grounding-pipeline.unit.test.ts.'
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C4 decisions (resolveSources hook instead of generate-returned sources, escaping model, marker grammar, filter fixpoint and fail-closed, cached answers resolve sources from documents).'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C4 tracker line at closeout.'
+    - path: dist/grounding/citation-scan.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/citation-scan.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/citations.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/citations.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/constants.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/constants.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/filter.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/filter.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/generate.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/generate.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/index.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/index.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/options.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/options.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/prompt.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/prompt.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/rules.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/rules.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/select.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/select.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/system.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/system.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/types.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/types.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/util.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding/util.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/core/index.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/core/pipeline.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/core/types.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/server.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/server.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/sveltekit/handler.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+  read:
+    - src/lib/core/types.ts
+    - src/lib/core/pipeline.ts
+    - src/lib/providers/generate.ts
+    - src/lib/retrieval/pipeline.ts
+    - src/lib/retrieval/answer-cache.ts
+    - src/lib/server/prompt-builder.ts
+    - manifests/retrieval-bm25.manifest.yaml
+    - docs/plans/v1-rag/decisions-log.md
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/grounding/prompt.unit.test.ts
+      - src/__tests__/unit/grounding/injection.unit.test.ts
+      - src/__tests__/unit/grounding/citations.unit.test.ts
+      - src/__tests__/unit/grounding/filter.unit.test.ts
+      - src/__tests__/unit/grounding/generate.unit.test.ts
+      - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+      - src/__tests__/unit/retrieval/chunker.unit.test.ts
+      - src/__tests__/unit/retrieval/bm25.unit.test.ts
+      - src/__tests__/unit/retrieval/bm25-parity.unit.test.ts
+      - src/__tests__/unit/retrieval/budget.unit.test.ts
+      - src/__tests__/unit/retrieval/version.unit.test.ts
+      - src/__tests__/unit/retrieval/sources.unit.test.ts
+      - src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+      - src/__tests__/unit/retrieval/faq.unit.test.ts
+      - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+      - src/__tests__/unit/providers/health.unit.test.ts
+      - src/__tests__/unit/providers/keyring-caps.unit.test.ts
+      - src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+      - src/__tests__/unit/providers/extra-body.unit.test.ts
+      - src/__tests__/unit/providers/keyring.unit.test.ts
+      - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+      - src/__tests__/unit/providers/anthropic.unit.test.ts
+      - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+      - src/__tests__/unit/core/history-caps.unit.test.ts
+      - src/__tests__/unit/core/hmac.unit.test.ts
+      - src/__tests__/unit/core/signed-history.unit.test.ts
+      - src/__tests__/unit/core/client-history.unit.test.ts
+      - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+      - src/__tests__/unit/core/public-exports.unit.test.ts
+      - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+      - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+      - src/__tests__/unit/characterization
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/grounding/prompt.unit.test.ts
+    - src/__tests__/unit/grounding/injection.unit.test.ts
+    - src/__tests__/unit/grounding/citations.unit.test.ts
+    - src/__tests__/unit/grounding/filter.unit.test.ts
+    - src/__tests__/unit/grounding/generate.unit.test.ts
+    - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+    - src/__tests__/unit/retrieval/chunker.unit.test.ts
+    - src/__tests__/unit/retrieval/bm25.unit.test.ts
+    - src/__tests__/unit/retrieval/bm25-parity.unit.test.ts
+    - src/__tests__/unit/retrieval/budget.unit.test.ts
+    - src/__tests__/unit/retrieval/version.unit.test.ts
+    - src/__tests__/unit/retrieval/sources.unit.test.ts
+    - src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+    - src/__tests__/unit/retrieval/faq.unit.test.ts
+    - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+    - src/__tests__/unit/providers/health.unit.test.ts
+    - src/__tests__/unit/providers/keyring-caps.unit.test.ts
+    - src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+    - src/__tests__/unit/providers/extra-body.unit.test.ts
+    - src/__tests__/unit/providers/keyring.unit.test.ts
+    - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+    - src/__tests__/unit/providers/anthropic.unit.test.ts
+    - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+    - src/__tests__/unit/core/history-caps.unit.test.ts
+    - src/__tests__/unit/core/hmac.unit.test.ts
+    - src/__tests__/unit/core/signed-history.unit.test.ts
+    - src/__tests__/unit/core/client-history.unit.test.ts
+    - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+    - src/__tests__/unit/core/public-exports.unit.test.ts
+    - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+    - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+    - src/__tests__/unit/characterization
+  - [pnpm, lint]
+  - [pnpm, check]
+  - [pnpm, package]
+  - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
+created: '2026-12-19T01:15:13Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-19T09:55:00Z'
+  summary: >
+    Apps can now ground answers in retrieved documents through a new ./grounding entry (re-exported from ./server). Added src/lib/grounding: a fixed,
+    byte-stable system prompt built from app slots (assistantName, appDescription, toneLines, languagePolicy, unknownText, escalation text and link),
+    retrieved chunks rendered as XML-escaped data in a <documents> block of the last user message (question escaped too, ids never in the prompt),
+    document selection with per-document and total code point budgets, ChatSource sources (cleaned titles, http(s) or site-path links only),
+    citation markers [n] mapped to sources with extractCitedSources and removeUnknownCitations, createGroundedSourceResolver, a composable output filter
+    (leaked rule text, delimiter tags, blocked patterns, unknown citations, code point cap; linear, idempotent, fails closed with an empty string), and
+    createGroundedGenerate. The pipeline gained an optional resolveSources hook (ChatSource type, ChatPipelineSuccess.sources, SvelteKit JSON sources, all
+    conditional on the hook); signed turns never carry sources and the wire format is unchanged; legacy buildSystemPrompt untouched. package.json gains
+    ./grounding; dist regenerated.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: blocking,
+        summary: 'Plan review round 1 (Sonnet 5.5): resolveSources design approved; BLOCKED on one security item: no test bounded work on huge or pathological input. Fixed before the lock: the hostile-size tests found two real quadratic paths in the draft (trailing-space regex plus string growth in stripUnknownCitations; the repeat-until-stable filter loop on nested tags), fixed in the implementation (parts array and index trim; a cap of 8 changing passes that fails closed to an empty string; linear cleanText). Advisories adopted: [[1]] is not a citation while [see [2]] is, a resolveSources failure charges no budget and reports stage output, a forged <documents> in a prior user turn reaches the model verbatim, language policy is a static slot.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Implementation review round 1 (Sonnet 5.5) APPROVED, no blockers: ran the whole validate set (36 files, 675 tests), plan status OK, line-by-line diff of core/types.ts, pipeline.ts, core/index.ts and handler.ts showing every addition conditional on resolveSources or sources, no breakout found in the prompt builder, 26 own mutants on a scratch copy (22 killed, 4 survived). It did NOT run lint, check or package itself. The four survivors (url double quote, url ampersand attribute escape, answer-length boundary, exact pass-limit boundary) are closed by four tests added in lock revision 3 (plan revise --stash-implementation).'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Red = red run skipped, feature absent (src/lib/grounding did not exist; lock red evidence is vitest exit 1, six files failing on missing imports). The implementation was drafted once to prove the tests satisfiable, backed up in the scratchpad, removed before the lock and restored after promote. Mutation check by the implementer (Claude Sonnet 5.5, Claude Code): about 57 hand-made mutants over util, cleanText, select, system, citation-scan, citations, filter, options, generate, prompt, pipeline validation and adapter; all killed except 3 equivalent mutants (empty-part pop in the citation tail trim, the run.start guard, system prompt built once versus per call); plus 4 targeted mutants for the four review tests, all killed. Lock revision 1, promote 2, revise 3 (four tests, --stash-implementation); 1 of the 2 post-lock revises used.'
+      }
+    - {
+        source: reviewer,
+        severity: advisory,
+        summary: 'Open advisories (document in C9): (1) the filter failing closed returns an empty reply while the pipeline still answers ok:true (wire-safe, the signed-history verifier accepts content empty); apps should show unknownText on an empty reply; reachable only after more than 8 changing passes; (2) scanCitations counts a marker right after a closing fence, harmless; (3) checkSources does not apply the link allowlist to custom resolveSources hooks, only createGroundedSourceResolver does, so an app writing its own resolver owns link safety; (4) the 1M character hostile tests assert 2 s per timed call; each call ran well under that but the largest test totals about 2 s across seven calls, so under heavy machine load they are a flake risk (not a failure seen); (5) the filter cleans the full provider reply before the answer cap, bounded by 9 linear passes, so apps should also set maxTokens.'
+      }
+  validation:
+    - {
+        command: [npx, vitest, run, <32 declared files and directories>],
+        status: passed,
+        summary: '36 files, 679 tests passed (12.8 s) after lock revision 3; grounding directory 6 files, 128 tests'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            validate,
+            manifests/grounded-prompting.manifest.yaml,
+            --mode,
+            implementation
+          ],
+        status: passed,
+        summary: 'PASS (5.6 s); behavioral with --check-assertions PASS at plan time (7 s)'
+      }
+    - {
+        command: [pnpm, lint],
+        status: passed,
+        summary: '0 errors, 3 pre-existing warnings in Svelte components (7.5 s)'
+      }
+    - { command: [pnpm, check], status: passed, summary: '462 files, 0 errors, 0 warnings (12 s)' }
+    - {
+        command: [pnpm, package],
+        status: passed,
+        summary: 'dist regenerated (14.5 s): dist/grounding 26 new files plus dist/core/{index.d.ts,pipeline.js,types.d.ts}, dist/server.{js,d.ts}, dist/sveltekit/handler.js, exactly the declared list; rerun after revision 3 changed nothing (checksums equal); Node smoke from dist: grounded pipeline answered with the filtered reply and the cited source, server re-export identical'
+      }
+    - { command: [pnpm, quality:changed], status: passed, summary: 'clean (12 s)' }
+    - {
+        command: [./scripts/maid, plan, lock],
+        status: passed,
+        summary: '74 s wall (over 60 s); revise to revision 3 took 41 s'
+      }
+    - {
+        command: [python3, mutate.py (about 57 mutants, scratchpad)],
+        status: passed,
+        summary: 'all killed except 3 equivalent mutants; the harness ran about 7 minutes over several capped passes (over 60 s)'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            verify,
+            --profile,
+            handoff,
+            --since,
+            maid-baseline-2026-12,
+            --file-tracking-scope,
+            task,
+            --plan-lock-scope,
+            task
+          ],
+        status: passed,
+        summary: '9/9 stages passed (145 s, over 60 s: includes the task test run)'
+      }

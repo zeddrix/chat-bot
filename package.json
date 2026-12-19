@@ -25,6 +25,10 @@
 			"types": "./dist/retrieval/index.d.ts",
 			"default": "./dist/retrieval/index.js"
 		},
+		"./grounding": {
+			"types": "./dist/grounding/index.d.ts",
+			"default": "./dist/grounding/index.js"
+		},
 		"./sveltekit": {
 			"types": "./dist/sveltekit/index.d.ts",
 			"default": "./dist/sveltekit/index.js"

@@ -15,4 +15,5 @@ export { buildSystemPrompt } from './server/prompt-builder.js';
 export * from './core/index.js';
 export * from './providers/index.js';
 export * from './retrieval/index.js';
+export * from './grounding/index.js';
 export { createSvelteKitChatHandler, chatErrorStatus, DEFAULT_CHAT_ERROR_MESSAGES } from './sveltekit/index.js';

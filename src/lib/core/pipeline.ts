@@ -19,6 +19,7 @@ import type {
 	ChatPipelineRequest,
 	ChatPipelineResult,
 	ChatPipelineStage,
+	ChatSource,
 	ChatTurn,
 	ChatUsage,
 	FlagCooldown,
@@ -143,6 +144,32 @@ function checkGenerated(value: unknown): GenerateResult {
 		return malformed('generate');
 	}
 	return value as unknown as GenerateResult;
+}
+
+function checkSources(value: unknown): ChatSource[] {
+	if (
+		!Array.isArray(value) ||
+		!value.every(
+			(source) =>
+				isPlainObject(source) &&
+				typeof source.id === 'string' &&
+				typeof source.title === 'string' &&
+				typeof source.marker === 'number' &&
+				Number.isSafeInteger(source.marker) &&
+				source.marker >= 1 &&
+				(source.url === undefined || typeof source.url === 'string') &&
+				isOptionalNumber(source.score)
+		)
+	) {
+		return malformed('resolveSources');
+	}
+	return (value as ChatSource[]).map((source) => ({
+		marker: source.marker,
+		id: source.id,
+		title: source.title,
+		...(source.url !== undefined ? { url: source.url } : {}),
+		...(source.score !== undefined ? { score: source.score } : {})
+	}));
 }
 
 function checkBudgetResult(value: unknown): BudgetConsumeResult {
@@ -498,6 +525,13 @@ export function createChatPipeline(config: ChatPipelineConfig): ChatPipeline {
 				: filtered;
 			counts.replyChars = codePointLength(reply);
 
+			const resolveSources = config.resolveSources;
+			const sources = resolveSources
+				? await stage('output', async () =>
+						checkSources(await resolveSources({ reply, documents, ctx }))
+					)
+				: undefined;
+
 			if (budget) {
 				const usage: ChatUsage = {
 					requests: 1,
@@ -544,6 +578,7 @@ export function createChatPipeline(config: ChatPipelineConfig): ChatPipeline {
 				reply,
 				userMessage,
 				documents,
+				...(sources ? { sources } : {}),
 				...(remaining !== undefined ? { remaining } : {}),
 				...(sessionToken ? { sessionToken } : {}),
 				...(turns ? { turns } : {})
