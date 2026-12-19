@@ -36,6 +36,11 @@
 		"./sveltekit": {
 			"types": "./dist/sveltekit/index.d.ts",
 			"default": "./dist/sveltekit/index.js"
+		},
+		"./stream": {
+			"types": "./dist/stream/index.d.ts",
+			"svelte": "./dist/stream/index.js",
+			"default": "./dist/stream/index.js"
 		}
 	},
 	"files": [
@@ -87,6 +92,7 @@
 		"eslint-config-prettier": "^10.2.0",
 		"eslint-plugin-svelte": "^3.24.1",
 		"globals": "^17.15.0",
+		"jsdom": "26.1.0",
 		"prettier": "^3.0.0",
 		"prettier-plugin-svelte": "^3.0.0",
 		"svelte": "^4.0.0",

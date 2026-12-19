@@ -15,14 +15,14 @@
 	Renders chat messages with markdown support (links and bold)
 	Consumer provides all styling via class prop and CSS
 -->
-<div class="chat-message {className}" data-role="{message.role}">
-	<div class="chat-message-bubble" data-user="{isUser}">
+<div class="chat-message {className}" data-role={message.role}>
+	<div class="chat-message-bubble" data-user={isUser}>
 		{#if isUser}
 			<p class="chat-message-content">{message.content}</p>
 		{:else}
 			<p class="chat-message-content">
-				{#each contentSegments as segment}{#if segment.type === 'link'}<a
-							href="{segment.url}"
+				{#each contentSegments as segment, index (index)}{#if segment.type === 'link'}<a
+							href={segment.url}
 							class="chat-message-link">{segment.text}</a
 						>{:else if segment.type === 'bold'}<strong class="chat-message-bold"
 							>{segment.text}</strong

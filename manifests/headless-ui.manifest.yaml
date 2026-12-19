@@ -1,0 +1,1175 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: "A new ./stream entry gives apps a headless client for the C6-5 SSE wire: createStreamChatStore streams meta, delta, tool, sources, done and error events into one atomic state (messages with sources and tool cards, gate, counter, human-check proof, signed-history chain, live-region announcement) that always ends on done.message, aborts on a new send, cancel or destroy and survives cut streams; five headless Svelte 4 components expose gate, counter, human-check, sources and tool-card slots with accessible markup; a demo route runs it; the legacy ChatWidget, createChatStore and parseMarkdown keep their behaviour while F1's lint override and six prettier ignores are removed"
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C6-6
+  release:
+    none: library feature for v1.0.0 (C9 prepares the tag); dist is regenerated and committed
+description: |
+  Child C6-6 of manifests/drafts/v1-rag.epic.yaml. Start fde0204 (C6-5 d09e4ac, C3c e4722ad). Decisions log rows 82-94 (new rows from 95 at closeout). Client side only: no core, provider, retrieval or handler change; the signed-history wire, sanitizeMessage and detectPromptInjection are frozen.
+  EVIDENCE (2026-12-20): src/lib/stores/chatStore.ts is a JSON-only store (headers exactly Content-Type, no abort, no stream, no session or proof) pinned by characterization/client.unit.test.ts, which Queue's SupportChatWidget relies on (createChatStore().update, parseMarkdown). src/lib/index.ts is pinned by characterization/exports.unit.test.ts, which mocks only the three legacy components, so a new .svelte export there would break it: new surface goes to a new package entry ./stream. eslint.config.js has the F1 override for src/lib/components (three rules relaxed) and .prettierignore lists six pre-MAID files; with the override gone the components report require-each-key (ChatMessage), infinite-reactive-loop (ChatWidget) and no-navigation-without-resolve (links).
+  LOCKED DESIGN
+  - New store createStreamChatStore (the legacy createChatStore is untouched). Request: POST, Content-Type application/json plus Accept text/event-stream plus optional config.headers, body {message, history, sessionToken?, humanProof?}, one AbortSignal per run. History is the signed turns accumulated from done.turns (newest maxSignedTurns, default 20) once a session token is held, else the plain role/content pairs before the new message (newest maxHistoryMessages, default 20); humanProof is sent only while no session token is held and is dropped once a server answer or token arrives.
+  - Response: text/event-stream with 200 is read as frames (sse-frames.ts parser: LF, CRLF, CR, comments ignored, data lines joined, a frame without its blank line is never dispatched, 1 MB pending cap; reader.ts decodes UTF-8 as a stream and races each read against the abort signal; wire.ts validates each event and skips unknown names, a bad payload is a protocol error). A JSON body means the first-event failure (or a legacy server): success body is a done, failure body an error with the HTTP status. Anything else is SEND_FAILED.
+  - State {isOpen, messages, phase idle|connecting|streaming, isLoading, error, gate, remaining, announcement, canRetry, hasSession}: deltas append to a streaming assistant message created at the first event; tool and sources events fill its tools and sources; done REPLACES the streamed text with done.message (sources from done, remaining, token and turns applied in the same snapshot, announcement = message); error removes the partial answer and sets error plus gate in one snapshot (gate kinds human-check, access, rate-limit, budget, flagged, unavailable, invalid from the code; retryAt = injected now + retryAfterMs); a stream that ends without done or error (also a cut read or a frame without its blank line) is STREAM_INTERRUPTED; a bad frame is SEND_FAILED; wording comes from the server error text, then config.errorMessages, then two English defaults.
+  - Failure status: an SSE error event carries its own status, a JSON failure takes the HTTP status (the body has none). Concurrency: one run at a time. A new send, cancel, clearMessages or destroy aborts the run (request abort, reader cancel), drops its partial answer, and every later event of that run is ignored (stale responses, bodies cancelled); done and error are terminal (later frames ignored, duplicates applied once); retry and submitHumanProof never start a second request while one is in flight; every transition is one update(), so subscribers (re-entrant ones too) never see a half-applied state; the store has no timers.
+  - Actions: open, close, toggle, sendMessage, retry (same user message, no duplicate, not in its own history), submitHumanProof (stores the proof and re-sends the pending message), cancel, clearMessages (keeps token, counter, open), clearError, destroy (idempotent, later actions are no-ops).
+  - Components (Svelte 4, headless, English default labels overridable through labels): StreamChatWidget (dialog, role=log region with aria-live off and aria-busy, a separate role=status polite region carrying the final answer once, role=alert error with retry, focus to the input on open, to the human-check group when the gate appears and back to the toggle on close, Escape inside the panel closes, stop button, counter at or under counterThreshold, slots toggle header messages welcome message sources tools loading error human-check input counter), StreamChatMessage, StreamChatInput (IME-safe Enter, textarea stays enabled while busy), StreamChatSources (only https and app-relative links, //host rejected), StreamChatToolCards. a11y helpers submitIntent, isDismissKey, focusWhen; safeHref. Demo route /demo with /api/demo-chat.
+  - Test environments: vitest.config.ts has two projects, node (every existing test, unchanged) and dom (jsdom 26.1.0 pinned exactly as a devDependency plus the svelte plugin) for files named *.dom.test.ts only; widget.dom.test.ts mounts the real components with a real store and checks document.activeElement, keyboard, stop, retry, slot and label overrides; legacy-widget.dom.test.ts pins the legacy ChatWidget scroll (two store updates give two scrolls, each 50 ms later, none before, none after; measured on HEAD first). Server-side render tests cover static markup.
+  - Cleanup: the six pre-MAID files are formatted and unignored; the F1 override is removed; eslint sets svelte/no-navigation-without-resolve to ignore links project-wide (the package renders model-provided https and app paths it cannot resolve); ChatMessage gets an index key and ChatWidget's scroll helper takes the element as an argument (same markup, same 50 ms scroll).
+  EDGE CASES (each has a test): frames split at every byte and at seeded random sizes, split UTF-8, CRLF/CR, heartbeats, unknown events, bad JSON and wrong shapes, buffer cap; supersede mid-stream and before headers, stale fetch resolve and reject, stale done, cancel in every phase, destroy, clear during a reply, re-entrant subscribers (cancel on a delta, send on done, unsubscribe), chunk order, duplicate done, frames after error, in-flight retry, no timers, 30 seeded random exchanges with per-snapshot invariants, every error code to its gate, retry time, human-check required then failed, signed chain and cap, round trip through the real handler and pipeline, legacy markup goldens and the legacy scroll timing captured from HEAD before any edit, widget focus, Escape, Enter, Shift+Enter, IME, stop, retry and slots in a real DOM, counter boundary 5/6/0, lint and format run for real.
+  RED: feature absent for the new modules, components and the ./stream entry (every new test file fails on import); lint-and-format.unit.test.ts fails for the intended reason on unfixed code (the override leaves warnings and require-each-key at warn, and prettier reports the six files as ignored); the legacy golden file passes on unfixed code by design and must stay green after the format and lint edits.
+temptations:
+  - risk: Edit createChatStore, parseMarkdown or the legacy components' behaviour, or export the new components from src/lib/index.ts, so Queue's SupportChatWidget or the pinned exports test break.
+    instead: Add the new store, components and helpers behind the new ./stream entry; touch the legacy files only for format and the two lint fixes, with markup goldens captured from HEAD.
+  - risk: Keep the streamed delta text on done, or leave a half answer in the list after an error, a cut stream or a cancel.
+    instead: done.message replaces the text; every other ending removes the partial answer, so a message with streaming false is always a server-confirmed final reply.
+  - risk: Apply events of a superseded run, or update state in several steps, so a stale response or a subscriber sees a half state.
+    instead: One run object, an isCurrent check before every update, one update() per transition, and per-snapshot invariant tests.
+  - risk: Put wording, storage or a human-check provider into the package.
+    instead: Labels and error wording are overridable defaults; the human check is a slot and a submit function; the app owns persistence and policy.
+  - risk: Silence a lint rule with a comment or a directory override, or loosen a locked test, to get the six old files clean.
+    instead: Fix the code; the one project-level rule option (ignoreLinks) is recorded and pinned by a test.
+files:
+  create:
+    - path: src/lib/stream/wire.ts
+      artifacts:
+        - kind: class
+          name: StreamProtocolError
+          bases:
+            - Error
+        - kind: interface
+          name: WireMeta
+        - kind: attribute
+          name: type
+          of: WireMeta
+          type: "'meta'"
+        - kind: attribute
+          name: sessionToken
+          of: WireMeta
+          type: string
+        - kind: attribute
+          name: remaining
+          of: WireMeta
+          type: number
+        - kind: interface
+          name: WireDelta
+        - kind: attribute
+          name: type
+          of: WireDelta
+          type: "'delta'"
+        - kind: attribute
+          name: text
+          of: WireDelta
+          type: string
+        - kind: interface
+          name: WireTool
+        - kind: attribute
+          name: type
+          of: WireTool
+          type: "'tool'"
+        - kind: attribute
+          name: name
+          of: WireTool
+          type: string
+        - kind: attribute
+          name: ok
+          of: WireTool
+          type: boolean
+        - kind: attribute
+          name: code
+          of: WireTool
+          type: string
+        - kind: interface
+          name: WireSources
+        - kind: attribute
+          name: type
+          of: WireSources
+          type: "'sources'"
+        - kind: attribute
+          name: sources
+          of: WireSources
+          type: ChatSource[]
+        - kind: interface
+          name: WireDone
+        - kind: attribute
+          name: type
+          of: WireDone
+          type: "'done'"
+        - kind: attribute
+          name: message
+          of: WireDone
+          type: string
+        - kind: attribute
+          name: sources
+          of: WireDone
+          type: ChatSource[]
+        - kind: attribute
+          name: remaining
+          of: WireDone
+          type: number
+        - kind: attribute
+          name: sessionToken
+          of: WireDone
+          type: string
+        - kind: attribute
+          name: turns
+          of: WireDone
+          type: SignedTurn[]
+        - kind: interface
+          name: WireError
+        - kind: attribute
+          name: type
+          of: WireError
+          type: "'error'"
+        - kind: attribute
+          name: code
+          of: WireError
+          type: string
+        - kind: attribute
+          name: error
+          of: WireError
+          type: string
+        - kind: attribute
+          name: status
+          of: WireError
+          type: number
+        - kind: attribute
+          name: reason
+          of: WireError
+          type: AccessDenialReason
+        - kind: attribute
+          name: limiter
+          of: WireError
+          type: string
+        - kind: attribute
+          name: remaining
+          of: WireError
+          type: number
+        - kind: attribute
+          name: retryAfterMs
+          of: WireError
+          type: number
+        - kind: attribute
+          name: flagged
+          of: WireError
+          type: boolean
+        - kind: attribute
+          name: sessionToken
+          of: WireError
+          type: string
+        - kind: type
+          name: StreamWireEvent
+          type: WireMeta | WireDelta | WireTool | WireSources | WireDone | WireError
+        - kind: function
+          name: readDonePayload
+          args:
+            - name: payload
+              type: unknown
+          returns: WireDone | undefined
+        - kind: function
+          name: readErrorPayload
+          args:
+            - name: payload
+              type: unknown
+            - name: options
+              type: '{ requireCode?: boolean }'
+              default: '{}'
+          returns: WireError | undefined
+        - kind: function
+          name: parseWireEvent
+          args:
+            - name: frame
+              type: ClientSseFrame
+          returns: StreamWireEvent | undefined
+    - path: src/lib/stream/sse-frames.ts
+      artifacts:
+        - kind: interface
+          name: ClientSseFrame
+        - kind: attribute
+          name: event
+          of: ClientSseFrame
+          type: string
+        - kind: attribute
+          name: data
+          of: ClientSseFrame
+          type: string
+        - kind: interface
+          name: SseFrameParserOptions
+        - kind: attribute
+          name: maxBufferChars
+          of: SseFrameParserOptions
+          type: number
+        - kind: interface
+          name: SseFrameParser
+        - kind: method
+          name: push
+          of: SseFrameParser
+          args:
+            - name: text
+              type: string
+          returns: ClientSseFrame[]
+        - kind: function
+          name: createSseFrameParser
+          args:
+            - name: options
+              type: SseFrameParserOptions
+              default: '{}'
+          returns: SseFrameParser
+    - path: src/lib/stream/reader.ts
+      artifacts:
+        - kind: function
+          name: readWireEvents
+          args:
+            - name: body
+              type: ReadableStream<Uint8Array>
+            - name: signal
+              type: AbortSignal
+          returns: AsyncGenerator<StreamWireEvent, void, undefined>
+          async: true
+    - path: src/lib/stream/store.ts
+      artifacts:
+        - kind: function
+          name: createStreamChatStore
+          args:
+            - name: config
+              type: StreamChatConfig
+          returns: StreamChatStore
+    - path: src/lib/utils/a11y.ts
+      artifacts:
+        - kind: function
+          name: submitIntent
+          args:
+            - name: event
+              type: SubmitKeyEvent
+          returns: "'send' | 'newline' | 'none'"
+        - kind: function
+          name: isDismissKey
+          args:
+            - name: event
+              type: DismissKeyEvent
+          returns: boolean
+        - kind: function
+          name: focusWhen
+          args:
+            - name: node
+              type: FocusTarget
+            - name: active
+              type: boolean
+          returns: FocusAction
+    - path: src/lib/utils/safe-url.ts
+      artifacts:
+        - kind: function
+          name: safeHref
+          args:
+            - name: value
+              type: unknown
+          returns: string | undefined
+    - path: src/__tests__/unit/headless/harness.ts
+      artifacts:
+        - kind: attribute
+          name: ENDPOINT
+        - kind: attribute
+          name: NOW
+        - kind: function
+          name: frame
+          args:
+            - name: event
+              type: string
+            - name: data
+              type: unknown
+          returns: string
+        - kind: function
+          name: doneData
+          args:
+            - name: over
+              type: Record<string, unknown>
+              default: '{}'
+          returns: Record<string, unknown>
+        - kind: function
+          name: errorData
+          args:
+            - name: over
+              type: Record<string, unknown>
+              default: '{}'
+          returns: Record<string, unknown>
+        - kind: function
+          name: bytes
+          args:
+            - name: text
+              type: string
+          returns: Uint8Array
+        - kind: function
+          name: splitBytes
+          args:
+            - name: data
+              type: Uint8Array
+            - name: sizes
+              type: number[]
+          returns: Uint8Array[]
+        - kind: function
+          name: bodyOfChunks
+          args:
+            - name: chunks
+              type: Array<Uint8Array | string>
+          returns: ReadableStream<Uint8Array>
+        - kind: interface
+          name: ControlledBody
+        - kind: attribute
+          name: body
+          of: ControlledBody
+          type: ReadableStream<Uint8Array>
+        - kind: method
+          name: push
+          of: ControlledBody
+          args:
+            - name: chunk
+              type: Uint8Array | string
+          returns: void
+        - kind: method
+          name: close
+          of: ControlledBody
+          returns: void
+        - kind: method
+          name: fail
+          of: ControlledBody
+          args:
+            - name: reason
+              type: unknown
+          returns: void
+        - kind: attribute
+          name: cancelled
+          of: ControlledBody
+          type: 'Mock<(reason?: unknown) => void>'
+        - kind: function
+          name: controlledBody
+          returns: ControlledBody
+        - kind: function
+          name: sseResponse
+          args:
+            - name: body
+              type: ReadableStream<Uint8Array> | string
+            - name: status
+              default: '200'
+            - name: contentType
+              default: "'text/event-stream; charset=utf-8'"
+          returns: Response
+        - kind: function
+          name: jsonResponse
+          args:
+            - name: body
+              type: unknown
+            - name: status
+              default: '200'
+          returns: Response
+        - kind: function
+          name: tick
+          args:
+            - name: times
+              default: '3'
+          returns: Promise<void>
+          async: true
+        - kind: interface
+          name: Deferred
+          type_parameters:
+            - T
+        - kind: attribute
+          name: promise
+          of: Deferred
+          type: Promise<T>
+        - kind: method
+          name: resolve
+          of: Deferred
+          args:
+            - name: value
+              type: T
+          returns: void
+        - kind: method
+          name: reject
+          of: Deferred
+          args:
+            - name: reason
+              type: unknown
+          returns: void
+        - kind: function
+          name: deferred
+          returns: Deferred<T>
+          type_parameters:
+            - T
+        - kind: type
+          name: FetchMock
+          type: Mock<typeof fetch>
+        - kind: function
+          name: fetchMock
+          returns: FetchMock
+        - kind: function
+          name: sentBody
+          args:
+            - name: mock
+              type: FetchMock
+            - name: callIndex
+              default: '0'
+          returns: Record<string, unknown>
+        - kind: function
+          name: sentSignal
+          args:
+            - name: mock
+              type: FetchMock
+            - name: callIndex
+              default: '0'
+          returns: AbortSignal
+        - kind: interface
+          name: Recorder
+        - kind: attribute
+          name: snapshots
+          of: Recorder
+          type: StreamChatState[]
+        - kind: method
+          name: stop
+          of: Recorder
+          returns: void
+        - kind: function
+          name: record
+          args:
+            - name: store
+              type: StreamChatStore
+          returns: Recorder
+        - kind: function
+          name: firstWithError
+          args:
+            - name: recorder
+              type: Recorder
+          returns: StreamChatState | undefined
+        - kind: function
+          name: lastOf
+          args:
+            - name: recorder
+              type: Recorder
+          returns: StreamChatState
+        - kind: function
+          name: assertConsistent
+          args:
+            - name: state
+              type: StreamChatState
+          returns: string[]
+        - kind: function
+          name: seeded
+          args:
+            - name: seed
+              type: number
+          returns: () => number
+    - path: src/__tests__/unit/headless/render-harness.ts
+      artifacts:
+        - kind: type
+          name: SlotRenderers
+          type: 'Record<string, (props: Record<string, unknown>) => string>'
+        - kind: interface
+          name: SvelteRenderer
+        - kind: method
+          name: render
+          of: SvelteRenderer
+          args:
+            - name: path
+              type: string
+            - name: props
+              type: Record<string, unknown>
+            - name: slots
+              type: SlotRenderers
+          returns: Promise<string>
+        - kind: method
+          name: close
+          of: SvelteRenderer
+          returns: Promise<void>
+        - kind: function
+          name: startSvelteRenderer
+          returns: Promise<SvelteRenderer>
+          async: true
+    - path: src/__tests__/unit/headless/dom-harness.ts
+      artifacts:
+        - kind: interface
+          name: Mounted
+          type_parameters:
+            - T
+        - kind: attribute
+          name: target
+          of: Mounted
+          type: HTMLElement
+        - kind: attribute
+          name: component
+          of: Mounted
+          type: T
+        - kind: method
+          name: destroy
+          of: Mounted
+          returns: void
+        - kind: function
+          name: mount
+          args:
+            - name: component
+              type: Constructor<T>
+            - name: props
+              type: Record<string, unknown>
+              default: '{}'
+          returns: Mounted<T>
+          type_parameters:
+            - 'T extends { $destroy(): void }'
+        - kind: function
+          name: settle
+          args:
+            - name: rounds
+              default: '3'
+          returns: Promise<void>
+          async: true
+        - kind: function
+          name: query
+          args:
+            - name: root
+              type: ParentNode
+            - name: selector
+              type: string
+          returns: T
+          type_parameters:
+            - T extends Element
+        - kind: function
+          name: press
+          args:
+            - name: element
+              type: Element
+            - name: key
+              type: string
+            - name: init
+              type: KeyboardEventInit
+              default: '{}'
+          returns: KeyboardEvent
+        - kind: function
+          name: typeInto
+          args:
+            - name: field
+              type: HTMLTextAreaElement
+            - name: text
+              type: string
+          returns: void
+    - path: src/__tests__/unit/headless/a11y.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: given Enter alone, when the key is classified, then it sends
+        - kind: test_function
+          name: given Shift and Enter, when the key is classified, then it inserts a new line
+        - kind: test_function
+          name: given Enter while an input method composition is active, when the key is classified, then it does nothing
+        - kind: test_function
+          name: given any other key, when the key is classified, then it does nothing
+        - kind: test_function
+          name: given Escape or the legacy Esc, when classified, then it dismisses
+        - kind: test_function
+          name: given Escape during an input method composition or another key, when classified, then it does not dismiss
+        - kind: test_function
+          name: given an active flag at mount, when the action starts, then the node is focused without scrolling once
+        - kind: test_function
+          name: given an inactive flag at mount, when the action starts, then nothing is focused
+        - kind: test_function
+          name: given a flag that changes, when it turns active, then the node is focused once and a repeated active value does not focus again
+        - kind: test_function
+          name: given a destroyed action, when it is destroyed, then it returns without focusing
+        - kind: test_function
+          name: given an https URL or an app-relative path, when checked, then it is returned unchanged
+        - kind: test_function
+          name: given other schemes, protocol-relative or malformed values, when checked, then nothing is returned
+    - path: src/__tests__/unit/headless/components.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: given a closed store, when the widget is rendered, then only a labelled toggle button announcing a collapsed dialog is shown
+        - kind: test_function
+          name: given only an endpoint, when the widget is rendered, then it builds its own store and still shows the toggle
+        - kind: test_function
+          name: given an open store with no messages, when rendered, then a labelled non-modal dialog holds a log region, a polite status region and the labelled input
+        - kind: test_function
+          name: given labels, when rendered, then every visible and accessible string comes from them
+        - kind: test_function
+          name: given a finished reply, when rendered, then the status region holds the reply text once and the log lists both messages
+        - kind: test_function
+          name: given a store in the middle of a reply, when rendered, then the log is busy, the status region stays silent and a stop control appears
+        - kind: test_function
+          name: given a stream that sent meta but no text yet, when rendered, then the loading indicator shows and no empty bubble is drawn, and the first delta replaces it with the bubble
+        - kind: test_function
+          name: given an error, when rendered, then the alert element itself holds the message and the retry button
+        - kind: test_function
+          name: given a human check gate, when rendered with a slot, then a focusable labelled group holds the slot with the gate, failure flag and submit function
+        - kind: test_function
+          name: given no human check gate, when rendered with a human check slot, then the slot is not shown
+        - kind: test_function
+          name: given a remaining count at or under the threshold, when rendered, then the counter shows and the counter slot receives the count
+        - kind: test_function
+          name: given a threshold of 5, when the remaining count is 5, 6 or 0, then 5 and 0 show the counter and 6 hides it
+        - kind: test_function
+          name: given a count of one, when rendered, then the label is singular
+        - kind: test_function
+          name: given a remaining count above the threshold or no count, when rendered, then the counter is hidden unless the threshold is raised
+        - kind: test_function
+          name: given a message slot, when rendered with messages, then each message is passed to the slot
+        - kind: test_function
+          name: given sources and tool slots, when a reply with both is rendered, then the slots receive them in place of the defaults
+        - kind: test_function
+          name: given a user message, when rendered, then the text is escaped and no markdown, sources or tools are shown
+        - kind: test_function
+          name: given an assistant message with markdown, when rendered, then bold and safe links render like the legacy message
+        - kind: test_function
+          name: given a streaming assistant message, when rendered, then it is marked busy and streaming
+        - kind: test_function
+          name: given links with protocol-relative, backslash, script and data targets, when an assistant message is rendered, then none becomes a live href while https and app-relative links still do
+        - kind: test_function
+          name: given an assistant message with no text yet but a tool card, when rendered, then no empty bubble is drawn and the tool card shows
+        - kind: test_function
+          name: given sources, when rendered, then they are a labelled ordered list with safe links only, numbered by marker
+        - kind: test_function
+          name: given tool events, when rendered, then each is a card naming the tool and its outcome in text
+        - kind: test_function
+          name: given no sources or tools, when rendered, then neither region exists
+        - kind: test_function
+          name: given sources and tool slots, when rendered, then they replace the default lists
+        - kind: test_function
+          name: given default props, when rendered, then the textarea and the send button carry accessible names and the send button starts disabled
+        - kind: test_function
+          name: given a busy input, when rendered, then the textarea stays enabled and only the send button is disabled
+        - kind: test_function
+          name: given a disabled input with labels, when rendered, then the textarea is disabled and uses the labels
+        - kind: test_function
+          name: given the stream entry, when its runtime exports are listed, then the store, the parser and the five components exist
+        - kind: test_function
+          name: given package.json, when its exports map is read, then ./stream points at the packaged stream files and every earlier entry stays
+    - path: src/__tests__/unit/headless/frames-and-reader.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: given one complete frame, when it is pushed, then one frame with its event name and data line is returned
+        - kind: test_function
+          name: given LF, CRLF, CR and mixed line endings, when frames are pushed, then each ending terminates lines and frames the same way
+        - kind: test_function
+          name: given comment lines before, between and inside frames, when pushed, then they never produce a frame or change one
+        - kind: test_function
+          name: given several data lines and fields with or without a space, when pushed, then data lines join with a line feed and id and retry fields are ignored
+        - kind: test_function
+          name: given a frame with no data line, when pushed, then nothing is dispatched and the next frame is unaffected
+        - kind: test_function
+          name: given a frame without an event line, when pushed, then it carries the default message name
+        - kind: test_function
+          name: given a frame whose blank line never arrives, when the input ends, then the frame is never returned
+        - kind: test_function
+          name: given a multi-frame text, when it is split at every position, then the frames equal the unsplit parse
+        - kind: test_function
+          name: given a CRLF multi-frame text, when it is split at every position including between CR and LF, then the frames equal the unsplit parse
+        - kind: test_function
+          name: given seeded random chunking of CRLF text, when pushed, then the frames equal the unsplit parse
+        - kind: test_function
+          name: given a frame that never terminates, when more than the buffer cap is pending, then a protocol error is thrown, while many small frames never reach the cap
+        - kind: test_function
+          name: given many short data lines with no blank line, when their total passes the cap, then a protocol error is thrown
+        - kind: test_function
+          name: given signed turns with a negative, fractional or text sequence number or an unknown denial reason, when a done and an error event are parsed, then those entries and that reason are dropped
+        - kind: test_function
+          name: given every event name with a valid payload, when parsed, then each becomes its typed event
+        - kind: test_function
+          name: given an unknown or default event name, when parsed, then it is skipped without an error
+        - kind: test_function
+          name: given invalid JSON or a payload of the wrong shape, when a known event is parsed, then a protocol error is thrown
+        - kind: test_function
+          name: given sources and turns with invalid entries, when a done event is parsed, then only well-formed entries are kept and unknown fields are dropped
+        - kind: test_function
+          name: given the JSON success body, when it is read, then it becomes a done event and anything else gives nothing
+        - kind: test_function
+          name: given a failure body, when it is read, then a code is optional unless required and a success body is never an error
+        - kind: test_function
+          name: given a stream sliced into one-byte chunks, when it is read, then multi-byte text survives and heartbeats are ignored
+        - kind: test_function
+          name: given seeded random byte chunking, when the stream is read, then the events equal the unsliced read
+        - kind: test_function
+          name: given a four-byte character split across chunks, when it is read, then it arrives whole with no replacement character
+        - kind: test_function
+          name: given a stream that ends inside a frame, when it is read, then the unfinished frame is not yielded and the read completes
+        - kind: test_function
+          name: given an unknown event between known ones, when it is read, then it is skipped
+        - kind: test_function
+          name: given a frame with invalid JSON, when it is read, then a protocol error is thrown and the stream is cancelled
+        - kind: test_function
+          name: given a consumer that stops early, when the generator is closed, then the stream is cancelled once
+        - kind: test_function
+          name: given a pending read, when the signal aborts, then the read ends at once and the stream is cancelled
+        - kind: test_function
+          name: given a signal that is already aborted, when a read starts, then nothing is read and the stream is cancelled
+        - kind: test_function
+          name: given a body that fails mid-stream, when it is read, then the failure surfaces as is after the events before it
+    - path: src/__tests__/unit/headless/legacy-components.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: given a user message, when ChatMessage is rendered, then the content is escaped plain text in the user bubble
+        - kind: test_function
+          name: given an assistant message with markdown, when ChatMessage is rendered, then bold and safe links become elements and an unsafe link becomes plain text
+        - kind: test_function
+          name: given no props, when ChatInput is rendered, then the labelled textarea and the disabled send button appear
+        - kind: test_function
+          name: given a disabled input with a custom placeholder and class, when ChatInput is rendered, then they reach the textarea and the form
+        - kind: test_function
+          name: given a closed widget, when ChatWidget is rendered, then only the labelled toggle button is shown
+        - kind: test_function
+          name: given a toggle slot, when ChatWidget is rendered closed, then the slot receives isOpen, toggle, open and close
+    - path: src/__tests__/unit/headless/legacy-widget.dom.test.ts
+      artifacts:
+        - kind: test_function
+          name: given an open widget, when a message is sent and answered, then the log scrolls to the bottom 50 ms after each of the two store updates and never before or again
+        - kind: test_function
+          name: given a closed widget with no messages, when time passes, then nothing scrolls and the toggle opens and closes the panel
+    - path: src/__tests__/unit/headless/lint-and-format.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: given the component directory, when it is linted with no warnings allowed, then it is clean
+        - kind: test_function
+          name: given a component with an unkeyed each block, when it is linted, then the run fails on svelte/require-each-key
+        - kind: test_function
+          name: given the six formerly ignored sources, when prettier resolves each, then none is ignored and every one passes the format check
+    - path: src/__tests__/unit/headless/store-flow.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: given a new store, when its state is read, then it is closed, idle, empty and carries no error, gate, counter or announcement
+        - kind: test_function
+          name: given a store, when open, close and toggle are called, then only isOpen changes
+        - kind: test_function
+          name: given a blank message, when sendMessage is called, then nothing is added and no request is made
+        - kind: test_function
+          name: given a message, when it is sent, then one POST asks for an event stream with the trimmed message, an empty history and an abort signal
+        - kind: test_function
+          name: given a pending request, when a message is sent, then the user message shows and the phase is connecting until the first event
+        - kind: test_function
+          name: given meta, deltas, a tool, sources and done, when they arrive, then each snapshot shows its piece and done replaces the streamed text with the authoritative message
+        - kind: test_function
+          name: given a done that differs from the streamed deltas, when it arrives, then the delta text is dropped for the done message even when the deltas were longer
+        - kind: test_function
+          name: given a done with no deltas or other events before it, when it arrives, then the assistant message is created from it
+        - kind: test_function
+          name: given sources before done and a done without sources, when it arrives, then the done is authoritative and the message keeps no sources
+        - kind: test_function
+          name: given unknown events and heartbeat comments between frames, when they arrive, then they are skipped and the answer completes
+        - kind: test_function
+          name: given a server that ignores the event-stream request and replies with the JSON success body, when it arrives, then the answer is shown as a completed message
+        - kind: test_function
+          name: given no session, when a second message is sent, then the history is the earlier role and content pairs without the new message
+        - kind: test_function
+          name: given a session token and signed turns, when later messages are sent, then each request carries the token and the accumulated signed turns and never the plain history
+        - kind: test_function
+          name: given more signed turns than the cap, when the next message is sent, then only the newest turns are sent
+        - kind: test_function
+          name: given a failure that carries a session token, when the next message is sent, then the token is sent and a failed turn adds no signed turns
+        - kind: test_function
+          name: given a session and signed turns, when the conversation is cleared, then the token stays and the next history is empty
+        - kind: test_function
+          name: given a history cap, when more messages exist, then only the newest plain messages are sent
+        - kind: test_function
+          name: given meta, done and error values, when they arrive, then the latest reported remaining count wins and an absent value keeps the previous one
+        - kind: test_function
+          name: given a first-event failure of every code as JSON, when each arrives, then the error and its gate are set together and the user message stays
+        - kind: test_function
+          name: given an access denial with a reason and a retry delay, when it arrives, then the gate carries the reason and an absolute retry time from the injected clock
+        - kind: test_function
+          name: given a failed human check, when it arrives, then the gate is marked failed and a flagged reply is marked flagged
+        - kind: test_function
+          name: given a failure with no text, an unknown code or an override, when it arrives, then the wording comes from the overrides or the generic fallback and an unknown code becomes SEND_FAILED
+        - kind: test_function
+          name: given a network failure, a non-JSON reply or an event stream with no body, when each arrives, then SEND_FAILED is set with the default or overridden wording and nothing is logged
+        - kind: test_function
+          name: given an error event after deltas, when it arrives, then the partial answer is removed and the error and gate are set in one snapshot
+        - kind: test_function
+          name: given a stream that closes without done or error, when it ends, then STREAM_INTERRUPTED is set, the partial answer is removed and a retry is possible
+        - kind: test_function
+          name: given a stream with no events at all or a terminal frame missing its blank line, when it ends, then STREAM_INTERRUPTED is set
+        - kind: test_function
+          name: given a read that fails mid-stream, when it fails, then STREAM_INTERRUPTED is set and the partial answer is removed
+        - kind: test_function
+          name: given a malformed frame, when it arrives, then SEND_FAILED is set and the stream is cancelled
+        - kind: test_function
+          name: given an error, when the next message is sent, then the error and gate clear before the reply and clearError clears them on demand
+        - kind: test_function
+          name: given a human check gate, when a proof is submitted, then the same message is sent again once with the proof, the proof is dropped after the session starts and no user message is duplicated
+        - kind: test_function
+          name: given a failed proof, when the server rejects it, then the gate is marked failed and the proof is not sent again until a new one is submitted
+        - kind: test_function
+          name: given an empty proof, when it is submitted, then nothing is sent
+        - kind: test_function
+          name: given a proof submitted with nothing pending, when the next message is sent, then it carries the proof
+        - kind: test_function
+          name: given a failed send, when retry is called, then the same message is sent again without a duplicate and without itself in the history
+        - kind: test_function
+          name: given nothing to retry, when retry is called, then no request is made
+        - kind: test_function
+          name: given a meta event with a session token and then a cut stream, when the next message is sent, then the token is sent with an empty signed history
+        - kind: test_function
+          name: given a failure body whose status field disagrees with the HTTP status, when it arrives, then the HTTP status wins
+        - kind: test_function
+          name: given an event stream answered with a non-200 status, when it arrives, then it is SEND_FAILED and its body is not read as events
+        - kind: test_function
+          name: given a denial without a retry delay, when it arrives, then neither the error nor the gate carries a retry time
+        - kind: test_function
+          name: given the default caps, when many exchanges happen, then plain history keeps the newest 20 messages
+        - kind: test_function
+          name: given the default caps and a session, when many exchanges happen, then the signed history keeps the newest 20 turns
+        - kind: test_function
+          name: given a proof sent to a server that answers with no session token, when the next message is sent, then the one-time proof is not sent again
+        - kind: test_function
+          name: given a held session token, when a human proof is submitted and a message is sent, then the proof is not sent
+        - kind: test_function
+          name: given a fetch that rejects with an AbortError when its signal aborts, when the request is cancelled while connecting, then no error is set
+        - kind: test_function
+          name: given turns that arrive without a session token, when a token and later turns arrive, then only the turns signed under the token are sent
+    - path: src/__tests__/unit/headless/store-matrix.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: given a streaming reply, when a new message is sent, then the first request is aborted and its stream cancelled, its partial answer is removed and only the new reply is shown
+        - kind: test_function
+          name: given two sends in the same tick, when both run, then the first is superseded before its reply and exactly one assistant message results
+        - kind: test_function
+          name: given a stale response, when the first fetch resolves after a newer send began, then its body is cancelled and nothing from it reaches the state
+        - kind: test_function
+          name: given a stale failure, when the first fetch rejects after a newer send began, then no error is set
+        - kind: test_function
+          name: given a stale terminal frame, when the first stream emits done after supersession, then the turn, token and counter of the first run are ignored
+        - kind: test_function
+          name: given a streaming reply, when cancel is called, then the request aborts, the stream is cancelled, the partial answer is removed and the store is idle with no error
+        - kind: test_function
+          name: given a request still waiting for headers, when cancel is called, then it aborts, a late response is cancelled and the message can be retried once
+        - kind: test_function
+          name: given an idle store, when cancel is called, then no subscriber is notified
+        - kind: test_function
+          name: given a streaming reply, when destroy is called, then the request aborts, no later update reaches subscribers and every action becomes a no-op
+        - kind: test_function
+          name: given a clear during a reply, when clearMessages is called, then the request is aborted and the late reply never reappears
+        - kind: test_function
+          name: given a subscriber that cancels on the first delta, when the reply streams, then the store settles idle and no later delta is applied
+        - kind: test_function
+          name: given a subscriber that sends again when it sees the done snapshot, when the first reply completes, then the second exchange runs and both answers are kept in order
+        - kind: test_function
+          name: given a subscriber that sends again while the first send is still connecting, when the first send starts, then only the newer request is issued
+        - kind: test_function
+          name: given a subscriber that unsubscribes mid-stream, when the reply completes, then the store still finishes and other subscribers see every state
+        - kind: test_function
+          name: given deltas spread over chunks of every size, when they arrive in order, then the text is the concatenation in order
+        - kind: test_function
+          name: given a duplicated done frame and frames after it, when they arrive in one chunk, then the turn is applied once and the later frames are ignored
+        - kind: test_function
+          name: given nothing after an error frame, when later frames follow it in one chunk, then only the error applies
+        - kind: test_function
+          name: given a request in flight, when retry or submitHumanProof is called, then no second request starts
+        - kind: test_function
+          name: given a full exchange under fake timers, when it completes without advancing time, then the store needed no timer
+        - kind: test_function
+          name: given a completed exchange, when every snapshot is checked, then the done snapshot carries the final text, counter, session, announcement and idle phase together
+        - kind: test_function
+          name: given seeded random exchanges with random chunking, cancels, new sends and closed streams, when every snapshot is checked, then each is consistent and every assistant message is a final answer
+    - path: src/__tests__/unit/headless/store-roundtrip.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: given a streamed answer with a tool, sources and a limiter, when it is sent, then the store shows the streamed pieces and ends with the reply, sources, tools and counter
+        - kind: test_function
+          name: given a human check, when the first send is refused and a proof is submitted, then the same message succeeds and later turns continue the signed chain without another proof
+        - kind: test_function
+          name: given a limiter that refuses, when a message is sent, then the rate-limit gate carries the retry delay, the absolute retry time and the counter
+        - kind: test_function
+          name: given a provider that fails after the first delta, when the pipeline reports the error, then the partial text is removed and the redacted error shows with its gate
+        - kind: test_function
+          name: given an answer that is still streaming, when the store is cancelled, then the provider signal aborts and the store is idle
+        - kind: test_function
+          name: given a handler without generateStream, when a message is sent, then the one-delta fallback still completes through the same store
+        - kind: test_function
+          name: given a legacy JSON-only chat endpoint, when a message is sent, then the store reads its JSON body and reports its failures with the HTTP status
+    - path: src/__tests__/unit/headless/widget.dom.test.ts
+      artifacts:
+        - kind: test_function
+          name: given a closed widget, when the toggle is clicked, then the panel opens, the toggle is gone and the input has focus
+        - kind: test_function
+          name: given a widget that never opened, when it mounts closed, then the toggle does not steal focus
+        - kind: test_function
+          name: given an open widget, when the header close button is clicked, then the panel closes and focus returns to the toggle
+        - kind: test_function
+          name: given an open widget, when Escape is pressed inside the panel, then it closes and focus returns to the toggle
+        - kind: test_function
+          name: given an open widget, when Escape is pressed outside the panel or during composition, then it stays open
+        - kind: test_function
+          name: given a human check gate, when it appears, then focus moves to the labelled group and the slot content is inside it
+        - kind: test_function
+          name: given a gate that clears, when the proof is accepted, then the group is removed
+        - kind: test_function
+          name: given typed text, when Enter is pressed, then the message is sent trimmed and the field clears
+        - kind: test_function
+          name: given typed text, when Shift+Enter, an IME Enter or Enter on blank text is pressed, then nothing is sent and the default is kept
+        - kind: test_function
+          name: given typed text, when the labelled send button is clicked, then the message is sent
+        - kind: test_function
+          name: given a reply in progress, when the stop button is clicked, then the request aborts and the controls reset
+        - kind: test_function
+          name: given a failed send, when the retry button inside the alert is clicked, then the same message is sent again
+        - kind: test_function
+          name: given a standalone input, when it is disabled or busy, then a disabled field ignores Enter and a busy one keeps the field enabled but never sends
+        - kind: test_function
+          name: given a standalone input with focusOnMount and an exported focus, when mounted, then it takes focus and focus() restores it
+        - kind: test_function
+          name: given no messages, when the panel opens, then the welcome shows and it disappears once a message exists
+        - kind: test_function
+          name: given a finished reply, when it completes, then the polite status region holds it and the log is not busy
+        - kind: test_function
+          name: given an error, when it shows, then the status region stays silent and the alert holds the message and its retry button
+        - kind: test_function
+          name: given label overrides, when the widget renders closed and open, then every accessible name comes from them
+        - kind: test_function
+          name: given a widget with only an endpoint, when it is destroyed, then its own store is destroyed and a widget given a store leaves it alive
+        - kind: test_function
+          name: given a widget that owns its store, when it is destroyed mid-reply, then the request aborts, while a widget given a store leaves that store running
+        - kind: test_function
+          name: given neither a store nor an endpoint, when the widget is created, then it throws a clear error
+        - kind: test_function
+          name: given toggle, header and welcome slots, when closed and opened, then each replaces its default and receives working actions
+        - kind: test_function
+          name: given loading and input slots, when a message is sent from the slot, then loading shows and the cancel action works
+        - kind: test_function
+          name: given an error slot, when a send fails, then it receives the error with working retry and dismiss
+        - kind: test_function
+          name: given a messages slot, when a reply arrives, then it receives the messages and loading flag in place of the default list
+  scope:
+    - path: src/lib/stream/types.ts
+      reason: Type-only module (store state, config, actions, labels); no runtime code, checked by svelte-check and imported by every stream test.
+    - path: src/lib/stream/labels.ts
+      reason: Default English labels and resolveLabels; exercised through the component markup tests (defaults and overrides).
+    - path: src/lib/stream/index.ts
+      reason: 'New ./stream entry barrel: re-exports the store, the five components, labels, a11y helpers and types; its runtime names are pinned by components.unit.test.ts.'
+    - path: src/lib/components/StreamChatWidget.svelte
+      reason: New headless Svelte 4 component, covered by server-side render tests in components.unit.test.ts and by svelte-check.
+    - path: src/lib/components/StreamChatMessage.svelte
+      reason: New headless Svelte 4 component, covered by server-side render tests in components.unit.test.ts and by svelte-check.
+    - path: src/lib/components/StreamChatInput.svelte
+      reason: New headless Svelte 4 component, covered by server-side render tests in components.unit.test.ts and by svelte-check.
+    - path: src/lib/components/StreamChatSources.svelte
+      reason: New headless Svelte 4 component, covered by server-side render tests in components.unit.test.ts and by svelte-check.
+    - path: src/lib/components/StreamChatToolCards.svelte
+      reason: New headless Svelte 4 component, covered by server-side render tests in components.unit.test.ts and by svelte-check.
+    - path: src/lib/components/ChatInput.svelte
+      reason: Prettier format only (formerly ignored); markup pinned by legacy-components.unit.test.ts.
+    - path: src/lib/components/ChatMessage.svelte
+      reason: Prettier format plus a keyed each block (index key, same output) so it lints clean; markup pinned by legacy-components.unit.test.ts.
+    - path: src/lib/components/ChatWidget.svelte
+      reason: Prettier format plus the scroll helper takes the element as an argument so svelte/infinite-reactive-loop is satisfied; same 50 ms scroll; closed markup pinned by legacy-components.unit.test.ts.
+    - path: src/lib/server/groq.ts
+      reason: Prettier format only (formerly in .prettierignore); no behaviour change, pinned by the existing characterization and security tests.
+    - path: src/lib/server/prompt-builder.ts
+      reason: Prettier format only (formerly in .prettierignore); no behaviour change, pinned by the existing characterization and security tests.
+    - path: src/lib/server/rate-limit.ts
+      reason: Prettier format only (formerly in .prettierignore); no behaviour change, pinned by the existing characterization and security tests.
+    - path: src/routes/api/demo-chat/+server.ts
+      reason: 'Demo backend for the headless widget: createSvelteKitChatHandler with a fake streaming generator, human check and in-memory limiter; checked by lint and svelte-check, not packaged.'
+    - path: src/routes/demo/+page.svelte
+      reason: Demo route showing the widget with a human-check slot, tool cards, sources and the counter; not packaged.
+    - path: package.json
+      reason: Adds the ./stream export entry (pinned by components.unit.test.ts) and the devDependency jsdom 26.1.0, pinned exactly; no runtime or peer change.
+    - path: pnpm-lock.yaml
+      reason: Lockfile update for the pinned jsdom devDependency.
+    - path: vitest.config.ts
+      reason: 'Two vitest projects: node for every existing test (unchanged environment) and dom (jsdom plus the svelte plugin) for files named *.dom.test.ts only.'
+    - path: src/__tests__/unit/headless/fixtures/SlotsFixture.svelte
+      reason: Test fixture that fills the toggle, header, welcome, loading, error and input slots of the widget; mounted by widget.dom.test.ts.
+    - path: src/__tests__/unit/headless/fixtures/MessagesSlotFixture.svelte
+      reason: Test fixture that fills the messages slot of the widget; mounted by widget.dom.test.ts.
+    - path: eslint.config.js
+      reason: Removes the F1 directory override for src/lib/components; svelte/no-navigation-without-resolve ignores links project-wide because rendered links are app paths and https URLs the package cannot resolve; pinned by lint-and-format.unit.test.ts.
+    - path: .prettierignore
+      reason: Removes the six pre-MAID entries; pinned by lint-and-format.unit.test.ts through prettier --file-info.
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: Logs the C6-6 decisions at closeout.
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: C6-6 tracker line at closeout.
+    - path: dist/components/ChatInput.svelte
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/components/ChatMessage.svelte
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/components/ChatWidget.svelte
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/components/StreamChatInput.svelte
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/components/StreamChatInput.svelte.d.ts
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/components/StreamChatMessage.svelte
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/components/StreamChatMessage.svelte.d.ts
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/components/StreamChatSources.svelte
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/components/StreamChatSources.svelte.d.ts
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/components/StreamChatToolCards.svelte
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/components/StreamChatToolCards.svelte.d.ts
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/components/StreamChatWidget.svelte
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/components/StreamChatWidget.svelte.d.ts
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/stream/index.d.ts
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/stream/index.js
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/stream/labels.d.ts
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/stream/labels.js
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/stream/reader.d.ts
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/stream/reader.js
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/stream/sse-frames.d.ts
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/stream/sse-frames.js
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/stream/store.d.ts
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/stream/store.js
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/stream/types.d.ts
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/stream/types.js
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/stream/wire.d.ts
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/stream/wire.js
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/utils/a11y.d.ts
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/utils/a11y.js
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/utils/safe-url.d.ts
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+    - path: dist/utils/safe-url.js
+      reason: Regenerated by pnpm package; committed because GitHub installs use committed dist.
+  read:
+    - src/lib/sveltekit/sse.ts
+    - src/lib/sveltekit/handler.ts
+    - src/lib/core/types.ts
+    - src/lib/core/run.ts
+    - src/lib/stores/chatStore.ts
+    - src/lib/utils/markdown.ts
+    - src/lib/components/ChatWidget.svelte
+    - src/__tests__/unit/characterization/client.unit.test.ts
+    - docs/plans/v1-rag/decisions-log.md
+acceptance:
+  tests:
+    - &id001
+      - npx
+      - vitest
+      - run
+      - src/__tests__/unit/headless/a11y.unit.test.ts
+      - src/__tests__/unit/headless/components.unit.test.ts
+      - src/__tests__/unit/headless/frames-and-reader.unit.test.ts
+      - src/__tests__/unit/headless/legacy-components.unit.test.ts
+      - src/__tests__/unit/headless/legacy-widget.dom.test.ts
+      - src/__tests__/unit/headless/lint-and-format.unit.test.ts
+      - src/__tests__/unit/headless/store-flow.unit.test.ts
+      - src/__tests__/unit/headless/store-matrix.unit.test.ts
+      - src/__tests__/unit/headless/store-roundtrip.unit.test.ts
+      - src/__tests__/unit/headless/widget.dom.test.ts
+      - src/__tests__/unit/characterization/client.unit.test.ts
+      - src/__tests__/unit/characterization/exports.unit.test.ts
+      - src/__tests__/unit/config/maid-bootstrap.unit.test.ts
+      - src/__tests__/unit/core/public-exports.unit.test.ts
+validate:
+  - *id001
+  - - pnpm
+    - lint
+  - - pnpm
+    - check
+  - - pnpm
+    - package
+  - - pnpm
+    - format:check
+  - - ./scripts/maid
+    - validate
+    - manifests/drafts/v1-rag.epic.yaml
+    - --mode
+    - schema
+    - --quiet
+created: '2026-12-19T17:50:28Z'
+
+outcome:
+  status: completed
+  completed_at: '2026-12-20T03:00:00Z'
+  summary: >
+    A new ./stream package entry gives apps a headless client for the C6-5 SSE wire. createStreamChatStore (the legacy createChatStore is untouched) sends POST with Accept text/event-stream and reads meta, delta, tool, sources, done and error frames through an incremental frame parser (LF, CRLF, CR, comments, split UTF-8, pending cap), a reader that races each read against the abort signal, and a wire validator. State is one atomic snapshot (messages with sources and tool cards, phase, gate kind, error with retryAt, counter, announcement, canRetry, hasSession). done.message replaces the streamed text; error, a cut stream, a bad frame, cancel and a newer send remove the partial answer; one run at a time with every event of a superseded run ignored; signed turns accumulate and replace plain history once a token is held; a one-time human proof is dropped on any server answer. Five headless Svelte 4 components (widget, message, input, sources, tool cards) expose toggle, header, messages, welcome, message, sources, tools, loading, error, human-check, input and counter slots with a dialog, a log region, a separate polite status region, an alert, focus management, Escape and IME-safe Enter; links from message text go through safeHref. A demo route /demo with /api/demo-chat was run live. The F1 lint override and the six pre-MAID prettier ignores are removed (the files are formatted and lint-clean; one recorded rule option, svelte/no-navigation-without-resolve ignoreLinks). vitest.config.ts now has node and dom (jsdom 26.1.0, pinned, devDependency only) projects.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: blocking,
+        summary: 'Plan review round 1 (Sonnet 5.5, owner override of the Opus review routing) BLOCKED on 5 items: widget behaviour wiring had no test (resolved by adding a jsdom dom vitest project and 26 DOM tests), the legacy ChatWidget script change was unpinned (pinned under fake timers), the counter boundary (5 shown, 6 hidden, 0), the greedy alert assertion, and error atomicity plus the meta token cases. Round 2 (delta) approved.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: blocking,
+        summary: 'Implementation review round 1 BLOCKED on one locked-acceptance item: a one-time humanProof was replayed when a done arrived without a session token. Fixed (complete() clears it) with a test and a killed mutant, in the same revise as two advisories: message links now go through safeHref, and no empty bubble is drawn between meta and the first delta (loading indicator shown instead). Round 2 (delta) approved.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Mutation pass 1 on the stream code: 32 mutants, 24 killed, 8 survived. Six survivors became killers through the first revise tests (nested re-entrant send while connecting, done.turns without a token, parser pending cap counting data lines, seq validation, unknown denial reason, own-store destroy). Two stayed: the humanProof clear inside setSession (unobservable because the proof is never sent while a token is held; the line was removed) and the .slice(-maxSignedTurns) in complete(), which is redundant with the same slice in historyFor (equivalent, kept as a memory bound). Widget mutation pass: 9 of 9 killed (human-check focus, toggle focus restore, dismiss key, status versus alert, stop, retry, submitIntent, focus on open, counter). After the second revise: humanProof clear in complete, safeHref condition, empty-bubble guard and the waiting indicator condition were each killed; two redundant conditions were simplified away.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'src/routes/api/demo-chat/+server.ts hard-codes the signing secret demo-only-signing-secret and the human proof demo-human, and nothing in the file marks it dev-only. It is not packaged (src/routes is outside svelte-package), but C9 must document it as a demo-only route, not for production.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'manifests/maid-bootstrap.manifest.yaml still describes vitest.config.ts as "unit tests under src/__tests__, $lib alias, no SvelteKit plugin"; C6-6 edited the file (node and dom projects, the svelte plugin in the dom project only). The stale reason is left for a reconciliation child.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'The legacy ChatWidget scrolls twice (50 ms after each of the two store updates of one exchange), as HEAD did (measured on a copy of the HEAD file before the edit and pinned as [777, 777]); the review wording "exactly once" did not match HEAD. There is no markup golden for the open legacy-widget panel (only the closed render and the DOM scroll and toggle test). A legitimately empty done message (done.message empty) draws no bubble by design.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Plan lock revision is 4: the promote migration counts as the first entry and two real plan revises were used (budget spent). The handoff wrapper scripts/maid-child-handoff does not exist in this repo; the maid verify handoff command is used. Escape closes the panel only when focus is inside it (the legacy widget closed on Escape anywhere).'
+      }
+  validation:
+    - {
+        command: [npx, vitest, run, '(manifest validate list, 14 files)'],
+        status: passed,
+        summary: '14 files, 225 tests passed (37 s alone; 93 s once at load 14 with maid-bootstrap and lint-and-format spawning eslint and prettier)'
+      }
+    - {
+        command: [npx, vitest, run, 'src/__tests__/unit/headless'],
+        status: passed,
+        summary: 'red on the reverted tree: 8 test files failed and 2 passed (3 of 11 tests failed at test level, the rest failed on import); the lock red_evidence is true'
+      }
+    - { command: [pnpm, 'quality:changed'], status: passed, summary: 'format and lint clean' }
+    - { command: [pnpm, lint], status: passed, summary: 'eslint . clean (15 s)' }
+    - { command: [pnpm, check], status: passed, summary: '572 files, 0 errors, 0 warnings (21 s)' }
+    - {
+        command: [pnpm, package],
+        status: passed,
+        summary: 'dist regenerated (12 s); dist/server, core and index unchanged'
+      }
+    - {
+        command: [pnpm, 'format:check'],
+        status: passed,
+        summary: 'all matched files use Prettier code style'
+      }
+    - {
+        command:
+          [./scripts/maid, validate, manifests/headless-ui.manifest.yaml, --mode, implementation],
+        status: passed,
+        summary: 'PASS (20 s)'
+      }
+    - {
+        command: [vite, dev, --port, '5199'],
+        status: passed,
+        summary: 'demo run live and stopped by trap: /demo SSR toggle, 403 HUMAN_CHECK_REQUIRED JSON without proof, meta then tool then word-by-word delta frames with proof'
+      }

@@ -15,9 +15,7 @@ export function buildSystemPrompt(kb: KnowledgeBase): string {
 	const sections: string[] = [];
 
 	// Introduction
-	sections.push(
-		`You are a friendly support assistant for ${kb.name}. ${kb.description}`
-	);
+	sections.push(`You are a friendly support assistant for ${kb.name}. ${kb.description}`);
 	sections.push(
 		'The user is ALREADY ON the website, so never say "visit our website" - instead, give them direct links to pages.'
 	);

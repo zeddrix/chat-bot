@@ -12,11 +12,12 @@ $: isLoading = $store.isLoading;
 $: error = $store.error;
 $: remaining = $store.remaining;
 let messagesContainer;
-$: if ($store.messages.length && messagesContainer) {
+function scrollToBottom(container) {
   setTimeout(() => {
-    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    container.scrollTop = container.scrollHeight;
   }, 50);
 }
+$: if ($store.messages.length && messagesContainer) scrollToBottom(messagesContainer);
 function handleSend(event) {
   store.sendMessage(event.detail);
 }
@@ -67,18 +68,8 @@ onMount(() => {
 <div class="chat-widget {className}">
 	<!-- Toggle Button (shown when chat is closed) -->
 	{#if !isOpen}
-		<slot
-			name="toggle"
-			{isOpen}
-			toggle="{handleToggle}"
-			open="{store.open}"
-			close="{store.close}"
-		>
-			<button
-				class="chat-widget-toggle"
-				on:click="{handleToggle}"
-				aria-label="Open chat"
-			>
+		<slot name="toggle" {isOpen} toggle={handleToggle} open={store.open} close={store.close}>
+			<button class="chat-widget-toggle" on:click={handleToggle} aria-label="Open chat">
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					viewBox="0 0 24 24"
@@ -99,18 +90,10 @@ onMount(() => {
 	{#if isOpen}
 		<div class="chat-widget-panel">
 			<!-- Header -->
-			<slot
-				name="header"
-				{isOpen}
-				close="{store.close}"
-			>
+			<slot name="header" {isOpen} close={store.close}>
 				<div class="chat-widget-header">
 					<span class="chat-widget-header-title">Support Chat</span>
-					<button
-						class="chat-widget-header-close"
-						on:click="{handleClose}"
-						aria-label="Close chat"
-					>
+					<button class="chat-widget-header-close" on:click={handleClose} aria-label="Close chat">
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
 							viewBox="0 0 24 24"
@@ -129,12 +112,8 @@ onMount(() => {
 			</slot>
 
 			<!-- Messages Container -->
-			<div bind:this="{messagesContainer}" class="chat-widget-messages">
-				<slot
-					name="messages"
-					{messages}
-					{isLoading}
-				>
+			<div bind:this={messagesContainer} class="chat-widget-messages">
+				<slot name="messages" {messages} {isLoading}>
 					{#if messages.length === 0}
 						<slot name="welcome">
 							<div class="chat-widget-welcome">
@@ -170,12 +149,8 @@ onMount(() => {
 			</div>
 
 			<!-- Input -->
-			<slot
-				name="input"
-				{isLoading}
-				send="{store.sendMessage}"
-			>
-				<ChatInput disabled="{isLoading}" on:send="{handleSend}" />
+			<slot name="input" {isLoading} send={store.sendMessage}>
+				<ChatInput disabled={isLoading} on:send={handleSend} />
 			</slot>
 
 			<!-- Footer (optional - e.g., remaining messages) -->

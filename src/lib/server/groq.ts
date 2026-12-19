@@ -43,12 +43,7 @@ export async function sendToGroq(
 	messages: GroqMessage[],
 	config: GroqConfig
 ): Promise<GroqResponse> {
-	const {
-		apiKey,
-		model = 'llama-3.3-70b-versatile',
-		temperature = 0.7,
-		maxTokens = 500
-	} = config;
+	const { apiKey, model = 'llama-3.3-70b-versatile', temperature = 0.7, maxTokens = 500 } = config;
 
 	try {
 		const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {

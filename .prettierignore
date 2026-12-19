@@ -5,14 +5,6 @@ pnpm-lock.yaml
 .maid/
 .claude/skills/maid-*
 
-# Pre-MAID sources not yet Prettier-formatted; a child that edits one removes it here and formats it
-src/lib/components/ChatInput.svelte
-src/lib/components/ChatMessage.svelte
-src/lib/components/ChatWidget.svelte
-src/lib/server/groq.ts
-src/lib/server/prompt-builder.ts
-src/lib/server/rate-limit.ts
-
 # Owner and epic documents formatted by their own children (README in C9)
 README.md
 docs/plans/

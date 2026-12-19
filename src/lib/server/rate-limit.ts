@@ -22,10 +22,7 @@ const DEFAULT_CONFIG: Required<RateLimitConfig> = {
  * @param config - Rate limit configuration
  * @returns Rate limiter functions
  */
-export function createSupabaseRateLimiter(
-	supabase: SupabaseClient,
-	config: RateLimitConfig = {}
-) {
+export function createSupabaseRateLimiter(supabase: SupabaseClient, config: RateLimitConfig = {}) {
 	const mergedConfig: Required<RateLimitConfig> = { ...DEFAULT_CONFIG, ...config };
 
 	/**

@@ -24,11 +24,11 @@ function handleKeydown(event) {
 	Dispatches 'send' event with message content
 	Consumer provides all styling via class prop and CSS
 -->
-<form class="chat-input {className}" on:submit="{handleSubmit}">
+<form class="chat-input {className}" on:submit={handleSubmit}>
 	<textarea
 		class="chat-input-textarea"
-		bind:value="{inputValue}"
-		on:keydown="{handleKeydown}"
+		bind:value={inputValue}
+		on:keydown={handleKeydown}
 		{placeholder}
 		{disabled}
 		rows="1"
@@ -37,7 +37,7 @@ function handleKeydown(event) {
 	<button
 		type="submit"
 		class="chat-input-button"
-		disabled="{disabled || !inputValue.trim()}"
+		disabled={disabled || !inputValue.trim()}
 		aria-label="Send message"
 	>
 		<slot name="send-icon">
