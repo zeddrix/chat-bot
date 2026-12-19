@@ -33,6 +33,10 @@
 			"types": "./dist/tools/index.d.ts",
 			"default": "./dist/tools/index.js"
 		},
+		"./limiters": {
+			"types": "./dist/limiters/index.d.ts",
+			"default": "./dist/limiters/index.js"
+		},
 		"./sveltekit": {
 			"types": "./dist/sveltekit/index.d.ts",
 			"default": "./dist/sveltekit/index.js"

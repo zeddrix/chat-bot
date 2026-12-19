@@ -55,7 +55,10 @@ export function createChatHandler(config: ChatHandlerConfig): RequestHandler {
 			const limiter = limiterClient(ctx);
 			if (!limiter || !ctx.userId) return { allowed: true };
 			const result = await limiter.checkRateLimit(ctx.userId);
-			return { allowed: result.allowed, remaining: result.remainingHour };
+			const known = Number.isFinite(result.remainingHour);
+			return known
+				? { allowed: result.allowed, remaining: result.remainingHour }
+				: { allowed: result.allowed };
 		}
 	};
 

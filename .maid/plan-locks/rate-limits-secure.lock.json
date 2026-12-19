@@ -1,0 +1,1787 @@
+{
+  "manifest_path": "manifests/rate-limits-secure.manifest.yaml",
+  "manifest_hash": "sha256-contract:39a5d7ef4d576943530035d3defc78cc501072e43368bbcdbd9efdb6f3ae2fe4",
+  "test_hashes": {
+    "src/__tests__/unit/limiters/key.unit.test.ts": "sha256:5772f6b2955a9db27c10c4cbb1177af622510d569be2404581235b24b130c662",
+    "src/__tests__/unit/limiters/memory.unit.test.ts": "sha256:80ed0898fbde2a382ce98521e5b5114353b3f82726ee69b5a0c9c92e5b877f00",
+    "src/__tests__/unit/limiters/supabase.unit.test.ts": "sha256:80c7ef70fb79e92b730f429b458bb5a86777d0beb9cd6dce68d94ffd37e85b4c",
+    "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts": "sha256:a4e601bb46328ef66cfcde0a1493e8e31d0d80c24ff35e1059d4e1af6ead2361",
+    "src/__tests__/unit/limiters/scratch-guard.unit.test.ts": "sha256:24c013453094187c7c12c5439c8f2ccff5bcc2c429fee96ce2e7c56867cc4d19",
+    "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts": "sha256:fcf6a618270ce1bbcc3e633fc1e296337651279b1c90dde8b0a49b6dafc398b6",
+    "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts": "sha256:6dec36d87da7dc03319f32b00dd877455e6c2d45c4d88e65b8087154748c6b1c",
+    "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts": "sha256:9fb6a6cb900ed5ba1ce5a012b7b4735ce96ff61826f6d7714c58cb6f4d408567",
+    "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+    "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+    "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+    "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+    "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036",
+    "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+    "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+    "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+    "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+    "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+    "src/__tests__/unit/headless/components.unit.test.ts": "sha256:1f4fe564c81b61750116325f5b689996005b6d0d75591bcf6958e7504ff5e7cb"
+  },
+  "created_at": "2026-12-19T19:28:32.895787+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:50b18a2af2c32cdd9e073a92c258ba2d893f8e38137d6f23ff97a819982f0811",
+      "prior_test_hashes": {
+        "src/__tests__/unit/limiters/key.unit.test.ts": "sha256:5772f6b2955a9db27c10c4cbb1177af622510d569be2404581235b24b130c662",
+        "src/__tests__/unit/limiters/memory.unit.test.ts": "sha256:80ed0898fbde2a382ce98521e5b5114353b3f82726ee69b5a0c9c92e5b877f00",
+        "src/__tests__/unit/limiters/supabase.unit.test.ts": "sha256:7d72384415be9181a99590b7a4057bfdaa531db99d8d50fd1825912c83be296b",
+        "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts": "sha256:a4e601bb46328ef66cfcde0a1493e8e31d0d80c24ff35e1059d4e1af6ead2361",
+        "src/__tests__/unit/limiters/scratch-guard.unit.test.ts": "sha256:24c013453094187c7c12c5439c8f2ccff5bcc2c429fee96ce2e7c56867cc4d19",
+        "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts": "sha256:fcf6a618270ce1bbcc3e633fc1e296337651279b1c90dde8b0a49b6dafc398b6",
+        "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts": "sha256:6dec36d87da7dc03319f32b00dd877455e6c2d45c4d88e65b8087154748c6b1c",
+        "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts": "sha256:a40afe9ce543a2af4678f63d19654a5fa65c3eb191f0c2daaa2e32fa3bc1d219",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/headless/components.unit.test.ts": "sha256:1f4fe564c81b61750116325f5b689996005b6d0d75591bcf6958e7504ff5e7cb"
+      },
+      "revised_at": "2026-12-19T19:29:17.742084+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/rate-limits-secure.manifest.yaml -> manifests/rate-limits-secure.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:44e00a8af68c609f4283037bd19738eb55e3bc254c56f09080f9149790d10099",
+      "prior_test_hashes": {
+        "src/__tests__/unit/limiters/key.unit.test.ts": "sha256:5772f6b2955a9db27c10c4cbb1177af622510d569be2404581235b24b130c662",
+        "src/__tests__/unit/limiters/memory.unit.test.ts": "sha256:80ed0898fbde2a382ce98521e5b5114353b3f82726ee69b5a0c9c92e5b877f00",
+        "src/__tests__/unit/limiters/supabase.unit.test.ts": "sha256:7d72384415be9181a99590b7a4057bfdaa531db99d8d50fd1825912c83be296b",
+        "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts": "sha256:a4e601bb46328ef66cfcde0a1493e8e31d0d80c24ff35e1059d4e1af6ead2361",
+        "src/__tests__/unit/limiters/scratch-guard.unit.test.ts": "sha256:24c013453094187c7c12c5439c8f2ccff5bcc2c429fee96ce2e7c56867cc4d19",
+        "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts": "sha256:fcf6a618270ce1bbcc3e633fc1e296337651279b1c90dde8b0a49b6dafc398b6",
+        "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts": "sha256:6dec36d87da7dc03319f32b00dd877455e6c2d45c4d88e65b8087154748c6b1c",
+        "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts": "sha256:a40afe9ce543a2af4678f63d19654a5fa65c3eb191f0c2daaa2e32fa3bc1d219",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/headless/components.unit.test.ts": "sha256:1f4fe564c81b61750116325f5b689996005b6d0d75591bcf6958e7504ff5e7cb"
+      },
+      "revised_at": "2026-12-19T19:41:34.865485+00:00",
+      "reason": "E210 mechanical: the type-contract test of supabase.unit.test.ts had no runtime assertion; add one",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:44e00a8af68c609f4283037bd19738eb55e3bc254c56f09080f9149790d10099",
+      "prior_test_hashes": {
+        "src/__tests__/unit/limiters/key.unit.test.ts": "sha256:5772f6b2955a9db27c10c4cbb1177af622510d569be2404581235b24b130c662",
+        "src/__tests__/unit/limiters/memory.unit.test.ts": "sha256:80ed0898fbde2a382ce98521e5b5114353b3f82726ee69b5a0c9c92e5b877f00",
+        "src/__tests__/unit/limiters/supabase.unit.test.ts": "sha256:80c7ef70fb79e92b730f429b458bb5a86777d0beb9cd6dce68d94ffd37e85b4c",
+        "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts": "sha256:a4e601bb46328ef66cfcde0a1493e8e31d0d80c24ff35e1059d4e1af6ead2361",
+        "src/__tests__/unit/limiters/scratch-guard.unit.test.ts": "sha256:24c013453094187c7c12c5439c8f2ccff5bcc2c429fee96ce2e7c56867cc4d19",
+        "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts": "sha256:fcf6a618270ce1bbcc3e633fc1e296337651279b1c90dde8b0a49b6dafc398b6",
+        "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts": "sha256:6dec36d87da7dc03319f32b00dd877455e6c2d45c4d88e65b8087154748c6b1c",
+        "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts": "sha256:a40afe9ce543a2af4678f63d19654a5fa65c3eb191f0c2daaa2e32fa3bc1d219",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:0a95d87a3dbc807f842bb70ca1f5919ec5b761fc37d8990c07c8d6f5e1a08433",
+        "src/__tests__/unit/headless/components.unit.test.ts": "sha256:1f4fe564c81b61750116325f5b689996005b6d0d75591bcf6958e7504ff5e7cb"
+      },
+      "revised_at": "2026-12-19T20:24:57.539832+00:00",
+      "reason": "load fragility, test-only: batch the integration tests that made more than three sequential docker exec calls into one script each, per-test reset moved to beforeEach, seeds folded into the gate controllers, two Supabase limiter tests reduced to limit 2 with three consumes (renamed); no assertion removed from the Postgres tests",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a limit of 2, when one user consumes three times through the limiter, then two pass, the third is denied with the window end and the stored key is only a hash",
+          "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a limit of 2, when one user consumes three times through the limiter, then two pass, the third is denied with the window end and the stored key is only a hash:kind=test_function",
+          "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a per-limiter key and the chat pipeline, when a client sends three messages, then the third is RATE_LIMITED naming the limiter with a retry hint",
+          "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a per-limiter key and the chat pipeline, when a client sends three messages, then the third is RATE_LIMITED naming the limiter with a retry hint:kind=test_function"
+        ],
+        "artifacts_removed": [
+          "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a limit of 3, when one user consumes four times through the limiter, then three pass, the fourth is denied with the window end and the stored key is only a hash",
+          "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a limit of 3, when one user consumes four times through the limiter, then three pass, the fourth is denied with the window end and the stored key is only a hash:kind=test_function",
+          "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a per-limiter key and the chat pipeline, when a client sends four messages, then the fourth is RATE_LIMITED naming the limiter with a retry hint",
+          "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a per-limiter key and the chat pipeline, when a client sends four messages, then the fourth is RATE_LIMITED naming the limiter with a retry hint:kind=test_function"
+        ],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T19:29:10.110181+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/limiters/key.unit.test.ts src/__tests__/unit/limiters/memory.unit.test.ts src/__tests__/unit/limiters/supabase.unit.test.ts src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts src/__tests__/unit/limiters/scratch-guard.unit.test.ts src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts src/__tests__/unit/characterization src/__tests__/unit/server src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/headless/components.unit.test.ts",
+        "exit_code": 1,
+        "output_tail": "\n FAIL  |node| src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts > legacy limiter remaining count > given a denied check whose remaining_hour is null, when a message is sent, then it is still a 429 and Groq is never called\nAssertionError: expected 503 to be 429 // Object.is equality\n\n\u001b[32m- Expected\u001b[39m\n\u001b[31m+ Received\u001b[39m\n\n\u001b[32m- 429\u001b[39m\n\u001b[31m+ 503\u001b[39m\n\n \u276f src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts:93:27\n     91|   const response = await send(handler);\n     92| \n     93|   expect(response.status).toBe(429);\n       |                           ^\n     94|   expect(await response.json()).toStrictEqual({\n     95|    success: false,\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[6/9]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "npx vitest run src/__tests__/integration/limiters/postgres-limiter.integration.test.ts",
+        "exit_code": 1,
+        "output_tail": "\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af Failed Suites 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  |node| src/__tests__/integration/limiters/postgres-limiter.integration.test.ts [ src/__tests__/integration/limiters/postgres-limiter.integration.test.ts ]\nError: Cannot find module '$lib/limiters/index.js' imported from '/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/integration/limiters/postgres-limiter.integration.test.ts'.\n\n- If you rely on tsconfig.json's \"paths\" to resolve modules, please install \"vite-tsconfig-paths\" plugin to handle module resolution.\n- Make sure you don't have relative aliases in your Vitest config. Use absolute paths instead. Read more: https://vitest.dev/guide/common-errors\n \u276f src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:4:31\n      3| import { createChatPipeline } from '$lib/core/index.js';\n      4| import {\n      5|  MAX_LIMITER_TIMEOUT_MS,\n       |                      ^\n      6|  createSupabaseLimiter,\n      7|  hashLimiterKey,\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm check",
+        "exit_code": 1,
+        "output_tail": "1797708549888 ERROR \"src/__tests__/unit/limiters/memory.unit.test.ts\" 140:31 \"Parameter 'r' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/memory.unit.test.ts\" 142:23 \"Parameter 'r' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/memory.unit.test.ts\" 142:54 \"Parameter 'a' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/memory.unit.test.ts\" 142:57 \"Parameter 'b' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/memory.unit.test.ts\" 177:10 \"Parameter 'ctx' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/memory.unit.test.ts\" 201:10 \"Parameter 'ctx' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/memory.unit.test.ts\" 208:10 \"Parameter 'ctx' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/supabase.unit.test.ts\" 17:8 \"Cannot find module '$lib/limiters/index.js' or its corresponding type declarations.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/supabase.unit.test.ts\" 36:7 \"Parameter 'fn' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/supabase.unit.test.ts\" 36:11 \"Parameter 'args' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/supabase.unit.test.ts\" 57:13 \"Parameter 'info' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/supabase.unit.test.ts\" 138:29 \"Parameter 'ctx' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/supabase.unit.test.ts\" 139:48 \"Parameter 'ctx' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/supabase.unit.test.ts\" 157:10 \"Parameter '_fn' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/supabase.unit.test.ts\" 157:15 \"Parameter 'args' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/supabase.unit.test.ts\" 181:44 \"Parameter 'r' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/supabase.unit.test.ts\" 304:15 \"Parameter 'info' implicitly has an 'any' type.\"\n1797708549888 ERROR \"src/__tests__/unit/limiters/supabase.unit.test.ts\" 373:14 \"Parameter 'info' implicitly has an 'any' type.\"\n1797708549888 COMPLETED 581 FILES 32 ERRORS 0 WARNINGS 5 FILES_WITH_PROBLEMS\n\u2009ELIFECYCLE\u2009 Command failed with exit code 1.",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given 25 expired rows and 5 live rows, when cleanup runs in batches of 10, then only expired rows are deleted, 10 at a time, and the live rows stay",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given 25 expired rows and 5 live rows, when cleanup runs in batches of 10, then only expired rows are deleted, 10 at a time, and the live rows stay:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given CI requires Postgres, when Docker is probed, then a local Docker daemon answers",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given CI requires Postgres, when Docker is probed, then a local Docker daemon answers:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a bad batch size, when cleanup runs, then it fails with the same fixed message",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a bad batch size, when cleanup runs, then it fails with the same fixed message:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a deliberately non-atomic reference function, when it runs through the same gate, then more calls than the limit are allowed, so the harness can see a lost update",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a deliberately non-atomic reference function, when it runs through the same gate, then more calls than the limit are allowed, so the harness can see a lost update:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a direct insert by the owner, when its name, hash, count or window breaks a table rule, then the check constraint refuses it",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a direct insert by the owner, when its name, hash, count or window breaks a table rule, then the check constraint refuses it:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a hostile search_path with a look-alike table first, when the function runs, then it still writes the real table",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a hostile search_path with a look-alike table first, when the function runs, then it still writes the real table:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a limit of 2, when one user consumes three times through the limiter, then two pass, the third is denied with the window end and the stored key is only a hash",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a limit of 2, when one user consumes three times through the limiter, then two pass, the third is denied with the window end and the stored key is only a hash:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a limit of 3, when one key consumes five times, then the first three pass with remaining 2, 1, 0 and the rest are denied",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a limit of 3, when one key consumes five times, then the first three pass with remaining 2, 1, 0 and the rest are denied:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a per-limiter key and the chat pipeline, when a client sends three messages, then the third is RATE_LIMITED naming the limiter with a retry hint",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a per-limiter key and the chat pipeline, when a client sends three messages, then the third is RATE_LIMITED naming the limiter with a retry hint:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a row locked by another transaction, when cleanup runs, then it skips the locked expired row at once and deletes it only after the lock is gone",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a row locked by another transaction, when cleanup runs, then it skips the locked expired row at once and deletes it only after the lock is gone:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a row that expires exactly at the cleanup time, when cleanup runs with that time, then it is deleted, and one millisecond earlier it is kept",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a row that expires exactly at the cleanup time, when cleanup runs with that time, then it is deleted, and one millisecond earlier it is kept:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a timestamp that is not finite, when consume or cleanup runs, then it fails with the fixed message and writes no row",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a timestamp that is not finite, when consume or cleanup runs, then it fails with the fixed message and writes no row:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a window boundary, when calls land one millisecond before and exactly at expiry, then the first is counted and the second opens a new window",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a window boundary, when calls land one millisecond before and exactly at expiry, then the first is counted and the second opens a new window:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given an expired row locked by another transaction and six racing sessions, when the lock is released, then the window resets once and exactly the limit passes",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given an expired row locked by another transaction and six racing sessions, when the lock is released, then the window resets once and exactly the limit passes:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given an invalid call as a whole statement, when it fails, then the error text echoes nothing and no row is written",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given an invalid call as a whole statement, when it fails, then the error text echoes nothing and no row is written:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given anon and authenticated sessions, when they call the functions or read the table, then Postgres refuses every attempt",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given anon and authenticated sessions, when they call the functions or read the table, then Postgres refuses every attempt:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given both functions, when execute privileges are checked, then only service_role and the owner may run them",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given both functions, when execute privileges are checked, then only service_role and the owner may run them:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given both functions, when their definitions are read, then they are security definer with an empty search_path",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given both functions, when their definitions are read, then they are security definer with an empty search_path:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given cleanup sessions and consuming sessions on one expired locked row, when the lock is released, then the cleanups delete nothing and the refreshed row survives with every consume counted",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given cleanup sessions and consuming sessions on one expired locked row, when the lock is released, then the cleanups delete nothing and the refreshed row survives with every consume counted:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given denied attempts, when the row is read, then its count stops at limit plus one so the table never grows or overflows",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given denied attempts, when the row is read, then its count stops at limit plus one so the table never grows or overflows:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given eight sessions all blocked on one locked row, when the lock is released, then exactly the limit passes and each remaining value is handed out once",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given eight sessions all blocked on one locked row, when the lock is released, then exactly the limit passes and each remaining value is handed out once:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given every invalid argument set, when consumed, then each fails with the fixed message and no echo of the input",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given every invalid argument set, when consumed, then each fails with the fixed message and no echo of the input:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given sessions on several keys and several limiter names released together, when they consume, then every limiter and key pair gets exactly its own limit",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given sessions on several keys and several limiter names released together, when they consume, then every limiter and key pair gets exactly its own limit:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the clock moves backwards, when a call arrives earlier than the window start, then it counts in the same window and does not reset",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the clock moves backwards, when a call arrives earlier than the window start, then it counts in the same window and does not reset:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the database clock, when no time is passed, then the reset time is one window after a moment between two reads of the same database clock",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the database clock, when no time is passed, then the reset time is one window after a moment between two reads of the same database clock:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the limit is lowered inside a live window, when the next call arrives, then the stored count is capped to the new limit plus one and denied",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the limit is lowered inside a live window, when the next call arrives, then the stored count is capped to the new limit plus one and denied:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the limiter cleanup, when expired rows exist, then it deletes them through the real function and returns the count",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the limiter cleanup, when expired rows exist, then it deletes them through the real function and returns the count:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the migration is applied a second time, when it runs, then it succeeds and keeps existing counters",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the migration is applied a second time, when it runs, then it succeeds and keeps existing counters:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the migration, when table privileges are checked, then public, anon, authenticated and service_role hold none",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the migration, when table privileges are checked, then public, anon, authenticated and service_role hold none:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the migration, when the catalog is read, then row level security is on and no policy exists",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the migration, when the catalog is read, then row level security is on and no policy exists:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given twelve consumes released together through one limiter with a limit of 3, when they settle, then exactly three are allowed",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given twelve consumes released together through one limiter with a limit of 3, when they settle, then exactly three are allowed:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given twelve first calls blocked behind an uncommitted insert of the same key, when it rolls back, then they race the insert, one row exists and the limit holds",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given twelve first calls blocked behind an uncommitted insert of the same key, when it rolls back, then they race the insert, one row exists and the limit holds:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given two limiter names and two keys, when they consume the same numbers, then each pair keeps its own counter",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given two limiter names and two keys, when they consume the same numbers, then each pair keeps its own counter:kind=test_function",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:PsqlError.exitCode",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:PsqlError.exitCode:kind=attribute",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:PsqlError.exitCode:of=PsqlError",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:PsqlError.stderr",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:PsqlError.stderr:kind=attribute",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:PsqlError.stderr:of=PsqlError",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:PsqlOptions.role",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:PsqlOptions.role:kind=attribute",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:PsqlOptions.role:of=PsqlOptions",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:PsqlOptions.vars",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:PsqlOptions.vars:kind=attribute",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:PsqlOptions.vars:of=PsqlOptions",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:ScratchPostgres.name",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:ScratchPostgres.name:kind=attribute",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:ScratchPostgres.name:of=ScratchPostgres",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:ScratchStartOptions.pollMs",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:ScratchStartOptions.pollMs:kind=attribute",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:ScratchStartOptions.pollMs:of=ScratchStartOptions",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:ScratchStartOptions.readyAttempts",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:ScratchStartOptions.readyAttempts:kind=attribute",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:ScratchStartOptions.readyAttempts:of=ScratchStartOptions",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:class:PsqlError",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:class:PsqlError:kind=class",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertDockerEndpoint",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertDockerEndpoint:arg=endpoint:type=string:default=None",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertDockerEndpoint:kind=function",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertDockerEndpoint:returns=void",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertLocalDocker",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertLocalDocker:arg=dockerHost:type=string | undefined:default=None",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertLocalDocker:kind=function",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertLocalDocker:returns=void",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertScratchImage",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertScratchImage:arg=image:type=string:default=None",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertScratchImage:kind=function",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertScratchImage:returns=void",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertScratchTarget",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertScratchTarget:arg=created:type=string | null:default=None",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertScratchTarget:arg=target:type=string:default=None",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertScratchTarget:kind=function",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:assertScratchTarget:returns=void",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:dockerAvailable",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:dockerAvailable:kind=function",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:dockerAvailable:returns=boolean",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:scratchRunArgs",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:scratchRunArgs:arg=image:type=string:default=None",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:scratchRunArgs:arg=name:type=string:default=None",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:scratchRunArgs:arg=password:type=string:default=None",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:scratchRunArgs:kind=function",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:scratchRunArgs:returns=string[]",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:startScratchPostgres",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:startScratchPostgres:arg=options:type=ScratchStartOptions:default={}",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:startScratchPostgres:kind=function",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:function:startScratchPostgres:returns=Promise<ScratchPostgres>",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:interface:PsqlOptions",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:interface:PsqlOptions:kind=interface",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:interface:ScratchPostgres",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:interface:ScratchPostgres:kind=interface",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:interface:ScratchStartOptions",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:interface:ScratchStartOptions:kind=interface",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.psql",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.psql:kind=method",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.psql:of=ScratchPostgres",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.stop",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.stop:kind=method",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.stop:of=ScratchPostgres",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given a category, when constructed, then the message is fixed, the category is kept and nothing else is exposed",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given a category, when constructed, then the message is fixed, the category is kept and nothing else is exposed:kind=test_function",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given a changed secret, limiter or key, when hashed, then each change gives a different value",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given a changed secret, limiter or key, when hashed, then each change gives a different value:kind=test_function",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given a key at the length cap and one over it, when resolved, then the cap passes and the excess is refused",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given a key at the length cap and one over it, when resolved, then the cap passes and the excess is refused:kind=test_function",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given a limiter and key whose concatenations are equal, when hashed, then the pair encoding keeps them apart",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given a limiter and key whose concatenations are equal, when hashed, then the pair encoding keeps them apart:kind=test_function",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given a secret, limiter and key, when hashed, then it equals an independent HMAC-SHA-256 hex of the JSON pair",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given a secret, limiter and key, when hashed, then it equals an independent HMAC-SHA-256 hex of the JSON pair:kind=test_function",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given an empty, non-string or throwing key, when resolved, then it throws bad_key with no detail from the cause",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given an empty, non-string or throwing key, when resolved, then it throws bad_key with no detail from the cause:kind=test_function",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given an own key function, when resolved, then it wins over the pipeline key and receives the context",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given an own key function, when resolved, then it wins over the pipeline key and receives the context:kind=test_function",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given any input, when hashed, then the output is 64 lower case hex characters and never contains the key",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given any input, when hashed, then the output is 64 lower case hex characters and never contains the key:kind=test_function",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given each invalid option, when asserted, then a TypeError is thrown",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given each invalid option, when asserted, then a TypeError is thrown:kind=test_function",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given no own key function, when resolved, then the pipeline key is returned",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given no own key function, when resolved, then the pipeline key is returned:kind=test_function",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given the documented bounds, when they are read, then they are the numbers the migration enforces",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given the documented bounds, when they are read, then they are the numbers the migration enforces:kind=test_function",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given valid options at their bounds, when asserted, then nothing is thrown",
+      "src/__tests__/unit/limiters/key.unit.test.ts:given valid options at their bounds, when asserted, then nothing is thrown:kind=test_function",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given a fail-closed supabase limiter whose rpc errors, when a message arrives, then the pipeline answers CHAT_UNAVAILABLE at the limit stage, never generates, and nothing leaks into the result",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given a fail-closed supabase limiter whose rpc errors, when a message arrives, then the pipeline answers CHAT_UNAVAILABLE at the limit stage, never generates, and nothing leaks into the result:kind=test_function",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given a fail-open supabase limiter whose rpc errors, when a message arrives, then the pipeline answers and reports no remaining",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given a fail-open supabase limiter whose rpc errors, when a message arrives, then the pipeline answers and reports no remaining:kind=test_function",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given a memory limiter with its own ip key, when one client sends four messages, then the fourth is RATE_LIMITED naming the limiter with the reset as retryAfterMs and another ip is unaffected",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given a memory limiter with its own ip key, when one client sends four messages, then the fourth is RATE_LIMITED naming the limiter with the reset as retryAfterMs and another ip is unaffected:kind=test_function",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given events from a failed limiter, when the pipeline reports them, then no event carries the cause or the client key",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given events from a failed limiter, when the pipeline reports them, then no event carries the cause or the client key:kind=test_function",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given package.json, when its exports map is read, then ./limiters points at the packaged files, the earlier entries stay and the migration ships",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given package.json, when its exports map is read, then ./limiters points at the packaged files, the earlier entries stay and the migration ships:kind=test_function",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given the limiters entry, when its runtime exports are listed, then exactly the documented names exist",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given the limiters entry, when its runtime exports are listed, then exactly the documented names exist:kind=test_function",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given the pipeline limitKey and a limiter without its own key, when it runs, then the pipeline key is used",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given the pipeline limitKey and a limiter without its own key, when it runs, then the pipeline key is used:kind=test_function",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given the server entry, when its exports are read, then every limiter name is the same value and the core entry gains none",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given the server entry, when its exports are read, then every limiter name is the same value and the core entry gains none:kind=test_function",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given two limiters keyed differently, when the pipeline runs, then the lowest remaining wins and each limiter counts its own key",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts:given two limiters keyed differently, when the pipeline runs, then the lowest remaining wins and each limiter counts its own key:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given a clock that throws or returns a non-number, when consumed, then it throws exception and creates no entry",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given a clock that throws or returns a non-number, when consumed, then it throws exception and creates no entry:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given a key that is empty, too long, not a string or throws, when consumed, then it throws bad_key and creates no entry",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given a key that is empty, too long, not a string or throws, when consumed, then it throws bad_key and creates no entry:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given a limit of 3, when one key consumes five times, then three pass with remaining 2, 1, 0 and the rest are denied with the same reset time",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given a limit of 3, when one key consumes five times, then three pass with remaining 2, 1, 0 and the rest are denied with the same reset time:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given a result object, when the caller mutates it, then later results are unaffected",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given a result object, when the caller mutates it, then later results are unaffected:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given a window boundary, when calls land one millisecond before and exactly at expiry, then the first is still counted and the second opens a fresh window",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given a window boundary, when calls land one millisecond before and exactly at expiry, then the first is still counted and the second opens a fresh window:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given an own key function, when consumed with different pipeline keys, then the own key decides the counter and receives the context",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given an own key function, when consumed with different pipeline keys, then the own key decides the counter and receives the context:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given consume calls issued together, when they are awaited as a batch, then exactly the limit passes and every remaining value is handed out once",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given consume calls issued together, when they are awaited as a batch, then exactly the limit passes and every remaining value is handed out once:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given deny on a full table of live keys, when a new key arrives, then it is refused with the earliest reset and existing keys keep counting",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given deny on a full table of live keys, when a new key arrives, then it is refused with the earliest reset and existing keys keep counting:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given different keys, when each consumes, then every key has its own counter and window",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given different keys, when each consumes, then every key has its own counter and window:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given each documented onFull mode, when created, then it is accepted",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given each documented onFull mode, when created, then it is accepted:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given entries, when cleared, then the size is zero and counting restarts",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given entries, when cleared, then the size is zero and counting restarts:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given evict-oldest and a full table of live keys, when a new key arrives, then the oldest entry is dropped and the size stays at the cap",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given evict-oldest and a full table of live keys, when a new key arrives, then the oldest entry is dropped and the size stays at the cap:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given expired and live entries in a full table, when a new key arrives, then only the expired ones are swept and live counters survive",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given expired and live entries in a full table, when a new key arrives, then only the expired ones are swept and live counters survive:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given invalid options, when created, then a TypeError is thrown",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given invalid options, when created, then a TypeError is thrown:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given no injected clock, when time is faked, then Date.now is the default source",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given no injected clock, when time is faked, then Date.now is the default source:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given the clock moves backwards, when calls arrive before the window start, then they still count in the same window and never reset it",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given the clock moves backwards, when calls arrive before the window start, then they still count in the same window and never reset it:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given the default options, when a limiter is created, then the table cap is the documented default",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given the default options, when a limiter is created, then the table cap is the documented default:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given the name and phase, when created, then they appear on the limiter and an absent phase stays absent",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given the name and phase, when created, then they appear on the limiter and an absent phase stays absent:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given thousands of denied calls, when the window ends, then the counter never overflowed and the first call of the next window is allowed",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given thousands of denied calls, when the window ends, then the counter never overflowed and the first call of the next window is allowed:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given thousands of distinct keys offered to a small table, when they all arrive, then the size never exceeds the cap",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given thousands of distinct keys offered to a small table, when they all arrive, then the size never exceeds the cap:kind=test_function",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given two limiters with different key functions on one context, when both consume, then each counts its own key",
+      "src/__tests__/unit/limiters/memory.unit.test.ts:given two limiters with different key functions on one context, when both consume, then each counts its own key:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-guard.unit.test.ts:given a DOCKER_HOST, when it is remote, then the guard refuses and only an unset, empty or unix socket value passes",
+      "src/__tests__/unit/limiters/scratch-guard.unit.test.ts:given a DOCKER_HOST, when it is remote, then the guard refuses and only an unset, empty or unix socket value passes:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-guard.unit.test.ts:given a created name that does not look test generated, when it is used, then the guard refuses even when target and created match",
+      "src/__tests__/unit/limiters/scratch-guard.unit.test.ts:given a created name that does not look test generated, when it is used, then the guard refuses even when target and created match:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-guard.unit.test.ts:given hosts, ports, urls or other sessions containers, when they are the target, then the guard refuses every one",
+      "src/__tests__/unit/limiters/scratch-guard.unit.test.ts:given hosts, ports, urls or other sessions containers, when they are the target, then the guard refuses every one:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-guard.unit.test.ts:given no created scratch database, when any target is offered, then the guard refuses",
+      "src/__tests__/unit/limiters/scratch-guard.unit.test.ts:given no created scratch database, when any target is offered, then the guard refuses:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-guard.unit.test.ts:given the container name the test created, when it is the target, then the guard allows it",
+      "src/__tests__/unit/limiters/scratch-guard.unit.test.ts:given the container name the test created, when it is the target, then the guard allows it:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a container that never becomes ready, when the scratch database starts, then it rejects after the bounded attempts, removes the container and leaves no listeners",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a container that never becomes ready, when the scratch database starts, then it rejects after the bounded attempts, removes the container and leaves no listeners:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a docker endpoint, when it is validated, then only a unix socket passes",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a docker endpoint, when it is validated, then only a unix socket passes:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a name and image, when the run arguments are built, then the container is detached, removed on exit, networkless, on tmpfs, labelled and named",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a name and image, when the run arguments are built, then the container is detached, removed on exit, networkless, on tmpfs, labelled and named:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a name that is not a test-created name, when the arguments are built, then it throws",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a name that is not a test-created name, when the arguments are built, then it throws:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a remote DOCKER_HOST, a remote docker context endpoint or a flag-like image, when the scratch database starts, then it refuses before any run",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a remote DOCKER_HOST, a remote docker context endpoint or a flag-like image, when the scratch database starts, then it refuses before any run:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a run that fails, when the scratch database starts, then it rejects, removes the container it named and leaves no listeners",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a run that fails, when the scratch database starts, then it rejects, removes the container it named and leaves no listeners:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a running scratch database, when it is used and stopped twice, then every exec, logs and rm targets the created name, the second stop is a no-op and the listeners are back",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a running scratch database, when it is used and stopped twice, then every exec, logs and rm targets the created name, the second stop is a no-op and the listeners are back:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a running scratch database, when the process exit hook fires before stop, then the container is removed",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given a running scratch database, when the process exit hook fires before stop, then the container is removed:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given an image name, when it is validated, then plain references pass and anything that could become a flag or shell text is refused",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given an image name, when it is validated, then plain references pass and anything that could become a flag or shell text is refused:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given the run arguments, when the entrypoint is read, then the self destruct and the image come before the server arguments",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given the run arguments, when the entrypoint is read, then the self destruct and the image come before the server arguments:kind=test_function",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given the run arguments, when they are scanned, then nothing publishes a port, mounts a volume or widens privileges",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts:given the run arguments, when they are scanned, then nothing publishes a port, mounts a volume or widens privileges:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given %s from the database, when consumed in the closed mode, then it rejects with malformed",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given %s from the database, when consumed in the closed mode, then it rejects with malformed:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given a cleanup call, when it runs, then cleanup_rate_limits is called with the batch and the deleted count is returned",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given a cleanup call, when it runs, then cleanup_rate_limits is called with the batch and the deleted count is returned:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given a consume, when it runs, then one consume_rate_limit rpc is sent with the hashed key, the limiter name, the window and the limit and nothing else",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given a consume, when it runs, then one consume_rate_limit rpc is sent with the hashed key, the limiter name, the window and the limit and nothing else:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given a denial from the database, when consumed, then the denial and the reset time pass through",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given a denial from the database, when consumed, then the denial and the reset time pass through:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given a failing or malformed cleanup, when it runs, then it rejects with a LimiterUnavailableError and no detail",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given a failing or malformed cleanup, when it runs, then it rejects with a LimiterUnavailableError and no detail:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given a key over the length cap, when consumed, then it throws bad_key and sends nothing",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given a key over the length cap, when consumed, then it throws bad_key and sends nothing:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given a real Supabase client type, when passed as the client option, then it satisfies the rpc contract",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given a real Supabase client type, when passed as the client option, then it satisfies the rpc contract:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an injected clock that throws, when consumed, then it fails as an exception without calling the rpc",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an injected clock that throws, when consumed, then it fails as an exception without calling the rpc:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an injected clock, when consumed, then the time is sent as an ISO p_now and otherwise the database clock decides",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an injected clock, when consumed, then the time is sent as an ISO p_now and otherwise the database clock decides:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an onError hook that throws, when the rpc fails, then the original failure is still raised",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an onError hook that throws, when the rpc fails, then the original failure is still raised:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an out of range batch, when cleanup runs, then a TypeError is thrown before any rpc",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an out of range batch, when cleanup runs, then a TypeError is thrown before any rpc:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an own key function, when consumed, then it decides the hashed key and the limiter name is part of the hash",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an own key function, when consumed, then it decides the hashed key and the limiter name is part of the hash:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an rpc that answers in time or fails, when it settles, then its timer is cleared",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an rpc that answers in time or fails, when it settles, then its timer is cleared:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an rpc that never answers, when the timeout passes, then it fails with timeout and a late answer is ignored",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an rpc that never answers, when the timeout passes, then it fails with timeout and a late answer is ignored:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an rpc that throws, rejects or throws synchronously, when consumed, then it rejects with exception and carries no cause",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given an rpc that throws, rejects or throws synchronously, when consumed, then it rejects with exception and carries no cause:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given calls whose answers arrive in reverse order, when awaited together, then each caller receives its own answer",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given calls whose answers arrive in reverse order, when awaited together, then each caller receives its own answer:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given each failure mode and a failing rpc, when consumed, then closed rejects and open allows",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given each failure mode and a failing rpc, when consumed, then closed rejects and open allows:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given failure open and a key that cannot be derived, when consumed, then it still throws bad_key and never calls the rpc",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given failure open and a key that cannot be derived, when consumed, then it still throws bad_key and never calls the rpc:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given failure open and a timeout, when the rpc hangs, then the request is allowed",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given failure open and a timeout, when the rpc hangs, then the request is allowed:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given failure open, when the rpc fails or answers badly, then the request is allowed with no remaining and the error is still reported",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given failure open, when the rpc fails or answers badly, then the request is allowed with no remaining and the error is still reported:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given invalid options, when created, then a TypeError is thrown",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given invalid options, when created, then a TypeError is thrown:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given no timeoutMs, when the rpc hangs, then the documented default decides",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given no timeoutMs, when the rpc hangs, then the documented default decides:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given the default closed mode, when the rpc reports an error, then consume rejects with rpc_error and nothing of the error escapes",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given the default closed mode, when the rpc reports an error, then consume rejects with rpc_error and nothing of the error escapes:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given the name and phase, when created, then they are on the limiter and an absent phase stays absent",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given the name and phase, when created, then they are on the limiter and an absent phase stays absent:kind=test_function",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given the same key twice or an rpc that fails, when consumed, then every consume makes exactly one rpc and none is retried or deduplicated",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts:given the same key twice or an rpc that fails, when consumed, then every consume makes exactly one rpc and none is retried or deduplicated:kind=test_function",
+      "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts:given a check whose allowed flag is not a boolean, when a message is sent, then it still fails closed with the 503 unavailable answer and Groq is never called",
+      "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts:given a check whose allowed flag is not a boolean, when a message is sent, then it still fails closed with the 503 unavailable answer and Groq is never called:kind=test_function",
+      "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts:given a denied check whose remaining_hour is null, when a message is sent, then it is still a 429 and Groq is never called",
+      "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts:given a denied check whose remaining_hour is null, when a message is sent, then it is still a 429 and Groq is never called:kind=test_function",
+      "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts:given a finite remaining_hour, when a message is sent, then the count is reported minus the message just used as before",
+      "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts:given a finite remaining_hour, when a message is sent, then the count is reported minus the message just used as before:kind=test_function",
+      "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts:given an allowed check whose remaining_hour is %s, when a message is sent, then the chat answers 200 and reports no remaining count",
+      "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts:given an allowed check whose remaining_hour is %s, when a message is sent, then the chat answers 200 and reports no remaining count:kind=test_function",
+      "src/lib/limiters/key.ts:attribute:LIMITER_NAME_PATTERN",
+      "src/lib/limiters/key.ts:attribute:LIMITER_NAME_PATTERN:kind=attribute",
+      "src/lib/limiters/key.ts:attribute:LIMITER_NAME_PATTERN:type=RegExp",
+      "src/lib/limiters/key.ts:attribute:LimiterUnavailableError.category",
+      "src/lib/limiters/key.ts:attribute:LimiterUnavailableError.category:kind=attribute",
+      "src/lib/limiters/key.ts:attribute:LimiterUnavailableError.category:of=LimiterUnavailableError",
+      "src/lib/limiters/key.ts:attribute:LimiterWindowOptions.limit",
+      "src/lib/limiters/key.ts:attribute:LimiterWindowOptions.limit:kind=attribute",
+      "src/lib/limiters/key.ts:attribute:LimiterWindowOptions.limit:of=LimiterWindowOptions",
+      "src/lib/limiters/key.ts:attribute:LimiterWindowOptions.name",
+      "src/lib/limiters/key.ts:attribute:LimiterWindowOptions.name:kind=attribute",
+      "src/lib/limiters/key.ts:attribute:LimiterWindowOptions.name:of=LimiterWindowOptions",
+      "src/lib/limiters/key.ts:attribute:LimiterWindowOptions.phase",
+      "src/lib/limiters/key.ts:attribute:LimiterWindowOptions.phase:kind=attribute",
+      "src/lib/limiters/key.ts:attribute:LimiterWindowOptions.phase:of=LimiterWindowOptions",
+      "src/lib/limiters/key.ts:attribute:LimiterWindowOptions.windowMs",
+      "src/lib/limiters/key.ts:attribute:LimiterWindowOptions.windowMs:kind=attribute",
+      "src/lib/limiters/key.ts:attribute:LimiterWindowOptions.windowMs:of=LimiterWindowOptions",
+      "src/lib/limiters/key.ts:attribute:MAX_LIMITER_KEY_CHARS",
+      "src/lib/limiters/key.ts:attribute:MAX_LIMITER_KEY_CHARS:kind=attribute",
+      "src/lib/limiters/key.ts:attribute:MAX_LIMITER_KEY_CHARS:type=number",
+      "src/lib/limiters/key.ts:attribute:MAX_LIMITER_LIMIT",
+      "src/lib/limiters/key.ts:attribute:MAX_LIMITER_LIMIT:kind=attribute",
+      "src/lib/limiters/key.ts:attribute:MAX_LIMITER_LIMIT:type=number",
+      "src/lib/limiters/key.ts:attribute:MAX_LIMITER_WINDOW_MS",
+      "src/lib/limiters/key.ts:attribute:MAX_LIMITER_WINDOW_MS:kind=attribute",
+      "src/lib/limiters/key.ts:attribute:MAX_LIMITER_WINDOW_MS:type=number",
+      "src/lib/limiters/key.ts:attribute:MIN_LIMITER_SECRET_CHARS",
+      "src/lib/limiters/key.ts:attribute:MIN_LIMITER_SECRET_CHARS:kind=attribute",
+      "src/lib/limiters/key.ts:attribute:MIN_LIMITER_SECRET_CHARS:type=number",
+      "src/lib/limiters/key.ts:class:LimiterUnavailableError",
+      "src/lib/limiters/key.ts:class:LimiterUnavailableError:kind=class",
+      "src/lib/limiters/key.ts:function:assertLimiterWindow",
+      "src/lib/limiters/key.ts:function:assertLimiterWindow:arg=options:type=LimiterWindowOptions:default=None",
+      "src/lib/limiters/key.ts:function:assertLimiterWindow:kind=function",
+      "src/lib/limiters/key.ts:function:assertLimiterWindow:returns=void",
+      "src/lib/limiters/key.ts:function:hashLimiterKey",
+      "src/lib/limiters/key.ts:function:hashLimiterKey:arg=key:type=string:default=None",
+      "src/lib/limiters/key.ts:function:hashLimiterKey:arg=limiter:type=string:default=None",
+      "src/lib/limiters/key.ts:function:hashLimiterKey:arg=secret:type=string:default=None",
+      "src/lib/limiters/key.ts:function:hashLimiterKey:kind=function",
+      "src/lib/limiters/key.ts:function:hashLimiterKey:returns=Promise<string>",
+      "src/lib/limiters/key.ts:function:resolveLimiterKey",
+      "src/lib/limiters/key.ts:function:resolveLimiterKey:arg=ctx:type=ChatContext:default=None",
+      "src/lib/limiters/key.ts:function:resolveLimiterKey:arg=own:type=(ctx: ChatContext) => string:default=None",
+      "src/lib/limiters/key.ts:function:resolveLimiterKey:arg=pipelineKey:type=string:default=None",
+      "src/lib/limiters/key.ts:function:resolveLimiterKey:kind=function",
+      "src/lib/limiters/key.ts:function:resolveLimiterKey:returns=string",
+      "src/lib/limiters/key.ts:interface:LimiterWindowOptions",
+      "src/lib/limiters/key.ts:interface:LimiterWindowOptions:kind=interface",
+      "src/lib/limiters/key.ts:method:LimiterWindowOptions.key",
+      "src/lib/limiters/key.ts:method:LimiterWindowOptions.key:kind=method",
+      "src/lib/limiters/key.ts:method:LimiterWindowOptions.key:of=LimiterWindowOptions",
+      "src/lib/limiters/key.ts:method:LimiterWindowOptions.now",
+      "src/lib/limiters/key.ts:method:LimiterWindowOptions.now:kind=method",
+      "src/lib/limiters/key.ts:method:LimiterWindowOptions.now:of=LimiterWindowOptions",
+      "src/lib/limiters/key.ts:type:LimiterFailureCategory",
+      "src/lib/limiters/key.ts:type:LimiterFailureCategory:kind=type",
+      "src/lib/limiters/memory.ts:attribute:DEFAULT_MEMORY_LIMITER_MAX_KEYS",
+      "src/lib/limiters/memory.ts:attribute:DEFAULT_MEMORY_LIMITER_MAX_KEYS:kind=attribute",
+      "src/lib/limiters/memory.ts:attribute:DEFAULT_MEMORY_LIMITER_MAX_KEYS:type=number",
+      "src/lib/limiters/memory.ts:attribute:MemoryLimiterOptions.maxKeys",
+      "src/lib/limiters/memory.ts:attribute:MemoryLimiterOptions.maxKeys:kind=attribute",
+      "src/lib/limiters/memory.ts:attribute:MemoryLimiterOptions.maxKeys:of=MemoryLimiterOptions",
+      "src/lib/limiters/memory.ts:attribute:MemoryLimiterOptions.onFull",
+      "src/lib/limiters/memory.ts:attribute:MemoryLimiterOptions.onFull:kind=attribute",
+      "src/lib/limiters/memory.ts:attribute:MemoryLimiterOptions.onFull:of=MemoryLimiterOptions",
+      "src/lib/limiters/memory.ts:function:createMemoryLimiter",
+      "src/lib/limiters/memory.ts:function:createMemoryLimiter:arg=options:type=MemoryLimiterOptions:default=None",
+      "src/lib/limiters/memory.ts:function:createMemoryLimiter:kind=function",
+      "src/lib/limiters/memory.ts:function:createMemoryLimiter:returns=MemoryLimiter",
+      "src/lib/limiters/memory.ts:interface:MemoryLimiter",
+      "src/lib/limiters/memory.ts:interface:MemoryLimiter:kind=interface",
+      "src/lib/limiters/memory.ts:interface:MemoryLimiterOptions",
+      "src/lib/limiters/memory.ts:interface:MemoryLimiterOptions:kind=interface",
+      "src/lib/limiters/memory.ts:method:MemoryLimiter.clear",
+      "src/lib/limiters/memory.ts:method:MemoryLimiter.clear:kind=method",
+      "src/lib/limiters/memory.ts:method:MemoryLimiter.clear:of=MemoryLimiter",
+      "src/lib/limiters/memory.ts:method:MemoryLimiter.consume",
+      "src/lib/limiters/memory.ts:method:MemoryLimiter.consume:kind=method",
+      "src/lib/limiters/memory.ts:method:MemoryLimiter.consume:of=MemoryLimiter",
+      "src/lib/limiters/memory.ts:method:MemoryLimiter.size",
+      "src/lib/limiters/memory.ts:method:MemoryLimiter.size:kind=method",
+      "src/lib/limiters/memory.ts:method:MemoryLimiter.size:of=MemoryLimiter",
+      "src/lib/limiters/memory.ts:type:MemoryLimiterOnFull",
+      "src/lib/limiters/memory.ts:type:MemoryLimiterOnFull:kind=type",
+      "src/lib/limiters/supabase.ts:attribute:DEFAULT_LIMITER_TIMEOUT_MS",
+      "src/lib/limiters/supabase.ts:attribute:DEFAULT_LIMITER_TIMEOUT_MS:kind=attribute",
+      "src/lib/limiters/supabase.ts:attribute:DEFAULT_LIMITER_TIMEOUT_MS:type=number",
+      "src/lib/limiters/supabase.ts:attribute:LimiterErrorInfo.category",
+      "src/lib/limiters/supabase.ts:attribute:LimiterErrorInfo.category:kind=attribute",
+      "src/lib/limiters/supabase.ts:attribute:LimiterErrorInfo.category:of=LimiterErrorInfo",
+      "src/lib/limiters/supabase.ts:attribute:LimiterErrorInfo.limiter",
+      "src/lib/limiters/supabase.ts:attribute:LimiterErrorInfo.limiter:kind=attribute",
+      "src/lib/limiters/supabase.ts:attribute:LimiterErrorInfo.limiter:of=LimiterErrorInfo",
+      "src/lib/limiters/supabase.ts:attribute:MAX_CLEANUP_BATCH",
+      "src/lib/limiters/supabase.ts:attribute:MAX_CLEANUP_BATCH:kind=attribute",
+      "src/lib/limiters/supabase.ts:attribute:MAX_CLEANUP_BATCH:type=number",
+      "src/lib/limiters/supabase.ts:attribute:MAX_LIMITER_TIMEOUT_MS",
+      "src/lib/limiters/supabase.ts:attribute:MAX_LIMITER_TIMEOUT_MS:kind=attribute",
+      "src/lib/limiters/supabase.ts:attribute:MAX_LIMITER_TIMEOUT_MS:type=number",
+      "src/lib/limiters/supabase.ts:attribute:RpcResponse.data",
+      "src/lib/limiters/supabase.ts:attribute:RpcResponse.data:kind=attribute",
+      "src/lib/limiters/supabase.ts:attribute:RpcResponse.data:of=RpcResponse",
+      "src/lib/limiters/supabase.ts:attribute:RpcResponse.error",
+      "src/lib/limiters/supabase.ts:attribute:RpcResponse.error:kind=attribute",
+      "src/lib/limiters/supabase.ts:attribute:RpcResponse.error:of=RpcResponse",
+      "src/lib/limiters/supabase.ts:attribute:SupabaseLimiterOptions.client",
+      "src/lib/limiters/supabase.ts:attribute:SupabaseLimiterOptions.client:kind=attribute",
+      "src/lib/limiters/supabase.ts:attribute:SupabaseLimiterOptions.client:of=SupabaseLimiterOptions",
+      "src/lib/limiters/supabase.ts:attribute:SupabaseLimiterOptions.failure",
+      "src/lib/limiters/supabase.ts:attribute:SupabaseLimiterOptions.failure:kind=attribute",
+      "src/lib/limiters/supabase.ts:attribute:SupabaseLimiterOptions.failure:of=SupabaseLimiterOptions",
+      "src/lib/limiters/supabase.ts:attribute:SupabaseLimiterOptions.secret",
+      "src/lib/limiters/supabase.ts:attribute:SupabaseLimiterOptions.secret:kind=attribute",
+      "src/lib/limiters/supabase.ts:attribute:SupabaseLimiterOptions.secret:of=SupabaseLimiterOptions",
+      "src/lib/limiters/supabase.ts:attribute:SupabaseLimiterOptions.timeoutMs",
+      "src/lib/limiters/supabase.ts:attribute:SupabaseLimiterOptions.timeoutMs:kind=attribute",
+      "src/lib/limiters/supabase.ts:attribute:SupabaseLimiterOptions.timeoutMs:of=SupabaseLimiterOptions",
+      "src/lib/limiters/supabase.ts:function:createSupabaseLimiter",
+      "src/lib/limiters/supabase.ts:function:createSupabaseLimiter:arg=options:type=SupabaseLimiterOptions:default=None",
+      "src/lib/limiters/supabase.ts:function:createSupabaseLimiter:kind=function",
+      "src/lib/limiters/supabase.ts:function:createSupabaseLimiter:returns=SupabaseLimiter",
+      "src/lib/limiters/supabase.ts:interface:LimiterErrorInfo",
+      "src/lib/limiters/supabase.ts:interface:LimiterErrorInfo:kind=interface",
+      "src/lib/limiters/supabase.ts:interface:RpcClient",
+      "src/lib/limiters/supabase.ts:interface:RpcClient:kind=interface",
+      "src/lib/limiters/supabase.ts:interface:RpcResponse",
+      "src/lib/limiters/supabase.ts:interface:RpcResponse:kind=interface",
+      "src/lib/limiters/supabase.ts:interface:SupabaseLimiter",
+      "src/lib/limiters/supabase.ts:interface:SupabaseLimiter:kind=interface",
+      "src/lib/limiters/supabase.ts:interface:SupabaseLimiterOptions",
+      "src/lib/limiters/supabase.ts:interface:SupabaseLimiterOptions:kind=interface",
+      "src/lib/limiters/supabase.ts:method:RpcClient.rpc",
+      "src/lib/limiters/supabase.ts:method:RpcClient.rpc:kind=method",
+      "src/lib/limiters/supabase.ts:method:RpcClient.rpc:of=RpcClient",
+      "src/lib/limiters/supabase.ts:method:SupabaseLimiter.cleanup",
+      "src/lib/limiters/supabase.ts:method:SupabaseLimiter.cleanup:kind=method",
+      "src/lib/limiters/supabase.ts:method:SupabaseLimiter.cleanup:of=SupabaseLimiter",
+      "src/lib/limiters/supabase.ts:method:SupabaseLimiter.consume",
+      "src/lib/limiters/supabase.ts:method:SupabaseLimiter.consume:kind=method",
+      "src/lib/limiters/supabase.ts:method:SupabaseLimiter.consume:of=SupabaseLimiter",
+      "src/lib/limiters/supabase.ts:method:SupabaseLimiterOptions.onError",
+      "src/lib/limiters/supabase.ts:method:SupabaseLimiterOptions.onError:kind=method",
+      "src/lib/limiters/supabase.ts:method:SupabaseLimiterOptions.onError:of=SupabaseLimiterOptions",
+      "src/lib/limiters/supabase.ts:type:LimiterFailureMode",
+      "src/lib/limiters/supabase.ts:type:LimiterFailureMode:kind=type",
+      "src/lib/server/handler.ts:function:createChatHandler",
+      "src/lib/server/handler.ts:function:createChatHandler:arg=config:type=ChatHandlerConfig:default=None",
+      "src/lib/server/handler.ts:function:createChatHandler:kind=function",
+      "src/lib/server/handler.ts:function:createChatHandler:returns=RequestHandler"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts",
+        "src/__tests__/integration/limiters/scratch-postgres.ts",
+        "src/__tests__/unit/limiters/key.unit.test.ts",
+        "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts",
+        "src/__tests__/unit/limiters/memory.unit.test.ts",
+        "src/__tests__/unit/limiters/scratch-guard.unit.test.ts",
+        "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts",
+        "src/__tests__/unit/limiters/supabase.unit.test.ts",
+        "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts",
+        "src/lib/limiters/key.ts",
+        "src/lib/limiters/memory.ts",
+        "src/lib/limiters/supabase.ts"
+      ],
+      "edit": [
+        "src/lib/server/handler.ts"
+      ],
+      "read": [
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/core-pipeline-guards.manifest.yaml",
+        "migrations/rate_limits.sql",
+        "src/lib/core/run.ts",
+        "src/lib/core/types.ts",
+        "src/lib/server/rate-limit.ts"
+      ],
+      "scope": [
+        ".github/workflows/ci.yml",
+        "dist/limiters/index.d.ts",
+        "dist/limiters/index.js",
+        "dist/limiters/key.d.ts",
+        "dist/limiters/key.js",
+        "dist/limiters/memory.d.ts",
+        "dist/limiters/memory.js",
+        "dist/limiters/supabase.d.ts",
+        "dist/limiters/supabase.js",
+        "dist/server.d.ts",
+        "dist/server.js",
+        "dist/server/handler.js",
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "migrations/002_rate_limits_secure.sql",
+        "package.json",
+        "src/lib/limiters/index.ts",
+        "src/lib/server.ts"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/lib/limiters/key.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "LIMITER_NAME_PATTERN",
+              "type": "RegExp"
+            },
+            {
+              "kind": "attribute",
+              "name": "MAX_LIMITER_KEY_CHARS",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "MAX_LIMITER_LIMIT",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "MAX_LIMITER_WINDOW_MS",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "MIN_LIMITER_SECRET_CHARS",
+              "type": "number"
+            },
+            {
+              "kind": "type",
+              "name": "LimiterFailureCategory"
+            },
+            {
+              "kind": "class",
+              "name": "LimiterUnavailableError"
+            },
+            {
+              "kind": "attribute",
+              "name": "category",
+              "of": "LimiterUnavailableError"
+            },
+            {
+              "kind": "interface",
+              "name": "LimiterWindowOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "LimiterWindowOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "limit",
+              "of": "LimiterWindowOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "windowMs",
+              "of": "LimiterWindowOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "phase",
+              "of": "LimiterWindowOptions"
+            },
+            {
+              "kind": "method",
+              "name": "key",
+              "of": "LimiterWindowOptions"
+            },
+            {
+              "kind": "method",
+              "name": "now",
+              "of": "LimiterWindowOptions"
+            },
+            {
+              "kind": "function",
+              "name": "assertLimiterWindow",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "LimiterWindowOptions"
+                }
+              ],
+              "returns": "void"
+            },
+            {
+              "kind": "function",
+              "name": "resolveLimiterKey",
+              "args": [
+                {
+                  "name": "pipelineKey",
+                  "type": "string"
+                },
+                {
+                  "name": "ctx",
+                  "type": "ChatContext"
+                },
+                {
+                  "name": "own",
+                  "type": "(ctx: ChatContext) => string"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "hashLimiterKey",
+              "args": [
+                {
+                  "name": "secret",
+                  "type": "string"
+                },
+                {
+                  "name": "limiter",
+                  "type": "string"
+                },
+                {
+                  "name": "key",
+                  "type": "string"
+                }
+              ],
+              "returns": "Promise<string>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/limiters/memory.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_MEMORY_LIMITER_MAX_KEYS",
+              "type": "number"
+            },
+            {
+              "kind": "type",
+              "name": "MemoryLimiterOnFull"
+            },
+            {
+              "kind": "interface",
+              "name": "MemoryLimiterOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "maxKeys",
+              "of": "MemoryLimiterOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "onFull",
+              "of": "MemoryLimiterOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "MemoryLimiter"
+            },
+            {
+              "kind": "method",
+              "name": "consume",
+              "of": "MemoryLimiter"
+            },
+            {
+              "kind": "method",
+              "name": "size",
+              "of": "MemoryLimiter"
+            },
+            {
+              "kind": "method",
+              "name": "clear",
+              "of": "MemoryLimiter"
+            },
+            {
+              "kind": "function",
+              "name": "createMemoryLimiter",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "MemoryLimiterOptions"
+                }
+              ],
+              "returns": "MemoryLimiter"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/limiters/supabase.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "DEFAULT_LIMITER_TIMEOUT_MS",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "MAX_LIMITER_TIMEOUT_MS",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "MAX_CLEANUP_BATCH",
+              "type": "number"
+            },
+            {
+              "kind": "type",
+              "name": "LimiterFailureMode"
+            },
+            {
+              "kind": "interface",
+              "name": "RpcResponse"
+            },
+            {
+              "kind": "attribute",
+              "name": "data",
+              "of": "RpcResponse"
+            },
+            {
+              "kind": "attribute",
+              "name": "error",
+              "of": "RpcResponse"
+            },
+            {
+              "kind": "interface",
+              "name": "RpcClient"
+            },
+            {
+              "kind": "method",
+              "name": "rpc",
+              "of": "RpcClient"
+            },
+            {
+              "kind": "interface",
+              "name": "LimiterErrorInfo"
+            },
+            {
+              "kind": "attribute",
+              "name": "limiter",
+              "of": "LimiterErrorInfo"
+            },
+            {
+              "kind": "attribute",
+              "name": "category",
+              "of": "LimiterErrorInfo"
+            },
+            {
+              "kind": "interface",
+              "name": "SupabaseLimiterOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "client",
+              "of": "SupabaseLimiterOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "secret",
+              "of": "SupabaseLimiterOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "failure",
+              "of": "SupabaseLimiterOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "timeoutMs",
+              "of": "SupabaseLimiterOptions"
+            },
+            {
+              "kind": "method",
+              "name": "onError",
+              "of": "SupabaseLimiterOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "SupabaseLimiter"
+            },
+            {
+              "kind": "method",
+              "name": "consume",
+              "of": "SupabaseLimiter"
+            },
+            {
+              "kind": "method",
+              "name": "cleanup",
+              "of": "SupabaseLimiter"
+            },
+            {
+              "kind": "function",
+              "name": "createSupabaseLimiter",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "SupabaseLimiterOptions"
+                }
+              ],
+              "returns": "SupabaseLimiter"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/integration/limiters/scratch-postgres.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "PsqlOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "role",
+              "of": "PsqlOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "vars",
+              "of": "PsqlOptions"
+            },
+            {
+              "kind": "interface",
+              "name": "ScratchPostgres"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "ScratchPostgres"
+            },
+            {
+              "kind": "method",
+              "name": "psql",
+              "of": "ScratchPostgres"
+            },
+            {
+              "kind": "method",
+              "name": "stop",
+              "of": "ScratchPostgres"
+            },
+            {
+              "kind": "interface",
+              "name": "ScratchStartOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "readyAttempts",
+              "of": "ScratchStartOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "pollMs",
+              "of": "ScratchStartOptions"
+            },
+            {
+              "kind": "class",
+              "name": "PsqlError"
+            },
+            {
+              "kind": "attribute",
+              "name": "exitCode",
+              "of": "PsqlError"
+            },
+            {
+              "kind": "attribute",
+              "name": "stderr",
+              "of": "PsqlError"
+            },
+            {
+              "kind": "function",
+              "name": "assertScratchTarget",
+              "args": [
+                {
+                  "name": "target",
+                  "type": "string"
+                },
+                {
+                  "name": "created",
+                  "type": "string | null"
+                }
+              ],
+              "returns": "void"
+            },
+            {
+              "kind": "function",
+              "name": "assertLocalDocker",
+              "args": [
+                {
+                  "name": "dockerHost",
+                  "type": "string | undefined"
+                }
+              ],
+              "returns": "void"
+            },
+            {
+              "kind": "function",
+              "name": "assertDockerEndpoint",
+              "args": [
+                {
+                  "name": "endpoint",
+                  "type": "string"
+                }
+              ],
+              "returns": "void"
+            },
+            {
+              "kind": "function",
+              "name": "assertScratchImage",
+              "args": [
+                {
+                  "name": "image",
+                  "type": "string"
+                }
+              ],
+              "returns": "void"
+            },
+            {
+              "kind": "function",
+              "name": "scratchRunArgs",
+              "args": [
+                {
+                  "name": "name",
+                  "type": "string"
+                },
+                {
+                  "name": "image",
+                  "type": "string"
+                },
+                {
+                  "name": "password",
+                  "type": "string"
+                }
+              ],
+              "returns": "string[]"
+            },
+            {
+              "kind": "function",
+              "name": "dockerAvailable",
+              "returns": "boolean"
+            },
+            {
+              "kind": "function",
+              "name": "startScratchPostgres",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "ScratchStartOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "Promise<ScratchPostgres>"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/limiters/key.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a secret, limiter and key, when hashed, then it equals an independent HMAC-SHA-256 hex of the JSON pair"
+            },
+            {
+              "kind": "test_function",
+              "name": "given any input, when hashed, then the output is 64 lower case hex characters and never contains the key"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a changed secret, limiter or key, when hashed, then each change gives a different value"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a limiter and key whose concatenations are equal, when hashed, then the pair encoding keeps them apart"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a category, when constructed, then the message is fixed, the category is kept and nothing else is exposed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no own key function, when resolved, then the pipeline key is returned"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an own key function, when resolved, then it wins over the pipeline key and receives the context"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a key at the length cap and one over it, when resolved, then the cap passes and the excess is refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an empty, non-string or throwing key, when resolved, then it throws bad_key with no detail from the cause"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the documented bounds, when they are read, then they are the numbers the migration enforces"
+            },
+            {
+              "kind": "test_function",
+              "name": "given valid options at their bounds, when asserted, then nothing is thrown"
+            },
+            {
+              "kind": "test_function",
+              "name": "given each invalid option, when asserted, then a TypeError is thrown"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/limiters/memory.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a limit of 3, when one key consumes five times, then three pass with remaining 2, 1, 0 and the rest are denied with the same reset time"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a window boundary, when calls land one millisecond before and exactly at expiry, then the first is still counted and the second opens a fresh window"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the clock moves backwards, when calls arrive before the window start, then they still count in the same window and never reset it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given thousands of denied calls, when the window ends, then the counter never overflowed and the first call of the next window is allowed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given different keys, when each consumes, then every key has its own counter and window"
+            },
+            {
+              "kind": "test_function",
+              "name": "given consume calls issued together, when they are awaited as a batch, then exactly the limit passes and every remaining value is handed out once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a result object, when the caller mutates it, then later results are unaffected"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no injected clock, when time is faked, then Date.now is the default source"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an own key function, when consumed with different pipeline keys, then the own key decides the counter and receives the context"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two limiters with different key functions on one context, when both consume, then each counts its own key"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a key that is empty, too long, not a string or throws, when consumed, then it throws bad_key and creates no entry"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a clock that throws or returns a non-number, when consumed, then it throws exception and creates no entry"
+            },
+            {
+              "kind": "test_function",
+              "name": "given evict-oldest and a full table of live keys, when a new key arrives, then the oldest entry is dropped and the size stays at the cap"
+            },
+            {
+              "kind": "test_function",
+              "name": "given expired and live entries in a full table, when a new key arrives, then only the expired ones are swept and live counters survive"
+            },
+            {
+              "kind": "test_function",
+              "name": "given deny on a full table of live keys, when a new key arrives, then it is refused with the earliest reset and existing keys keep counting"
+            },
+            {
+              "kind": "test_function",
+              "name": "given thousands of distinct keys offered to a small table, when they all arrive, then the size never exceeds the cap"
+            },
+            {
+              "kind": "test_function",
+              "name": "given entries, when cleared, then the size is zero and counting restarts"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the default options, when a limiter is created, then the table cap is the documented default"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the name and phase, when created, then they appear on the limiter and an absent phase stays absent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given each documented onFull mode, when created, then it is accepted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid options, when created, then a TypeError is thrown"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/limiters/supabase.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a consume, when it runs, then one consume_rate_limit rpc is sent with the hashed key, the limiter name, the window and the limit and nothing else"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an injected clock, when consumed, then the time is sent as an ISO p_now and otherwise the database clock decides"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a denial from the database, when consumed, then the denial and the reset time pass through"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an own key function, when consumed, then it decides the hashed key and the limiter name is part of the hash"
+            },
+            {
+              "kind": "test_function",
+              "name": "given calls whose answers arrive in reverse order, when awaited together, then each caller receives its own answer"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same key twice or an rpc that fails, when consumed, then every consume makes exactly one rpc and none is retried or deduplicated"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the default closed mode, when the rpc reports an error, then consume rejects with rpc_error and nothing of the error escapes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s from the database, when consumed in the closed mode, then it rejects with malformed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an rpc that throws, rejects or throws synchronously, when consumed, then it rejects with exception and carries no cause"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an injected clock that throws, when consumed, then it fails as an exception without calling the rpc"
+            },
+            {
+              "kind": "test_function",
+              "name": "given failure open, when the rpc fails or answers badly, then the request is allowed with no remaining and the error is still reported"
+            },
+            {
+              "kind": "test_function",
+              "name": "given failure open and a key that cannot be derived, when consumed, then it still throws bad_key and never calls the rpc"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a key over the length cap, when consumed, then it throws bad_key and sends nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an onError hook that throws, when the rpc fails, then the original failure is still raised"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an rpc that never answers, when the timeout passes, then it fails with timeout and a late answer is ignored"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an rpc that answers in time or fails, when it settles, then its timer is cleared"
+            },
+            {
+              "kind": "test_function",
+              "name": "given failure open and a timeout, when the rpc hangs, then the request is allowed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no timeoutMs, when the rpc hangs, then the documented default decides"
+            },
+            {
+              "kind": "test_function",
+              "name": "given each failure mode and a failing rpc, when consumed, then closed rejects and open allows"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a cleanup call, when it runs, then cleanup_rate_limits is called with the batch and the deleted count is returned"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a failing or malformed cleanup, when it runs, then it rejects with a LimiterUnavailableError and no detail"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an out of range batch, when cleanup runs, then a TypeError is thrown before any rpc"
+            },
+            {
+              "kind": "test_function",
+              "name": "given invalid options, when created, then a TypeError is thrown"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the name and phase, when created, then they are on the limiter and an absent phase stays absent"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a real Supabase client type, when passed as the client option, then it satisfies the rpc contract"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a memory limiter with its own ip key, when one client sends four messages, then the fourth is RATE_LIMITED naming the limiter with the reset as retryAfterMs and another ip is unaffected"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two limiters keyed differently, when the pipeline runs, then the lowest remaining wins and each limiter counts its own key"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the pipeline limitKey and a limiter without its own key, when it runs, then the pipeline key is used"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a fail-closed supabase limiter whose rpc errors, when a message arrives, then the pipeline answers CHAT_UNAVAILABLE at the limit stage, never generates, and nothing leaks into the result"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a fail-open supabase limiter whose rpc errors, when a message arrives, then the pipeline answers and reports no remaining"
+            },
+            {
+              "kind": "test_function",
+              "name": "given events from a failed limiter, when the pipeline reports them, then no event carries the cause or the client key"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the limiters entry, when its runtime exports are listed, then exactly the documented names exist"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the server entry, when its exports are read, then every limiter name is the same value and the core entry gains none"
+            },
+            {
+              "kind": "test_function",
+              "name": "given package.json, when its exports map is read, then ./limiters points at the packaged files, the earlier entries stay and the migration ships"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/limiters/scratch-guard.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the container name the test created, when it is the target, then the guard allows it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no created scratch database, when any target is offered, then the guard refuses"
+            },
+            {
+              "kind": "test_function",
+              "name": "given hosts, ports, urls or other sessions containers, when they are the target, then the guard refuses every one"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a created name that does not look test generated, when it is used, then the guard refuses even when target and created match"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a DOCKER_HOST, when it is remote, then the guard refuses and only an unset, empty or unix socket value passes"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a name and image, when the run arguments are built, then the container is detached, removed on exit, networkless, on tmpfs, labelled and named"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the run arguments, when they are scanned, then nothing publishes a port, mounts a volume or widens privileges"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the run arguments, when the entrypoint is read, then the self destruct and the image come before the server arguments"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a name that is not a test-created name, when the arguments are built, then it throws"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an image name, when it is validated, then plain references pass and anything that could become a flag or shell text is refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a docker endpoint, when it is validated, then only a unix socket passes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a run that fails, when the scratch database starts, then it rejects, removes the container it named and leaves no listeners"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a container that never becomes ready, when the scratch database starts, then it rejects after the bounded attempts, removes the container and leaves no listeners"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a running scratch database, when it is used and stopped twice, then every exec, logs and rm targets the created name, the second stop is a no-op and the listeners are back"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a running scratch database, when the process exit hook fires before stop, then the container is removed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a remote DOCKER_HOST, a remote docker context endpoint or a flag-like image, when the scratch database starts, then it refuses before any run"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given an allowed check whose remaining_hour is %s, when a message is sent, then the chat answers 200 and reports no remaining count"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a denied check whose remaining_hour is null, when a message is sent, then it is still a 429 and Groq is never called"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a finite remaining_hour, when a message is sent, then the count is reported minus the message just used as before"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a check whose allowed flag is not a boolean, when a message is sent, then it still fails closed with the 503 unavailable answer and Groq is never called"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given CI requires Postgres, when Docker is probed, then a local Docker daemon answers"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the migration, when the catalog is read, then row level security is on and no policy exists"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the migration, when table privileges are checked, then public, anon, authenticated and service_role hold none"
+            },
+            {
+              "kind": "test_function",
+              "name": "given both functions, when their definitions are read, then they are security definer with an empty search_path"
+            },
+            {
+              "kind": "test_function",
+              "name": "given both functions, when execute privileges are checked, then only service_role and the owner may run them"
+            },
+            {
+              "kind": "test_function",
+              "name": "given anon and authenticated sessions, when they call the functions or read the table, then Postgres refuses every attempt"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a hostile search_path with a look-alike table first, when the function runs, then it still writes the real table"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the migration is applied a second time, when it runs, then it succeeds and keeps existing counters"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a limit of 3, when one key consumes five times, then the first three pass with remaining 2, 1, 0 and the rest are denied"
+            },
+            {
+              "kind": "test_function",
+              "name": "given denied attempts, when the row is read, then its count stops at limit plus one so the table never grows or overflows"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a window boundary, when calls land one millisecond before and exactly at expiry, then the first is counted and the second opens a new window"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the clock moves backwards, when a call arrives earlier than the window start, then it counts in the same window and does not reset"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the limit is lowered inside a live window, when the next call arrives, then the stored count is capped to the new limit plus one and denied"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two limiter names and two keys, when they consume the same numbers, then each pair keeps its own counter"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the database clock, when no time is passed, then the reset time is one window after a moment between two reads of the same database clock"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every invalid argument set, when consumed, then each fails with the fixed message and no echo of the input"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an invalid call as a whole statement, when it fails, then the error text echoes nothing and no row is written"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a timestamp that is not finite, when consume or cleanup runs, then it fails with the fixed message and writes no row"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a direct insert by the owner, when its name, hash, count or window breaks a table rule, then the check constraint refuses it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a bad batch size, when cleanup runs, then it fails with the same fixed message"
+            },
+            {
+              "kind": "test_function",
+              "name": "given eight sessions all blocked on one locked row, when the lock is released, then exactly the limit passes and each remaining value is handed out once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a deliberately non-atomic reference function, when it runs through the same gate, then more calls than the limit are allowed, so the harness can see a lost update"
+            },
+            {
+              "kind": "test_function",
+              "name": "given sessions on several keys and several limiter names released together, when they consume, then every limiter and key pair gets exactly its own limit"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an expired row locked by another transaction and six racing sessions, when the lock is released, then the window resets once and exactly the limit passes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given twelve first calls blocked behind an uncommitted insert of the same key, when it rolls back, then they race the insert, one row exists and the limit holds"
+            },
+            {
+              "kind": "test_function",
+              "name": "given cleanup sessions and consuming sessions on one expired locked row, when the lock is released, then the cleanups delete nothing and the refreshed row survives with every consume counted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a row locked by another transaction, when cleanup runs, then it skips the locked expired row at once and deletes it only after the lock is gone"
+            },
+            {
+              "kind": "test_function",
+              "name": "given 25 expired rows and 5 live rows, when cleanup runs in batches of 10, then only expired rows are deleted, 10 at a time, and the live rows stay"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a row that expires exactly at the cleanup time, when cleanup runs with that time, then it is deleted, and one millisecond earlier it is kept"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a limit of 2, when one user consumes three times through the limiter, then two pass, the third is denied with the window end and the stored key is only a hash"
+            },
+            {
+              "kind": "test_function",
+              "name": "given twelve consumes released together through one limiter with a limit of 3, when they settle, then exactly three are allowed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a per-limiter key and the chat pipeline, when a client sends three messages, then the third is RATE_LIMITED naming the limiter with a retry hint"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the limiter cleanup, when expired rows exist, then it deletes them through the real function and returns the count"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "src/lib/server/handler.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createChatHandler",
+              "args": [
+                {
+                  "name": "config",
+                  "type": "ChatHandlerConfig"
+                }
+              ],
+              "returns": "RequestHandler"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/core/types.ts",
+        "src/lib/core/run.ts",
+        "src/lib/server/rate-limit.ts",
+        "migrations/rate_limits.sql",
+        "manifests/core-pipeline-guards.manifest.yaml",
+        "docs/plans/v1-rag/decisions-log.md"
+      ],
+      "scope": [
+        {
+          "path": "migrations/002_rate_limits_secure.sql",
+          "reason": "The secure limiter table and functions; proven by the Postgres integration test (hygiene, semantics, concurrency, cleanup) against a throwaway container."
+        },
+        {
+          "path": "src/lib/limiters/index.ts",
+          "reason": "Re-export barrel for the ./limiters entry; proven by limiters-pipeline.unit.test.ts."
+        },
+        {
+          "path": "src/lib/server.ts",
+          "reason": "Additive export * from ./limiters/index.js; the core and the five locked-test entries gain no name; proven by the server identity test in limiters-pipeline.unit.test.ts."
+        },
+        {
+          "path": "package.json",
+          "reason": "Adds the ./limiters exports entry (types and default under dist/limiters); migrations is already in files; proven by the package.json test in limiters-pipeline.unit.test.ts and pnpm package."
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "reason": "Sets CHAT_BOT_REQUIRE_POSTGRES=1 on the test step so a missing Docker fails the Postgres integration test instead of skipping it; not runnable locally."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the C7 decisions at closeout (fail-closed default, null remaining_hour, per-limiter key inside implementations, hashed keys, container scratch database, atomic upsert shape, cleanup)."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C7 tracker line at closeout."
+        },
+        {
+          "path": "dist/limiters/index.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/limiters/index.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/limiters/key.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/limiters/key.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/limiters/memory.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/limiters/memory.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/limiters/supabase.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/limiters/supabase.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/server.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/server.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/server/handler.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts",
+      "src/__tests__/unit/characterization/client.unit.test.ts",
+      "src/__tests__/unit/characterization/exports.unit.test.ts",
+      "src/__tests__/unit/characterization/handler.unit.test.ts",
+      "src/__tests__/unit/characterization/prompt-builder.unit.test.ts",
+      "src/__tests__/unit/characterization/security.unit.test.ts",
+      "src/__tests__/unit/core/chat-pipeline.unit.test.ts",
+      "src/__tests__/unit/core/public-exports.unit.test.ts",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts",
+      "src/__tests__/unit/headless/components.unit.test.ts",
+      "src/__tests__/unit/limiters/key.unit.test.ts",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts",
+      "src/__tests__/unit/limiters/memory.unit.test.ts",
+      "src/__tests__/unit/limiters/scratch-guard.unit.test.ts",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts",
+      "src/__tests__/unit/limiters/supabase.unit.test.ts",
+      "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts",
+      "src/__tests__/unit/server/legacy-handler-security.unit.test.ts",
+      "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/limiters/key.unit.test.ts src/__tests__/unit/limiters/memory.unit.test.ts src/__tests__/unit/limiters/supabase.unit.test.ts src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts src/__tests__/unit/limiters/scratch-guard.unit.test.ts src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts src/__tests__/unit/characterization src/__tests__/unit/server src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/core/chat-pipeline.unit.test.ts src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/headless/components.unit.test.ts",
+      "npx vitest run src/__tests__/integration/limiters/postgres-limiter.integration.test.ts",
+      "pnpm check"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/limiters/key.unit.test.ts src/__tests__/unit/limiters/memory.unit.test.ts src/__tests__/unit/limiters/supabase.unit.test.ts src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts src/__tests__/unit/limiters/scratch-guard.unit.test.ts src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts",
+      "npx vitest run src/__tests__/integration/limiters/postgres-limiter.integration.test.ts"
+    ]
+  }
+}

@@ -19,6 +19,7 @@ export { createGroundedGenerateStream } from './grounding/generate-stream.js';
 export type { GroundedProviderSource } from './grounding/generate-stream.js';
 export { createGroundedStreamHoldBack } from './grounding/hold-back.js';
 export * from './tools/index.js';
+export * from './limiters/index.js';
 export { createSvelteKitChatHandler, chatErrorStatus, DEFAULT_CHAT_ERROR_MESSAGES } from './sveltekit/index.js';
 export type { SseTimers, SvelteKitChatHandlerConfig, SvelteKitSseOptions } from './sveltekit/index.js';
 export type { ChatHandlerConfig, RequestLocals, RateLimitConfig, RateLimitResult, InjectionDetectionResult, KnowledgeBase, KnowledgeBaseLink, KnowledgeFaqItem } from './types/index.js';

@@ -28,6 +28,7 @@ export { createGroundedGenerateStream } from './grounding/generate-stream.js';
 export type { GroundedProviderSource } from './grounding/generate-stream.js';
 export { createGroundedStreamHoldBack } from './grounding/hold-back.js';
 export * from './tools/index.js';
+export * from './limiters/index.js';
 export {
 	createSvelteKitChatHandler,
 	chatErrorStatus,

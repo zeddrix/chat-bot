@@ -1,0 +1,724 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'Rate limiters the pipeline can use out of the box: an in-memory limiter and a Supabase limiter backed by an atomic, hardened consume_rate_limit function (migrations/002_rate_limits_secure.sql), both fail-closed by default with a stated, tested failure mode, per-limiter keys, hashed keys and bounded storage; the legacy limiter no longer turns a null remaining_hour into a 503'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C7
+  release:
+    none: 'new limiter modules, a migration and a legacy tolerance fix for v1.0.0 (C9 prepares the tag); dist regenerated for the limiter files'
+description: |
+  Child C7 of manifests/drafts/v1-rag.epic.yaml. Start ba1f946. Decisions log rows from 102 at closeout. Prerequisite C1 done. Net-new feature plus one bug fix (legacy null remaining_hour).
+  EVIDENCE (2026-12-20, ba1f946): migrations/rate_limits.sql is SECURITY DEFINER with no search_path, no RLS, no revokes, check then increment in two calls (racy, two RPCs), raw user id as key, no cleanup of rows by key growth bound.
+  src/lib/server/rate-limit.ts fails open on any RPC error and returns data.remaining_hour unchecked; handler.ts passes it as remaining, so a null remaining_hour fails isOptionalNumber in run.ts and the pipeline answers 503 for an ALLOWED request (found in C1 review).
+  LOCKED DESIGN
+  - Table public.chat_rate_limits(limiter, key_hash, window_start, expires_at, count) primary key (limiter, key_hash), CHECKs on name, 64-hex hash, count >= 1; RLS enabled with no policy; all table privileges revoked from public, anon, authenticated, service_role (roles revoked only when they exist).
+  - consume_rate_limit(p_limiter, p_key_hash, p_window_ms, p_max, p_now default null) returns jsonb {allowed, remaining, reset_at_ms}: ONE INSERT ... ON CONFLICT DO UPDATE (row lock, race free, read committed), fixed window from the first call, expired when expires_at <= now, count capped at p_max + 1 so denied calls never grow it; invalid arguments (including a non-finite p_now) raise 22023 'invalid rate limit arguments' (no echo); the whole file runs inside begin/commit so no state exists with PUBLIC execute; SECURITY DEFINER, search_path '', every name schema-qualified, EXECUTE revoked from public, anon, authenticated and granted to service_role only. p_now null = database clock; the Supabase limiter sends p_now only when the caller injects a clock.
+  - cleanup_rate_limits(p_batch default 1000, p_now) deletes expired rows (batch 1 to 100000, skip locked, re-checks expiry), same hygiene; the app schedules it, createSupabaseLimiter(...).cleanup() calls it.
+  - Limiters (src/lib/limiters, ./limiters entry, also re-exported from ./server only; core and the five locked-test entries gain no name): createMemoryLimiter({name, limit, windowMs, phase?, key?(ctx), now?, maxKeys 10000, onFull 'evict-oldest'|'deny'}) sync, fixed window, Map in insertion order, sweep expired from the oldest, bounded; createSupabaseLimiter({..., client {rpc}, secret >= 16 chars, failure 'closed'|'open' default 'closed', timeoutMs 3000, onError?}) with cleanup(batch).
+  - key(ctx) is per limiter (decision: inside the implementations, no core change; it overrides the pipeline key); keys are 1 to 256 chars, else bad_key. The stored key is HMAC-SHA-256(secret, JSON [limiterName, key]) hex, so no raw IP or user id reaches the database and names cannot collide.
+  - FAIL-CLOSED DEFAULT (decision): any rpc error, malformed answer, timeout or exception throws LimiterUnavailableError (fixed message, category rpc_error|malformed|timeout|exception|bad_key, no cause, no rpc detail); the pipeline answers CHAT_UNAVAILABLE at stage limit. failure 'open' returns {allowed: true} with no remaining; bad_key never fails open. onError receives only {limiter, category}; nothing is written to console (row 71 posture).
+  - LEGACY NULL remaining_hour (decision): createChatHandler's legacy limiter reports remaining only when remainingHour is a finite number; null, missing, string, NaN or object means unknown, so an allowed request answers 200 without remaining; a non-boolean allowed still fails closed (503); finite numbers pass unchanged. createSupabaseRateLimiter itself and the core limiter check are untouched.
+  - Injected clocks: memory now(), supabase now() to p_now; backwards clocks count in the same window and never reset; a throwing or non-finite clock throws exception without side effects.
+  INTERLEAVING MATRIX (each row has a test; races are DETERMINISTIC: a controller session holds either an advisory start barrier or a row lock (also an uncommitted insert) and releases only when pg_locks shows N blocked waiters, loops bounded by iteration count; a deliberately non-atomic probe function run through the same gate must over-allow, proving the gate sees lost updates): N sessions on one locked row (exactly the limit passes, each remaining handed out once); different keys AND limiter names; first-insert race behind a rolled back insert; expired row plus racing consumers (window resets once); cleanup racing consumers (refreshed row survives) and cleanup skipping a locked expired row at once (skip locked); stale window at expires_at - 1 ms and exactly at it; backwards clock; limit lowered mid window; retry (one rpc per consume, none repeated or deduplicated, a failed consume can only over-count); timeout (late answer ignored, timer cleared) and cancellation (no abort hook in Limiter, so nothing partial: bad key and bad clock never reach the rpc or the table); answers arriving out of order each reach their caller; atomic snapshot (allowed, remaining and reset_at_ms come from the one returned row).
+  SCRATCH DATABASE (decision): this machine has no Postgres server, so the integration test starts a throwaway postgres container (image postgres:17 or CHAT_BOT_PG_IMAGE) with --network none, a tmpfs data dir, a random name and a 30 minute self-destruct, all fixed by the pure scratchRunArgs (unit-tested: no port, volume, mount or privilege flag; image validated against a plain reference pattern), talks to it only through docker exec psql, refuses any target not in the set of names this process created, requires DOCKER_HOST and the active docker context to be unix sockets, and removes it in afterAll, on setup failure, on process exit and on SIGINT, SIGTERM or SIGHUP. It never touches the JW Tabs Supabase or any .env URL. The lifecycle is unit-tested with a fake docker on PATH (failed run, never ready, idempotent stop, listeners restored, exit hook, every target is the created name). CI sets CHAT_BOT_REQUIRE_POSTGRES=1 so a missing Docker fails instead of skipping.
+  EDGE CASES: console.error, warn and log are spied in every limiter unit file and must stay uncalled; owner inserts violating a CHECK are refused; every invalid argument (case, space, length, hash form, window, limit, null) with no row written; hostile search_path with a look-alike table; privilege checks as anon and authenticated; migration applied twice; count cap; DB clock reset time; a 5000 key flood stays at maxKeys; evict-oldest vs deny; expired sweep keeps live counters; secret, name and key all change the hash; HMAC checked against node:crypto; no canary from rpc errors, key functions or clocks appears in errors, events, onError or console.
+  RED: the legacy null tests fail on ba1f946 (503 instead of 200); the new limiter, migration and guard tests fail for the feature being absent (red run skipped for those: feature absent).
+  NON-GOALS: legacy migrations/rate_limits.sql and createSupabaseRateLimiter are not hardened here (advisory: its functions lack search_path and revokes; changing them would break apps that call them as authenticated). No core Limiter or pipeline change.
+temptations:
+  - risk: 'Edit run.ts, types.ts or a locked core test to add a per-limiter key or tolerate a null remaining.'
+    instead: 'Put key(ctx) inside the limiter implementations and fix only the legacy limiter in handler.ts; core stays frozen.'
+  - risk: 'Fail open on RPC errors because the legacy limiter did.'
+    instead: 'Default to closed with a typed content-free error; open is an explicit, tested option and never covers bad keys.'
+  - risk: 'Point the integration test at the local Supabase or any env URL to avoid starting a database.'
+    instead: 'Only the throwaway container the test creates; the guard refuses everything else.'
+  - risk: 'Raise a vitest or hook timeout when the container is slow.'
+    instead: 'Measure the stage; hooks already carry an explicit bound for startup only.'
+files:
+  create:
+    - path: src/lib/limiters/key.ts
+      artifacts:
+        - kind: attribute
+          name: 'LIMITER_NAME_PATTERN'
+          type: 'RegExp'
+        - kind: attribute
+          name: 'MAX_LIMITER_KEY_CHARS'
+          type: 'number'
+        - kind: attribute
+          name: 'MAX_LIMITER_LIMIT'
+          type: 'number'
+        - kind: attribute
+          name: 'MAX_LIMITER_WINDOW_MS'
+          type: 'number'
+        - kind: attribute
+          name: 'MIN_LIMITER_SECRET_CHARS'
+          type: 'number'
+        - kind: type
+          name: 'LimiterFailureCategory'
+        - kind: class
+          name: 'LimiterUnavailableError'
+        - kind: attribute
+          name: 'category'
+          of: LimiterUnavailableError
+        - kind: interface
+          name: 'LimiterWindowOptions'
+        - kind: attribute
+          name: 'name'
+          of: LimiterWindowOptions
+        - kind: attribute
+          name: 'limit'
+          of: LimiterWindowOptions
+        - kind: attribute
+          name: 'windowMs'
+          of: LimiterWindowOptions
+        - kind: attribute
+          name: 'phase'
+          of: LimiterWindowOptions
+        - kind: method
+          name: 'key'
+          of: LimiterWindowOptions
+        - kind: method
+          name: 'now'
+          of: LimiterWindowOptions
+        - kind: function
+          name: 'assertLimiterWindow'
+          args:
+            - name: options
+              type: 'LimiterWindowOptions'
+          returns: 'void'
+        - kind: function
+          name: 'resolveLimiterKey'
+          args:
+            - name: pipelineKey
+              type: 'string'
+            - name: ctx
+              type: 'ChatContext'
+            - name: own
+              type: '(ctx: ChatContext) => string'
+          returns: 'string'
+        - kind: function
+          name: 'hashLimiterKey'
+          args:
+            - name: secret
+              type: 'string'
+            - name: limiter
+              type: 'string'
+            - name: key
+              type: 'string'
+          returns: 'Promise<string>'
+    - path: src/lib/limiters/memory.ts
+      artifacts:
+        - kind: attribute
+          name: 'DEFAULT_MEMORY_LIMITER_MAX_KEYS'
+          type: 'number'
+        - kind: type
+          name: 'MemoryLimiterOnFull'
+        - kind: interface
+          name: 'MemoryLimiterOptions'
+        - kind: attribute
+          name: 'maxKeys'
+          of: MemoryLimiterOptions
+        - kind: attribute
+          name: 'onFull'
+          of: MemoryLimiterOptions
+        - kind: interface
+          name: 'MemoryLimiter'
+        - kind: method
+          name: 'consume'
+          of: MemoryLimiter
+        - kind: method
+          name: 'size'
+          of: MemoryLimiter
+        - kind: method
+          name: 'clear'
+          of: MemoryLimiter
+        - kind: function
+          name: 'createMemoryLimiter'
+          args:
+            - name: options
+              type: 'MemoryLimiterOptions'
+          returns: 'MemoryLimiter'
+    - path: src/lib/limiters/supabase.ts
+      artifacts:
+        - kind: attribute
+          name: 'DEFAULT_LIMITER_TIMEOUT_MS'
+          type: 'number'
+        - kind: attribute
+          name: 'MAX_LIMITER_TIMEOUT_MS'
+          type: 'number'
+        - kind: attribute
+          name: 'MAX_CLEANUP_BATCH'
+          type: 'number'
+        - kind: type
+          name: 'LimiterFailureMode'
+        - kind: interface
+          name: 'RpcResponse'
+        - kind: attribute
+          name: 'data'
+          of: RpcResponse
+        - kind: attribute
+          name: 'error'
+          of: RpcResponse
+        - kind: interface
+          name: 'RpcClient'
+        - kind: method
+          name: 'rpc'
+          of: RpcClient
+        - kind: interface
+          name: 'LimiterErrorInfo'
+        - kind: attribute
+          name: 'limiter'
+          of: LimiterErrorInfo
+        - kind: attribute
+          name: 'category'
+          of: LimiterErrorInfo
+        - kind: interface
+          name: 'SupabaseLimiterOptions'
+        - kind: attribute
+          name: 'client'
+          of: SupabaseLimiterOptions
+        - kind: attribute
+          name: 'secret'
+          of: SupabaseLimiterOptions
+        - kind: attribute
+          name: 'failure'
+          of: SupabaseLimiterOptions
+        - kind: attribute
+          name: 'timeoutMs'
+          of: SupabaseLimiterOptions
+        - kind: method
+          name: 'onError'
+          of: SupabaseLimiterOptions
+        - kind: interface
+          name: 'SupabaseLimiter'
+        - kind: method
+          name: 'consume'
+          of: SupabaseLimiter
+        - kind: method
+          name: 'cleanup'
+          of: SupabaseLimiter
+        - kind: function
+          name: 'createSupabaseLimiter'
+          args:
+            - name: options
+              type: 'SupabaseLimiterOptions'
+          returns: 'SupabaseLimiter'
+    - path: src/__tests__/integration/limiters/scratch-postgres.ts
+      artifacts:
+        - kind: interface
+          name: 'PsqlOptions'
+        - kind: attribute
+          name: 'role'
+          of: PsqlOptions
+        - kind: attribute
+          name: 'vars'
+          of: PsqlOptions
+        - kind: interface
+          name: 'ScratchPostgres'
+        - kind: attribute
+          name: 'name'
+          of: ScratchPostgres
+        - kind: method
+          name: 'psql'
+          of: ScratchPostgres
+        - kind: method
+          name: 'stop'
+          of: ScratchPostgres
+        - kind: interface
+          name: 'ScratchStartOptions'
+        - kind: attribute
+          name: 'readyAttempts'
+          of: ScratchStartOptions
+        - kind: attribute
+          name: 'pollMs'
+          of: ScratchStartOptions
+        - kind: class
+          name: 'PsqlError'
+        - kind: attribute
+          name: 'exitCode'
+          of: PsqlError
+        - kind: attribute
+          name: 'stderr'
+          of: PsqlError
+        - kind: function
+          name: 'assertScratchTarget'
+          args:
+            - name: target
+              type: 'string'
+            - name: created
+              type: 'string | null'
+          returns: 'void'
+        - kind: function
+          name: 'assertLocalDocker'
+          args:
+            - name: dockerHost
+              type: 'string | undefined'
+          returns: 'void'
+        - kind: function
+          name: 'assertDockerEndpoint'
+          args:
+            - name: endpoint
+              type: 'string'
+          returns: 'void'
+        - kind: function
+          name: 'assertScratchImage'
+          args:
+            - name: image
+              type: 'string'
+          returns: 'void'
+        - kind: function
+          name: 'scratchRunArgs'
+          args:
+            - name: name
+              type: 'string'
+            - name: image
+              type: 'string'
+            - name: password
+              type: 'string'
+          returns: 'string[]'
+        - kind: function
+          name: 'dockerAvailable'
+          returns: 'boolean'
+        - kind: function
+          name: 'startScratchPostgres'
+          args:
+            - name: options
+              type: 'ScratchStartOptions'
+              default: '{}'
+          returns: 'Promise<ScratchPostgres>'
+    - path: src/__tests__/unit/limiters/key.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a secret, limiter and key, when hashed, then it equals an independent HMAC-SHA-256 hex of the JSON pair'
+        - kind: test_function
+          name: 'given any input, when hashed, then the output is 64 lower case hex characters and never contains the key'
+        - kind: test_function
+          name: 'given a changed secret, limiter or key, when hashed, then each change gives a different value'
+        - kind: test_function
+          name: 'given a limiter and key whose concatenations are equal, when hashed, then the pair encoding keeps them apart'
+        - kind: test_function
+          name: 'given a category, when constructed, then the message is fixed, the category is kept and nothing else is exposed'
+        - kind: test_function
+          name: 'given no own key function, when resolved, then the pipeline key is returned'
+        - kind: test_function
+          name: 'given an own key function, when resolved, then it wins over the pipeline key and receives the context'
+        - kind: test_function
+          name: 'given a key at the length cap and one over it, when resolved, then the cap passes and the excess is refused'
+        - kind: test_function
+          name: 'given an empty, non-string or throwing key, when resolved, then it throws bad_key with no detail from the cause'
+        - kind: test_function
+          name: 'given the documented bounds, when they are read, then they are the numbers the migration enforces'
+        - kind: test_function
+          name: 'given valid options at their bounds, when asserted, then nothing is thrown'
+        - kind: test_function
+          name: 'given each invalid option, when asserted, then a TypeError is thrown'
+    - path: src/__tests__/unit/limiters/memory.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a limit of 3, when one key consumes five times, then three pass with remaining 2, 1, 0 and the rest are denied with the same reset time'
+        - kind: test_function
+          name: 'given a window boundary, when calls land one millisecond before and exactly at expiry, then the first is still counted and the second opens a fresh window'
+        - kind: test_function
+          name: 'given the clock moves backwards, when calls arrive before the window start, then they still count in the same window and never reset it'
+        - kind: test_function
+          name: 'given thousands of denied calls, when the window ends, then the counter never overflowed and the first call of the next window is allowed'
+        - kind: test_function
+          name: 'given different keys, when each consumes, then every key has its own counter and window'
+        - kind: test_function
+          name: 'given consume calls issued together, when they are awaited as a batch, then exactly the limit passes and every remaining value is handed out once'
+        - kind: test_function
+          name: 'given a result object, when the caller mutates it, then later results are unaffected'
+        - kind: test_function
+          name: 'given no injected clock, when time is faked, then Date.now is the default source'
+        - kind: test_function
+          name: 'given an own key function, when consumed with different pipeline keys, then the own key decides the counter and receives the context'
+        - kind: test_function
+          name: 'given two limiters with different key functions on one context, when both consume, then each counts its own key'
+        - kind: test_function
+          name: 'given a key that is empty, too long, not a string or throws, when consumed, then it throws bad_key and creates no entry'
+        - kind: test_function
+          name: 'given a clock that throws or returns a non-number, when consumed, then it throws exception and creates no entry'
+        - kind: test_function
+          name: 'given evict-oldest and a full table of live keys, when a new key arrives, then the oldest entry is dropped and the size stays at the cap'
+        - kind: test_function
+          name: 'given expired and live entries in a full table, when a new key arrives, then only the expired ones are swept and live counters survive'
+        - kind: test_function
+          name: 'given deny on a full table of live keys, when a new key arrives, then it is refused with the earliest reset and existing keys keep counting'
+        - kind: test_function
+          name: 'given thousands of distinct keys offered to a small table, when they all arrive, then the size never exceeds the cap'
+        - kind: test_function
+          name: 'given entries, when cleared, then the size is zero and counting restarts'
+        - kind: test_function
+          name: 'given the default options, when a limiter is created, then the table cap is the documented default'
+        - kind: test_function
+          name: 'given the name and phase, when created, then they appear on the limiter and an absent phase stays absent'
+        - kind: test_function
+          name: 'given each documented onFull mode, when created, then it is accepted'
+        - kind: test_function
+          name: 'given invalid options, when created, then a TypeError is thrown'
+    - path: src/__tests__/unit/limiters/supabase.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a consume, when it runs, then one consume_rate_limit rpc is sent with the hashed key, the limiter name, the window and the limit and nothing else'
+        - kind: test_function
+          name: 'given an injected clock, when consumed, then the time is sent as an ISO p_now and otherwise the database clock decides'
+        - kind: test_function
+          name: 'given a denial from the database, when consumed, then the denial and the reset time pass through'
+        - kind: test_function
+          name: 'given an own key function, when consumed, then it decides the hashed key and the limiter name is part of the hash'
+        - kind: test_function
+          name: 'given calls whose answers arrive in reverse order, when awaited together, then each caller receives its own answer'
+        - kind: test_function
+          name: 'given the same key twice or an rpc that fails, when consumed, then every consume makes exactly one rpc and none is retried or deduplicated'
+        - kind: test_function
+          name: 'given the default closed mode, when the rpc reports an error, then consume rejects with rpc_error and nothing of the error escapes'
+        - kind: test_function
+          name: 'given %s from the database, when consumed in the closed mode, then it rejects with malformed'
+        - kind: test_function
+          name: 'given an rpc that throws, rejects or throws synchronously, when consumed, then it rejects with exception and carries no cause'
+        - kind: test_function
+          name: 'given an injected clock that throws, when consumed, then it fails as an exception without calling the rpc'
+        - kind: test_function
+          name: 'given failure open, when the rpc fails or answers badly, then the request is allowed with no remaining and the error is still reported'
+        - kind: test_function
+          name: 'given failure open and a key that cannot be derived, when consumed, then it still throws bad_key and never calls the rpc'
+        - kind: test_function
+          name: 'given a key over the length cap, when consumed, then it throws bad_key and sends nothing'
+        - kind: test_function
+          name: 'given an onError hook that throws, when the rpc fails, then the original failure is still raised'
+        - kind: test_function
+          name: 'given an rpc that never answers, when the timeout passes, then it fails with timeout and a late answer is ignored'
+        - kind: test_function
+          name: 'given an rpc that answers in time or fails, when it settles, then its timer is cleared'
+        - kind: test_function
+          name: 'given failure open and a timeout, when the rpc hangs, then the request is allowed'
+        - kind: test_function
+          name: 'given no timeoutMs, when the rpc hangs, then the documented default decides'
+        - kind: test_function
+          name: 'given each failure mode and a failing rpc, when consumed, then closed rejects and open allows'
+        - kind: test_function
+          name: 'given a cleanup call, when it runs, then cleanup_rate_limits is called with the batch and the deleted count is returned'
+        - kind: test_function
+          name: 'given a failing or malformed cleanup, when it runs, then it rejects with a LimiterUnavailableError and no detail'
+        - kind: test_function
+          name: 'given an out of range batch, when cleanup runs, then a TypeError is thrown before any rpc'
+        - kind: test_function
+          name: 'given invalid options, when created, then a TypeError is thrown'
+        - kind: test_function
+          name: 'given the name and phase, when created, then they are on the limiter and an absent phase stays absent'
+        - kind: test_function
+          name: 'given a real Supabase client type, when passed as the client option, then it satisfies the rpc contract'
+    - path: src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a memory limiter with its own ip key, when one client sends four messages, then the fourth is RATE_LIMITED naming the limiter with the reset as retryAfterMs and another ip is unaffected'
+        - kind: test_function
+          name: 'given two limiters keyed differently, when the pipeline runs, then the lowest remaining wins and each limiter counts its own key'
+        - kind: test_function
+          name: 'given the pipeline limitKey and a limiter without its own key, when it runs, then the pipeline key is used'
+        - kind: test_function
+          name: 'given a fail-closed supabase limiter whose rpc errors, when a message arrives, then the pipeline answers CHAT_UNAVAILABLE at the limit stage, never generates, and nothing leaks into the result'
+        - kind: test_function
+          name: 'given a fail-open supabase limiter whose rpc errors, when a message arrives, then the pipeline answers and reports no remaining'
+        - kind: test_function
+          name: 'given events from a failed limiter, when the pipeline reports them, then no event carries the cause or the client key'
+        - kind: test_function
+          name: 'given the limiters entry, when its runtime exports are listed, then exactly the documented names exist'
+        - kind: test_function
+          name: 'given the server entry, when its exports are read, then every limiter name is the same value and the core entry gains none'
+        - kind: test_function
+          name: 'given package.json, when its exports map is read, then ./limiters points at the packaged files, the earlier entries stay and the migration ships'
+    - path: src/__tests__/unit/limiters/scratch-guard.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given the container name the test created, when it is the target, then the guard allows it'
+        - kind: test_function
+          name: 'given no created scratch database, when any target is offered, then the guard refuses'
+        - kind: test_function
+          name: 'given hosts, ports, urls or other sessions containers, when they are the target, then the guard refuses every one'
+        - kind: test_function
+          name: 'given a created name that does not look test generated, when it is used, then the guard refuses even when target and created match'
+        - kind: test_function
+          name: 'given a DOCKER_HOST, when it is remote, then the guard refuses and only an unset, empty or unix socket value passes'
+    - path: src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a name and image, when the run arguments are built, then the container is detached, removed on exit, networkless, on tmpfs, labelled and named'
+        - kind: test_function
+          name: 'given the run arguments, when they are scanned, then nothing publishes a port, mounts a volume or widens privileges'
+        - kind: test_function
+          name: 'given the run arguments, when the entrypoint is read, then the self destruct and the image come before the server arguments'
+        - kind: test_function
+          name: 'given a name that is not a test-created name, when the arguments are built, then it throws'
+        - kind: test_function
+          name: 'given an image name, when it is validated, then plain references pass and anything that could become a flag or shell text is refused'
+        - kind: test_function
+          name: 'given a docker endpoint, when it is validated, then only a unix socket passes'
+        - kind: test_function
+          name: 'given a run that fails, when the scratch database starts, then it rejects, removes the container it named and leaves no listeners'
+        - kind: test_function
+          name: 'given a container that never becomes ready, when the scratch database starts, then it rejects after the bounded attempts, removes the container and leaves no listeners'
+        - kind: test_function
+          name: 'given a running scratch database, when it is used and stopped twice, then every exec, logs and rm targets the created name, the second stop is a no-op and the listeners are back'
+        - kind: test_function
+          name: 'given a running scratch database, when the process exit hook fires before stop, then the container is removed'
+        - kind: test_function
+          name: 'given a remote DOCKER_HOST, a remote docker context endpoint or a flag-like image, when the scratch database starts, then it refuses before any run'
+    - path: src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given an allowed check whose remaining_hour is %s, when a message is sent, then the chat answers 200 and reports no remaining count'
+        - kind: test_function
+          name: 'given a denied check whose remaining_hour is null, when a message is sent, then it is still a 429 and Groq is never called'
+        - kind: test_function
+          name: 'given a finite remaining_hour, when a message is sent, then the count is reported minus the message just used as before'
+        - kind: test_function
+          name: 'given a check whose allowed flag is not a boolean, when a message is sent, then it still fails closed with the 503 unavailable answer and Groq is never called'
+    - path: src/__tests__/integration/limiters/postgres-limiter.integration.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given CI requires Postgres, when Docker is probed, then a local Docker daemon answers'
+        - kind: test_function
+          name: 'given the migration, when the catalog is read, then row level security is on and no policy exists'
+        - kind: test_function
+          name: 'given the migration, when table privileges are checked, then public, anon, authenticated and service_role hold none'
+        - kind: test_function
+          name: 'given both functions, when their definitions are read, then they are security definer with an empty search_path'
+        - kind: test_function
+          name: 'given both functions, when execute privileges are checked, then only service_role and the owner may run them'
+        - kind: test_function
+          name: 'given anon and authenticated sessions, when they call the functions or read the table, then Postgres refuses every attempt'
+        - kind: test_function
+          name: 'given a hostile search_path with a look-alike table first, when the function runs, then it still writes the real table'
+        - kind: test_function
+          name: 'given the migration is applied a second time, when it runs, then it succeeds and keeps existing counters'
+        - kind: test_function
+          name: 'given a limit of 3, when one key consumes five times, then the first three pass with remaining 2, 1, 0 and the rest are denied'
+        - kind: test_function
+          name: 'given denied attempts, when the row is read, then its count stops at limit plus one so the table never grows or overflows'
+        - kind: test_function
+          name: 'given a window boundary, when calls land one millisecond before and exactly at expiry, then the first is counted and the second opens a new window'
+        - kind: test_function
+          name: 'given the clock moves backwards, when a call arrives earlier than the window start, then it counts in the same window and does not reset'
+        - kind: test_function
+          name: 'given the limit is lowered inside a live window, when the next call arrives, then the stored count is capped to the new limit plus one and denied'
+        - kind: test_function
+          name: 'given two limiter names and two keys, when they consume the same numbers, then each pair keeps its own counter'
+        - kind: test_function
+          name: 'given the database clock, when no time is passed, then the reset time is one window after a moment between two reads of the same database clock'
+        - kind: test_function
+          name: 'given every invalid argument set, when consumed, then each fails with the fixed message and no echo of the input'
+        - kind: test_function
+          name: 'given an invalid call as a whole statement, when it fails, then the error text echoes nothing and no row is written'
+        - kind: test_function
+          name: 'given a timestamp that is not finite, when consume or cleanup runs, then it fails with the fixed message and writes no row'
+        - kind: test_function
+          name: 'given a direct insert by the owner, when its name, hash, count or window breaks a table rule, then the check constraint refuses it'
+        - kind: test_function
+          name: 'given a bad batch size, when cleanup runs, then it fails with the same fixed message'
+        - kind: test_function
+          name: 'given eight sessions all blocked on one locked row, when the lock is released, then exactly the limit passes and each remaining value is handed out once'
+        - kind: test_function
+          name: 'given a deliberately non-atomic reference function, when it runs through the same gate, then more calls than the limit are allowed, so the harness can see a lost update'
+        - kind: test_function
+          name: 'given sessions on several keys and several limiter names released together, when they consume, then every limiter and key pair gets exactly its own limit'
+        - kind: test_function
+          name: 'given an expired row locked by another transaction and six racing sessions, when the lock is released, then the window resets once and exactly the limit passes'
+        - kind: test_function
+          name: 'given twelve first calls blocked behind an uncommitted insert of the same key, when it rolls back, then they race the insert, one row exists and the limit holds'
+        - kind: test_function
+          name: 'given cleanup sessions and consuming sessions on one expired locked row, when the lock is released, then the cleanups delete nothing and the refreshed row survives with every consume counted'
+        - kind: test_function
+          name: 'given a row locked by another transaction, when cleanup runs, then it skips the locked expired row at once and deletes it only after the lock is gone'
+        - kind: test_function
+          name: 'given 25 expired rows and 5 live rows, when cleanup runs in batches of 10, then only expired rows are deleted, 10 at a time, and the live rows stay'
+        - kind: test_function
+          name: 'given a row that expires exactly at the cleanup time, when cleanup runs with that time, then it is deleted, and one millisecond earlier it is kept'
+        - kind: test_function
+          name: 'given a limit of 2, when one user consumes three times through the limiter, then two pass, the third is denied with the window end and the stored key is only a hash'
+        - kind: test_function
+          name: 'given twelve consumes released together through one limiter with a limit of 3, when they settle, then exactly three are allowed'
+        - kind: test_function
+          name: 'given a per-limiter key and the chat pipeline, when a client sends three messages, then the third is RATE_LIMITED naming the limiter with a retry hint'
+        - kind: test_function
+          name: 'given the limiter cleanup, when expired rows exist, then it deletes them through the real function and returns the count'
+  edit:
+    - path: src/lib/server/handler.ts
+      artifacts:
+        - kind: function
+          name: 'createChatHandler'
+          args:
+            - name: config
+              type: 'ChatHandlerConfig'
+          returns: 'RequestHandler'
+  scope:
+    - path: migrations/002_rate_limits_secure.sql
+      reason: 'The secure limiter table and functions; proven by the Postgres integration test (hygiene, semantics, concurrency, cleanup) against a throwaway container.'
+    - path: src/lib/limiters/index.ts
+      reason: 'Re-export barrel for the ./limiters entry; proven by limiters-pipeline.unit.test.ts.'
+    - path: src/lib/server.ts
+      reason: 'Additive export * from ./limiters/index.js; the core and the five locked-test entries gain no name; proven by the server identity test in limiters-pipeline.unit.test.ts.'
+    - path: package.json
+      reason: 'Adds the ./limiters exports entry (types and default under dist/limiters); migrations is already in files; proven by the package.json test in limiters-pipeline.unit.test.ts and pnpm package.'
+    - path: .github/workflows/ci.yml
+      reason: 'Sets CHAT_BOT_REQUIRE_POSTGRES=1 on the test step so a missing Docker fails the Postgres integration test instead of skipping it; not runnable locally.'
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C7 decisions at closeout (fail-closed default, null remaining_hour, per-limiter key inside implementations, hashed keys, container scratch database, atomic upsert shape, cleanup).'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C7 tracker line at closeout.'
+    - path: dist/limiters/index.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/limiters/index.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/limiters/key.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/limiters/key.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/limiters/memory.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/limiters/memory.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/limiters/supabase.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/limiters/supabase.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/server.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/server.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/server/handler.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+  read:
+    - src/lib/core/types.ts
+    - src/lib/core/run.ts
+    - src/lib/server/rate-limit.ts
+    - migrations/rate_limits.sql
+    - manifests/core-pipeline-guards.manifest.yaml
+    - docs/plans/v1-rag/decisions-log.md
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/limiters/key.unit.test.ts
+      - src/__tests__/unit/limiters/memory.unit.test.ts
+      - src/__tests__/unit/limiters/supabase.unit.test.ts
+      - src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts
+      - src/__tests__/unit/limiters/scratch-guard.unit.test.ts
+      - src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts
+      - src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/integration/limiters/postgres-limiter.integration.test.ts
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/limiters/key.unit.test.ts
+    - src/__tests__/unit/limiters/memory.unit.test.ts
+    - src/__tests__/unit/limiters/supabase.unit.test.ts
+    - src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts
+    - src/__tests__/unit/limiters/scratch-guard.unit.test.ts
+    - src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts
+    - src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts
+    - src/__tests__/unit/characterization
+    - src/__tests__/unit/server
+    - src/__tests__/unit/core/public-exports.unit.test.ts
+    - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+    - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+    - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+    - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+    - src/__tests__/unit/headless/components.unit.test.ts
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/integration/limiters/postgres-limiter.integration.test.ts
+  - - pnpm
+    - check
+created: '2026-12-19T19:29:16Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-20T04:00:00Z'
+  summary: >
+    Net-new limiters plus one legacy fix. src/lib/limiters (./limiters entry, also exported from ./server only): createMemoryLimiter (sync fixed window, bounded maxKeys with evict-oldest or deny) and createSupabaseLimiter (any {rpc} client, secret of at least 16 characters, failure closed by default or open, timeoutMs, content-free onError, cleanup()), per-limiter key(ctx) inside each implementation (no core change), keys stored as HMAC-SHA-256(secret, JSON [name, key]).
+    migrations/002_rate_limits_secure.sql: public.chat_rate_limits with CHECKs, RLS on with no policy, all table privileges revoked, consume_rate_limit as one INSERT ON CONFLICT DO UPDATE (race free, count capped at limit plus one, 22023 on invalid arguments or a non-finite p_now), cleanup_rate_limits with skip locked, SECURITY DEFINER with search_path empty, EXECUTE only for service_role, whole file in begin and commit.
+    Legacy fix (C1 review advisory): createChatHandler reports remaining only when remainingHour is a finite number, so an allowed request with a null remaining_hour answers 200 instead of 503; a non-boolean allowed still fails closed.
+    Integration test against a throwaway postgres:17 container (network none, tmpfs, random name, self-destruct, exec-only access, guard and run arguments unit-tested, fake-docker lifecycle test); deterministic races through advisory and row-lock gates with a non-atomic probe proving the gate sees lost updates. CI sets CHAT_BOT_REQUIRE_POSTGRES=1 (not runnable here).
+    dist: pnpm package adds dist/limiters (8 files) and changes dist/server.js, dist/server.d.ts and dist/server/handler.js only.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Plan review, 3 rounds (Sonnet 5.5, Claude Code; owner override of the Opus review routing). Round 1 BLOCKED on 3 test-side items, design and SQL found sound: container safety properties unproven (the target guard could never refuse, run arguments untested), probabilistic concurrency proof (separate docker exec starts could still show the limit for a read-then-write function), console silence asserted on one path only; plus advisories (clock bracket, late-answer check, docker context, image validation, begin and commit, non-finite p_now, constraint and skip-locked tests). Round 2 BLOCKED on one line: the 12 consume test used the default 3 s limiter timeout, fixed with timeoutMs at the maximum on every limiter that goes through the real rpc, plus a deterministic cleanup test, the --net alias and the probe schema drop in finally. Round 3 approved.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Implementation review, 1 round, approved with no blockers (Sonnet 5.5, Claude Code). Advisories: p_now near the timestamptz maximum raises 22008 instead of 22023 (service_role only, no data leak); parseConsume does not cross-check allowed against remaining (cosmetic); the memory sweep stops at the first live entry, which assumes monotonic clock order (the size bound still holds); Math.min(count + 1, limit + 1) in memory.ts is an equivalent mutant; entries.delete on the expired-key path only changes Map order (not pinned by a test); scratch-postgres passes POSTGRES_PASSWORD as a docker argument visible in ps (random, network none, negligible) and options.role is interpolated unvalidated (test-internal).'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Red: legacy fix genuine on the unfixed tree (13 tests run in the plain red run: 5 failed with 503 where 200 or 429 was expected, 8 passed by design; the four limiter unit files could not import, the integration file failed at import: red run skipped, feature absent). The lock records red evidence true. Production was drafted before red to derive artifacts and held in a scratchpad backup, restored after lock and promote. Budgets: plan revise 2 of 2 (first E210 mechanical, the type-contract test had no runtime assertion; second load fragility: the first final verify, at load 15 to 51 from another session, failed only on two 5 s timeouts of integration tests that made 9 and 5 sequential docker exec calls, so every integration test with more than three sequential spawns was batched into one script each, the per-test truncate moved to beforeEach, seeds folded into the gate controllers, and two Supabase limiter tests reduced to limit 2 with three consumes and renamed; total spawns per test and the unchanged assertions are in the closeout report; lock revision 4 counting the promote).'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Mutation pass (Claude Sonnet 5.5): 14 unit mutants all killed (memory window boundary, deny allows, sweep inverted, own key ignored, never evicts; supabase open covers bad_key, default fail-open, remaining above limit accepted, timer never cleared, late timeout applied; key hash ignores the limiter name, hash by concatenation, key length unchecked; legacy null remaining not tolerated) and 8 SQL mutants all killed (non-atomic consume with 5 integration failures, no count cap, strict expiry, no search_path, anon keeps execute, no RLS, cleanup without skip locked killed by the hang, non-finite p_now accepted). The SQL sweep started at load 21.8 (above the 20 agreed); the full integration file was rerun green afterwards at load about 14. Equivalent mutant noted by the reviewer: the count cap in memory.ts.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Carry into C9 docs and the backlog: the app must schedule cleanup() (or cleanup_rate_limits); the memory limiter default evict-oldest lets a flood of attacker-controlled distinct keys evict a counter (onFull deny is the alternative); Docker Hub pull rate limits may affect CI; the begin and commit wrapper in the migration may clash with runners that add their own transaction; the legacy migrations/rate_limits.sql functions still lack search_path and revokes and createSupabaseRateLimiter still fails open (changing them could break apps that call them as authenticated); the harness signal path has no test beyond the exit hook test and the 30 minute self-destruct; the CI change could not be run from this machine; the container self-destruct (sleep 1800 and kill -INT 1) was verified by reading only, never seen to fire, and a worker blocked in a synchronous docker call or killed with SIGKILL cannot run its exit or signal hooks, so a follow-up child C7b adds a real-container self-destruct test with a lifetimeSeconds option and a 600 s lifetime. Delta review advisories: the beforeEach reset hook uses the default 5 s hook bound; a test killed by the vitest timeout can leave a gate controller lock so later tests cascade-fail (only when a test is already failing); leftover probe and evil schemas are dropped before reuse.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Timing: integration file 33 tests 56 s at load about 14 (over 60 s once, ungated, before batching: 55 to 59 s at load 11); gated concurrency tests 1.4 to 2.4 s each, supabase limiter tests 1.2 to 1.8 s; docker exec latency is the cost, no timeout was raised. maid verify handoff: first run 147.9 s (over 60 s) at load 13 failed once on E210; a rerun at load 70 to 105 caused by another session was stopped by killing only the verify and its direct children, which left orphaned vitest workers and one scratch container for 11+ minutes (removed by the orchestrator; lesson: stop the whole process tree and check ps and docker afterwards). The final handoff verify result (command, result, duration) is recorded in the commit message, not in this Outcome.'
+      }
+  validation:
+    - {
+        command:
+          [
+            ./scripts/maid,
+            validate,
+            manifests/rate-limits-secure.manifest.yaml,
+            --mode,
+            behavioral
+          ],
+        status: passed,
+        summary: 'PASS (10 to 12 s); schema and implementation modes also PASS'
+      }
+    - {
+        command: [./scripts/maid, plan, lock, manifests/drafts/rate-limits-secure.manifest.yaml],
+        status: passed,
+        summary: 'Locked with red evidence true on the unfixed tree; promote and task start followed; plan revise twice (revision 4)'
+      }
+    - {
+        command: [npx, vitest, run, <19 unit files and directories>],
+        status: passed,
+        summary: '19 files, 349 tests passed (limiters, server, characterization, core public-exports and chat-pipeline, retrieval, grounding, tools and headless pipeline tests)'
+      }
+    - {
+        command: [npx, vitest, run, src/__tests__/integration/limiters],
+        status: passed,
+        summary: '33 tests passed against a throwaway postgres:17 container, 56 s at load about 14 (over 60 s wall once earlier); teardown confirmed clean after deliberate failing runs (failing assertion, setup failure, no afterAll): 0 containers left'
+      }
+    - { command: [pnpm, check], status: passed, summary: '0 errors, 0 warnings (16 s)' }
+    - {
+        command: [pnpm, quality:changed],
+        status: passed,
+        summary: 'formatting unchanged and scoped lint clean (11 s); pnpm lint 0 errors; pnpm package changed only the expected dist files'
+      }
+    - {
+        command:
+          [python3, mutation-run, src/lib/limiters and migrations/002_rate_limits_secure.sql],
+        status: passed,
+        summary: '14 unit and 8 SQL mutants, all killed, sources restored identical to the backup'
+      }

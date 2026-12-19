@@ -24,4 +24,6 @@ jobs:
       - run: pnpm lint
       - run: pnpm check
       - run: pnpm test
+        env:
+          CHAT_BOT_REQUIRE_POSTGRES: '1'
       - run: pnpm package
