@@ -11,7 +11,8 @@ export function generateWithProvider(
 		const request: ProviderRequest = {
 			messages: input.messages,
 			...(system ? { system } : {}),
-			...(options.maxTokens !== undefined ? { maxTokens: options.maxTokens } : {})
+			...(options.maxTokens !== undefined ? { maxTokens: options.maxTokens } : {}),
+			...(input.signal ? { signal: input.signal } : {})
 		};
 		const target =
 			typeof provider.forContext === 'function' ? provider.forContext(input.ctx) : provider;

@@ -1,4 +1,4 @@
-import { isRecord, sha256Hex, takeCodePoints } from './util.js';
+import { isRecord, sha256Hex, takeCodePoints, throwIfAborted } from './util.js';
 const DEFAULT_QUESTION_CHARS = 300;
 const DEFAULT_NAMESPACE = 'answer';
 const DEFAULT_MAX_ENTRIES = 500;
@@ -153,7 +153,7 @@ export function withAnswerCache(generate, options) {
             return false;
         }
     };
-    const answer = async (key, input) => {
+    const answer = async (key, input, flightSignal) => {
         let cached;
         try {
             const value = await cache.get(key);
@@ -167,8 +167,9 @@ export function withAnswerCache(generate, options) {
             return { text: cached };
         }
         emit({ kind: 'miss' });
+        throwIfAborted(flightSignal);
         const result = await generate(input);
-        if (shouldStore(input, result)) {
+        if (!flightSignal?.aborted && shouldStore(input, result)) {
             try {
                 await cache.set(key, result.text, ttlMs);
                 emit({ kind: 'stored' });
@@ -179,7 +180,42 @@ export function withAnswerCache(generate, options) {
         }
         return result;
     };
+    const waitFor = (key, flight, signal) => {
+        if (!signal)
+            return flight.promise;
+        return new Promise((resolve, reject) => {
+            let settled = false;
+            const onAbort = () => {
+                if (settled)
+                    return;
+                settled = true;
+                flight.waiters -= 1;
+                if (flight.waiters === 0 && flight.controller) {
+                    if (inflight.get(key) === flight)
+                        inflight.delete(key);
+                    flight.controller.abort(signal.reason);
+                }
+                reject(signal.reason ?? new DOMException('The operation was aborted.', 'AbortError'));
+            };
+            signal.addEventListener('abort', onAbort, { once: true });
+            flight.promise.then((value) => {
+                if (settled)
+                    return;
+                settled = true;
+                signal.removeEventListener('abort', onAbort);
+                resolve(value);
+            }, (error) => {
+                if (settled)
+                    return;
+                settled = true;
+                signal.removeEventListener('abort', onAbort);
+                reject(error);
+            });
+        });
+    };
     return async (input) => {
+        const signal = input.signal;
+        throwIfAborted(signal);
         if (input.history.length > 0 && options.cacheFollowUps !== true) {
             emit({ kind: 'bypass' });
             return generate(input);
@@ -206,18 +242,25 @@ export function withAnswerCache(generate, options) {
             emit({ kind: 'error', op: 'version' });
             return generate(input);
         }
+        throwIfAborted(signal);
         const existing = inflight.get(key);
         if (existing) {
+            existing.waiters += 1;
             emit({ kind: 'coalesced' });
-            return { ...(await existing) };
+            return { ...(await waitFor(key, existing, signal)) };
         }
-        const flight = answer(key, input);
+        const controller = signal ? new AbortController() : null;
+        const flight = {
+            promise: answer(key, controller ? { ...input, signal: controller.signal } : input, controller?.signal),
+            controller,
+            waiters: 1
+        };
         inflight.set(key, flight);
         const release = () => {
             if (inflight.get(key) === flight)
                 inflight.delete(key);
         };
-        flight.then(release, release);
-        return { ...(await flight) };
+        flight.promise.then(release, release);
+        return { ...(await waitFor(key, flight, signal)) };
     };
 }

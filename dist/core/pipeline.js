@@ -38,6 +38,36 @@ function capCodePoints(text, cap) {
         return text;
     return Array.from(text).slice(0, cap).join('');
 }
+function readSignal(value) {
+    if (typeof value !== 'object' || value === null)
+        return undefined;
+    const candidate = value;
+    return typeof candidate.aborted === 'boolean' &&
+        typeof candidate.addEventListener === 'function' &&
+        typeof candidate.removeEventListener === 'function'
+        ? value
+        : undefined;
+}
+function abortReason(signal) {
+    const reason = signal.reason;
+    return reason ?? new DOMException('The operation was aborted.', 'AbortError');
+}
+function raceAbort(work, signal) {
+    return new Promise((resolve, reject) => {
+        const onAbort = () => reject(abortReason(signal));
+        if (signal.aborted)
+            onAbort();
+        else
+            signal.addEventListener('abort', onAbort, { once: true });
+        Promise.resolve(work).then((value) => {
+            signal.removeEventListener('abort', onAbort);
+            resolve(value);
+        }, (error) => {
+            signal.removeEventListener('abort', onAbort);
+            reject(error);
+        });
+    });
+}
 function malformed(hook) {
     throw new MalformedHookResult(`${hook} returned a malformed result`);
 }
@@ -194,6 +224,7 @@ export function createChatPipeline(config) {
         let sessionToken;
         let remaining;
         let userMessage = '';
+        const signal = readSignal(request.signal);
         function event(kind, extra = {}) {
             return {
                 kind,
@@ -207,11 +238,14 @@ export function createChatPipeline(config) {
         }
         async function stage(name, run) {
             const begin = now();
+            const interruptible = name !== 'finalize';
             try {
-                return await run();
+                if (signal?.aborted)
+                    throw abortReason(signal);
+                return signal && interruptible ? await raceAbort(run(), signal) : await run();
             }
             catch (cause) {
-                throw new StageError(name, cause);
+                throw new StageError(name, signal?.aborted ? abortReason(signal) : cause);
             }
             finally {
                 timings[name] = (timings[name] ?? 0) + (now() - begin);
@@ -287,6 +321,8 @@ export function createChatPipeline(config) {
             return null;
         }
         try {
+            if (signal?.aborted)
+                throw new StageError('parse', abortReason(signal));
             const body = request.body;
             if (!isPlainObject(body))
                 return reject({ code: 'INVALID_BODY', stage: 'parse' });
@@ -407,11 +443,18 @@ export function createChatPipeline(config) {
             }
             const retrieve = config.retrieve;
             const documents = retrieve
-                ? await stage('retrieve', async () => checkDocuments(await retrieve({ query: userMessage, history, ctx })))
+                ? await stage('retrieve', async () => checkDocuments(await retrieve({ query: userMessage, history, ctx, ...(signal ? { signal } : {}) })))
                 : [];
             counts.documents = documents.length;
             const messages = [...history, { role: 'user', content: userMessage }];
-            const generated = await stage('generate', async () => checkGenerated(await config.generate({ messages, userMessage, history, documents, ctx })));
+            const generated = await stage('generate', async () => checkGenerated(await config.generate({
+                messages,
+                userMessage,
+                history,
+                documents,
+                ctx,
+                ...(signal ? { signal } : {})
+            })));
             const filterOutput = config.filterOutput;
             const filtered = filterOutput
                 ? await stage('output', async () => {
@@ -450,6 +493,8 @@ export function createChatPipeline(config) {
                     return [user, assistant];
                 });
             }
+            if (signal?.aborted)
+                throw new StageError('finalize', abortReason(signal));
             await emit(event('completed', config.includeContent ? { content: { message: userMessage, reply } } : {}));
             return {
                 ok: true,

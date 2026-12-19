@@ -76,6 +76,43 @@ function capCodePoints(text: string, cap: number): string {
 	return Array.from(text).slice(0, cap).join('');
 }
 
+function readSignal(value: unknown): AbortSignal | undefined {
+	if (typeof value !== 'object' || value === null) return undefined;
+	const candidate = value as {
+		aborted?: unknown;
+		addEventListener?: unknown;
+		removeEventListener?: unknown;
+	};
+	return typeof candidate.aborted === 'boolean' &&
+		typeof candidate.addEventListener === 'function' &&
+		typeof candidate.removeEventListener === 'function'
+		? (value as AbortSignal)
+		: undefined;
+}
+
+function abortReason(signal: AbortSignal): unknown {
+	const reason: unknown = signal.reason;
+	return reason ?? new DOMException('The operation was aborted.', 'AbortError');
+}
+
+function raceAbort<T>(work: T | Promise<T>, signal: AbortSignal): Promise<T> {
+	return new Promise<T>((resolve, reject) => {
+		const onAbort = () => reject(abortReason(signal));
+		if (signal.aborted) onAbort();
+		else signal.addEventListener('abort', onAbort, { once: true });
+		Promise.resolve(work).then(
+			(value) => {
+				signal.removeEventListener('abort', onAbort);
+				resolve(value);
+			},
+			(error: unknown) => {
+				signal.removeEventListener('abort', onAbort);
+				reject(error);
+			}
+		);
+	});
+}
+
 function malformed(hook: string): never {
 	throw new MalformedHookResult(`${hook} returned a malformed result`);
 }
@@ -264,6 +301,7 @@ export function createChatPipeline(config: ChatPipelineConfig): ChatPipeline {
 		let sessionToken: string | undefined;
 		let remaining: number | undefined;
 		let userMessage = '';
+		const signal = readSignal(request.signal);
 
 		function event(kind: ChatEventKind, extra: Partial<ChatEvent> = {}): ChatEvent {
 			return {
@@ -279,10 +317,12 @@ export function createChatPipeline(config: ChatPipelineConfig): ChatPipeline {
 
 		async function stage<T>(name: ChatPipelineStage, run: () => T | Promise<T>): Promise<T> {
 			const begin = now();
+			const interruptible = name !== 'finalize';
 			try {
-				return await run();
+				if (signal?.aborted) throw abortReason(signal);
+				return signal && interruptible ? await raceAbort(run(), signal) : await run();
 			} catch (cause) {
-				throw new StageError(name, cause);
+				throw new StageError(name, signal?.aborted ? abortReason(signal) : cause);
 			} finally {
 				timings[name] = (timings[name] ?? 0) + (now() - begin);
 			}
@@ -366,6 +406,7 @@ export function createChatPipeline(config: ChatPipelineConfig): ChatPipeline {
 		}
 
 		try {
+			if (signal?.aborted) throw new StageError('parse', abortReason(signal));
 			const body = request.body;
 			if (!isPlainObject(body)) return reject({ code: 'INVALID_BODY', stage: 'parse' });
 			const message = body.message;
@@ -509,14 +550,25 @@ export function createChatPipeline(config: ChatPipelineConfig): ChatPipeline {
 			const retrieve = config.retrieve;
 			const documents = retrieve
 				? await stage('retrieve', async () =>
-						checkDocuments(await retrieve({ query: userMessage, history, ctx }))
+						checkDocuments(
+							await retrieve({ query: userMessage, history, ctx, ...(signal ? { signal } : {}) })
+						)
 					)
 				: [];
 			counts.documents = documents.length;
 
 			const messages: ChatTurn[] = [...history, { role: 'user', content: userMessage }];
 			const generated = await stage('generate', async () =>
-				checkGenerated(await config.generate({ messages, userMessage, history, documents, ctx }))
+				checkGenerated(
+					await config.generate({
+						messages,
+						userMessage,
+						history,
+						documents,
+						ctx,
+						...(signal ? { signal } : {})
+					})
+				)
 			);
 
 			const filterOutput = config.filterOutput;
@@ -573,6 +625,7 @@ export function createChatPipeline(config: ChatPipelineConfig): ChatPipeline {
 				});
 			}
 
+			if (signal?.aborted) throw new StageError('finalize', abortReason(signal));
 			await emit(
 				event(
 					'completed',

@@ -1,0 +1,487 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'A chat request can be cancelled end to end: ChatPipelineRequest.signal and GenerateInput.signal flow from the SvelteKit request through the pipeline, retrieve hook, answer-cache single-flight and generateWithProvider to the providers, so a client disconnect fails the request as CHAT_UNAVAILABLE with the abort reason as cause, charges nothing, signs nothing and leaves no timer, listener or key lease behind; with no signal behaviour is unchanged'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C6-1
+  release:
+    none: 'library feature for v1.0.0 (C9 prepares the tag); dist is regenerated and committed'
+description: |
+  Child C6-1 of manifests/drafts/v1-rag.epic.yaml. Start ad321d4. Decisions log rows 12-41 (new rows added at closeout). Prerequisite C5 done.
+  EVIDENCE (2026-12-19): ProviderRequest.signal and the provider side of abort already exist (openAICompatible, anthropic, chainProviders,
+  withHealthCheck and the tool loop reject ABORTED and free the lease; retrieval util throwIfAborted and RetrieveOptions.signal exist; bm25 honours
+  it), but nothing feeds them: ChatPipelineRequest and GenerateInput have no signal, generateWithProvider builds the request without one,
+  createRetrieveHook drops it, withAnswerCache shares one flight per key with no cancellation, and the SvelteKit adapter ignores request.signal, so a
+  client disconnect lets the model call, the budget charge and the signing run on.
+  LOCKED DESIGN (decisions approved by the owner session 2026-12-19; no new error code, no wire change, no new runtime export)
+  - Additive types: ChatPipelineRequest.signal?, GenerateInput.signal?, and signal? in the retrieve hook input. A value that is not signal-like
+    (aborted boolean plus add/removeEventListener) is treated as absent. Absent signal: no signal key is added anywhere (hook inputs, provider
+    request, retriever options), results and events byte-identical.
+  - Pipeline: an already aborted signal fails at once CHAT_UNAVAILABLE stage parse (before body checks; no hook runs) with cause = signal.reason
+    (AbortError DOMException when the reason is empty). Every stage except finalize first checks the signal and then races the hook against it
+    (raceAbort), so a hook that ignores the signal cannot hold the request; the late settle is consumed (no unhandled rejection) and the abort listener
+    is removed when the stage settles. Any failure while the signal is aborted reports cause = the abort reason. The finalize stages (budget.consume,
+    signing) are never raced, they only check before they start, and one last check runs before the completed event: abort before consume means not
+    charged; abort during consume means the one charge stands (a crossed 80/100 percent threshold still sends its budget event) but nothing is signed
+    and no completed event is sent. Abort events are content-free (never carry the reason or cause, and no content even with includeContent: the
+    existing reject events carry content only when includeContent is true); onEvent sends one unavailable event; the session token stays on the failure.
+  - generateWithProvider forwards input.signal to ProviderRequest.signal (also through forContext). createGroundedGenerate already spreads the input.
+  - createRetrieveHook: throwIfAborted before the query hook (even for an empty query) and after the retriever returns; passes {limit?, signal?} to
+    retriever.retrieve. Absorbs C3b's optional abort item.
+  - withAnswerCache single flight is reference counted: the flight owns an AbortController when its first caller has a signal and generate gets the
+    flight signal, never the caller's. Each signalled waiter races its own signal and rejects with signal.reason; a waiter without a signal never
+    leaves; when the last waiter leaves the flight is deleted from the map immediately (the next caller starts fresh) and then aborted with the
+    reason; an aborted flight never stores its answer (checked after the miss event and after generate). Already aborted callers reject before the
+    corpus version, cache or generate; the bypass path passes the caller signal unchanged to generate.
+  - SvelteKit adapter passes event.request.signal on the existing JSON path; a client disconnect answers 503 CHAT_UNAVAILABLE promptly.
+  EDGE CASES (each has a test): abort inside every hook (access, limit, human, budget, moderation, retrieve, generate, output, resolveSources,
+  budget.consume), hook that never settles then rejects or resolves late, abort reason identity and empty reason, bogus signal values, concurrent
+  requests with different signals, one long-lived signal over 50 requests (no listener left), caller with and without signals mixed in one flight,
+  25 callers with a seeded abort mix, last-waiter abort then fresh flight, abort in the same tick as generate resolving, abort during a slow cache
+  read, version lookup and event sink, hit, bypass and FAQ paths, real openAICompatible (lease freed, no retry), anthropic, chain, tool loop.
+  No wall-clock bounds: manual deferreds and generous waitFor only.
+  RED: new test files only (the pinned C1, C3, C4 and C5 tests are untouched); the signal tests fail on unfixed code for the intended reason (the
+  signal never reaches generate, retrieve, the provider or the SDK, aborts are not noticed). The no-signal guards pass on both sides.
+temptations:
+  - risk: 'Let one caller abort cancel a flight other callers share, or leave a doomed flight in the map so the next caller joins it.'
+    instead: 'Count waiters, abort the flight only when the last signalled waiter leaves, delete it from the map at that moment and never store an aborted flight.'
+  - risk: 'Add a new error code or change the JSON failure shape for aborts, or change the wire format.'
+    instead: 'Report CHAT_UNAVAILABLE with the abort reason in cause only; response shapes and signed history stay as they are.'
+  - risk: 'Edit the pinned C1, C3 or C5 test files to fit the new behaviour.'
+    instead: 'Add new test files only; the existing tests must pass unchanged.'
+  - risk: 'Wait for a hook that ignores the signal, or leave abort listeners and late rejections behind.'
+    instead: 'Race each stage against the signal, drop the late outcome with a handled rejection and remove every listener when the stage settles.'
+files:
+  create:
+    - path: src/__tests__/unit/core/abort-pipeline.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a request without a signal, when it runs, then the retrieve and generate hooks get no signal key and the result is the usual success'
+        - kind: test_function
+          name: 'given a live signal, when the request runs, then retrieve and generate receive that very signal and it is still unaborted afterwards'
+        - kind: test_function
+          name: 'given a signal that is not an AbortSignal, when the request runs, then it is treated as absent'
+        - kind: test_function
+          name: 'given an already aborted signal, when the request starts, then it fails CHAT_UNAVAILABLE at parse with the abort reason and no hook runs'
+        - kind: test_function
+          name: 'given an aborted signal with the default reason and an invalid body, when the request starts, then the abort wins and the cause is an AbortError'
+        - kind: test_function
+          name: 'given an abort without a reason in a runtime that leaves it empty, when the request is interrupted, then the cause is still an AbortError'
+        - kind: test_function
+          name: 'given a signal aborted inside the $stage hook, when the hook returns, then the request fails CHAT_UNAVAILABLE at $stage with the reason and later hooks never run'
+        - kind: test_function
+          name: 'given a signal aborted inside resolveSources, when it returns, then the request fails at output and the budget is not charged'
+        - kind: test_function
+          name: 'given a signal aborted inside budget.consume, when it returns, then the request fails at finalize, the one charge stands, nothing is signed and no completed event is sent'
+        - kind: test_function
+          name: 'given an abort while budget.consume is still pending, when the charge finishes, then the request waited for it and then fails at finalize with nothing signed'
+        - kind: test_function
+          name: 'given a budget.consume that aborts the signal and then throws, when the request fails, then the cause is the abort reason at finalize'
+        - kind: test_function
+          name: 'given a generate that fails for its own reason on a live signal, when the request fails, then the cause is that error and no listener is left'
+        - kind: test_function
+          name: 'given an abort after the human check issued a session, when a later limiter is interrupted, then the failure still carries the session token'
+        - kind: test_function
+          name: 'given a generate that never settles, when the signal aborts, then the request resolves at once and the late rejection raises no unhandled rejection'
+        - kind: test_function
+          name: 'given a generate that settles successfully after the abort, when the request is already failed, then the late reply is dropped and nothing else runs'
+        - kind: test_function
+          name: 'given a hook that throws because of the abort, when the signal is aborted, then the cause is the abort reason, and without an abort the thrown error is the cause as before'
+        - kind: test_function
+          name: 'given a never-settling hook at $stage that later $mode, when the signal aborts, then the request fails at $stage with the abort reason, no listener stays and nothing is unhandled'
+        - kind: test_function
+          name: 'given a charge that crosses 80 percent while the signal aborts, when it finishes, then the budget event is still sent and then one unavailable event'
+        - kind: test_function
+          name: 'given an event sink that aborts the signal on the budget event, when the request continues, then it fails at finalize without signing and the failure event carries no abort reason'
+        - kind: test_function
+          name: 'given a request that was aborted mid flight, when the same body is sent again with a fresh signal, then it succeeds and the budget was charged once in total'
+        - kind: test_function
+          name: 'given one long-lived signal, when 50 requests succeed or fail on it, then no abort listener is left behind'
+        - kind: test_function
+          name: 'given two concurrent requests, when only one signal aborts, then only that request fails'
+        - kind: test_function
+          name: 'given a signal aborted after the request succeeded, when the result is read, then it is unchanged and no listener remains'
+        - kind: test_function
+          name: 'given the same request with and without a live signal, when run, then the results and events are identical'
+        - kind: test_function
+          name: 'given messages named like Object prototype members, when run with a signal, then they answer normally'
+        - kind: test_function
+          name: 'given a signal aborted by the event sink between two stages, when the next stage is due, then none of its hooks is started and nothing is charged'
+    - path: src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given no signal, when called, then the retriever options are exactly what they were before: {} or only the limit'
+        - kind: test_function
+          name: 'given a live signal, when called, then the retriever receives the same signal beside the limit and the documents come back'
+        - kind: test_function
+          name: 'given an already aborted signal, when called, then it rejects with the reason before the query hook or the retriever run, even for an empty query'
+        - kind: test_function
+          name: 'given an aborted signal with the default reason, when called, then it rejects with an AbortError'
+        - kind: test_function
+          name: 'given a retriever that ignores the signal and answers after the abort, when it returns, then the hook rejects instead of handing back documents'
+        - kind: test_function
+          name: 'given a signal and the built-in BM25 retriever, when it is not aborted, then ranking is unchanged, and after an abort the retriever rejects'
+        - kind: test_function
+          name: 'given a hook in the pipeline, when the request signal aborts during retrieval, then the request fails at retrieve and nothing is generated'
+    - path: src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given callers without signals, when three ask the same question, then one flight runs, generate sees no signal key and the answer is stored once'
+        - kind: test_function
+          name: 'given a caller with a signal, when it asks, then generate runs once with a flight signal that is neither the caller signal nor aborted, and the answer is stored'
+        - kind: test_function
+          name: 'given a sole caller, when it aborts mid flight, then it rejects with the reason, the flight is aborted, a late answer is never stored and a new caller starts a fresh flight'
+        - kind: test_function
+          name: 'given two callers on one flight, when one aborts, then it rejects alone, the flight keeps running and the other gets the answer which is stored'
+        - kind: test_function
+          name: 'given two callers, when the first aborts then the second aborts, then only the last abort cancels the flight and neither answer is stored'
+        - kind: test_function
+          name: 'given a caller without a signal and another with one, when the signalled caller aborts, then the flight is never cancelled and the unsignalled caller is answered'
+        - kind: test_function
+          name: 'given a flight created by a caller with a signal and joined by one without, when the creator aborts, then the flight is not cancelled, the plain caller gets the answer and it is stored'
+        - kind: test_function
+          name: 'given a flight started by a caller without a signal, when a signalled joiner aborts, then it rejects and the flight and its answer are untouched'
+        - kind: test_function
+          name: 'given 25 callers with a seeded mix of aborts, when some abort, then each aborted caller rejects, the rest share one answer from one generate and the flight is not cancelled'
+        - kind: test_function
+          name: 'given every one of many callers aborts, when the last one aborts, then the flight is cancelled and every caller rejects'
+        - kind: test_function
+          name: 'given a doomed flight, when a fresh flight starts and finishes first and the doomed one then %ss late, then the stored answer is the fresh one and a caller who joins in between shares the fresh flight'
+        - kind: test_function
+          name: 'given a doomed flight that settles late after its replacement finished, when a new caller asks, then the replacement answer is served from the cache without a third generate'
+        - kind: test_function
+          name: 'given two signalled callers where one has left, when generate rejects later, then the remaining caller gets that error, the leaver keeps its abort reason and nothing is unhandled'
+        - kind: test_function
+          name: 'given a flight whose callers all aborted, when generate rejects later, then no unhandled rejection is raised'
+        - kind: test_function
+          name: 'given a flight that finishes in the same tick the only caller aborts, when generate resolves, then the answer is not stored and the caller rejects'
+        - kind: test_function
+          name: 'given a flight that already stored its answer, when a caller aborts afterwards, then the stored answer stays and the caller gets what it was given'
+        - kind: test_function
+          name: 'given an already aborted signal, when called, then it rejects with the reason and touches neither the version source, the cache nor generate'
+        - kind: test_function
+          name: 'given an aborted signal with the default reason, when called, then it rejects with an AbortError'
+        - kind: test_function
+          name: 'given the signal aborts while the corpus version is still resolving, when it resolves, then the call rejects and no flight or generate starts'
+        - kind: test_function
+          name: 'given the signal aborts during a slow cache read that ends in a miss, when the read finishes, then generate is never called'
+        - kind: test_function
+          name: 'given an event sink that aborts the only caller on the miss event, when the flight reaches generate, then generate is not called'
+        - kind: test_function
+          name: 'given a cache hit and a signal, when called, then the cached text comes back without generate and without listeners left'
+        - kind: test_function
+          name: 'given a follow-up turn that bypasses the cache, when called with a signal, then generate gets that very signal and an abort rejection passes through'
+        - kind: test_function
+          name: 'given a generate that fails for another reason, when two signalled callers wait, then both reject with that error and the key can be asked again'
+        - kind: test_function
+          name: 'given a signal, when the FAQ matches, then it answers without generate, and on a miss generate gets the input with the same signal'
+    - path: src/__tests__/unit/providers/abort-generate.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given no signal on the input, when it runs, then the provider request has no signal key and is exactly what it was before'
+        - kind: test_function
+          name: 'given a signal on the input, when it runs, then the provider request carries that same signal'
+        - kind: test_function
+          name: 'given a provider that binds a context, when a signal is given, then the bound provider receives it'
+        - kind: test_function
+          name: 'given the grounded generate, when a signal is given or absent, then the provider request has it or has no signal key'
+        - kind: test_function
+          name: 'given an OpenAI-compatible call that hangs, when the request signal aborts, then the pipeline fails at generate, the fetch is cancelled, the lease is freed and nothing is retried'
+        - kind: test_function
+          name: 'given an Anthropic call, when a signal is on the request, then the SDK call gets that same signal, and an abort rejection ends the request at generate'
+        - kind: test_function
+          name: 'given a chain whose first member is aborted mid call, when the signal aborts, then the second member is never tried'
+        - kind: test_function
+          name: 'given a tool loop that is waiting on a tool, when the signal aborts, then the request fails at generate, the tool sees its signal abort and the model is not called again'
+    - path: src/__tests__/unit/sveltekit/abort-handler.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given a request, when it is handled, then generate receives the request signal and the success body is unchanged'
+        - kind: test_function
+          name: 'given a request object without a signal, when it is handled, then generate gets no signal key'
+        - kind: test_function
+          name: 'given a client that disconnects while the model is answering, when the request signal aborts, then the handler answers 503 CHAT_UNAVAILABLE at once and generate saw the abort'
+        - kind: test_function
+          name: 'given a request that was aborted before the handler read it, when it is handled, then it answers 503 and calls no hook'
+  edit:
+    - path: src/lib/core/types.ts
+      artifacts:
+        - kind: interface
+          name: ChatPipelineRequest
+        - kind: attribute
+          name: signal
+          of: ChatPipelineRequest
+        - kind: interface
+          name: GenerateInput
+        - kind: attribute
+          name: signal
+          of: GenerateInput
+        - kind: interface
+          name: ChatPipelineConfig
+        - kind: method
+          name: retrieve
+          of: ChatPipelineConfig
+    - path: src/lib/core/pipeline.ts
+      artifacts:
+        - kind: function
+          name: createChatPipeline
+          args:
+            - name: config
+              type: 'ChatPipelineConfig'
+          returns: 'ChatPipeline'
+    - path: src/lib/providers/generate.ts
+      artifacts:
+        - kind: function
+          name: generateWithProvider
+          args:
+            - name: provider
+              type: 'ChatProvider'
+            - name: options
+              type: 'ProviderGenerateOptions'
+              default: '{}'
+          returns: '(input: GenerateInput) => Promise<GenerateResult>'
+    - path: src/lib/retrieval/pipeline.ts
+      artifacts:
+        - kind: function
+          name: createRetrieveHook
+          args:
+            - name: retriever
+              type: 'Retriever'
+            - name: options
+              type: 'RetrieveHookOptions'
+              default: '{}'
+          returns: 'RetrieveHook'
+    - path: src/lib/retrieval/answer-cache.ts
+      artifacts:
+        - kind: function
+          name: withAnswerCache
+          args:
+            - name: generate
+              type: 'GenerateFunction'
+            - name: options
+              type: 'AnswerCacheOptions'
+          returns: '(input: GenerateInput) => Promise<GenerateResult>'
+    - path: src/lib/sveltekit/handler.ts
+      artifacts:
+        - kind: function
+          name: createSvelteKitChatHandler
+          args:
+            - name: config
+              type: 'SvelteKitChatHandlerConfig'
+          returns: 'RequestHandler'
+  scope:
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C6-1 decisions (reference-counted single-flight, abort maps to CHAT_UNAVAILABLE with the abort reason as cause, no new error code).'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C6-1 tracker line at closeout.'
+    - path: dist/core/pipeline.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/core/types.d.ts
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/providers/generate.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/answer-cache.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/retrieval/pipeline.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/sveltekit/handler.js
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+  read:
+    - src/lib/providers/chain.ts
+    - src/lib/providers/types.ts
+    - src/lib/tools/engine.ts
+    - src/lib/retrieval/util.ts
+    - manifests/tool-calling.manifest.yaml
+    - docs/plans/v1-rag/decisions-log.md
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/core/abort-pipeline.unit.test.ts
+      - src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts
+      - src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts
+      - src/__tests__/unit/providers/abort-generate.unit.test.ts
+      - src/__tests__/unit/sveltekit/abort-handler.unit.test.ts
+      - src/__tests__/unit/tools/schema.unit.test.ts
+      - src/__tests__/unit/tools/loop.unit.test.ts
+      - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+      - src/__tests__/unit/providers/tool-wire.unit.test.ts
+      - src/__tests__/unit/grounding/prompt.unit.test.ts
+      - src/__tests__/unit/grounding/injection.unit.test.ts
+      - src/__tests__/unit/grounding/citations.unit.test.ts
+      - src/__tests__/unit/grounding/filter.unit.test.ts
+      - src/__tests__/unit/grounding/generate.unit.test.ts
+      - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+      - src/__tests__/unit/retrieval/chunker.unit.test.ts
+      - src/__tests__/unit/retrieval/bm25.unit.test.ts
+      - src/__tests__/unit/retrieval/bm25-parity.unit.test.ts
+      - src/__tests__/unit/retrieval/budget.unit.test.ts
+      - src/__tests__/unit/retrieval/version.unit.test.ts
+      - src/__tests__/unit/retrieval/sources.unit.test.ts
+      - src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+      - src/__tests__/unit/retrieval/faq.unit.test.ts
+      - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+      - src/__tests__/unit/providers/health.unit.test.ts
+      - src/__tests__/unit/providers/keyring-caps.unit.test.ts
+      - src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+      - src/__tests__/unit/providers/extra-body.unit.test.ts
+      - src/__tests__/unit/providers/keyring.unit.test.ts
+      - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+      - src/__tests__/unit/providers/anthropic.unit.test.ts
+      - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+      - src/__tests__/unit/core/history-caps.unit.test.ts
+      - src/__tests__/unit/core/hmac.unit.test.ts
+      - src/__tests__/unit/core/signed-history.unit.test.ts
+      - src/__tests__/unit/core/client-history.unit.test.ts
+      - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+      - src/__tests__/unit/core/public-exports.unit.test.ts
+      - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+      - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+      - src/__tests__/unit/characterization
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/core/abort-pipeline.unit.test.ts
+    - src/__tests__/unit/retrieval/abort-retrieve-hook.unit.test.ts
+    - src/__tests__/unit/retrieval/abort-answer-cache.unit.test.ts
+    - src/__tests__/unit/providers/abort-generate.unit.test.ts
+    - src/__tests__/unit/sveltekit/abort-handler.unit.test.ts
+    - src/__tests__/unit/tools/schema.unit.test.ts
+    - src/__tests__/unit/tools/loop.unit.test.ts
+    - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+    - src/__tests__/unit/providers/tool-wire.unit.test.ts
+    - src/__tests__/unit/grounding/prompt.unit.test.ts
+    - src/__tests__/unit/grounding/injection.unit.test.ts
+    - src/__tests__/unit/grounding/citations.unit.test.ts
+    - src/__tests__/unit/grounding/filter.unit.test.ts
+    - src/__tests__/unit/grounding/generate.unit.test.ts
+    - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+    - src/__tests__/unit/retrieval/chunker.unit.test.ts
+    - src/__tests__/unit/retrieval/bm25.unit.test.ts
+    - src/__tests__/unit/retrieval/bm25-parity.unit.test.ts
+    - src/__tests__/unit/retrieval/budget.unit.test.ts
+    - src/__tests__/unit/retrieval/version.unit.test.ts
+    - src/__tests__/unit/retrieval/sources.unit.test.ts
+    - src/__tests__/unit/retrieval/answer-cache.unit.test.ts
+    - src/__tests__/unit/retrieval/faq.unit.test.ts
+    - src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts
+    - src/__tests__/unit/providers/health.unit.test.ts
+    - src/__tests__/unit/providers/keyring-caps.unit.test.ts
+    - src/__tests__/unit/providers/first-byte-timeout.unit.test.ts
+    - src/__tests__/unit/providers/extra-body.unit.test.ts
+    - src/__tests__/unit/providers/keyring.unit.test.ts
+    - src/__tests__/unit/providers/openai-compatible.unit.test.ts
+    - src/__tests__/unit/providers/anthropic.unit.test.ts
+    - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+    - src/__tests__/unit/core/history-caps.unit.test.ts
+    - src/__tests__/unit/core/hmac.unit.test.ts
+    - src/__tests__/unit/core/signed-history.unit.test.ts
+    - src/__tests__/unit/core/client-history.unit.test.ts
+    - src/__tests__/unit/core/chat-pipeline.unit.test.ts
+    - src/__tests__/unit/core/public-exports.unit.test.ts
+    - src/__tests__/unit/sveltekit/chat-handler.unit.test.ts
+    - src/__tests__/unit/server/legacy-handler-security.unit.test.ts
+    - src/__tests__/unit/characterization
+  - [pnpm, lint]
+  - [pnpm, check]
+  - [pnpm, package]
+  - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
+created: '2026-12-19T04:10:25Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-19T05:00:00Z'
+  summary: >
+    A chat request can now be cancelled end to end. ChatPipelineRequest.signal and GenerateInput.signal (and a signal in the retrieve hook input) flow from the SvelteKit
+    request through the pipeline, createRetrieveHook, withAnswerCache and generateWithProvider to the providers (which already honoured ProviderRequest.signal). An abort
+    fails the request CHAT_UNAVAILABLE at the interrupted stage with cause = the abort reason (no new error code, response shapes and signed history unchanged); every stage
+    except finalize checks the signal and races its hook against it, so a hook that ignores the signal cannot hold the request and leaves no listener or unhandled rejection.
+    Finalize never races: abort before budget.consume means not charged; abort during it means the charge stands, a crossed threshold still sends its budget event, nothing is
+    signed and one unavailable event follows (also without a signer, via one last check before completed). createRetrieveHook rejects with the reason before the query hook and
+    after the retriever returns and passes the signal to retriever.retrieve (absorbs C3b's abort item). withAnswerCache single-flight is reference counted (flight-owned
+    controller, per-waiter race, last waiter deletes and aborts the flight, aborted flights never store). With no signal behaviour is byte-identical. dist regenerated (6 files).
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: maid-reviewer,
+        severity: blocking,
+        summary: 'Plan review round 1 (Sonnet 5.5): design sound, red genuine (76 fail / 16 guards pass); BLOCKED on 3 test gaps, all fixed before the lock: (1) flight created by a signalled caller with an unsignalled joiner, exact signal.reason on every non-last waiter abort; (2) stale generation (doomed flight settles late by resolve or reject after a fresh flight finished, in-between joiner shares the fresh flight, stored text is the fresh one); (3) per-stage race for every hook that ignores the signal (access, limit, human, budget, moderation, retrieve, filterOutput, resolveSources) with late resolve and reject. Adopted advisories: coalesced-event waits instead of real-time flushes, abort from an event sink, retry after abort, late rejection with a remaining waiter, budget event on abort pinned, handler 503 body free of the reason, ChatPipelineConfig.retrieve declared.'
+      }
+    - {
+        source: maid-reviewer,
+        severity: info,
+        summary: 'Implementation review round 1 (Sonnet 5.5) APPROVED, no blockers: ran the whole list (1048 tests), read the full diff (no listener accumulation on a reused signal, no stale-generation write), accepted the no-signer abort-during-consume change; of 7 reviewer mutants 5 were killed and 2 survived (equivalent in-flight guard; unreachable defensive guard kept). It also reported that the stage pre-check mutant survived the 92 tests and one test failed once at load about 44 (not reproduced in 6 runs). Both addressed with the one post-lock plan revise (tests only, --stash-implementation): a between-stages abort test (sink aborts on the suspicious event, no later hook starts, nothing charged) that kills the pre-check mutant, and a load-proof never-settled guard (2000 event-loop turns instead of 3 s wall clock) plus vi.setConfig testTimeout 30 s in the five abort test files (the 5 s vitest per-test limit was the likely flake).'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Red: new test files only; 76 of 92 failed on unfixed code for the intended reason (signal never reaches generate, retrieve, the provider or the SDK; aborts unnoticed; messages are explicit, none a vitest timeout) and 16 passed (the no-signal and characterization guards). Mutation: 41 mutants on the final implementation, 38 killed; survivors are 1 equivalent (settled guard inside onAbort, listener is once and removed on settle), 1 unreachable defensive guard (inflight.get(key) === flight inside onAbort) and the stage pre-check, which the review found not equivalent and the new between-stages test now kills (verified on the final tree).'
+      }
+    - {
+        source: reviewer,
+        severity: advisory,
+        summary: 'Open advisories (document in C9 or a later child): (5) an abort during a pending cache.set still stores the valid answer (harmless); (6) a bogus non-AbortSignal handed straight to withAnswerCache (not via the pipeline, which sanitises with readSignal) can make addEventListener throw, direct callers own their signal; (7) with no session signer, an abort during budget.consume now fails with the abort reason and the charge stands; (8) a hook that ignores the signal is abandoned, not cancelled, so its side effects (for example a limiter increment) still happen; (9) a direct withAnswerCache caller that aborts during the corpus-version lookup rejects only when the lookup settles (the pipeline race makes the request itself prompt); (10) the retrieve stage reports CHAT_UNAVAILABLE for an aborted retrieval, the client sees 503 either way.'
+      }
+  validation:
+    - {
+        command: [npx, vitest, run, '(manifest validate list, 45 files)'],
+        status: passed,
+        summary: '45 files, 1049 tests passed after the last edit (19 s); the five new files hold 93 test runs'
+      }
+    - {
+        command: [pnpm, lint],
+        status: passed,
+        summary: '0 errors, 3 pre-existing warnings in Svelte components (11 s)'
+      }
+    - { command: [pnpm, check], status: passed, summary: '483 files, 0 errors, 0 warnings (16 s)' }
+    - {
+        command: [pnpm, package],
+        status: passed,
+        summary: 'dist regenerated (10 s): exactly the 6 declared files changed; Node smoke from dist: plain request answered, aborted request failed CHAT_UNAVAILABLE at generate with cause bye, the provider received the same signal'
+      }
+    - { command: [pnpm, quality:changed], status: passed, summary: 'clean (11 s)' }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            validate,
+            manifests/abort-forwarding.manifest.yaml,
+            --mode,
+            implementation
+          ],
+        status: passed,
+        summary: 'PASS (9 s)'
+      }
+    - {
+        command: [./scripts/maid, plan, lock],
+        status: passed,
+        summary: 'revision 1 with red evidence, 1:45 wall (over 60 s); plan revise --stash-implementation (tests only) 1:13 wall (over 60 s), the one post-lock revise used of 2'
+      }
+    - {
+        command: [python3, mutate.py (41 mutants, scratchpad)],
+        status: passed,
+        summary: '38 of 41 killed, 3 survivors discussed above, one of which the new test now kills; the harness ran about 12 min over capped background passes plus one 1 min re-check (over 60 s)'
+      }
+    - {
+        command:
+          [
+            ./scripts/maid,
+            verify,
+            --profile,
+            handoff,
+            --since,
+            maid-baseline-2026-12,
+            --file-tracking-scope,
+            task,
+            --plan-lock-scope,
+            task
+          ],
+        status: failed,
+        summary: 'First run (before the between-stages test and the revise) PASS 2:40 wall (over 60 s). Final runs after the last edit, 4 runs at load 14 to 50, 2:46 to 4:17 wall (over 60 s): 8 of 9 checks pass (schema, behavioral, implementation, coherence, file_tracking, plan_lock, worktree_scope, changed_scope) and the tests check fails ONLY on the two pre-existing C4 wall-clock tests with 2000 ms bounds (filter.unit.test.ts hostile size, citations.unit.test.ts hostile input and removal), measured 2043 to 2556 ms or timed out at 5000 ms under load, even with --test-jobs 1. Foreign blocker, not this child: both files are pinned by the C4 lock and C3b is scheduled to loosen the bounds (earlier advisory 4); run alone at load 16 both pass (54 tests). Every other file of the list passed in every run.'
+      }

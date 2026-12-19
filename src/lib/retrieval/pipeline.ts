@@ -1,7 +1,7 @@
 import type { RetrievedDocument } from '../core/types.js';
 import { fitHitsToBudget } from './budget.js';
 import type { RetrievalHit, RetrieveHook, RetrieveHookOptions, Retriever } from './types.js';
-import { isRecord } from './util.js';
+import { isRecord, throwIfAborted } from './util.js';
 
 function titleOf(hit: RetrievalHit): string {
 	return [hit.title, ...hit.headings].filter((part) => part.length > 0).join(' > ');
@@ -56,11 +56,18 @@ export function createRetrieveHook(
 	}
 	fitHitsToBudget([], budget);
 
-	return async ({ query, history, ctx }) => {
+	return async ({ query, history, ctx, signal }) => {
+		throwIfAborted(signal);
 		const text = options.query ? options.query({ query, history, ctx }) : query;
 		if (typeof text !== 'string') throw new TypeError('the query hook must return a string');
 		if (!text.trim()) return [];
-		const hits = checkHits(await retriever.retrieve(text, limit !== undefined ? { limit } : {}));
+		const hits = checkHits(
+			await retriever.retrieve(text, {
+				...(limit !== undefined ? { limit } : {}),
+				...(signal ? { signal } : {})
+			})
+		);
+		throwIfAborted(signal);
 		const eligible = minScore === undefined ? hits : hits.filter((hit) => hit.score >= minScore);
 		return hitsToDocuments(fitHitsToBudget(eligible, budget).hits);
 	};

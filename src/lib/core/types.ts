@@ -66,6 +66,7 @@ export interface ChatContext {
 
 export interface ChatPipelineRequest {
 	body: unknown;
+	signal?: AbortSignal;
 }
 
 export type LimiterPhase = 'beforeHumanCheck' | 'afterHumanCheck';
@@ -150,6 +151,7 @@ export interface GenerateInput {
 	history: ChatTurn[];
 	documents: RetrievedDocument[];
 	ctx: ChatContext;
+	signal?: AbortSignal;
 }
 
 export interface GenerateResult {
@@ -215,6 +217,7 @@ export interface ChatPipelineConfig {
 		query: string;
 		history: ChatTurn[];
 		ctx: ChatContext;
+		signal?: AbortSignal;
 	}): RetrievedDocument[] | Promise<RetrievedDocument[]>;
 	filterOutput?(input: {
 		text: string;

@@ -4,7 +4,8 @@ export function generateWithProvider(provider, options = {}) {
         const request = {
             messages: input.messages,
             ...(system ? { system } : {}),
-            ...(options.maxTokens !== undefined ? { maxTokens: options.maxTokens } : {})
+            ...(options.maxTokens !== undefined ? { maxTokens: options.maxTokens } : {}),
+            ...(input.signal ? { signal: input.signal } : {})
         };
         const target = typeof provider.forContext === 'function' ? provider.forContext(input.ctx) : provider;
         const result = await target.generate(request);

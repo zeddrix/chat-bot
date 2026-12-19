@@ -84,7 +84,8 @@ export function createSvelteKitChatHandler(config) {
         catch {
             return failureResponse({ ok: false, code: 'CHAT_UNAVAILABLE', stage: 'parse' });
         }
-        const result = await pipeline.handle({ body }, ctx);
+        const signal = event.request.signal;
+        const result = await pipeline.handle({ body, ...(signal ? { signal } : {}) }, ctx);
         if (!result.ok)
             return failureResponse(result);
         return jsonResponse({
