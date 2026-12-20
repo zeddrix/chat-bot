@@ -61,6 +61,9 @@ export function resolveGroundingOptions(options = {}) {
     if (o.onEvent !== undefined && typeof o.onEvent !== 'function') {
         throw new TypeError('onEvent must be a function');
     }
+    if (o.toolResultsAreSources !== undefined && typeof o.toolResultsAreSources !== 'boolean') {
+        throw new TypeError('toolResultsAreSources must be a boolean');
+    }
     return {
         assistantName: slot(o.assistantName, 'assistantName') ?? DEFAULT_GROUNDING_ASSISTANT_NAME,
         appDescription: slot(o.appDescription, 'appDescription'),
@@ -80,6 +83,7 @@ export function resolveGroundingOptions(options = {}) {
         maxTokens: o.maxTokens === undefined ? undefined : limit(o.maxTokens, 1, 'maxTokens', false),
         blocked: compileBlocked(o.blockedPatterns),
         maxAnswerChars: limit(o.maxAnswerChars, DEFAULT_GROUNDING_MAX_ANSWER_CHARS, 'maxAnswerChars', true),
+        toolResultsAreSources: o.toolResultsAreSources === true,
         onEvent: o.onEvent
     };
 }

@@ -1,10 +1,23 @@
 import { stripUnknownCitations } from './citation-scan.js';
 import { resolveGroundingOptions } from './options.js';
-import { leakPattern, neutralLeakPatterns, neutralLeakTexts, TAG } from './leaks.js';
+import { leakPattern, neutralLeakPatterns, neutralLeakTexts, neutralToolLeakPatterns, neutralToolLeakTexts, TAG, TOOL_MODE_LEAK_TEXTS, TOOL_TAG } from './leaks.js';
 import { LEAK_TEXTS } from './rules.js';
 import { selectWith } from './select.js';
 import { codePointLength, takeCodePoints } from './util.js';
-const LEAKS = LEAK_TEXTS.map(leakPattern);
+const DEFAULT_MODE = {
+    texts: LEAK_TEXTS,
+    patterns: LEAK_TEXTS.map(leakPattern),
+    tag: TAG,
+    neutralPatterns: neutralLeakPatterns,
+    neutralTexts: neutralLeakTexts
+};
+const TOOLS_MODE = {
+    texts: TOOL_MODE_LEAK_TEXTS,
+    patterns: TOOL_MODE_LEAK_TEXTS.map(leakPattern),
+    tag: TOOL_TAG,
+    neutralPatterns: neutralToolLeakPatterns,
+    neutralTexts: neutralToolLeakTexts
+};
 function removeLeak(text, leak, pattern) {
     if (!text.includes(leak))
         return { text, count: 0 };
@@ -19,21 +32,21 @@ function removeAll(text, pattern) {
     return { text: next, count };
 }
 const MAX_PASSES = 8;
-function cleanPass(text, count, blocked, tally) {
-    const neutral = neutralLeakPatterns(count);
-    const neutralTexts = neutralLeakTexts(count);
+function cleanPass(text, count, blocked, tally, mode) {
+    const neutral = mode.neutralPatterns(count);
+    const neutralTexts = mode.neutralTexts(count);
     let current = text;
     let pass = 0;
     while (pass <= MAX_PASSES) {
         const before = current;
-        for (const [index, leak] of LEAKS.entries()) {
-            const step = removeLeak(current, LEAK_TEXTS[index] ?? '', leak);
+        for (const [index, leak] of mode.patterns.entries()) {
+            const step = removeLeak(current, mode.texts[index] ?? '', leak);
             current = step.text;
             tally.leakedLines += step.count;
         }
         let rounds = 0;
         for (;;) {
-            const tags = removeAll(current, TAG);
+            const tags = removeAll(current, mode.tag);
             if (tags.count === 0)
                 break;
             current = tags.text;
@@ -82,6 +95,7 @@ function emit(o, event) {
 }
 export function createGroundedOutputFilter(options = {}) {
     const o = resolveGroundingOptions(options);
+    const mode = o.toolResultsAreSources ? TOOLS_MODE : DEFAULT_MODE;
     return ({ text, documents, partial }) => {
         const tally = {
             leakedLines: 0,
@@ -93,11 +107,11 @@ export function createGroundedOutputFilter(options = {}) {
             if (typeof text !== 'string')
                 throw new TypeError('text must be a string');
             const count = selectWith(documents, o).length;
-            let result = settled(cleanPass(text, count, o.blocked, tally));
+            let result = settled(cleanPass(text, count, o.blocked, tally, mode));
             let truncated = false;
             if (codePointLength(result) > o.maxAnswerChars) {
                 truncated = true;
-                result = settled(cleanPass(takeCodePoints(result, o.maxAnswerChars).trimEnd(), count, o.blocked, tally));
+                result = settled(cleanPass(takeCodePoints(result, o.maxAnswerChars).trimEnd(), count, o.blocked, tally, mode));
             }
             const changed = truncated ||
                 tally.leakedLines + tally.delimiterTags + tally.unknownCitations + tally.blockedMatches > 0;

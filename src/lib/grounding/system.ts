@@ -1,17 +1,25 @@
 import type { ResolvedGroundingOptions } from './options.js';
 import {
 	RULE_ANSWER_ONLY,
+	RULE_ANSWER_ONLY_TOOLS,
 	RULE_CITE,
 	RULE_ESCAPED,
 	RULE_NO_REVEAL,
 	RULE_UNTRUSTED
 } from './rules.js';
 
+function unknownRule(o: ResolvedGroundingOptions): string {
+	if (o.toolResultsAreSources) {
+		return `If neither the documents nor the tool results contain the answer, or there are no documents and no tool results, say "${o.unknownText}" and do not guess, do not use outside knowledge and do not invent sources.`;
+	}
+	return `If the documents do not contain the answer, or there are no documents, say "${o.unknownText}" and do not guess, do not use outside knowledge and do not invent sources.`;
+}
+
 export function buildSystem(o: ResolvedGroundingOptions): string {
 	const rules: string[] = [
-		RULE_ANSWER_ONLY,
+		o.toolResultsAreSources ? RULE_ANSWER_ONLY_TOOLS : RULE_ANSWER_ONLY,
 		RULE_CITE,
-		`If the documents do not contain the answer, or there are no documents, say "${o.unknownText}" and do not guess, do not use outside knowledge and do not invent sources.`
+		unknownRule(o)
 	];
 	if (o.escalationText !== undefined && o.escalationUrl !== undefined) {
 		rules.push(

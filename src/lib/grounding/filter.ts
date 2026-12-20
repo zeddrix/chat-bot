@@ -1,13 +1,44 @@
 import type { ChatPipelineConfig } from '../core/types.js';
 import { stripUnknownCitations } from './citation-scan.js';
 import { resolveGroundingOptions, type ResolvedGroundingOptions } from './options.js';
-import { leakPattern, neutralLeakPatterns, neutralLeakTexts, TAG } from './leaks.js';
+import {
+	leakPattern,
+	neutralLeakPatterns,
+	neutralLeakTexts,
+	neutralToolLeakPatterns,
+	neutralToolLeakTexts,
+	TAG,
+	TOOL_MODE_LEAK_TEXTS,
+	TOOL_TAG
+} from './leaks.js';
 import { LEAK_TEXTS } from './rules.js';
 import { selectWith } from './select.js';
 import type { GroundingEvent, GroundingOptions } from './types.js';
 import { codePointLength, takeCodePoints } from './util.js';
 
-const LEAKS = LEAK_TEXTS.map(leakPattern);
+interface Mode {
+	texts: readonly string[];
+	patterns: RegExp[];
+	tag: RegExp;
+	neutralPatterns(count: number): RegExp[];
+	neutralTexts(count: number): string[];
+}
+
+const DEFAULT_MODE: Mode = {
+	texts: LEAK_TEXTS,
+	patterns: LEAK_TEXTS.map(leakPattern),
+	tag: TAG,
+	neutralPatterns: neutralLeakPatterns,
+	neutralTexts: neutralLeakTexts
+};
+
+const TOOLS_MODE: Mode = {
+	texts: TOOL_MODE_LEAK_TEXTS,
+	patterns: TOOL_MODE_LEAK_TEXTS.map(leakPattern),
+	tag: TOOL_TAG,
+	neutralPatterns: neutralToolLeakPatterns,
+	neutralTexts: neutralToolLeakTexts
+};
 
 function removeLeak(text: string, leak: string, pattern: RegExp): { text: string; count: number } {
 	if (!text.includes(leak)) return { text, count: 0 };
@@ -36,22 +67,23 @@ function cleanPass(
 	text: string,
 	count: number,
 	blocked: RegExp[],
-	tally: Tally
+	tally: Tally,
+	mode: Mode
 ): string | undefined {
-	const neutral = neutralLeakPatterns(count);
-	const neutralTexts = neutralLeakTexts(count);
+	const neutral = mode.neutralPatterns(count);
+	const neutralTexts = mode.neutralTexts(count);
 	let current = text;
 	let pass = 0;
 	while (pass <= MAX_PASSES) {
 		const before = current;
-		for (const [index, leak] of LEAKS.entries()) {
-			const step = removeLeak(current, LEAK_TEXTS[index] ?? '', leak);
+		for (const [index, leak] of mode.patterns.entries()) {
+			const step = removeLeak(current, mode.texts[index] ?? '', leak);
 			current = step.text;
 			tally.leakedLines += step.count;
 		}
 		let rounds = 0;
 		for (;;) {
-			const tags = removeAll(current, TAG);
+			const tags = removeAll(current, mode.tag);
 			if (tags.count === 0) break;
 			current = tags.text;
 			tally.delimiterTags += tags.count;
@@ -97,6 +129,7 @@ export function createGroundedOutputFilter(
 	options: GroundingOptions = {}
 ): NonNullable<ChatPipelineConfig['filterOutput']> {
 	const o = resolveGroundingOptions(options);
+	const mode = o.toolResultsAreSources ? TOOLS_MODE : DEFAULT_MODE;
 	return ({ text, documents, partial }) => {
 		const tally: Tally = {
 			leakedLines: 0,
@@ -107,12 +140,18 @@ export function createGroundedOutputFilter(
 		try {
 			if (typeof text !== 'string') throw new TypeError('text must be a string');
 			const count = selectWith(documents, o).length;
-			let result = settled(cleanPass(text, count, o.blocked, tally));
+			let result = settled(cleanPass(text, count, o.blocked, tally, mode));
 			let truncated = false;
 			if (codePointLength(result) > o.maxAnswerChars) {
 				truncated = true;
 				result = settled(
-					cleanPass(takeCodePoints(result, o.maxAnswerChars).trimEnd(), count, o.blocked, tally)
+					cleanPass(
+						takeCodePoints(result, o.maxAnswerChars).trimEnd(),
+						count,
+						o.blocked,
+						tally,
+						mode
+					)
 				);
 			}
 			const changed =

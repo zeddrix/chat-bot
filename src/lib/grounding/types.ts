@@ -23,6 +23,7 @@ export interface GroundingOptions {
 	maxTokens?: number;
 	blockedPatterns?: ReadonlyArray<string | RegExp>;
 	maxAnswerChars?: number;
+	toolResultsAreSources?: boolean;
 	onEvent?(event: GroundingEvent): void | Promise<void>;
 }
 

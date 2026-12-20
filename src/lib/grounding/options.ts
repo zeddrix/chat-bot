@@ -26,6 +26,7 @@ export interface ResolvedGroundingOptions {
 	maxTokens: number | undefined;
 	blocked: RegExp[];
 	maxAnswerChars: number;
+	toolResultsAreSources: boolean;
 	onEvent: ((event: GroundingEvent) => void | Promise<void>) | undefined;
 }
 
@@ -84,6 +85,9 @@ export function resolveGroundingOptions(options: unknown = {}): ResolvedGroundin
 	if (o.onEvent !== undefined && typeof o.onEvent !== 'function') {
 		throw new TypeError('onEvent must be a function');
 	}
+	if (o.toolResultsAreSources !== undefined && typeof o.toolResultsAreSources !== 'boolean') {
+		throw new TypeError('toolResultsAreSources must be a boolean');
+	}
 	return {
 		assistantName: slot(o.assistantName, 'assistantName') ?? DEFAULT_GROUNDING_ASSISTANT_NAME,
 		appDescription: slot(o.appDescription, 'appDescription'),
@@ -117,6 +121,7 @@ export function resolveGroundingOptions(options: unknown = {}): ResolvedGroundin
 			'maxAnswerChars',
 			true
 		),
+		toolResultsAreSources: o.toolResultsAreSources === true,
 		onEvent: o.onEvent
 	};
 }

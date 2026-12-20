@@ -1,0 +1,848 @@
+{
+  "manifest_path": "manifests/tool-results-sources.manifest.yaml",
+  "manifest_hash": "sha256-contract:dc7bd9a403398501d4bc96162450b2e3b1f2b43ae06417fc02ac6bceb3594545",
+  "test_hashes": {
+    "src/__tests__/unit/grounding/tool-sources.unit.test.ts": "sha256:8d0b57201619233419bde844c75e6f65aa26b5bf979c1bb89fe69108c6dc2cc2",
+    "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts": "sha256:1d7187cc09f0a9de7cc65f2fa1017e257242247054777435a2614b84f66ae415",
+    "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts": "sha256:416320b0b2ac278152aaf8c76ceb194c13b3f81412b95ad99580d2c4ed2610f0",
+    "src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts": "sha256:6d2bcb267ad5ed0d04cd63e20731c07cbee77e8cf5574b3af09d86312cf8fef2",
+    "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts": "sha256:04e733f6a4320505bc9706fe38835bef0195cd8b52d25f80d8f72f68da0b1b4d",
+    "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts": "sha256:aee358908056e8baf0c7575e72dfe98b3c2cca5122c29ac095f076872526a451",
+    "src/__tests__/unit/grounding/leaks.unit.test.ts": "sha256:dcb85c493c076cb953ed3c0e5e34f38088f459c42c75af718147fd227e4921d9",
+    "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+    "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+    "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+    "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+    "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+    "src/__tests__/unit/grounding/generate-stream.unit.test.ts": "sha256:abcdabb534586c6ce7f8b998f60f2b30a4e1a069bcd143224a9362ba71ebd65c",
+    "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+    "src/__tests__/unit/core/stream-hold-back.unit.test.ts": "sha256:dc16688cfc4645d08661533c66beeefdd2f4d6e5e6d6d767dbb35a74cbaa2efe",
+    "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:31e3beb59c851203188395116f86f6cd5524761b8168917a938bcf51577ebf19",
+    "src/__tests__/unit/evals/answers.unit.test.ts": "sha256:e07d1c9a0658a311717f2a9895f50271303f4e39761d0a276986e8f1a049e275"
+  },
+  "created_at": "2026-12-20T00:02:10.821168+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:1afeaea569feeaf8521a3dffe432d9eeebe9d34db4a389773c0f04bfaede908b",
+      "prior_test_hashes": {
+        "src/__tests__/unit/grounding/tool-sources.unit.test.ts": "sha256:8d0b57201619233419bde844c75e6f65aa26b5bf979c1bb89fe69108c6dc2cc2",
+        "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts": "sha256:1d7187cc09f0a9de7cc65f2fa1017e257242247054777435a2614b84f66ae415",
+        "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts": "sha256:416320b0b2ac278152aaf8c76ceb194c13b3f81412b95ad99580d2c4ed2610f0",
+        "src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts": "sha256:6d2bcb267ad5ed0d04cd63e20731c07cbee77e8cf5574b3af09d86312cf8fef2",
+        "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts": "sha256:04e733f6a4320505bc9706fe38835bef0195cd8b52d25f80d8f72f68da0b1b4d",
+        "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts": "sha256:aee358908056e8baf0c7575e72dfe98b3c2cca5122c29ac095f076872526a451",
+        "src/__tests__/unit/grounding/leaks.unit.test.ts": "sha256:dcb85c493c076cb953ed3c0e5e34f38088f459c42c75af718147fd227e4921d9",
+        "src/__tests__/unit/grounding/filter.unit.test.ts": "sha256:c67f2df432232308c785dd7b28b127c9bc9aed1e0dae1964f04e0677e2441610",
+        "src/__tests__/unit/grounding/citations.unit.test.ts": "sha256:93f4925331eb02df251826b8fbb3fe125e0f8e8027a664bf962e2e85f8aa15c4",
+        "src/__tests__/unit/grounding/injection.unit.test.ts": "sha256:6316ace1810f5d7fdf955037f56c005a549b3fecc09526eefae54b9476ce0c19",
+        "src/__tests__/unit/grounding/prompt.unit.test.ts": "sha256:0697a91a5a7e91a42114255f23d4f969694b6780a7d986585d5a9301fb70cb7e",
+        "src/__tests__/unit/grounding/generate.unit.test.ts": "sha256:1fd3386039fcf6514912404d4850b44bb4fec5366fbbf2b35a9737f61ed90227",
+        "src/__tests__/unit/grounding/generate-stream.unit.test.ts": "sha256:abcdabb534586c6ce7f8b998f60f2b30a4e1a069bcd143224a9362ba71ebd65c",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/core/stream-hold-back.unit.test.ts": "sha256:dc16688cfc4645d08661533c66beeefdd2f4d6e5e6d6d767dbb35a74cbaa2efe",
+        "src/__tests__/unit/core/pipeline-stream.unit.test.ts": "sha256:5f75433b12d3fe93340772bd2ed6154a3fc8bd18edc6da29154d33ee3c05d56b",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:31e3beb59c851203188395116f86f6cd5524761b8168917a938bcf51577ebf19",
+        "src/__tests__/unit/evals/answers.unit.test.ts": "sha256:e07d1c9a0658a311717f2a9895f50271303f4e39761d0a276986e8f1a049e275"
+      },
+      "revised_at": "2026-12-20T00:04:11.610339+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/tool-results-sources.manifest.yaml -> manifests/tool-results-sources.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-20T00:04:01.581393+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/grounding/tool-sources.unit.test.ts src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts src/__tests__/unit/grounding/leaks.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/generate-stream.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/core/stream-hold-back.unit.test.ts src/__tests__/unit/core/pipeline-stream.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/evals/answers.unit.test.ts",
+        "exit_code": 1,
+        "output_tail": "    250|  );\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[34/58]\u23af\n\n FAIL  |node| src/__tests__/unit/grounding/tool-sources.unit.test.ts > the on-mode rule texts as leak texts > given tag forms, when the tool tag pattern runs, then document, question and tool result tags go in any case or escaped form and look-alikes stay\nAssertionError: expected 'a<tool_result>b' to be 'ab' // Object.is equality\n\nExpected: \u001b[32m\"ab\"\u001b[39m\nReceived: \u001b[31m\"a\u001b[7m<tool_result>\u001b[27mb\"\u001b[39m\n\n \u276f src/__tests__/unit/grounding/tool-sources.unit.test.ts:264:68\n    262|    '<document number=\"1\">'\n    263|   ];\n    264|   for (const tag of tags) expect(`a${tag}b`.replace(TOOL_TAG, '')).toB\u2026\n       |                                                                    ^\n    265|   const keep = ['<tool_results>', '<tool_result_x>', '<tool_>', '<tool\u2026\n    266|   for (const text of keep) expect(`a${text}b`.replace(TOOL_TAG, '')).t\u2026\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[35/58]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n",
+        "classification": "not_red"
+      },
+      {
+        "command": "pnpm check",
+        "exit_code": 1,
+        "output_tail": "1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts\" 12:2 \"'\\\"../../../lib/grounding/rules.js\\\"' has no exported member named 'RULE_ANSWER_ONLY_TOOLS'. Did you mean 'RULE_ANSWER_ONLY'?\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts\" 29:32 \"Object literal may only specify known properties, and 'toolResultsAreSources' does not exist in type 'GroundingOptions'.\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts\" 1510:32 \"Object literal may only specify known properties, and 'toolResultsAreSources' does not exist in type 'GroundingOptions'.\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts\" 13:10 \"'\\\"../../../lib/grounding/rules.js\\\"' has no exported member named 'RULE_ANSWER_ONLY_TOOLS'. Did you mean 'RULE_ANSWER_ONLY'?\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts\" 27:32 \"Object literal may only specify known properties, and 'toolResultsAreSources' does not exist in type 'GroundingOptions'.\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources.unit.test.ts\" 6:2 \"Module '\\\"../../../lib/grounding/leaks.js\\\"' has no exported member 'TOOL_MODE_LEAK_TEXTS'.\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources.unit.test.ts\" 7:2 \"Module '\\\"../../../lib/grounding/leaks.js\\\"' has no exported member 'TOOL_TAG'.\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources.unit.test.ts\" 10:2 \"'\\\"../../../lib/grounding/leaks.js\\\"' has no exported member named 'neutralToolLeakPatterns'. Did you mean 'neutralLeakPatterns'?\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources.unit.test.ts\" 11:2 \"'\\\"../../../lib/grounding/leaks.js\\\"' has no exported member named 'neutralToolLeakTexts'. Did you mean 'neutralLeakTexts'?\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources.unit.test.ts\" 17:2 \"'\\\"../../../lib/grounding/rules.js\\\"' has no exported member named 'RULE_ANSWER_ONLY_TOOLS'. Did you mean 'RULE_ANSWER_ONLY'?\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources.unit.test.ts\" 22:2 \"'\\\"../../../lib/grounding/rules.js\\\"' has no exported member named 'TOOL_LEAK_TEXTS'. Did you mean 'LEAK_TEXTS'?\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources.unit.test.ts\" 29:32 \"Object literal may only specify known properties, and 'toolResultsAreSources' does not exist in type 'GroundingOptions'.\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources.unit.test.ts\" 98:38 \"Object literal may only specify known properties, and 'toolResultsAreSources' does not exist in type 'GroundingOptions'.\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources.unit.test.ts\" 101:38 \"Object literal may only specify known properties, and 'toolResultsAreSources' does not exist in type 'GroundingOptions'.\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources.unit.test.ts\" 172:67 \"Property 'toolResultsAreSources' does not exist on type 'ResolvedGroundingOptions'.\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources.unit.test.ts\" 175:68 \"Property 'toolResultsAreSources' does not exist on type 'ResolvedGroundingOptions'.\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources.unit.test.ts\" 178:38 \"Property 'toolResultsAreSources' does not exist on type 'ResolvedGroundingOptions'.\"\n1797725021905 ERROR \"src/__tests__/unit/grounding/tool-sources.unit.test.ts\" 179:36 \"Property 'toolResultsAreSources' does not exist on type 'ResolvedGroundingOptions'.\"\n1797725021906 COMPLETED 607 FILES 19 ERRORS 0 WARNINGS 4 FILES_WITH_PROBLEMS\n\u2009ELIFECYCLE\u2009 Command failed with exit code 1.",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm package",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 package /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-package\n\nsrc/lib -> dist",
+        "classification": "not_red"
+      },
+      {
+        "command": "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": {
+    "model": "claude-sonnet-5-5",
+    "client": "Claude Agent SDK subagent",
+    "source": "flags"
+  },
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:FILTER_TEXTS",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:FILTER_TEXTS:kind=attribute",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:FILTER_TEXTS:type=readonly GoldenText[]",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:FULL_OPTIONS",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:FULL_OPTIONS:kind=attribute",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:FULL_OPTIONS:type=GroundingOptions",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:FUTURE_RULE_ONE",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:FUTURE_RULE_ONE:kind=attribute",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:FUTURE_RULE_ONE:type=string",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:GOLDEN_COUNTS",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:GOLDEN_COUNTS:kind=attribute",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:GOLDEN_COUNTS:type=readonly number[]",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:GOLDEN_OPTION_SETS",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:GOLDEN_OPTION_SETS:kind=attribute",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:GOLDEN_OPTION_SETS:type=ReadonlyArray<{ name: string; options: GroundingOptions }>",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:HOLD_BACK_TEXTS",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:HOLD_BACK_TEXTS:kind=attribute",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:attribute:HOLD_BACK_TEXTS:type=ReadonlyArray<GoldenText & { step: number }>",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:documentsOf",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:documentsOf:arg=count:type=number:default=None",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:documentsOf:kind=function",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:documentsOf:returns=RetrievedDocument[]",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:filterRun",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:filterRun:arg=count:type=number:default=None",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:filterRun:arg=entry:type=GoldenText:default=None",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:filterRun:arg=options:type=GroundingOptions:default=None",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:filterRun:kind=function",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:filterRun:returns={ text: string; events: GroundingEvent[] }",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:holdBackRun",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:holdBackRun:arg=count:type=number:default=None",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:holdBackRun:arg=entry:type=GoldenText & { step: number }:default=None",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:holdBackRun:arg=options:type=GroundingOptions:default=None",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:holdBackRun:kind=function",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:holdBackRun:returns=number[]",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:systemRequest",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:systemRequest:arg=count:type=number:default=None",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:systemRequest:arg=options:type=GroundingOptions:default=None",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:systemRequest:arg=withToolsOn:type=boolean:default=None",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:systemRequest:kind=function",
+      "src/__tests__/unit/grounding/tool-sources-cases.ts:function:systemRequest:returns=Promise<GoldenSystemRequest>",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given %s and a tool derived answer with markers, when filtered with the option on, then only markers of shown documents stay",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given %s and a tool derived answer with markers, when filtered with the option on, then only markers of shown documents stay:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given %s in a reply, when filtered with the option on, then the tags go, the text stays and each tag is counted as a delimiter tag",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given %s in a reply, when filtered with the option on, then the tags go, the text stays and each tag is counted as a delimiter tag:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given a complete tool result tag in the raw text, when held back with the option on, then the whole filtered text is held",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given a complete tool result tag in the raw text, when held back with the option on, then the whole filtered text is held:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given a filtered reply, when it is filtered again with the option on, then the second pass changes nothing",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given a filtered reply, when it is filtered again with the option on, then the second pass changes nothing:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given a half written tool result tag at the end, when held back with the option on, then the open tag is held and the default mode holds nothing",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given a half written tool result tag at the end, when held back with the option on, then the open tag is held and the default mode holds nothing:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given a reply cut by a short answer cap with tool tags before the cut, when filtered with the option on and off, then only the on filter leaves no tag and the on filter reports truncation",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given a reply cut by a short answer cap with tool tags before the cut, when filtered with the option on and off, then only the on filter leaves no tag and the on filter reports truncation:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given a tool derived answer with no marker, when filtered with the option on and zero documents, then it is returned whole with no event",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given a tool derived answer with no marker, when filtered with the option on and zero documents, then it is returned whole with no event:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given a tool result tag with an attribute run over 400 characters, when filtered with the option on, then it is not treated as a tag",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given a tool result tag with an attribute run over 400 characters, when filtered with the option on, then it is not treated as a tag:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given every neutral on-mode rule text written with no tags and %s shown documents, when the raw text is cut at every position, then the emitted text is a prefix of the final reply and never shows the start of the rule",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given every neutral on-mode rule text written with no tags and %s shown documents, when the raw text is cut at every position, then the emitted text is a prefix of the final reply and never shows the start of the rule:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given every on-mode rule split by every tag form at every fitting position and %s shown documents, when filtered, then no form of any rule is left",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given every on-mode rule split by every tag form at every fitting position and %s shown documents, when filtered, then no form of any rule is left:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given look alike tags, when filtered with the option on, then only real tool result tags go",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given look alike tags, when filtered with the option on, then only real tool result tags go:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given prose that starts like the on-mode rule and then diverges, when held back with the option on, then nothing is held",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given prose that starts like the on-mode rule and then diverges, when held back with the option on, then nothing is held:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given replies with no tool tag and no on-mode rule text, when every cut is held back with the option on and off, then every held count is identical",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given replies with no tool tag and no on-mode rule text, when every cut is held back with the option on and off, then every held count is identical:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given replies with no tool tag and no on-mode rule text, when filtered with the option on and off, then the outputs and event tallies are identical",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given replies with no tool tag and no on-mode rule text, when filtered with the option on and off, then the outputs and event tallies are identical:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given the five original rules and the default rule 1 echoed, when filtered with the option on, then each is removed as before",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given the five original rules and the default rule 1 echoed, when filtered with the option on, then each is removed as before:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given the on-mode rule 1 echoed in a reply and %s shown documents, when filtered, then the rule is removed with the surrounding text and counted as one leaked line",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given the on-mode rule 1 echoed in a reply and %s shown documents, when filtered, then the rule is removed with the surrounding text and counted as one leaked line:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given the on-mode rule 1 echoed, when the default filter and the on filter run, then only the on filter removes it whole",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given the on-mode rule 1 echoed, when the default filter and the on filter run, then only the on filter removes it whole:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given the on-mode rule 1 split by citation markers and tags together and %s shown documents, when filtered, then no form of the rule is left",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given the on-mode rule 1 split by citation markers and tags together and %s shown documents, when filtered, then no form of the rule is left:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given the on-mode rule 1 split by tags and a marker, when the raw text is cut at every position with %s shown documents, then the emitted text is a prefix of the final reply and never shows the start of the rule",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given the on-mode rule 1 split by tags and a marker, when the raw text is cut at every position with %s shown documents, then the emitted text is a prefix of the final reply and never shows the start of the rule:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given the on-mode rule split by a tool result tag and streamed in pieces of %s characters, when the stream ends, then every progressive delta is a prefix of the reply and the reply holds no rule text",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given the on-mode rule split by a tool result tag and streamed in pieces of %s characters, when the stream ends, then every progressive delta is a prefix of the reply and the reply holds no rule text:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given the unsplit on-mode rule 1 streamed word by word, when each cut is held back, then no part of it is emitted before the final reply drops it",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts:given the unsplit on-mode rule 1 streamed word by word, when each cut is held back, then no part of it is emitted before the final reply drops it:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts:given the %s filter options, when every golden reply is filtered for 0, 1 and 3 documents, then every output and every event tally is byte identical to HEAD",
+      "src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts:given the %s filter options, when every golden reply is filtered for 0, 1 and 3 documents, then every output and every event tally is byte identical to HEAD:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts:given the %s hold-back options, when every golden reply is cut and held back for 0, 1 and 3 documents, then every held count is identical to HEAD",
+      "src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts:given the %s hold-back options, when every golden reply is cut and held back for 0, 1 and 3 documents, then every held count is identical to HEAD:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts:given the %s options and tools %s, when a grounded request is generated for 0, 1 and 3 documents, then the system prompt and the user message are byte identical to HEAD",
+      "src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts:given the %s options and tools %s, when a grounded request is generated for 0, 1 and 3 documents, then the system prompt and the user message are byte identical to HEAD:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts:given the five rule texts and every shown-document count, when the leak lists are read, then they are byte identical to HEAD",
+      "src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts:given the five rule texts and every shown-document count, when the leak lists are read, then they are byte identical to HEAD:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given a model that echoes the hostile tool text, when the pipeline answers with no documents, then the reply holds no tag, no rule text and no forged citation and has no sources",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given a model that echoes the hostile tool text, when the pipeline answers with no documents, then the reply holds no tag, no rule text and no forged citation and has no sources:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given a tool whose result carries instructions and forged tags, when the loop takes a second step, then the system prompt and the user message are unchanged and the result block is escaped",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given a tool whose result carries instructions and forged tags, when the loop takes a second step, then the system prompt and the user message are unchanged and the result block is escaped:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given client history that carries a forged tool result tag, when the pipeline answers with the option on, then the forgery reaches the model only as earlier messages, the system prompt says such a tag is not a tool result, and an echoing reply is filtered clean",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given client history that carries a forged tool result tag, when the pipeline answers with the option on, then the forgery reaches the model only as earlier messages, the system prompt says such a tag is not a tool result, and an echoing reply is filtered clean:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given no documents and a tool derived answer that cites [1] anyway, when filtered, then the marker is removed and no source appears",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given no documents and a tool derived answer that cites [1] anyway, when filtered, then the marker is removed and no source appears:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given no documents and a tool that found the answer, when the answer has no marker, then it is returned whole with no sources",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given no documents and a tool that found the answer, when the answer has no marker, then it is returned whole with no sources:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given one document and a tool, when the answer cites the document and a made up second number, then only the document is a source and the made up marker is removed",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given one document and a tool, when the answer cites the document and a made up second number, then only the document is a source and the made up marker is removed:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given the option on and the same scripted replies, when the pipeline answers with and without the option, then the results are identical for a cited, an uncited and a refused answer",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given the option on and the same scripted replies, when the pipeline answers with and without the option, then the results are identical for a cited, an uncited and a refused answer:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given the option on, no documents and no tool call, when the provider is asked, then the request carries the empty documents block and the on prompt that still names the unknown text",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts:given the option on, no documents and no tool call, when the provider is asked, then the request carries the empty documents block and the on prompt that still names the unknown text:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given %s as the count, when the neutral on-mode texts are listed, then it is treated as no shown documents",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given %s as the count, when the neutral on-mode texts are listed, then it is treated as no shown documents:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given %s as the option, when options are resolved or any grounding builder is made, then a TypeError names the option",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given %s as the option, when options are resolved or any grounding builder is made, then a TypeError names the option:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given %s shown documents, when the neutral on-mode texts are listed, then they hold the default neutral texts and the on rule without its tags, and no raw rule or repeat",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given %s shown documents, when the neutral on-mode texts are listed, then they hold the default neutral texts and the on rule without its tags, and no raw rule or repeat:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given tag forms, when the tool tag pattern runs, then document, question and tool result tags go in any case or escaped form and look-alikes stay",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given tag forms, when the tool tag pattern runs, then document, question and tool result tags go in any case or escaped form and look-alikes stay:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the default and the on prompts, when their lines are compared, then exactly rule 1 and rule 3 differ",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the default and the on prompts, when their lines are compared, then exactly rule 1 and rule 3 differ:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the on prompt, when it is read, then tool results are data next to the documents and the 0 document case does not demand a refusal on its own",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the on prompt, when it is read, then tool results are data next to the documents and the 0 document case does not demand a refusal on its own:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the on-mode rule 1, when the system prompt lists its rules, then each rule line is a leak text or the unknown rule and the on rule is a leak text",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the on-mode rule 1, when the system prompt lists its rules, then each rule line is a leak text or the unknown rule and the on rule is a leak text:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the option is false or omitted, when the system prompt is built, then it is the same string",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the option is false or omitted, when the system prompt is built, then it is the same string:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the option is true and %s documents, when a generate call runs with and without tools, then the provider system is the on prompt and the tools rules follow it unchanged",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the option is true and %s documents, when a generate call runs with and without tools, then the provider system is the on prompt and the tools rules follow it unchanged:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the option is true and no other options, when the system prompt is built, then rules 1 and 3 name the tool results and the rest is the default prompt",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the option is true and no other options, when the system prompt is built, then rules 1 and 3 name the tool results and the rest is the default prompt:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the option is true with every slot set, when the system prompt is built, then the slots, the escalation rule and the style lines are unchanged around the two new rules",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the option is true with every slot set, when the system prompt is built, then the slots, the escalation rule and the style lines are unchanged around the two new rules:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the option is true, when a grounded prompt is built, then the system prompt is the on prompt and the user content and the sources equal the default ones",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the option is true, when a grounded prompt is built, then the system prompt is the on prompt and the user content and the sources equal the default ones:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the rules module, when the lists are read, then LEAK_TEXTS still has its five original entries and the on-mode text sits in its own list",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the rules module, when the lists are read, then LEAK_TEXTS still has its five original entries and the on-mode text sits in its own list:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the same count twice, when the on-mode patterns are listed, then they are cached and match the texts one to one with the optional number prefix",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the same count twice, when the on-mode patterns are listed, then they are cached and match the texts one to one with the optional number prefix:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the tools rules text, when the grounding rule 1 says tool results are sources, then the tools rules still call them reference data and forbid the tag",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given the tools rules text, when the grounding rule 1 says tool results are sources, then the tools rules still call them reference data and forbid the tag:kind=test_function",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given true, false and undefined, when options are resolved, then the resolved flag is true, false and false",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts:given true, false and undefined, when options are resolved, then the resolved flag is true, false and false:kind=test_function",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter:arg=options:type=GroundingOptions:default={}",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter:kind=function",
+      "src/lib/grounding/filter.ts:function:createGroundedOutputFilter:returns=NonNullable<ChatPipelineConfig['filterOutput']>",
+      "src/lib/grounding/hold-back.ts:function:createGroundedStreamHoldBack",
+      "src/lib/grounding/hold-back.ts:function:createGroundedStreamHoldBack:arg=options:type=GroundingOptions:default={}",
+      "src/lib/grounding/hold-back.ts:function:createGroundedStreamHoldBack:kind=function",
+      "src/lib/grounding/hold-back.ts:function:createGroundedStreamHoldBack:returns=NonNullable<ChatPipelineConfig['streamHoldBack']>",
+      "src/lib/grounding/leaks.ts:attribute:TOOL_MODE_LEAK_TEXTS",
+      "src/lib/grounding/leaks.ts:attribute:TOOL_MODE_LEAK_TEXTS:kind=attribute",
+      "src/lib/grounding/leaks.ts:attribute:TOOL_MODE_LEAK_TEXTS:type=readonly string[]",
+      "src/lib/grounding/leaks.ts:attribute:TOOL_TAG",
+      "src/lib/grounding/leaks.ts:attribute:TOOL_TAG:kind=attribute",
+      "src/lib/grounding/leaks.ts:attribute:TOOL_TAG:type=RegExp",
+      "src/lib/grounding/leaks.ts:function:neutralToolLeakPatterns",
+      "src/lib/grounding/leaks.ts:function:neutralToolLeakPatterns:arg=count:type=number:default=None",
+      "src/lib/grounding/leaks.ts:function:neutralToolLeakPatterns:kind=function",
+      "src/lib/grounding/leaks.ts:function:neutralToolLeakPatterns:returns=RegExp[]",
+      "src/lib/grounding/leaks.ts:function:neutralToolLeakTexts",
+      "src/lib/grounding/leaks.ts:function:neutralToolLeakTexts:arg=count:type=number:default=None",
+      "src/lib/grounding/leaks.ts:function:neutralToolLeakTexts:kind=function",
+      "src/lib/grounding/leaks.ts:function:neutralToolLeakTexts:returns=string[]",
+      "src/lib/grounding/rules.ts:attribute:RULE_ANSWER_ONLY_TOOLS",
+      "src/lib/grounding/rules.ts:attribute:RULE_ANSWER_ONLY_TOOLS:kind=attribute",
+      "src/lib/grounding/rules.ts:attribute:RULE_ANSWER_ONLY_TOOLS:type=string",
+      "src/lib/grounding/rules.ts:attribute:TOOL_LEAK_TEXTS",
+      "src/lib/grounding/rules.ts:attribute:TOOL_LEAK_TEXTS:kind=attribute",
+      "src/lib/grounding/rules.ts:attribute:TOOL_LEAK_TEXTS:type=readonly string[]",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.toolResultsAreSources",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.toolResultsAreSources:kind=attribute",
+      "src/lib/grounding/types.ts:attribute:GroundingOptions.toolResultsAreSources:of=GroundingOptions"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/grounding/tool-sources-cases.ts",
+        "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts",
+        "src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts",
+        "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts",
+        "src/__tests__/unit/grounding/tool-sources.unit.test.ts"
+      ],
+      "edit": [
+        "src/lib/grounding/filter.ts",
+        "src/lib/grounding/hold-back.ts",
+        "src/lib/grounding/leaks.ts",
+        "src/lib/grounding/rules.ts",
+        "src/lib/grounding/types.ts"
+      ],
+      "read": [
+        "manifests/evals.manifest.yaml",
+        "manifests/filter-hardening.manifest.yaml",
+        "manifests/grounded-prompting.manifest.yaml",
+        "manifests/tool-calling.manifest.yaml",
+        "src/__tests__/unit/core/stream-harness.ts",
+        "src/__tests__/unit/grounding/split-leak-harness.ts",
+        "src/lib/evals/answers.ts",
+        "src/lib/grounding/citation-scan.ts",
+        "src/lib/grounding/select.ts",
+        "src/lib/tools/constants.ts",
+        "src/lib/tools/engine.ts",
+        "src/lib/tools/render.ts"
+      ],
+      "scope": [
+        "dist/grounding/filter.js",
+        "dist/grounding/hold-back.js",
+        "dist/grounding/leaks.d.ts",
+        "dist/grounding/leaks.js",
+        "dist/grounding/options.d.ts",
+        "dist/grounding/options.js",
+        "dist/grounding/rules.d.ts",
+        "dist/grounding/rules.js",
+        "dist/grounding/system.js",
+        "dist/grounding/types.d.ts",
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "src/lib/grounding/options.ts",
+        "src/lib/grounding/system.ts"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/__tests__/unit/grounding/tool-sources-cases.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "FUTURE_RULE_ONE",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "GOLDEN_COUNTS",
+              "type": "readonly number[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "GOLDEN_OPTION_SETS",
+              "type": "ReadonlyArray<{ name: string; options: GroundingOptions }>"
+            },
+            {
+              "kind": "attribute",
+              "name": "FULL_OPTIONS",
+              "type": "GroundingOptions"
+            },
+            {
+              "kind": "attribute",
+              "name": "FILTER_TEXTS",
+              "type": "readonly GoldenText[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "HOLD_BACK_TEXTS",
+              "type": "ReadonlyArray<GoldenText & { step: number }>"
+            },
+            {
+              "kind": "function",
+              "name": "documentsOf",
+              "args": [
+                {
+                  "name": "count",
+                  "type": "number"
+                }
+              ],
+              "returns": "RetrievedDocument[]"
+            },
+            {
+              "kind": "function",
+              "name": "systemRequest",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "GroundingOptions"
+                },
+                {
+                  "name": "withToolsOn",
+                  "type": "boolean"
+                },
+                {
+                  "name": "count",
+                  "type": "number"
+                }
+              ],
+              "returns": "Promise<GoldenSystemRequest>"
+            },
+            {
+              "kind": "function",
+              "name": "filterRun",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "GroundingOptions"
+                },
+                {
+                  "name": "entry",
+                  "type": "GoldenText"
+                },
+                {
+                  "name": "count",
+                  "type": "number"
+                }
+              ],
+              "returns": "{ text: string; events: GroundingEvent[] }"
+            },
+            {
+              "kind": "function",
+              "name": "holdBackRun",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "GroundingOptions"
+                },
+                {
+                  "name": "entry",
+                  "type": "GoldenText & { step: number }"
+                },
+                {
+                  "name": "count",
+                  "type": "number"
+                }
+              ],
+              "returns": "number[]"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/tool-sources.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the option is true and no other options, when the system prompt is built, then rules 1 and 3 name the tool results and the rest is the default prompt"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the option is true with every slot set, when the system prompt is built, then the slots, the escalation rule and the style lines are unchanged around the two new rules"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the default and the on prompts, when their lines are compared, then exactly rule 1 and rule 3 differ"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the option is false or omitted, when the system prompt is built, then it is the same string"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the on prompt, when it is read, then tool results are data next to the documents and the 0 document case does not demand a refusal on its own"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the option is true, when a grounded prompt is built, then the system prompt is the on prompt and the user content and the sources equal the default ones"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the option is true and %s documents, when a generate call runs with and without tools, then the provider system is the on prompt and the tools rules follow it unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the tools rules text, when the grounding rule 1 says tool results are sources, then the tools rules still call them reference data and forbid the tag"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s as the option, when options are resolved or any grounding builder is made, then a TypeError names the option"
+            },
+            {
+              "kind": "test_function",
+              "name": "given true, false and undefined, when options are resolved, then the resolved flag is true, false and false"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the rules module, when the lists are read, then LEAK_TEXTS still has its five original entries and the on-mode text sits in its own list"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the on-mode rule 1, when the system prompt lists its rules, then each rule line is a leak text or the unknown rule and the on rule is a leak text"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s shown documents, when the neutral on-mode texts are listed, then they hold the default neutral texts and the on rule without its tags, and no raw rule or repeat"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same count twice, when the on-mode patterns are listed, then they are cached and match the texts one to one with the optional number prefix"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s as the count, when the neutral on-mode texts are listed, then it is treated as no shown documents"
+            },
+            {
+              "kind": "test_function",
+              "name": "given tag forms, when the tool tag pattern runs, then document, question and tool result tags go in any case or escaped form and look-alikes stay"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the on-mode rule 1 echoed in a reply and %s shown documents, when filtered, then the rule is removed with the surrounding text and counted as one leaked line"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the on-mode rule 1 echoed, when the default filter and the on filter run, then only the on filter removes it whole"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the five original rules and the default rule 1 echoed, when filtered with the option on, then each is removed as before"
+            },
+            {
+              "kind": "test_function",
+              "name": "given replies with no tool tag and no on-mode rule text, when filtered with the option on and off, then the outputs and event tallies are identical"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s in a reply, when filtered with the option on, then the tags go, the text stays and each tag is counted as a delimiter tag"
+            },
+            {
+              "kind": "test_function",
+              "name": "given look alike tags, when filtered with the option on, then only real tool result tags go"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool result tag with an attribute run over 400 characters, when filtered with the option on, then it is not treated as a tag"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s and a tool derived answer with markers, when filtered with the option on, then only markers of shown documents stay"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a reply cut by a short answer cap with tool tags before the cut, when filtered with the option on and off, then only the on filter leaves no tag and the on filter reports truncation"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a tool derived answer with no marker, when filtered with the option on and zero documents, then it is returned whole with no event"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every on-mode rule split by every tag form at every fitting position and %s shown documents, when filtered, then no form of any rule is left"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the on-mode rule 1 split by citation markers and tags together and %s shown documents, when filtered, then no form of the rule is left"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a filtered reply, when it is filtered again with the option on, then the second pass changes nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the on-mode rule 1 split by tags and a marker, when the raw text is cut at every position with %s shown documents, then the emitted text is a prefix of the final reply and never shows the start of the rule"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every neutral on-mode rule text written with no tags and %s shown documents, when the raw text is cut at every position, then the emitted text is a prefix of the final reply and never shows the start of the rule"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the unsplit on-mode rule 1 streamed word by word, when each cut is held back, then no part of it is emitted before the final reply drops it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a half written tool result tag at the end, when held back with the option on, then the open tag is held and the default mode holds nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a complete tool result tag in the raw text, when held back with the option on, then the whole filtered text is held"
+            },
+            {
+              "kind": "test_function",
+              "name": "given replies with no tool tag and no on-mode rule text, when every cut is held back with the option on and off, then every held count is identical"
+            },
+            {
+              "kind": "test_function",
+              "name": "given prose that starts like the on-mode rule and then diverges, when held back with the option on, then nothing is held"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the on-mode rule split by a tool result tag and streamed in pieces of %s characters, when the stream ends, then every progressive delta is a prefix of the reply and the reply holds no rule text"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a tool whose result carries instructions and forged tags, when the loop takes a second step, then the system prompt and the user message are unchanged and the result block is escaped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a model that echoes the hostile tool text, when the pipeline answers with no documents, then the reply holds no tag, no rule text and no forged citation and has no sources"
+            },
+            {
+              "kind": "test_function",
+              "name": "given one document and a tool, when the answer cites the document and a made up second number, then only the document is a source and the made up marker is removed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given client history that carries a forged tool result tag, when the pipeline answers with the option on, then the forgery reaches the model only as earlier messages, the system prompt says such a tag is not a tool result, and an echoing reply is filtered clean"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no documents and a tool that found the answer, when the answer has no marker, then it is returned whole with no sources"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no documents and a tool derived answer that cites [1] anyway, when filtered, then the marker is removed and no source appears"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the option on and the same scripted replies, when the pipeline answers with and without the option, then the results are identical for a cited, an uncited and a refused answer"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the option on, no documents and no tool call, when the provider is asked, then the request carries the empty documents block and the on prompt that still names the unknown text"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the %s options and tools %s, when a grounded request is generated for 0, 1 and 3 documents, then the system prompt and the user message are byte identical to HEAD"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the five rule texts and every shown-document count, when the leak lists are read, then they are byte identical to HEAD"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the %s filter options, when every golden reply is filtered for 0, 1 and 3 documents, then every output and every event tally is byte identical to HEAD"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the %s hold-back options, when every golden reply is cut and held back for 0, 1 and 3 documents, then every held count is identical to HEAD"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "src/lib/grounding/types.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "toolResultsAreSources",
+              "of": "GroundingOptions"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/grounding/rules.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "RULE_ANSWER_ONLY_TOOLS",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "TOOL_LEAK_TEXTS",
+              "type": "readonly string[]"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/grounding/leaks.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "TOOL_TAG",
+              "type": "RegExp"
+            },
+            {
+              "kind": "attribute",
+              "name": "TOOL_MODE_LEAK_TEXTS",
+              "type": "readonly string[]"
+            },
+            {
+              "kind": "function",
+              "name": "neutralToolLeakTexts",
+              "args": [
+                {
+                  "name": "count",
+                  "type": "number"
+                }
+              ],
+              "returns": "string[]"
+            },
+            {
+              "kind": "function",
+              "name": "neutralToolLeakPatterns",
+              "args": [
+                {
+                  "name": "count",
+                  "type": "number"
+                }
+              ],
+              "returns": "RegExp[]"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/grounding/filter.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createGroundedOutputFilter",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "GroundingOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "NonNullable<ChatPipelineConfig['filterOutput']>"
+            }
+          ]
+        },
+        {
+          "path": "src/lib/grounding/hold-back.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "createGroundedStreamHoldBack",
+              "args": [
+                {
+                  "name": "options",
+                  "type": "GroundingOptions",
+                  "default": "{}"
+                }
+              ],
+              "returns": "NonNullable<ChatPipelineConfig['streamHoldBack']>"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/tools/constants.ts",
+        "src/lib/tools/engine.ts",
+        "src/lib/tools/render.ts",
+        "src/lib/grounding/citation-scan.ts",
+        "src/lib/grounding/select.ts",
+        "src/lib/evals/answers.ts",
+        "src/__tests__/unit/core/stream-harness.ts",
+        "src/__tests__/unit/grounding/split-leak-harness.ts",
+        "manifests/filter-hardening.manifest.yaml",
+        "manifests/grounded-prompting.manifest.yaml",
+        "manifests/tool-calling.manifest.yaml",
+        "manifests/evals.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "src/lib/grounding/options.ts",
+          "reason": "Internal option validation: resolves and validates toolResultsAreSources (no public artifact); exercised by tool-sources.unit.test.ts and every grounding test."
+        },
+        {
+          "path": "src/lib/grounding/system.ts",
+          "reason": "Internal system prompt assembly: picks rule 1 and rule 3 by the option (no public artifact); pinned by the on prompt strings and the default golden."
+        },
+        {
+          "path": "dist/grounding/filter.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/hold-back.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/leaks.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/leaks.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/options.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/options.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/rules.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/rules.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/system.js",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/grounding/types.d.ts",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the C6-7 decisions at closeout (separate leak list, option design, citation behavior, equivalent mutant)."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C6-7 tracker line at closeout."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/core/pipeline-stream.unit.test.ts",
+      "src/__tests__/unit/core/stream-hold-back.unit.test.ts",
+      "src/__tests__/unit/evals/answers.unit.test.ts",
+      "src/__tests__/unit/grounding/citations.unit.test.ts",
+      "src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts",
+      "src/__tests__/unit/grounding/filter.unit.test.ts",
+      "src/__tests__/unit/grounding/generate-stream.unit.test.ts",
+      "src/__tests__/unit/grounding/generate.unit.test.ts",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts",
+      "src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts",
+      "src/__tests__/unit/grounding/injection.unit.test.ts",
+      "src/__tests__/unit/grounding/leaks.unit.test.ts",
+      "src/__tests__/unit/grounding/prompt.unit.test.ts",
+      "src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts",
+      "src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts",
+      "src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts",
+      "src/__tests__/unit/grounding/tool-sources.unit.test.ts",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/grounding/tool-sources.unit.test.ts src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts src/__tests__/unit/grounding/leaks.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/generate-stream.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/core/stream-hold-back.unit.test.ts src/__tests__/unit/core/pipeline-stream.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/evals/answers.unit.test.ts",
+      "pnpm lint",
+      "pnpm check",
+      "pnpm package",
+      "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/grounding/tool-sources.unit.test.ts src/__tests__/unit/grounding/tool-sources-filter.unit.test.ts src/__tests__/unit/grounding/tool-sources-pipeline.unit.test.ts src/__tests__/unit/grounding/tool-sources-golden.unit.test.ts src/__tests__/unit/grounding/filter-split-leaks.unit.test.ts src/__tests__/unit/grounding/hold-back-split-leaks.unit.test.ts src/__tests__/unit/grounding/leaks.unit.test.ts src/__tests__/unit/grounding/filter.unit.test.ts src/__tests__/unit/grounding/citations.unit.test.ts src/__tests__/unit/grounding/injection.unit.test.ts src/__tests__/unit/grounding/prompt.unit.test.ts src/__tests__/unit/grounding/generate.unit.test.ts src/__tests__/unit/grounding/generate-stream.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/core/stream-hold-back.unit.test.ts src/__tests__/unit/core/pipeline-stream.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/evals/answers.unit.test.ts"
+    ]
+  }
+}

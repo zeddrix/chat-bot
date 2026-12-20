@@ -13,6 +13,7 @@ export interface ResolvedGroundingOptions {
     maxTokens: number | undefined;
     blocked: RegExp[];
     maxAnswerChars: number;
+    toolResultsAreSources: boolean;
     onEvent: ((event: GroundingEvent) => void | Promise<void>) | undefined;
 }
 export declare function resolveGroundingOptions(options?: unknown): ResolvedGroundingOptions;
