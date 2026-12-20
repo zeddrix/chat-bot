@@ -1,0 +1,636 @@
+{
+  "manifest_path": "manifests/docs-release.manifest.yaml",
+  "manifest_hash": "sha256-contract:825b4991468b41a8637059725d826741b6c3b60668772770cf732a9b219dd878",
+  "test_hashes": {
+    "src/__tests__/unit/docs/docs-honesty.unit.test.ts": "sha256:bddae5e68a06452c5bb4f39fef6e6824eb45e3ddc3f7357d38edc24c2eb1de04",
+    "src/__tests__/unit/docs/examples-compile.unit.test.ts": "sha256:b04fa7f456673ebe2bbbb52300a9ab45779de57b582a98c1f2ceda627d6a9a2b",
+    "src/__tests__/unit/evals/evals-package.unit.test.ts": "sha256:b96f40bca74f1ab289ace97a5af57a96b31f7035d3017544ea80e3edd59898dd",
+    "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+    "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts": "sha256:a4e601bb46328ef66cfcde0a1493e8e31d0d80c24ff35e1059d4e1af6ead2361",
+    "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:31e3beb59c851203188395116f86f6cd5524761b8168917a938bcf51577ebf19",
+    "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+    "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+    "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65",
+    "src/__tests__/unit/headless/components.unit.test.ts": "sha256:1f4fe564c81b61750116325f5b689996005b6d0d75591bcf6958e7504ff5e7cb",
+    "src/__tests__/unit/headless/lint-and-format.unit.test.ts": "sha256:b9f6229f76d6ff92f25638a142b2978ec091b2e58a11dc61926e5b359702b4f7",
+    "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+    "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+    "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+    "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+    "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+  },
+  "created_at": "2026-12-20T01:06:54.021139+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:09c13ac2db2bff8030b8f9250dbe6250391d5e4f55f81bb14d9004d9d8160208",
+      "prior_test_hashes": {
+        "src/__tests__/unit/docs/docs-honesty.unit.test.ts": "sha256:bddae5e68a06452c5bb4f39fef6e6824eb45e3ddc3f7357d38edc24c2eb1de04",
+        "src/__tests__/unit/docs/examples-compile.unit.test.ts": "sha256:b04fa7f456673ebe2bbbb52300a9ab45779de57b582a98c1f2ceda627d6a9a2b",
+        "src/__tests__/unit/evals/evals-package.unit.test.ts": "sha256:b96f40bca74f1ab289ace97a5af57a96b31f7035d3017544ea80e3edd59898dd",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts": "sha256:a4e601bb46328ef66cfcde0a1493e8e31d0d80c24ff35e1059d4e1af6ead2361",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:31e3beb59c851203188395116f86f6cd5524761b8168917a938bcf51577ebf19",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65",
+        "src/__tests__/unit/headless/components.unit.test.ts": "sha256:1f4fe564c81b61750116325f5b689996005b6d0d75591bcf6958e7504ff5e7cb",
+        "src/__tests__/unit/headless/lint-and-format.unit.test.ts": "sha256:b9f6229f76d6ff92f25638a142b2978ec091b2e58a11dc61926e5b359702b4f7",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-20T01:07:49.967874+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/docs-release.manifest.yaml -> manifests/docs-release.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-20T01:07:43.793989+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/docs/docs-honesty.unit.test.ts src/__tests__/unit/docs/examples-compile.unit.test.ts src/__tests__/unit/evals/evals-package.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/config/maid-bootstrap.unit.test.ts src/__tests__/unit/headless/components.unit.test.ts src/__tests__/unit/headless/lint-and-format.unit.test.ts src/__tests__/unit/characterization",
+        "exit_code": 1,
+        "output_tail": "\n FAIL  |node| src/__tests__/unit/docs/examples-compile.unit.test.ts > the examples folder > given the README, when it names the example files, then each named file exists and every example file is named\nAssertionError: expected false to be true // Object.is equality\n\n\u001b[32m- Expected\u001b[39m\n\u001b[31m+ Received\u001b[39m\n\n\u001b[32m- true\u001b[39m\n\u001b[31m+ false\u001b[39m\n\n \u276f src/__tests__/unit/docs/examples-compile.unit.test.ts:94:33\n     92| \n     93|   for (const file of files) {\n     94|    expect(repoFileExists(file)).toBe(true);\n       |                                 ^\n     95|    expect(readme).toContain(file);\n     96|   }\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[34/34]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/docs/docs-harness.ts:function:base64Url",
+      "src/__tests__/unit/docs/docs-harness.ts:function:base64Url:arg=bytes:type=ArrayBuffer | Uint8Array:default=None",
+      "src/__tests__/unit/docs/docs-harness.ts:function:base64Url:kind=function",
+      "src/__tests__/unit/docs/docs-harness.ts:function:base64Url:returns=string",
+      "src/__tests__/unit/docs/docs-harness.ts:function:codeBlocks",
+      "src/__tests__/unit/docs/docs-harness.ts:function:codeBlocks:arg=markdown:type=string:default=None",
+      "src/__tests__/unit/docs/docs-harness.ts:function:codeBlocks:kind=function",
+      "src/__tests__/unit/docs/docs-harness.ts:function:codeBlocks:returns=CodeBlock[]",
+      "src/__tests__/unit/docs/docs-harness.ts:function:commentCount",
+      "src/__tests__/unit/docs/docs-harness.ts:function:commentCount:arg=path:type=string:default=None",
+      "src/__tests__/unit/docs/docs-harness.ts:function:commentCount:kind=function",
+      "src/__tests__/unit/docs/docs-harness.ts:function:commentCount:returns=number",
+      "src/__tests__/unit/docs/docs-harness.ts:function:compileExamples",
+      "src/__tests__/unit/docs/docs-harness.ts:function:compileExamples:kind=function",
+      "src/__tests__/unit/docs/docs-harness.ts:function:compileExamples:returns=string[]",
+      "src/__tests__/unit/docs/docs-harness.ts:function:exampleFiles",
+      "src/__tests__/unit/docs/docs-harness.ts:function:exampleFiles:kind=function",
+      "src/__tests__/unit/docs/docs-harness.ts:function:exampleFiles:returns=string[]",
+      "src/__tests__/unit/docs/docs-harness.ts:function:hmacBase64Url",
+      "src/__tests__/unit/docs/docs-harness.ts:function:hmacBase64Url:arg=message:type=string:default=None",
+      "src/__tests__/unit/docs/docs-harness.ts:function:hmacBase64Url:arg=secret:type=string:default=None",
+      "src/__tests__/unit/docs/docs-harness.ts:function:hmacBase64Url:kind=function",
+      "src/__tests__/unit/docs/docs-harness.ts:function:hmacBase64Url:returns=Promise<string>",
+      "src/__tests__/unit/docs/docs-harness.ts:function:listedNames",
+      "src/__tests__/unit/docs/docs-harness.ts:function:listedNames:arg=section:type=string:default=None",
+      "src/__tests__/unit/docs/docs-harness.ts:function:listedNames:kind=function",
+      "src/__tests__/unit/docs/docs-harness.ts:function:listedNames:returns=string[]",
+      "src/__tests__/unit/docs/docs-harness.ts:function:readDoc",
+      "src/__tests__/unit/docs/docs-harness.ts:function:readDoc:arg=path:type=string:default=None",
+      "src/__tests__/unit/docs/docs-harness.ts:function:readDoc:kind=function",
+      "src/__tests__/unit/docs/docs-harness.ts:function:readDoc:returns=string",
+      "src/__tests__/unit/docs/docs-harness.ts:function:readPackageJson",
+      "src/__tests__/unit/docs/docs-harness.ts:function:readPackageJson:kind=function",
+      "src/__tests__/unit/docs/docs-harness.ts:function:readPackageJson:returns=PackageJson",
+      "src/__tests__/unit/docs/docs-harness.ts:function:repoFileExists",
+      "src/__tests__/unit/docs/docs-harness.ts:function:repoFileExists:arg=path:type=string:default=None",
+      "src/__tests__/unit/docs/docs-harness.ts:function:repoFileExists:kind=function",
+      "src/__tests__/unit/docs/docs-harness.ts:function:repoFileExists:returns=boolean",
+      "src/__tests__/unit/docs/docs-harness.ts:function:runtimeExportNames",
+      "src/__tests__/unit/docs/docs-harness.ts:function:runtimeExportNames:arg=distFile:type=string:default=None",
+      "src/__tests__/unit/docs/docs-harness.ts:function:runtimeExportNames:kind=function",
+      "src/__tests__/unit/docs/docs-harness.ts:function:runtimeExportNames:returns=string[]",
+      "src/__tests__/unit/docs/docs-harness.ts:function:sectionOf",
+      "src/__tests__/unit/docs/docs-harness.ts:function:sectionOf:arg=heading:type=string:default=None",
+      "src/__tests__/unit/docs/docs-harness.ts:function:sectionOf:arg=markdown:type=string:default=None",
+      "src/__tests__/unit/docs/docs-harness.ts:function:sectionOf:kind=function",
+      "src/__tests__/unit/docs/docs-harness.ts:function:sectionOf:returns=string",
+      "src/__tests__/unit/docs/docs-harness.ts:function:tableRows",
+      "src/__tests__/unit/docs/docs-harness.ts:function:tableRows:arg=section:type=string:default=None",
+      "src/__tests__/unit/docs/docs-harness.ts:function:tableRows:kind=function",
+      "src/__tests__/unit/docs/docs-harness.ts:function:tableRows:returns=string[][]",
+      "src/__tests__/unit/docs/docs-harness.ts:function:typeDiagnostics",
+      "src/__tests__/unit/docs/docs-harness.ts:function:typeDiagnostics:arg=sources:type=Record<string, string>:default=None",
+      "src/__tests__/unit/docs/docs-harness.ts:function:typeDiagnostics:kind=function",
+      "src/__tests__/unit/docs/docs-harness.ts:function:typeDiagnostics:returns=string[]",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given LICENSE and SECURITY.md, when they are read, then the license is MIT with a holder line and the policy reports through GitHub with no email address",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given LICENSE and SECURITY.md, when they are read, then the license is MIT with a holder line and the policy reports through GitHub with no email address:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given every name listed in the API reference, when it is imported by type from its entry, then the compiler finds each one",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given every name listed in the API reference, when it is imported by type from its entry, then the compiler finds each one:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given package.json and the changelog, when the top release heading is read, then it is the package version with an ISO date and nothing is unreleased above it",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given package.json and the changelog, when the top release heading is read, then it is the package version with an ISO date and nothing is unreleased above it:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given package.json, when its metadata is read, then the links match the repository remote and the keywords describe the package",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given package.json, when its metadata is read, then the links match the repository remote and the keywords describe the package:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the README install line, when it is read, then it pins the git tag of the package version and names the package",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the README install line, when it is read, then it pins the git tag of the package version and names the package:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the README, when its headings are listed, then every required section exists",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the README, when its headings are listed, then every required section exists:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the Stability section, when it is read, then it labels the frozen names, the semver policy and the post-1.0 candidates",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the Stability section, when it is read, then it labels the frozen names, the semver policy and the post-1.0 candidates:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the code fences of the README, when their package imports are compiled, then every path is an entry and every imported name resolves",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the code fences of the README, when their package imports are compiled, then every path is an entry and every imported name resolves:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the defaults table, when each row is compared with the exports, then the documented value is the real one",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the defaults table, when each row is compared with the exports, then the documented value is the real one:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the docs and examples, when they are scanned, then no app names, personal data, keys or internal process words appear",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the docs and examples, when they are scanned, then no app names, personal data, keys or internal process words appear:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the entry %s, when its runtime names are read from the built files, then the API reference lists every one under that entry",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the entry %s, when its runtime names are read from the built files, then the API reference lists every one under that entry:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the error code table, when each row is read, then its status is the adapter status and every code has a row",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the error code table, when each row is read, then its status is the adapter status and every code has a row:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the exports map, when each entry is compared with the README and the API reference, then every subpath is named and its files exist",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the exports map, when each entry is compared with the README and the API reference, then every subpath is named and its files exist:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the files list, when it is compared with the package contents rules, then the docs, the migrations and the eval scripts ship and nothing internal does",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the files list, when it is compared with the package contents rules, then the docs, the migrations and the eval scripts ship and nothing internal does:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the frozen names, when the entries are inspected, then each exists in the entry the README names",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the frozen names, when the entries are inspected, then each exists in the entry the README names:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the prose of the docs, when package paths are mentioned, then each is an entry or a packaged folder",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the prose of the docs, when package paths are mentioned, then each is an entry or a packaged folder:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the relative links of the README and the API reference, when they are resolved, then every target file exists",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the relative links of the README and the API reference, when they are resolved, then every target file exists:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the server entry, when its runtime names are read, then it re-exports every name of the server-side entries and the API reference lists the names only it has",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the server entry, when its runtime names are read, then it re-exports every name of the server-side entries and the API reference lists the names only it has:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the signed-history section, when a turn and a session token are produced, then they follow the documented formulas",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the signed-history section, when a turn and a session token are produced, then they follow the documented formulas:kind=test_function",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the streaming events table, when a request asks for server-sent events, then the adapter sends exactly the documented events and an error ends a stream without done",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts:given the streaming events table, when a request asks for server-sent events, then the adapter sends exactly the documented events and an error ends a stream without done:kind=test_function",
+      "src/__tests__/unit/docs/examples-compile.unit.test.ts:given every example file, when its imports are read, then each one is a public entry, a dev dependency, a node module or the app env module",
+      "src/__tests__/unit/docs/examples-compile.unit.test.ts:given every example file, when its imports are read, then each one is a public entry, a dev dependency, a node module or the app env module:kind=test_function",
+      "src/__tests__/unit/docs/examples-compile.unit.test.ts:given the README, when it names the example files, then each named file exists and every example file is named",
+      "src/__tests__/unit/docs/examples-compile.unit.test.ts:given the README, when it names the example files, then each named file exists and every example file is named:kind=test_function",
+      "src/__tests__/unit/docs/examples-compile.unit.test.ts:given the example sources, when their tokens are scanned, then they hold no comments and no real key shapes",
+      "src/__tests__/unit/docs/examples-compile.unit.test.ts:given the example sources, when their tokens are scanned, then they hold no comments and no real key shapes:kind=test_function",
+      "src/__tests__/unit/docs/examples-compile.unit.test.ts:given the examples tsconfig, when the examples are compiled with their own configuration, then there are no diagnostics",
+      "src/__tests__/unit/docs/examples-compile.unit.test.ts:given the examples tsconfig, when the examples are compiled with their own configuration, then there are no diagnostics:kind=test_function",
+      "src/__tests__/unit/docs/examples-compile.unit.test.ts:given the svelte example, when it is compiled with the svelte compiler, then it compiles without errors or warnings",
+      "src/__tests__/unit/docs/examples-compile.unit.test.ts:given the svelte example, when it is compiled with the svelte compiler, then it compiles without errors or warnings:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/docs/docs-harness.ts",
+        "src/__tests__/unit/docs/docs-honesty.unit.test.ts",
+        "src/__tests__/unit/docs/examples-compile.unit.test.ts"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/v1-rag/decisions-log.md",
+        "evals/retrieval-thresholds.json",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "migrations/002_rate_limits_secure.sql",
+        "scripts/eval-answers.mjs",
+        "scripts/eval-retrieval.mjs",
+        "src/lib/core/run.ts",
+        "src/lib/core/session-token.ts",
+        "src/lib/core/signed-history.ts",
+        "src/lib/core/types.ts",
+        "src/lib/evals/index.ts",
+        "src/lib/grounding/types.ts",
+        "src/lib/index.ts",
+        "src/lib/limiters/supabase.ts",
+        "src/lib/providers/anthropic.ts",
+        "src/lib/providers/keyring.ts",
+        "src/lib/providers/openai-compatible.ts",
+        "src/lib/providers/types.ts",
+        "src/lib/retrieval/types.ts",
+        "src/lib/server.ts",
+        "src/lib/stream/index.ts",
+        "src/lib/sveltekit/handler.ts",
+        "src/lib/sveltekit/sse.ts",
+        "src/lib/tools/types.ts"
+      ],
+      "scope": [
+        ".prettierignore",
+        "CHANGELOG.md",
+        "LICENSE",
+        "README.md",
+        "SECURITY.md",
+        "docs/api.md",
+        "docs/plans/v1-rag/decisions-log.md",
+        "docs/runbooks/release.md",
+        "examples/ambient.d.ts",
+        "examples/eval-runner.ts",
+        "examples/limiters.ts",
+        "examples/retrieval-and-providers.ts",
+        "examples/stream-store.ts",
+        "examples/stream-widget.svelte",
+        "examples/sveltekit-route.ts",
+        "examples/tools.ts",
+        "examples/tsconfig.json",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "package.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/__tests__/unit/docs/docs-harness.ts",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "readDoc",
+              "args": [
+                {
+                  "name": "path",
+                  "type": "string"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "repoFileExists",
+              "args": [
+                {
+                  "name": "path",
+                  "type": "string"
+                }
+              ],
+              "returns": "boolean"
+            },
+            {
+              "kind": "function",
+              "name": "readPackageJson",
+              "returns": "PackageJson"
+            },
+            {
+              "kind": "function",
+              "name": "codeBlocks",
+              "args": [
+                {
+                  "name": "markdown",
+                  "type": "string"
+                }
+              ],
+              "returns": "CodeBlock[]"
+            },
+            {
+              "kind": "function",
+              "name": "sectionOf",
+              "args": [
+                {
+                  "name": "markdown",
+                  "type": "string"
+                },
+                {
+                  "name": "heading",
+                  "type": "string"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "listedNames",
+              "args": [
+                {
+                  "name": "section",
+                  "type": "string"
+                }
+              ],
+              "returns": "string[]"
+            },
+            {
+              "kind": "function",
+              "name": "tableRows",
+              "args": [
+                {
+                  "name": "section",
+                  "type": "string"
+                }
+              ],
+              "returns": "string[][]"
+            },
+            {
+              "kind": "function",
+              "name": "runtimeExportNames",
+              "args": [
+                {
+                  "name": "distFile",
+                  "type": "string"
+                }
+              ],
+              "returns": "string[]"
+            },
+            {
+              "kind": "function",
+              "name": "typeDiagnostics",
+              "args": [
+                {
+                  "name": "sources",
+                  "type": "Record<string, string>"
+                }
+              ],
+              "returns": "string[]"
+            },
+            {
+              "kind": "function",
+              "name": "compileExamples",
+              "returns": "string[]"
+            },
+            {
+              "kind": "function",
+              "name": "exampleFiles",
+              "returns": "string[]"
+            },
+            {
+              "kind": "function",
+              "name": "commentCount",
+              "args": [
+                {
+                  "name": "path",
+                  "type": "string"
+                }
+              ],
+              "returns": "number"
+            },
+            {
+              "kind": "function",
+              "name": "base64Url",
+              "args": [
+                {
+                  "name": "bytes",
+                  "type": "ArrayBuffer | Uint8Array"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "hmacBase64Url",
+              "args": [
+                {
+                  "name": "secret",
+                  "type": "string"
+                },
+                {
+                  "name": "message",
+                  "type": "string"
+                }
+              ],
+              "returns": "Promise<string>"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/docs/docs-honesty.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given package.json and the changelog, when the top release heading is read, then it is the package version with an ISO date and nothing is unreleased above it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the README install line, when it is read, then it pins the git tag of the package version and names the package"
+            },
+            {
+              "kind": "test_function",
+              "name": "given package.json, when its metadata is read, then the links match the repository remote and the keywords describe the package"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the files list, when it is compared with the package contents rules, then the docs, the migrations and the eval scripts ship and nothing internal does"
+            },
+            {
+              "kind": "test_function",
+              "name": "given LICENSE and SECURITY.md, when they are read, then the license is MIT with a holder line and the policy reports through GitHub with no email address"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the README, when its headings are listed, then every required section exists"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the exports map, when each entry is compared with the README and the API reference, then every subpath is named and its files exist"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the entry %s, when its runtime names are read from the built files, then the API reference lists every one under that entry"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the server entry, when its runtime names are read, then it re-exports every name of the server-side entries and the API reference lists the names only it has"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every name listed in the API reference, when it is imported by type from its entry, then the compiler finds each one"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the code fences of the README, when their package imports are compiled, then every path is an entry and every imported name resolves"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the prose of the docs, when package paths are mentioned, then each is an entry or a packaged folder"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the Stability section, when it is read, then it labels the frozen names, the semver policy and the post-1.0 candidates"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the frozen names, when the entries are inspected, then each exists in the entry the README names"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the signed-history section, when a turn and a session token are produced, then they follow the documented formulas"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the error code table, when each row is read, then its status is the adapter status and every code has a row"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the defaults table, when each row is compared with the exports, then the documented value is the real one"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the streaming events table, when a request asks for server-sent events, then the adapter sends exactly the documented events and an error ends a stream without done"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the relative links of the README and the API reference, when they are resolved, then every target file exists"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the docs and examples, when they are scanned, then no app names, personal data, keys or internal process words appear"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/docs/examples-compile.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the examples tsconfig, when the examples are compiled with their own configuration, then there are no diagnostics"
+            },
+            {
+              "kind": "test_function",
+              "name": "given every example file, when its imports are read, then each one is a public entry, a dev dependency, a node module or the app env module"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the svelte example, when it is compiled with the svelte compiler, then it compiles without errors or warnings"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the example sources, when their tokens are scanned, then they hold no comments and no real key shapes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the README, when it names the example files, then each named file exists and every example file is named"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/server.ts",
+        "src/lib/index.ts",
+        "src/lib/stream/index.ts",
+        "src/lib/core/types.ts",
+        "src/lib/core/run.ts",
+        "src/lib/core/signed-history.ts",
+        "src/lib/core/session-token.ts",
+        "src/lib/sveltekit/handler.ts",
+        "src/lib/sveltekit/sse.ts",
+        "src/lib/providers/types.ts",
+        "src/lib/providers/openai-compatible.ts",
+        "src/lib/providers/anthropic.ts",
+        "src/lib/providers/keyring.ts",
+        "src/lib/retrieval/types.ts",
+        "src/lib/grounding/types.ts",
+        "src/lib/tools/types.ts",
+        "src/lib/limiters/supabase.ts",
+        "src/lib/evals/index.ts",
+        "migrations/002_rate_limits_secure.sql",
+        "scripts/eval-retrieval.mjs",
+        "scripts/eval-answers.mjs",
+        "evals/retrieval-thresholds.json",
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/drafts/v1-rag.epic.yaml"
+      ],
+      "scope": [
+        {
+          "path": "README.md",
+          "reason": "Rewritten for v1.0.0 (docs, no artifact parser); guarded by docs-honesty and examples-compile."
+        },
+        {
+          "path": "CHANGELOG.md",
+          "reason": "New Keep a Changelog file; its top entry equals the package version (tested)."
+        },
+        {
+          "path": "SECURITY.md",
+          "reason": "New security policy; headings and the no-email rule are tested."
+        },
+        {
+          "path": "LICENSE",
+          "reason": "New MIT license file; the holder line is taken from the repository history and flagged as an owner confirmation."
+        },
+        {
+          "path": "docs/api.md",
+          "reason": "New API reference; every runtime export name per entry is listed and resolved by the compiler (tested)."
+        },
+        {
+          "path": "docs/runbooks/release.md",
+          "reason": "New owner release steps (ff-only merge, push, annotated tag, push tag); nothing is run; the commands are tested to be present."
+        },
+        {
+          "path": "package.json",
+          "reason": "Version 1.0.0, description, keywords, homepage, bugs and the files list (tested; the peer range stays)."
+        },
+        {
+          "path": ".prettierignore",
+          "reason": "Stops hiding README.md from Prettier now that C9 formats it."
+        },
+        {
+          "path": "examples/tsconfig.json",
+          "reason": "Own TypeScript project for the examples, excluded from pnpm check; compiled in process by examples-compile.unit.test.ts."
+        },
+        {
+          "path": "examples/ambient.d.ts",
+          "reason": "Declares the app-only module $env/static/private for the examples."
+        },
+        {
+          "path": "examples/sveltekit-route.ts",
+          "reason": "Example route: signed history, provider chain, grounding and streaming (type-checked by the test)."
+        },
+        {
+          "path": "examples/retrieval-and-providers.ts",
+          "reason": "Example: BM25, FAQ short-circuit, answer cache, health-checked local server (type-checked by the test)."
+        },
+        {
+          "path": "examples/tools.ts",
+          "reason": "Example: a read-only tool with withTools and toolResultsAreSources (type-checked by the test)."
+        },
+        {
+          "path": "examples/limiters.ts",
+          "reason": "Example: memory and Supabase limiters and cleanup (type-checked by the test)."
+        },
+        {
+          "path": "examples/stream-store.ts",
+          "reason": "Example: the headless client store (type-checked by the test)."
+        },
+        {
+          "path": "examples/stream-widget.svelte",
+          "reason": "Example: the headless widget with the human-check slot (compiled by the svelte compiler in the test)."
+        },
+        {
+          "path": "examples/eval-runner.ts",
+          "reason": "Example: retrieval metrics, thresholds and baseline comparison (type-checked by the test)."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the C9 decisions at closeout."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C9 tracker line at closeout."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/characterization/client.unit.test.ts",
+      "src/__tests__/unit/characterization/exports.unit.test.ts",
+      "src/__tests__/unit/characterization/handler.unit.test.ts",
+      "src/__tests__/unit/characterization/prompt-builder.unit.test.ts",
+      "src/__tests__/unit/characterization/security.unit.test.ts",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts",
+      "src/__tests__/unit/core/public-exports.unit.test.ts",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts",
+      "src/__tests__/unit/docs/examples-compile.unit.test.ts",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts",
+      "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts",
+      "src/__tests__/unit/headless/components.unit.test.ts",
+      "src/__tests__/unit/headless/lint-and-format.unit.test.ts",
+      "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts",
+      "src/__tests__/unit/providers/provider-pipeline.unit.test.ts",
+      "src/__tests__/unit/tools/tools-pipeline.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/docs/docs-honesty.unit.test.ts src/__tests__/unit/docs/examples-compile.unit.test.ts src/__tests__/unit/evals/evals-package.unit.test.ts src/__tests__/unit/core/public-exports.unit.test.ts src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts src/__tests__/unit/tools/tools-pipeline.unit.test.ts src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts src/__tests__/unit/providers/provider-pipeline.unit.test.ts src/__tests__/unit/config/maid-bootstrap.unit.test.ts src/__tests__/unit/headless/components.unit.test.ts src/__tests__/unit/headless/lint-and-format.unit.test.ts src/__tests__/unit/characterization",
+      "pnpm lint"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/docs/docs-honesty.unit.test.ts src/__tests__/unit/docs/examples-compile.unit.test.ts"
+    ]
+  }
+}

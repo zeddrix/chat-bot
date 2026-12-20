@@ -1,7 +1,7 @@
 {
 	"name": "@zeddrix/chat-bot",
-	"version": "0.1.0",
-	"description": "AI-powered support chatbot for SvelteKit projects using Groq API",
+	"version": "1.0.0",
+	"description": "Grounded RAG support chat for SvelteKit: retrieval, citations, signed history, OpenAI-compatible and Anthropic providers, streaming, abuse-guard hooks and evals",
 	"type": "module",
 	"exports": {
 		".": {
@@ -53,7 +53,14 @@
 	},
 	"files": [
 		"dist",
-		"migrations"
+		"migrations",
+		"evals/retrieval-thresholds.json",
+		"scripts/eval-retrieval.mjs",
+		"scripts/eval-answers.mjs",
+		"README.md",
+		"CHANGELOG.md",
+		"SECURITY.md",
+		"LICENSE"
 	],
 	"svelte": "./dist/index.js",
 	"types": "./dist/index.d.ts",
@@ -117,6 +124,10 @@
 		"type": "git",
 		"url": "https://github.com/zeddrix/chat-bot.git"
 	},
+	"homepage": "https://github.com/zeddrix/chat-bot#readme",
+	"bugs": {
+		"url": "https://github.com/zeddrix/chat-bot/issues"
+	},
 	"publishConfig": {
 		"registry": "https://npm.pkg.github.com"
 	},
@@ -124,8 +135,15 @@
 		"svelte",
 		"sveltekit",
 		"chatbot",
-		"ai",
+		"rag",
+		"retrieval",
+		"bm25",
+		"grounding",
+		"citations",
+		"streaming",
 		"groq",
+		"anthropic",
+		"openai-compatible",
 		"support"
 	],
 	"license": "MIT",

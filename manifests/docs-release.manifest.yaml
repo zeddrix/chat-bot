@@ -1,0 +1,323 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'v1.0.0 is release-ready on paper: a README for the new library, an API reference, a changelog, a security policy, a license, type-checked examples, a release runbook and package.json at 1.0.0 with the right files list, all guarded by tests that fail when a documented name, import, status, default, wire formula or version drifts from the code; no behavior change in src/lib'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: C9
+  release:
+    none: 'docs and packaging only; the tag is prepared in docs/runbooks/release.md and is not created here'
+description: |
+  Child C9 of manifests/drafts/v1-rag.epic.yaml. Start 6a99a79. Decisions log rows from 124 at closeout. Prerequisites C6-6, C6-7, C7, C5b, C8, C3b done. Net-new docs and packaging; NO behavior change in src/lib or dist.
+  EVIDENCE (2026-12-20): README.md documents only the legacy Groq handler (it says 'using Groq API'); package.json is 0.1.0 with files [dist, migrations] (no README list, no eval scripts, no thresholds file for pnpm eval:retrieval after an install); there is no CHANGELOG.md, SECURITY.md, LICENSE (package.json says MIT), examples/ or release runbook; .prettierignore hides README.md until C9.
+  RED: genuine. The docs, examples, version and files list are drafted first to derive the test and example facts, then reverted to HEAD (and the new files removed) for the red run and the lock; the docs tests fail by assertion on the missing docs (no --no-run, no feature-absent skip, E705 lesson of rows 101 and 112).
+  LOCKED DESIGN
+  - README.md rewritten (plan review round 1 fixes folded in: content-free errors with the ProviderError cause caveat, the CSRF text matching SvelteKit's default checkOrigin, a Development and CI section about Docker, adopter safety notes): what it is, install by tag, entries table, quickstart (signed history route, providers incl. Groq key rotation and local vLLM, headless client), architecture (pipeline order, error table, signed-history wire format, providers/chain/health, retrieval + cache + FAQ, grounding and the citation grammar, filter and hold-back with the 512 heuristic and the exact-form non-goals, tools, limiters with the migration, streaming wire, evals), provider matrix, security model (does, app must do, known limits), Stability (FROZEN at v1.0.0: tools surface, ./evals entry, the signed-history consumer surface; semver; post-1.0 candidates), upgrading and the legacy API stated generically, examples table, license. No app names, no personal data.
+  - docs/api.md: one section per package entry listing every runtime export name (grouped, with a sentence each) plus a defaults table; docs/runbooks/release.md: the exact owner steps (ff-only merge, push, annotated tag, push tag) and the decisions to confirm; nothing is tagged or pushed.
+  - CHANGELOG.md (Keep a Changelog, one 1.0.0 entry), SECURITY.md (supported versions, GitHub private advisories with no invented address, threat model, app responsibilities), LICENSE (MIT, holder taken from the repository history).
+  - package.json: version 1.0.0, description, keywords, homepage and bugs from the git remote, files [dist, migrations, evals/retrieval-thresholds.json, scripts/eval-retrieval.mjs, scripts/eval-answers.mjs, README.md, CHANGELOG.md, SECURITY.md, LICENSE]; the optional @anthropic-ai/sdk peer range stays '*' (owner decision, reported). .prettierignore stops hiding README.md.
+  - examples/: six ts files, one svelte file, ambient.d.ts and their own tsconfig.json (excluded from the package build and from pnpm check because the root tsconfig does not include them; they import only @zeddrix/chat-bot entries by self-reference to the committed dist, @supabase/supabase-js, node:fs/promises and the app module $env/static/private declared in ambient.d.ts). A test compiles them in process with the TypeScript API and the svelte file with svelte/compiler.
+  - Tests: docs-honesty.unit.test.ts (20 test functions, 29 runs) guards version equals the top CHANGELOG entry, install tag, every exports subpath named, every runtime export name of every entry listed in its api.md section, every listed name and every README import resolves through the compiler, frozen names in the Stability section exist, the documented signed-history formulas reproduce real signatures, the error table equals chatErrorStatus, the defaults table equals the exports, the SSE event table equals a real handler run, files list and metadata, README and api.md relative links resolve, no forbidden words, hostnames, IPs, absolute paths or internal process words in any doc or example; examples-compile.unit.test.ts (5 test functions).
+  EDGE CASES: a documented name that is renamed, a README import of a missing name or path, a wrong status or default in a table, a version bump without a changelog entry, an example that stops compiling, a comment or key shape in an example, a forbidden word in any doc, a files list that ships src or manifests: each fails a named test; N/A: prose accuracy beyond these checks (reviewed against the code, claims listed in the Outcome).
+  TIMING: the compile tests build TypeScript programs in process (about 2 s each alone); vi.setConfig testTimeout 120000 as in decision 48; no wall-clock bounds are asserted.
+temptations:
+  - risk: 'Change src/lib or dist to make a documented claim true, or loosen a claim to match a bug silently.'
+    instead: 'Record a docs-versus-code mismatch as a finding for the owner and document the real behavior.'
+  - risk: 'Name the apps that use the package, paste a real key, an email address or an internal session name into the docs or the examples.'
+    instead: 'Describe generically; the forbidden-word test scans every doc and example.'
+  - risk: 'Create or push the tag, merge to main, publish, or invent a contact address, a license holder or a repository URL.'
+    instead: 'Write the exact steps in docs/runbooks/release.md and list the missing facts as owner steps.'
+files:
+  create:
+    - path: src/__tests__/unit/docs/docs-harness.ts
+      artifacts:
+        - kind: function
+          name: readDoc
+          args:
+            - name: path
+              type: 'string'
+          returns: 'string'
+        - kind: function
+          name: repoFileExists
+          args:
+            - name: path
+              type: 'string'
+          returns: 'boolean'
+        - kind: function
+          name: readPackageJson
+          returns: 'PackageJson'
+        - kind: function
+          name: codeBlocks
+          args:
+            - name: markdown
+              type: 'string'
+          returns: 'CodeBlock[]'
+        - kind: function
+          name: sectionOf
+          args:
+            - name: markdown
+              type: 'string'
+            - name: heading
+              type: 'string'
+          returns: 'string'
+        - kind: function
+          name: listedNames
+          args:
+            - name: section
+              type: 'string'
+          returns: 'string[]'
+        - kind: function
+          name: tableRows
+          args:
+            - name: section
+              type: 'string'
+          returns: 'string[][]'
+        - kind: function
+          name: runtimeExportNames
+          args:
+            - name: distFile
+              type: 'string'
+          returns: 'string[]'
+        - kind: function
+          name: typeDiagnostics
+          args:
+            - name: sources
+              type: 'Record<string, string>'
+          returns: 'string[]'
+        - kind: function
+          name: compileExamples
+          returns: 'string[]'
+        - kind: function
+          name: exampleFiles
+          returns: 'string[]'
+        - kind: function
+          name: commentCount
+          args:
+            - name: path
+              type: 'string'
+          returns: 'number'
+        - kind: function
+          name: base64Url
+          args:
+            - name: bytes
+              type: 'ArrayBuffer | Uint8Array'
+          returns: 'string'
+        - kind: function
+          name: hmacBase64Url
+          args:
+            - name: secret
+              type: 'string'
+            - name: message
+              type: 'string'
+          returns: 'Promise<string>'
+    - path: src/__tests__/unit/docs/docs-honesty.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given package.json and the changelog, when the top release heading is read, then it is the package version with an ISO date and nothing is unreleased above it'
+        - kind: test_function
+          name: 'given the README install line, when it is read, then it pins the git tag of the package version and names the package'
+        - kind: test_function
+          name: 'given package.json, when its metadata is read, then the links match the repository remote and the keywords describe the package'
+        - kind: test_function
+          name: 'given the files list, when it is compared with the package contents rules, then the docs, the migrations and the eval scripts ship and nothing internal does'
+        - kind: test_function
+          name: 'given LICENSE and SECURITY.md, when they are read, then the license is MIT with a holder line and the policy reports through GitHub with no email address'
+        - kind: test_function
+          name: 'given the README, when its headings are listed, then every required section exists'
+        - kind: test_function
+          name: 'given the exports map, when each entry is compared with the README and the API reference, then every subpath is named and its files exist'
+        - kind: test_function
+          name: 'given the entry %s, when its runtime names are read from the built files, then the API reference lists every one under that entry'
+        - kind: test_function
+          name: 'given the server entry, when its runtime names are read, then it re-exports every name of the server-side entries and the API reference lists the names only it has'
+        - kind: test_function
+          name: 'given every name listed in the API reference, when it is imported by type from its entry, then the compiler finds each one'
+        - kind: test_function
+          name: 'given the code fences of the README, when their package imports are compiled, then every path is an entry and every imported name resolves'
+        - kind: test_function
+          name: 'given the prose of the docs, when package paths are mentioned, then each is an entry or a packaged folder'
+        - kind: test_function
+          name: 'given the Stability section, when it is read, then it labels the frozen names, the semver policy and the post-1.0 candidates'
+        - kind: test_function
+          name: 'given the frozen names, when the entries are inspected, then each exists in the entry the README names'
+        - kind: test_function
+          name: 'given the signed-history section, when a turn and a session token are produced, then they follow the documented formulas'
+        - kind: test_function
+          name: 'given the error code table, when each row is read, then its status is the adapter status and every code has a row'
+        - kind: test_function
+          name: 'given the defaults table, when each row is compared with the exports, then the documented value is the real one'
+        - kind: test_function
+          name: 'given the streaming events table, when a request asks for server-sent events, then the adapter sends exactly the documented events and an error ends a stream without done'
+        - kind: test_function
+          name: 'given the relative links of the README and the API reference, when they are resolved, then every target file exists'
+        - kind: test_function
+          name: 'given the docs and examples, when they are scanned, then no app names, personal data, keys or internal process words appear'
+    - path: src/__tests__/unit/docs/examples-compile.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given the examples tsconfig, when the examples are compiled with their own configuration, then there are no diagnostics'
+        - kind: test_function
+          name: 'given every example file, when its imports are read, then each one is a public entry, a dev dependency, a node module or the app env module'
+        - kind: test_function
+          name: 'given the svelte example, when it is compiled with the svelte compiler, then it compiles without errors or warnings'
+        - kind: test_function
+          name: 'given the example sources, when their tokens are scanned, then they hold no comments and no real key shapes'
+        - kind: test_function
+          name: 'given the README, when it names the example files, then each named file exists and every example file is named'
+  scope:
+    - path: README.md
+      reason: 'Rewritten for v1.0.0 (docs, no artifact parser); guarded by docs-honesty and examples-compile.'
+    - path: CHANGELOG.md
+      reason: 'New Keep a Changelog file; its top entry equals the package version (tested).'
+    - path: SECURITY.md
+      reason: 'New security policy; headings and the no-email rule are tested.'
+    - path: LICENSE
+      reason: 'New MIT license file; the holder line is taken from the repository history and flagged as an owner confirmation.'
+    - path: docs/api.md
+      reason: 'New API reference; every runtime export name per entry is listed and resolved by the compiler (tested).'
+    - path: docs/runbooks/release.md
+      reason: 'New owner release steps (ff-only merge, push, annotated tag, push tag); nothing is run; the commands are tested to be present.'
+    - path: package.json
+      reason: 'Version 1.0.0, description, keywords, homepage, bugs and the files list (tested; the peer range stays).'
+    - path: .prettierignore
+      reason: 'Stops hiding README.md from Prettier now that C9 formats it.'
+    - path: examples/tsconfig.json
+      reason: 'Own TypeScript project for the examples, excluded from pnpm check; compiled in process by examples-compile.unit.test.ts.'
+    - path: examples/ambient.d.ts
+      reason: 'Declares the app-only module $env/static/private for the examples.'
+    - path: examples/sveltekit-route.ts
+      reason: 'Example route: signed history, provider chain, grounding and streaming (type-checked by the test).'
+    - path: examples/retrieval-and-providers.ts
+      reason: 'Example: BM25, FAQ short-circuit, answer cache, health-checked local server (type-checked by the test).'
+    - path: examples/tools.ts
+      reason: 'Example: a read-only tool with withTools and toolResultsAreSources (type-checked by the test).'
+    - path: examples/limiters.ts
+      reason: 'Example: memory and Supabase limiters and cleanup (type-checked by the test).'
+    - path: examples/stream-store.ts
+      reason: 'Example: the headless client store (type-checked by the test).'
+    - path: examples/stream-widget.svelte
+      reason: 'Example: the headless widget with the human-check slot (compiled by the svelte compiler in the test).'
+    - path: examples/eval-runner.ts
+      reason: 'Example: retrieval metrics, thresholds and baseline comparison (type-checked by the test).'
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Logs the C9 decisions at closeout.'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'C9 tracker line at closeout.'
+  read:
+    - src/lib/server.ts
+    - src/lib/index.ts
+    - src/lib/stream/index.ts
+    - src/lib/core/types.ts
+    - src/lib/core/run.ts
+    - src/lib/core/signed-history.ts
+    - src/lib/core/session-token.ts
+    - src/lib/sveltekit/handler.ts
+    - src/lib/sveltekit/sse.ts
+    - src/lib/providers/types.ts
+    - src/lib/providers/openai-compatible.ts
+    - src/lib/providers/anthropic.ts
+    - src/lib/providers/keyring.ts
+    - src/lib/retrieval/types.ts
+    - src/lib/grounding/types.ts
+    - src/lib/tools/types.ts
+    - src/lib/limiters/supabase.ts
+    - src/lib/evals/index.ts
+    - migrations/002_rate_limits_secure.sql
+    - scripts/eval-retrieval.mjs
+    - scripts/eval-answers.mjs
+    - evals/retrieval-thresholds.json
+    - docs/plans/v1-rag/decisions-log.md
+    - manifests/drafts/v1-rag.epic.yaml
+acceptance:
+  tests:
+    - - npx
+      - vitest
+      - run
+      - src/__tests__/unit/docs/docs-honesty.unit.test.ts
+      - src/__tests__/unit/docs/examples-compile.unit.test.ts
+validate:
+  - - npx
+    - vitest
+    - run
+    - src/__tests__/unit/docs/docs-honesty.unit.test.ts
+    - src/__tests__/unit/docs/examples-compile.unit.test.ts
+    - src/__tests__/unit/evals/evals-package.unit.test.ts
+    - src/__tests__/unit/core/public-exports.unit.test.ts
+    - src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts
+    - src/__tests__/unit/tools/tools-pipeline.unit.test.ts
+    - src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts
+    - src/__tests__/unit/providers/provider-pipeline.unit.test.ts
+    - src/__tests__/unit/config/maid-bootstrap.unit.test.ts
+    - src/__tests__/unit/headless/components.unit.test.ts
+    - src/__tests__/unit/headless/lint-and-format.unit.test.ts
+    - src/__tests__/unit/characterization
+  - - pnpm
+    - lint
+created: '2026-12-20T01:07:49Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-20T00:00:00Z'
+  summary: >
+    Child C9: v1.0.0 is release-ready on paper with no change to src/lib or dist. README rewritten (entries table, quickstart for signed history, providers, Groq key rotation, local vLLM and the headless client; architecture with the guard order, error table, signed-history wire format, retrieval, grounding and the citation grammar, filter and hold-back limits, tools, limiters, streaming wire, evals; provider matrix; security model; Stability with the frozen labels; generic upgrade notes; Development and CI), docs/api.md (every runtime export name of every entry), CHANGELOG.md (1.0.0), SECURITY.md, LICENSE, docs/runbooks/release.md (owner steps only, nothing run), six type-checked examples plus a svelte example with their own tsconfig, and package.json at 1.0.0 with the files list, description, keywords, homepage and bugs. 34 test runs (20 test functions in docs-honesty, 5 in examples-compile) fail when a documented name, import, status, default, wire formula, version, link or forbidden word drifts from the code. No tag was created, nothing was pushed or published.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - source: maid-reviewer
+      severity: info
+      summary: 'Plan review (Sonnet 5.5, Claude Code; owner override of the Opus review routing): round 1 blocked on 4 docs-truth items, all fixed: B1 the changelog hold-back claim (default is a 512 code point heuristic, the precise helper is createGroundedStreamHoldBack), B2 the never-carries-causes claim (a ProviderError may hold the SDK error as cause for server logs), B3 the false text/plain CSRF sentence (SvelteKit checkOrigin already rejects cross-origin form-type POSTs; the handler itself has no Origin or Content-Type check and no CORS headers), B4 the missing Development and CI paragraph (Docker, CHAT_BOT_REQUIRE_POSTGRES, CHAT_BOT_PG_IMAGE, Docker Hub pull limits). Nine advisories folded in (verifyHuman needs session, onEvent is not fail closed, cleanup deletes one batch, adopter safety notes, legacy console logging, baseline file for the eval example, Stability wording, branch neutral runbook, link and hostname tests). Delta check approved with two wording fixes (flag details, CSRF compiled out in dev). Implementation review: approved, about 45 claims verified, dist identical to a fresh package build, pack contents clean; one last wording fix of the Stability not-frozen sentence applied after it.'
+    - source: implementer
+      severity: advisory
+      summary: 'Red: genuine on the reverted tree (docs, examples, version and files list reverted to HEAD, new files removed): 34 of 34 docs tests failed by assertion on the missing docs, lock red true, revision 1, no --no-run. Post-lock plan revise budget used 0 of 2. The earlier draft had one lone pass and vacuous empty-doc passes; both were removed before the lock.'
+    - source: implementer
+      severity: advisory
+      summary: 'Mutation check: 20 planted drift mutants (version, install tag, renamed api names, bad README import, wrong error status and default, renamed SSE row, an app name, src in files, a comment and a bad import in an example, wrong purpose string, dead link, unknown entry path, foreign host, IP address, an unreleased heading) were all killed except one equivalent survivor: renaming sanitizeMessage in one Stability bullet, because the name also appears in the legacy exports sentence of the same section. Two mutants first mismatched on table spacing and were rerun exactly and killed.'
+    - source: implementer
+      severity: advisory
+      summary: 'Advisories: docs/api.md and docs/runbooks/release.md are not in the files list, so their README links are dead in an npm tarball (git installs work; nothing is published to a registry); prose defaults are not guarded by the defaults table test (legacy limiter 20 and 50, Groq maxTokens 500 and 12 s, SSE heartbeat 15 s, 512 hold-back; verified by hand against the code); the svelte example is compiled by the Svelte compiler only, not svelte-check; the examples import the package by self reference to the committed dist, so they need dist to be current (the release runbook checks that pnpm package leaves dist unchanged); CHANGELOG date 2026-12-20 and its releases/tag link are 404 until the tag exists; the changelog and docs say the Stability golden fixtures may change in a minor release together with the thresholds (a policy choice made here).'
+    - source: implementer
+      severity: advisory
+      summary: 'Owner steps: confirm the LICENSE holder and year (taken from the repository history: one author name); enable private vulnerability reporting in the repository settings (SECURITY.md has no email by design); decide the optional @anthropic-ai/sdk peer range (left as * ); confirm the CHANGELOG date at the tag; publishConfig points at GitHub Packages and nothing is published; the tag steps are in docs/runbooks/release.md (git merge --ff-only, push, annotated tag, push tag), none run. Out of scope here by the coordinator: the tunnel runbook, decisions-log app names and CLAUDE.md scrub.'
+  validation:
+    - command: ['npx', 'vitest', 'run', 'src/__tests__/unit/docs']
+      status: passed
+      summary: '2 files, 34 tests passed (about 5 s); red on the reverted tree: 34 of 34 failed'
+    - command:
+        [
+          'npx',
+          'vitest',
+          'run',
+          '<2 docs files, 9 affected pinned files and the characterization directory>'
+        ]
+      status: passed
+      summary: '16 files, 242 tests passed (32 s)'
+    - command: ['pnpm', 'lint']
+      status: passed
+      summary: 'clean (13.7 s)'
+    - command: ['pnpm', 'check']
+      status: passed
+      summary: '611 files, 0 errors, 0 warnings (19 s)'
+    - command: ['pnpm', 'package']
+      status: passed
+      summary: 'git status dist empty, dist unchanged (10.6 s)'
+    - command: ['pnpm', 'quality:changed']
+      status: passed
+      summary: 'clean (14 s)'
+    - command:
+        [
+          './scripts/maid',
+          'validate',
+          'manifests/docs-release.manifest.yaml',
+          '--mode',
+          'implementation'
+        ]
+      status: passed
+      summary: 'PASS (5.5 s)'
+    - command: ['npm', 'pack', '--dry-run', '--json']
+      status: passed
+      summary: '1.0.0, 143436 bytes, 226 files (216 dist, 2 migrations, 2 eval scripts, thresholds, README, CHANGELOG, SECURITY, LICENSE, package.json); no src, manifests, .maid, docs, examples, tests or env files'
+    - command: ['./scripts/maid', 'plan', 'lock', 'manifests/drafts/docs-release.manifest.yaml']
+      status: passed
+      summary: 'locked at revision 1, red evidence true (51 s)'

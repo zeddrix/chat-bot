@@ -5,6 +5,5 @@ pnpm-lock.yaml
 .maid/
 .claude/skills/maid-*
 
-# Owner and epic documents formatted by their own children (README in C9)
-README.md
+# Owner and epic documents formatted by their own children
 docs/plans/
