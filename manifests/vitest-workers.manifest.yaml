@@ -1,0 +1,122 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'Cap the vitest worker pool of the whole repository at 3 so that the flagless npx vitest run (MAID tests stage, CI, pnpm test) no longer starves its workers: the worker to main onTaskUpdate RPC has a fixed 60 s timeout in vitest 3.2.7 and the full suite failed with two unhandled Timeout calling onTaskUpdate errors in 5 of 5 loaded runs although every test passed.'
+type: refactor
+metadata:
+  epic: manifests/drafts/v1-rag.epic.yaml
+  child: V0c
+  release:
+    none: 'test tooling only for v1.0.0: one vitest.config.ts setting and one config test; no src/lib and no dist change'
+description: |
+  Child V0c (vitest-workers) of manifests/drafts/v1-rag.epic.yaml. Start f61bbe7. Tooling-optimization child (CLAUDE.md rule), decisions log row 139.
+  EVIDENCE (2026-12-20): the full suite ends with 'Errors 2 errors' and 'Timeout calling "onTaskUpdate"' while all 2813 tests pass (pnpm quality, the repository-scope verify tests stage, two reruns) at machine load 18 to 52.
+  Slowest files in the same run: hold-back-split-leaks 106 s (54 synchronous CPU fuzz tests), lint-and-format 92 s (spawnSync of prettier and eslint), postgres-limiter 50 s, maid-bootstrap 45 s (spawnSync). The same two heaviest files
+  run alone at load 10 in 47 s with no error. The RPC timeout is fixed (DEFAULT_TIMEOUT 6e4 in vitest/dist/chunks/index.B521nVV-.js, no config key) and VITEST_MAX_WORKERS does not exist in 3.2.7, so the only knob is test.maxWorkers
+  (CLI --maxWorkers=3 gave a clean full run at the old tip). Without the setting the resolved config has no maxWorkers (the pool defaults to about 11 on this 12 core machine).
+  LOCKED DESIGN: vitest.config.ts gets test.maxWorkers: 3 at the root of test (a root only option; projects node and dom are untouched). No timeout, pool, isolation or project change. Nothing else in the repo changes.
+  Locks: vitest.config.ts is only in files.scope of maid-bootstrap and headless-ui (no artifacts), so no owner lock is revised; maid-bootstrap.unit.test.ts (reads the alias through the config) is run after the change.
+  TEST: src/__tests__/unit/config/vitest-workers.unit.test.ts resolves the real config with vitest/node resolveConfig and asserts the resolved maxWorkers is a positive integer of at most 4, imports the config object and asserts the exact node and dom
+  project objects (name, include, exclude, environment) and that the only root test keys are maxWorkers and projects, no timeout or pool key exists anywhere, and no project sets maxWorkers.
+  RED: genuine on HEAD without the setting (3 failed, 1 passed: the projects guard passes by design). MUTANTS (to run after the change): maxWorkers removed, maxWorkers 12, maxWorkers only inside the node project, a testTimeout added at the root.
+  EDGE CASES: maxWorkers 0, a string or a float (positive integer check); a setting only in a project (not applied by vitest, caught by the root key assertions); a timeout added to hide the symptom (key list). N/A: runtime worker count is proven once in the Outcome with a throwaway fixture run, not by a unit test.
+temptations:
+  - risk: 'Raise testTimeout or hookTimeout, or loosen the worker RPC, to hide the unhandled errors.'
+    instead: 'Cap concurrency only; the key assertions fail on any timeout key.'
+files:
+  create:
+    - path: src/__tests__/unit/config/vitest-workers.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given the vitest config, when it is resolved, then the root maxWorkers is a positive integer of at most 4'
+        - kind: test_function
+          name: 'given the vitest config, when the projects are read, then node and dom keep their names, globs and environments'
+        - kind: test_function
+          name: 'given the vitest config, when its keys are listed, then no timeout, pool or isolation setting was added at the root or in a project'
+        - kind: test_function
+          name: 'given the vitest config, when the root maxWorkers is read, then it is set at the root of test and not in a project'
+  scope:
+    - path: vitest.config.ts
+      reason: 'Adds test.maxWorkers: 3 at the root of test; no artifact parser for the config and it is proven by the new test through the resolved config.'
+    - path: docs/plans/v1-rag/decisions-log.md
+      reason: 'Row 139 records the V0c decision at closeout.'
+    - path: manifests/drafts/v1-rag.epic.yaml
+      reason: 'V0c tracker line at closeout.'
+  read:
+    - src/__tests__/unit/config/maid-bootstrap.unit.test.ts
+    - manifests/maid-bootstrap.manifest.yaml
+acceptance:
+  tests:
+    - [npx, vitest, run, src/__tests__/unit/config/vitest-workers.unit.test.ts]
+validate:
+  - [
+      npx,
+      vitest,
+      run,
+      src/__tests__/unit/config/vitest-workers.unit.test.ts,
+      src/__tests__/unit/config/maid-bootstrap.unit.test.ts
+    ]
+  - [pnpm, lint]
+  - [pnpm, format:check]
+created: '2026-12-20T04:02:12Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-20T13:10:00Z'
+  summary: >
+    vitest.config.ts now sets test.maxWorkers: 3 at the root of test (one added line; node and dom projects untouched, no timeout, pool or isolation key). The flagless npx vitest run of MAID's tests stage, CI and pnpm test
+    therefore runs at most 3 workers instead of about 11, which removes the CPU starvation behind the unhandled Timeout calling onTaskUpdate errors (fixed 60 s worker to main RPC timeout in vitest 3.2.7; no config key;
+    VITEST_MAX_WORKERS does not exist in this version). A new config test (4 tests) resolves the real config and pins the cap, the exact projects and the absence of timeout or pool keys. No src/lib, dist, or owner lock changed.
+    The final full-suite and repository-scope verify runs on the merged tree are the proof that the errors are gone; this child proves the setting and its effective concurrency only.
+  agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
+  review_notes:
+    - {
+        source: implementer,
+        severity: info,
+        summary: 'Review: none yet. The orchestrator spawns one combined plan and implementation reviewer after this commit; its verdict is not written here.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Plan lock revisions: 3 (revision 3 prettier line wrap of one validate command after promote; revisions 4 and 5 mechanical svelte-check type fixes in the locked test: the resolveConfig input has no run option and its second argument is vite overrides, not a mode; assertions unchanged, evidence preserved). The checklist treats mechanical test defects as not consuming the stop budget. The lock also pins maid-bootstrap.unit.test.ts because it is in the validate command; that file is unchanged.'
+      }
+    - {
+        source: implementer,
+        severity: advisory,
+        summary: 'Not proven here: that the unhandled errors are gone on a loaded full-suite run. Only one 3-worker full run (79 s at the old tip) was clean; at the default worker count 5 of 5 loaded runs showed the 2 errors. A heavy test (hold-back-split-leaks 106 s or lint-and-format 92 s under load, a 55 s spawnSync) can still starve a worker alone, so the errors can in principle recur if the machine is overloaded; post-1.0 candidates remain cooperative loops and lower fuzz volume.'
+      }
+  validation:
+    - {
+        command: [npx, vitest, run, src/__tests__/unit/config/vitest-workers.unit.test.ts],
+        status: passed,
+        summary: 'Red on HEAD (3 failed, 1 passed by design), lock red true; green after the one line (4 of 4)'
+      }
+    - {
+        command: [npx, vitest, run, src/__tests__/unit/config],
+        status: passed,
+        summary: '2 files, 20 tests passed (maid-bootstrap.unit.test.ts 16 of 16 incl. the $lib alias)'
+      }
+    - {
+        command:
+          [
+            npx,
+            vitest,
+            run,
+            src/__tests__/unit/config/vitest-workers.unit.test.ts,
+            --mutants,
+            'removed, 12, node project only, root testTimeout, string 3'
+          ],
+        status: passed,
+        summary: 'each mutant killed: removed 3 red, 12 1 red, node-only 4 red, testTimeout 1 red, string 1 red; restored 4 of 4'
+      }
+    - {
+        command:
+          [vitest, run, '--root', '<12 sleeping fixture files>', '--config', vitest.config.ts],
+        status: passed,
+        summary: 'effective workers: max concurrent 3 with the change (12 pids), 11 with the HEAD config; throwaway fixture in the scratchpad, 1.5 s per file'
+      }
+    - { command: [pnpm, lint], status: passed, summary: 'exit 0' }
+    - { command: [pnpm, format:check], status: passed, summary: 'all files formatted' }
+    - { command: [pnpm, check], status: passed, summary: '678 files, 0 errors, 0 warnings (36 s)' }

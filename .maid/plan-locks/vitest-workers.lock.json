@@ -1,0 +1,210 @@
+{
+  "manifest_path": "manifests/vitest-workers.manifest.yaml",
+  "manifest_hash": "sha256-contract:de77e72c7f9b10cce61aec3fd67721dee0c58428369fbbb07de2ec9baba1b9d1",
+  "test_hashes": {
+    "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65",
+    "src/__tests__/unit/config/vitest-workers.unit.test.ts": "sha256:0c0f91b1529cb1c8676206012f5de30f4eb896270cae5e60ba71e1d325720241"
+  },
+  "created_at": "2026-12-20T04:01:10.124413+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:b19cd65a6061e8dd1ba6680407f4d419ce3b7709a474277cabd146df73518f90",
+      "prior_test_hashes": {
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65",
+        "src/__tests__/unit/config/vitest-workers.unit.test.ts": "sha256:74da98faa6d1fc23772a2435b708c45cff5b54bc332009ac057574067bbf0f1b"
+      },
+      "revised_at": "2026-12-20T04:02:13.369172+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/vitest-workers.manifest.yaml -> manifests/vitest-workers.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:de77e72c7f9b10cce61aec3fd67721dee0c58428369fbbb07de2ec9baba1b9d1",
+      "prior_test_hashes": {
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65",
+        "src/__tests__/unit/config/vitest-workers.unit.test.ts": "sha256:74da98faa6d1fc23772a2435b708c45cff5b54bc332009ac057574067bbf0f1b"
+      },
+      "revised_at": "2026-12-20T04:03:12.855073+00:00",
+      "reason": "format the promoted manifest with prettier (line wrapping of one validate command; contract unchanged)",
+      "agent": {
+        "model": "claude-sonnet-5-5",
+        "client": "claude-code",
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:de77e72c7f9b10cce61aec3fd67721dee0c58428369fbbb07de2ec9baba1b9d1",
+      "prior_test_hashes": {
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65",
+        "src/__tests__/unit/config/vitest-workers.unit.test.ts": "sha256:74da98faa6d1fc23772a2435b708c45cff5b54bc332009ac057574067bbf0f1b"
+      },
+      "revised_at": "2026-12-20T04:05:56.768268+00:00",
+      "reason": "mechanical type fix in the locked test: resolveConfig input has no run option (svelte-check E: run does not exist in UserConfig); assertions unchanged",
+      "agent": {
+        "model": "claude-sonnet-5-5",
+        "client": "claude-code",
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:de77e72c7f9b10cce61aec3fd67721dee0c58428369fbbb07de2ec9baba1b9d1",
+      "prior_test_hashes": {
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65",
+        "src/__tests__/unit/config/vitest-workers.unit.test.ts": "sha256:dbf8633b191699044d661090615f83a128540e063f7a022f4ee2d1457d372861"
+      },
+      "revised_at": "2026-12-20T04:07:59.364209+00:00",
+      "reason": "mechanical type fix in the locked test: resolveConfig takes vite overrides as its second argument, not a mode (svelte-check); assertions unchanged",
+      "agent": {
+        "model": "claude-sonnet-5-5",
+        "client": "claude-code",
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-20T04:02:05.408946+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/config/vitest-workers.unit.test.ts src/__tests__/unit/config/maid-bootstrap.unit.test.ts",
+        "exit_code": 1,
+        "output_tail": "     50|    expect(Object.keys(project.test ?? {})).not.toContain('maxWorkers');\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/3]\u23af\n\n FAIL  |node| src/__tests__/unit/config/vitest-workers.unit.test.ts > vitest worker cap > given the vitest config, when the root maxWorkers is read, then it is set at the root of test and not in a project\nAssertionError: expected 'undefined' to be 'number' // Object.is equality\n\nExpected: \u001b[32m\"number\"\u001b[39m\nReceived: \u001b[31m\"undefined\"\u001b[39m\n\n \u276f src/__tests__/unit/config/vitest-workers.unit.test.ts:58:42\n     56| \n     57|  it('given the vitest config, when the root maxWorkers is read, then i\u2026\n     58|   expect(typeof config.test?.maxWorkers).toBe('number');\n       |                                          ^\n     59|   expect(projectsOf().filter((project) => 'maxWorkers' in (project.tes\u2026\n     60|  });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/3]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@1.0.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n",
+        "classification": "not_red"
+      },
+      {
+        "command": "pnpm format:check",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@1.0.0 format:check /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": {
+    "model": "claude-sonnet-5-5",
+    "client": "claude-code",
+    "source": "flags"
+  },
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/config/vitest-workers.unit.test.ts:given the vitest config, when it is resolved, then the root maxWorkers is a positive integer of at most 4",
+      "src/__tests__/unit/config/vitest-workers.unit.test.ts:given the vitest config, when it is resolved, then the root maxWorkers is a positive integer of at most 4:kind=test_function",
+      "src/__tests__/unit/config/vitest-workers.unit.test.ts:given the vitest config, when its keys are listed, then no timeout, pool or isolation setting was added at the root or in a project",
+      "src/__tests__/unit/config/vitest-workers.unit.test.ts:given the vitest config, when its keys are listed, then no timeout, pool or isolation setting was added at the root or in a project:kind=test_function",
+      "src/__tests__/unit/config/vitest-workers.unit.test.ts:given the vitest config, when the projects are read, then node and dom keep their names, globs and environments",
+      "src/__tests__/unit/config/vitest-workers.unit.test.ts:given the vitest config, when the projects are read, then node and dom keep their names, globs and environments:kind=test_function",
+      "src/__tests__/unit/config/vitest-workers.unit.test.ts:given the vitest config, when the root maxWorkers is read, then it is set at the root of test and not in a project",
+      "src/__tests__/unit/config/vitest-workers.unit.test.ts:given the vitest config, when the root maxWorkers is read, then it is set at the root of test and not in a project:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/config/vitest-workers.unit.test.ts"
+      ],
+      "edit": [],
+      "read": [
+        "manifests/maid-bootstrap.manifest.yaml",
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts"
+      ],
+      "scope": [
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "vitest.config.ts"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/__tests__/unit/config/vitest-workers.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the vitest config, when it is resolved, then the root maxWorkers is a positive integer of at most 4"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the vitest config, when the projects are read, then node and dom keep their names, globs and environments"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the vitest config, when its keys are listed, then no timeout, pool or isolation setting was added at the root or in a project"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the vitest config, when the root maxWorkers is read, then it is set at the root of test and not in a project"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts",
+        "manifests/maid-bootstrap.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "vitest.config.ts",
+          "reason": "Adds test.maxWorkers: 3 at the root of test; no artifact parser for the config and it is proven by the new test through the resolved config."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Row 139 records the V0c decision at closeout."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "V0c tracker line at closeout."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts",
+      "src/__tests__/unit/config/vitest-workers.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/config/vitest-workers.unit.test.ts src/__tests__/unit/config/maid-bootstrap.unit.test.ts",
+      "pnpm lint",
+      "pnpm format:check"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/config/vitest-workers.unit.test.ts"
+    ]
+  }
+}
