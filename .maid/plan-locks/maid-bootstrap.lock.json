@@ -1,11 +1,11 @@
 {
   "manifest_path": "manifests/maid-bootstrap.manifest.yaml",
-  "manifest_hash": "sha256-contract:75d17b5b7e19d09619259132b0999f33c9a44b04c405b780859ead63a64958f3",
+  "manifest_hash": "sha256-contract:02781fccd76f7a9494eae5e3d46d602137e735ee6302098223abc2f487c83799",
   "test_hashes": {
     "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65"
   },
   "created_at": "2026-12-18T12:32:07.556017+00:00",
-  "revision": 4,
+  "revision": 5,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:0cc2aff0f4f579aee968a21a2fa72555c05fb89045d23655d70ccd2f9cac74af",
@@ -65,44 +65,69 @@
         "validate_commands_added": [],
         "validate_commands_removed": []
       }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:75d17b5b7e19d09619259132b0999f33c9a44b04c405b780859ead63a64958f3",
+      "prior_test_hashes": {
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65"
+      },
+      "revised_at": "2026-12-20T03:23:21.443460+00:00",
+      "reason": "V0: re-anchor the F1 src/lib and dist guard to its fixed F1 range (fdc66f0..4f44eb1) so it keeps proving F1 touched no product code; the open-ended form expired when later reviewed children legitimately changed src/lib. Fresh genuine red recaptured with scripts/changed-quality-files.mjs (an F1 implementation file) temporarily absent, restored afterwards",
+      "agent": {
+        "model": "claude-sonnet-5-5",
+        "client": "claude-code",
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "git diff --exit-code fdc66f0 4f44eb1 -- src/lib dist"
+        ],
+        "validate_commands_removed": [
+          "git diff --exit-code fdc66f0 -- src/lib dist"
+        ]
+      }
     }
   ],
   "red_evidence": {
     "red": true,
-    "captured_at": "2026-12-18T12:33:13.782001+00:00",
+    "captured_at": "2026-12-20T03:24:14.815300+00:00",
     "commands": [
       {
         "command": "npx vitest run src/__tests__/unit/config/maid-bootstrap.unit.test.ts",
         "exit_code": 1,
-        "output_tail": "\n FAIL  src/__tests__/unit/config/maid-bootstrap.unit.test.ts > MAID bootstrap > given an unknown mode, when changed-quality-files runs, then it exits 2 with usage\nAssertionError: expected 1 to be 2 // Object.is equality\n\n\u001b[32m- Expected\u001b[39m\n\u001b[31m+ Received\u001b[39m\n\n\u001b[32m- 2\u001b[39m\n\u001b[31m+ 1\u001b[39m\n\n \u276f src/__tests__/unit/config/maid-bootstrap.unit.test.ts:299:25\n    297|   const result = spawnSync('node', [script, 'bogus'], { cwd: ROOT, enc\u2026\n    298| \n    299|   expect(result.status).toBe(2);\n       |                         ^\n    300|   expect(result.stderr).toContain('Usage: changed-quality-files.mjs');\n    301|  });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[8/8]\u23af\n",
+        "output_tail": "\n FAIL  |node| src/__tests__/unit/config/maid-bootstrap.unit.test.ts > MAID bootstrap > given an unknown mode, when changed-quality-files runs, then it exits 2 with usage\nAssertionError: expected 1 to be 2 // Object.is equality\n\n\u001b[32m- Expected\u001b[39m\n\u001b[31m+ Received\u001b[39m\n\n\u001b[32m- 2\u001b[39m\n\u001b[31m+ 1\u001b[39m\n\n \u276f src/__tests__/unit/config/maid-bootstrap.unit.test.ts:299:25\n    297|   const result = spawnSync('node', [script, 'bogus'], { cwd: ROOT, enc\u2026\n    298| \n    299|   expect(result.status).toBe(2);\n       |                         ^\n    300|   expect(result.stderr).toContain('Usage: changed-quality-files.mjs');\n    301|  });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/3]\u23af\n",
         "classification": "red"
       },
       {
         "command": "pnpm lint",
         "exit_code": 0,
-        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatMessage.svelte\n  24:5  warning  Each block should have a key  svelte/require-each-key\n\n/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/lib/components/ChatWidget.svelte\n  27:4   warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n  27:34  warning  Possibly it may occur an infinite reactive loop  svelte/infinite-reactive-loop\n\n\u2716 3 problems (0 errors, 3 warnings)\n",
+        "output_tail": "\n> @zeddrix/chat-bot@1.0.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n",
         "classification": "not_red"
       },
       {
         "command": "pnpm format:check",
-        "exit_code": 1,
-        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 format:check /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> prettier --check .\n\nChecking formatting...\n\u2009ELIFECYCLE\u2009 Command failed with exit code 1.\n\n[warn] CLAUDE.md\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.",
-        "classification": "red"
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@1.0.0 format:check /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!",
+        "classification": "not_red"
       },
       {
         "command": "pnpm check",
         "exit_code": 0,
-        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 check /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-check --tsconfig ./tsconfig.json\n\n1797597180544 START \"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\"\n1797597180549 COMPLETED 384 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS",
+        "output_tail": "\n> @zeddrix/chat-bot@1.0.0 check /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-check --tsconfig ./tsconfig.json\n\n1797737046557 START \"/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\"\n1797737046573 COMPLETED 613 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS",
         "classification": "not_red"
       },
       {
         "command": "pnpm package",
         "exit_code": 0,
-        "output_tail": "\n> @zeddrix/chat-bot@0.1.0 package /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-package\n\nsrc/lib -> dist",
+        "output_tail": "\n> @zeddrix/chat-bot@1.0.0 package /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> svelte-kit sync && svelte-package\n\nsrc/lib -> dist",
         "classification": "not_red"
       },
       {
-        "command": "git diff --exit-code fdc66f0 -- src/lib dist",
+        "command": "git diff --exit-code fdc66f0 4f44eb1 -- src/lib dist",
         "exit_code": 0,
         "output_tail": "",
         "classification": "not_red"
@@ -437,7 +462,7 @@
       "pnpm format:check",
       "pnpm check",
       "pnpm package",
-      "git diff --exit-code fdc66f0 -- src/lib dist",
+      "git diff --exit-code fdc66f0 4f44eb1 -- src/lib dist",
       "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
     ],
     "acceptance_commands": [

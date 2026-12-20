@@ -163,7 +163,7 @@ validate:
   - [pnpm, format:check]
   - [pnpm, check]
   - [pnpm, package]
-  - [git, diff, --exit-code, fdc66f0, --, src/lib, dist]
+  - [git, diff, --exit-code, fdc66f0, 4f44eb1, --, src/lib, dist]
   - [./scripts/maid, validate, manifests/drafts/v1-rag.epic.yaml, --mode, schema, --quiet]
 created: '2026-12-18T12:33:36Z'
 outcome:
