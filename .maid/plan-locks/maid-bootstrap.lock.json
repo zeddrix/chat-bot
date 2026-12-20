@@ -1,11 +1,11 @@
 {
   "manifest_path": "manifests/maid-bootstrap.manifest.yaml",
-  "manifest_hash": "sha256-contract:5b424de8f4ed3edb334759b2403d960852c9dec19cf0afc5138093b42b08e37b",
+  "manifest_hash": "sha256-contract:75d17b5b7e19d09619259132b0999f33c9a44b04c405b780859ead63a64958f3",
   "test_hashes": {
     "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65"
   },
   "created_at": "2026-12-18T12:32:07.556017+00:00",
-  "revision": 3,
+  "revision": 4,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:0cc2aff0f4f579aee968a21a2fa72555c05fb89045d23655d70ccd2f9cac74af",
@@ -36,6 +36,31 @@
         "artifacts_added": [],
         "artifacts_removed": [],
         "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5b424de8f4ed3edb334759b2403d960852c9dec19cf0afc5138093b42b08e37b",
+      "prior_test_hashes": {
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65"
+      },
+      "revised_at": "2026-12-20T03:19:45.860189+00:00",
+      "reason": "V0: declare the scaffold files svelte.config.js, vite.config.ts and src/routes/+layout.svelte in files.scope so repository-scope file_tracking is complete (guard re-anchor follows separately)",
+      "agent": {
+        "model": "claude-sonnet-5-5",
+        "client": "claude-code",
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:src/routes/+layout.svelte",
+          "scope:svelte.config.js",
+          "scope:vite.config.ts"
+        ],
         "files_removed": [],
         "validate_commands_added": [],
         "validate_commands_removed": []
@@ -169,6 +194,9 @@
         "pnpm-lock.yaml",
         "scripts/changed-quality-files.mjs",
         "scripts/maid",
+        "src/routes/+layout.svelte",
+        "svelte.config.js",
+        "vite.config.ts",
         "vitest.config.ts"
       ],
       "delete": [],
@@ -385,6 +413,18 @@
         {
           "path": ".claude/skills/maid-run-review/SKILL.md",
           "reason": "Copied unchanged from the JW Tabs maid init payload."
+        },
+        {
+          "path": "svelte.config.js",
+          "reason": "V0 file tracking: pre-MAID SvelteKit scaffold config used by svelte-kit sync and svelte-package; no artifact parser for it."
+        },
+        {
+          "path": "vite.config.ts",
+          "reason": "V0 file tracking: pre-MAID Vite config with the $lib alias that vitest.config.ts mirrors."
+        },
+        {
+          "path": "src/routes/+layout.svelte",
+          "reason": "V0 file tracking: pre-MAID demo app layout, not packaged."
         }
       ]
     },

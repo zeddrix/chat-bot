@@ -146,6 +146,12 @@ files:
       reason: 'Copied unchanged from the JW Tabs maid init payload.'
     - path: .claude/skills/maid-run-review/SKILL.md
       reason: 'Copied unchanged from the JW Tabs maid init payload.'
+    - path: svelte.config.js
+      reason: 'V0 file tracking: pre-MAID SvelteKit scaffold config used by svelte-kit sync and svelte-package; no artifact parser for it.'
+    - path: vite.config.ts
+      reason: 'V0 file tracking: pre-MAID Vite config with the $lib alias that vitest.config.ts mirrors.'
+    - path: src/routes/+layout.svelte
+      reason: 'V0 file tracking: pre-MAID demo app layout, not packaged.'
   read:
     - manifests/drafts/v1-rag.epic.yaml
 acceptance:

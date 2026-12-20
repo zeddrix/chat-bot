@@ -1,6 +1,6 @@
 {
   "manifest_path": "manifests/baseline.manifest.yaml",
-  "manifest_hash": "sha256-contract:d6c9ef24a74ec4bfc50cf2a97975a913f87e5e70bb4eb04c085185c642398742",
+  "manifest_hash": "sha256-contract:1eb80390a0f0bc4d13e0c048d68478c96b6b04771756110d83624776d32577c6",
   "test_hashes": {
     "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
     "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036",
@@ -9,7 +9,7 @@
     "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1"
   },
   "created_at": "2026-12-18T12:56:27.053904+00:00",
-  "revision": 4,
+  "revision": 5,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:2b493d103db95877628d8a4429de84e27a424611c080ee6b7650e655f6eac889",
@@ -110,6 +110,41 @@
         "validate_commands_removed": [
           "git diff --exit-code c8bd913 -- src/lib dist"
         ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:d6c9ef24a74ec4bfc50cf2a97975a913f87e5e70bb4eb04c085185c642398742",
+      "prior_test_hashes": {
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1"
+      },
+      "revised_at": "2026-12-20T03:19:35.917473+00:00",
+      "reason": "V0: move security.ts, index.ts, chatStore.ts and markdown.ts from files.read to files.scope so repository-scope file_tracking does not report them as read-only registered",
+      "agent": {
+        "model": "claude-sonnet-5-5",
+        "client": "claude-code",
+        "source": "flags"
+      },
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:src/lib/index.ts",
+          "scope:src/lib/server/security.ts",
+          "scope:src/lib/stores/chatStore.ts",
+          "scope:src/lib/utils/markdown.ts"
+        ],
+        "files_removed": [
+          "read:src/lib/index.ts",
+          "read:src/lib/server/security.ts",
+          "read:src/lib/stores/chatStore.ts",
+          "read:src/lib/utils/markdown.ts"
+        ],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
       }
     }
   ],
@@ -327,18 +362,19 @@
       ],
       "edit": [],
       "read": [
-        "src/lib/index.ts",
         "src/lib/server.ts",
         "src/lib/server/groq.ts",
         "src/lib/server/handler.ts",
         "src/lib/server/prompt-builder.ts",
         "src/lib/server/rate-limit.ts",
+        "src/lib/types/index.ts"
+      ],
+      "scope": [
+        "src/lib/index.ts",
         "src/lib/server/security.ts",
         "src/lib/stores/chatStore.ts",
-        "src/lib/types/index.ts",
         "src/lib/utils/markdown.ts"
       ],
-      "scope": [],
       "delete": [],
       "snapshot": []
     },
@@ -683,16 +719,30 @@
         }
       ],
       "read": [
-        "src/lib/server/security.ts",
         "src/lib/server/prompt-builder.ts",
         "src/lib/server/handler.ts",
         "src/lib/server/groq.ts",
         "src/lib/server/rate-limit.ts",
-        "src/lib/index.ts",
         "src/lib/server.ts",
-        "src/lib/types/index.ts",
-        "src/lib/stores/chatStore.ts",
-        "src/lib/utils/markdown.ts"
+        "src/lib/types/index.ts"
+      ],
+      "scope": [
+        {
+          "path": "src/lib/server/security.ts",
+          "reason": "V0 file tracking: legacy injection and sanitize patterns pinned by the characterization tests; moved from files.read so the repository-scope tracking gate does not report it as read-only."
+        },
+        {
+          "path": "src/lib/index.ts",
+          "reason": "V0 file tracking: legacy root entry pinned by the characterization tests; moved from files.read."
+        },
+        {
+          "path": "src/lib/stores/chatStore.ts",
+          "reason": "V0 file tracking: legacy chat store pinned by the characterization tests; moved from files.read."
+        },
+        {
+          "path": "src/lib/utils/markdown.ts",
+          "reason": "V0 file tracking: legacy markdown parser pinned by the characterization tests; moved from files.read."
+        }
       ]
     },
     "test_files": [

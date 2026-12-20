@@ -228,17 +228,22 @@ files:
           name: 'given text with unmatched markers, when parsed, then they stay as literal text'
         - kind: test_function
           name: 'given mixed bold and links back to back, when parsed, then the segment order follows the text'
+  scope:
+    - path: src/lib/server/security.ts
+      reason: 'V0 file tracking: legacy injection and sanitize patterns pinned by the characterization tests; moved from files.read so the repository-scope tracking gate does not report it as read-only.'
+    - path: src/lib/index.ts
+      reason: 'V0 file tracking: legacy root entry pinned by the characterization tests; moved from files.read.'
+    - path: src/lib/stores/chatStore.ts
+      reason: 'V0 file tracking: legacy chat store pinned by the characterization tests; moved from files.read.'
+    - path: src/lib/utils/markdown.ts
+      reason: 'V0 file tracking: legacy markdown parser pinned by the characterization tests; moved from files.read.'
   read:
-    - src/lib/server/security.ts
     - src/lib/server/prompt-builder.ts
     - src/lib/server/handler.ts
     - src/lib/server/groq.ts
     - src/lib/server/rate-limit.ts
-    - src/lib/index.ts
     - src/lib/server.ts
     - src/lib/types/index.ts
-    - src/lib/stores/chatStore.ts
-    - src/lib/utils/markdown.ts
 acceptance:
   tests:
     - [npx, vitest, run, src/__tests__/unit/characterization]
