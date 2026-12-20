@@ -1,0 +1,941 @@
+{
+  "manifest_path": "manifests/concurrency-batching.manifest.yaml",
+  "manifest_hash": "sha256-contract:b15b450c63ad55f4011e9e08a3f10334757a00c5000f1989f593a001e4397820",
+  "test_hashes": {
+    "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts": "sha256:fcf6a618270ce1bbcc3e633fc1e296337651279b1c90dde8b0a49b6dafc398b6",
+    "src/__tests__/unit/limiters/scratch-guard.unit.test.ts": "sha256:24c013453094187c7c12c5439c8f2ccff5bcc2c429fee96ce2e7c56867cc4d19",
+    "src/__tests__/unit/limiters/psql-batch.unit.test.ts": "sha256:36fd092cbae5549ca7f374e1936c0b4ab6f44720c53674a21346c9b82c15b032",
+    "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts": "sha256:4297b63ac6c58506d66cb894d1d4d76b13638fc5272e289c8eaaa45d0411d4c5"
+  },
+  "created_at": "2026-12-20T02:21:08.680001+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:b76186c36f6150e08afe4ca81b4d60155c8d468f642487ec66800bbc2febc5b1",
+      "prior_test_hashes": {
+        "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts": "sha256:fcf6a618270ce1bbcc3e633fc1e296337651279b1c90dde8b0a49b6dafc398b6",
+        "src/__tests__/unit/limiters/scratch-guard.unit.test.ts": "sha256:24c013453094187c7c12c5439c8f2ccff5bcc2c429fee96ce2e7c56867cc4d19",
+        "src/__tests__/unit/limiters/psql-batch.unit.test.ts": "sha256:36fd092cbae5549ca7f374e1936c0b4ab6f44720c53674a21346c9b82c15b032",
+        "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts": "sha256:0ab7be726e9912b4cc8bd7a4bc0cca0243c86767761baccdaa341162ece8b4cb"
+      },
+      "revised_at": "2026-12-20T02:21:37.107193+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/concurrency-batching.manifest.yaml -> manifests/concurrency-batching.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b15b450c63ad55f4011e9e08a3f10334757a00c5000f1989f593a001e4397820",
+      "prior_test_hashes": {
+        "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts": "sha256:fcf6a618270ce1bbcc3e633fc1e296337651279b1c90dde8b0a49b6dafc398b6",
+        "src/__tests__/unit/limiters/scratch-guard.unit.test.ts": "sha256:24c013453094187c7c12c5439c8f2ccff5bcc2c429fee96ce2e7c56867cc4d19",
+        "src/__tests__/unit/limiters/psql-batch.unit.test.ts": "sha256:36fd092cbae5549ca7f374e1936c0b4ab6f44720c53674a21346c9b82c15b032",
+        "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts": "sha256:0ab7be726e9912b4cc8bd7a4bc0cca0243c86767761baccdaa341162ece8b4cb"
+      },
+      "revised_at": "2026-12-20T02:40:32.359584+00:00",
+      "reason": "C7b: the per-test reset hook (a second serial docker exec per test, default 5 s hook bound) now runs through one long lived owner session; tests and titles unchanged otherwise",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-20T02:41:07.006455+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/limiters/psql-batch.unit.test.ts src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts src/__tests__/unit/limiters/scratch-guard.unit.test.ts",
+        "exit_code": 1,
+        "output_tail": "\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af Failed Suites 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  |node| src/__tests__/unit/limiters/psql-batch.unit.test.ts [ src/__tests__/unit/limiters/psql-batch.unit.test.ts ]\nError: Cannot find module '../../integration/limiters/psql-batch.js' imported from '/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/limiters/psql-batch.unit.test.ts'\n \u276f src/__tests__/unit/limiters/psql-batch.unit.test.ts:5:31\n      5|  mkdtempSync,\n      6|  readFileSync,\n      7|  readdirSync,\n       |  ^\n      8|  rmSync,\n      9|  writeFileSync\n\nCaused by: Error: Failed to load url ../../integration/limiters/psql-batch.js (resolved id: ../../integration/limiters/psql-batch.js) in /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/unit/limiters/psql-batch.unit.test.ts. Does the file exist?\n \u276f loadAndTransform node_modules/.pnpm/vite@5.4.21_@types+node@20.19.43/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "npx vitest run src/__tests__/integration/limiters/postgres-limiter.integration.test.ts",
+        "exit_code": 1,
+        "output_tail": "\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af Failed Suites 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  |node| src/__tests__/integration/limiters/postgres-limiter.integration.test.ts [ src/__tests__/integration/limiters/postgres-limiter.integration.test.ts ]\nError: Cannot find module './psql-batch.js' imported from '/Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/integration/limiters/postgres-limiter.integration.test.ts'\n \u276f src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:5:31\n      4| import {\n      5|  MAX_LIMITER_TIMEOUT_MS,\n      6|  createSupabaseLimiter,\n       |      ^\n      7|  hashLimiterKey,\n      8|  type RpcClient,\n\nCaused by: Error: Failed to load url ./psql-batch.js (resolved id: ./psql-batch.js) in /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag/src/__tests__/integration/limiters/postgres-limiter.integration.test.ts. Does the file exist?\n \u276f loadAndTransform node_modules/.pnpm/vite@5.4.21_@types+node@20.19.43/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@1.0.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag\n> eslint .\n",
+        "classification": "not_red"
+      },
+      {
+        "command": "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a deliberately non-atomic reference function, when it runs through the same gate, then more calls than the limit are allowed, so the harness can see a lost update",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a deliberately non-atomic reference function, when it runs through the same gate, then more calls than the limit are allowed, so the harness can see a lost update:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a limit of 2, when one user consumes three times through the limiter, then two pass, the third is denied with the window end and the stored key is only a hash",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a limit of 2, when one user consumes three times through the limiter, then two pass, the third is denied with the window end and the stored key is only a hash:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a per-limiter key and the chat pipeline, when a client sends three messages, then the third is RATE_LIMITED naming the limiter with a retry hint",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a per-limiter key and the chat pipeline, when a client sends three messages, then the third is RATE_LIMITED naming the limiter with a retry hint:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a row locked by another transaction, when cleanup runs, then it skips the locked expired row at once and deletes it only after the lock is gone",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given a row locked by another transaction, when cleanup runs, then it skips the locked expired row at once and deletes it only after the lock is gone:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given an expired row locked by another transaction and six racing sessions, when the lock is released, then the window resets once and exactly the limit passes",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given an expired row locked by another transaction and six racing sessions, when the lock is released, then the window resets once and exactly the limit passes:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given cleanup sessions and consuming sessions on one expired locked row, when the lock is released, then the cleanups delete nothing and the refreshed row survives with every consume counted",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given cleanup sessions and consuming sessions on one expired locked row, when the lock is released, then the cleanups delete nothing and the refreshed row survives with every consume counted:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given eight sessions all blocked on one locked row, when the lock is released, then exactly the limit passes and each remaining value is handed out once",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given eight sessions all blocked on one locked row, when the lock is released, then exactly the limit passes and each remaining value is handed out once:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given sessions on several keys and several limiter names released together, when they consume, then every limiter and key pair gets exactly its own limit",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given sessions on several keys and several limiter names released together, when they consume, then every limiter and key pair gets exactly its own limit:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the limiter cleanup, when expired rows exist, then it deletes them through the real function and returns the count",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given the limiter cleanup, when expired rows exist, then it deletes them through the real function and returns the count:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given twelve consumes released together through one limiter with a limit of 3, when they settle, then exactly three are allowed",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given twelve consumes released together through one limiter with a limit of 3, when they settle, then exactly three are allowed:kind=test_function",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given twelve first calls blocked behind an uncommitted insert of the same key, when it rolls back, then they race the insert, one row exists and the limit holds",
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts:given twelve first calls blocked behind an uncommitted insert of the same key, when it rolls back, then they race the insert, one row exists and the limit holds:kind=test_function",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchError.result",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchError.result:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchError.result:of=BatchError",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchError.result:type=BatchResult",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchGate.abort",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchGate.abort:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchGate.abort:of=BatchGate",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchGate.abort:type=BatchJob",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchGate.controller",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchGate.controller:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchGate.controller:of=BatchGate",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchGate.controller:type=BatchJob",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchGate.ready",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchGate.ready:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchGate.ready:of=BatchGate",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchGate.ready:type=BatchJob",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJob.role",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJob.role:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJob.role:of=BatchJob",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJob.role:type=string",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJob.sql",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJob.sql:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJob.sql:of=BatchJob",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJob.sql:type=string",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJob.vars",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJob.vars:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJob.vars:of=BatchJob",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJob.vars:type=Record<string, string>",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJobError.exitCode",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJobError.exitCode:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJobError.exitCode:of=BatchJobError",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJobError.exitCode:type=number | null",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJobError.stderr",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJobError.stderr:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJobError.stderr:of=BatchJobError",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchJobError.stderr:type=string",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchLimits.gatePolls",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchLimits.gatePolls:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchLimits.gatePolls:of=BatchLimits",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchLimits.gatePolls:type=number",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchLimits.phasePolls",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchLimits.phasePolls:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchLimits.phasePolls:of=BatchLimits",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchLimits.phasePolls:type=number",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchLimits.settlePolls",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchLimits.settlePolls:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchLimits.settlePolls:of=BatchLimits",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchLimits.settlePolls:type=number",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchOutcome.lines",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchOutcome.lines:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchOutcome.lines:of=BatchOutcome",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchOutcome.lines:type=string[]",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchOutcome.status",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchOutcome.status:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchOutcome.status:of=BatchOutcome",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchOutcome.status:type=number | null",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchOutcome.stderr",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchOutcome.stderr:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchOutcome.stderr:of=BatchOutcome",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchOutcome.stderr:type=string",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.abort",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.abort:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.abort:of=BatchResult",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.abort:type=BatchOutcome | null",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.after",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.after:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.after:of=BatchResult",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.after:type=BatchOutcome | null",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.controller",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.controller:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.controller:of=BatchResult",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.controller:type=BatchOutcome | null",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.gate",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.gate:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.gate:of=BatchResult",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.gate:type=GateState",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.phases",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.phases:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.phases:of=BatchResult",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.phases:type=BatchOutcome[][]",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.ready",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.ready:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.ready:of=BatchResult",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchResult.ready:type=BatchOutcome | null",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchSpec.after",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchSpec.after:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchSpec.after:of=BatchSpec",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchSpec.after:type=BatchJob",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchSpec.gate",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchSpec.gate:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchSpec.gate:of=BatchSpec",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchSpec.gate:type=BatchGate",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchSpec.phases",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchSpec.phases:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchSpec.phases:of=BatchSpec",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BatchSpec.phases:type=BatchJob[][]",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BuiltBatch.input",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BuiltBatch.input:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BuiltBatch.input:of=BuiltBatch",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BuiltBatch.input:type=string",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BuiltBatch.script",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BuiltBatch.script:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BuiltBatch.script:of=BuiltBatch",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:BuiltBatch.script:type=string",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:SessionFrame.id",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:SessionFrame.id:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:SessionFrame.id:of=SessionFrame",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:SessionFrame.id:type=number",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:SessionFrame.lines",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:SessionFrame.lines:kind=attribute",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:SessionFrame.lines:of=SessionFrame",
+      "src/__tests__/integration/limiters/psql-batch.ts:attribute:SessionFrame.lines:type=string[]",
+      "src/__tests__/integration/limiters/psql-batch.ts:class:BatchError",
+      "src/__tests__/integration/limiters/psql-batch.ts:class:BatchError:kind=class",
+      "src/__tests__/integration/limiters/psql-batch.ts:class:BatchJobError",
+      "src/__tests__/integration/limiters/psql-batch.ts:class:BatchJobError:kind=class",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:assertBatchOk",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:assertBatchOk:arg=result:type=BatchResult:default=None",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:assertBatchOk:kind=function",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:assertBatchOk:returns=BatchResult",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:buildBatch",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:buildBatch:arg=limits:type=BatchLimits:default=DEFAULT_LIMITS",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:buildBatch:arg=spec:type=BatchSpec:default=None",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:buildBatch:kind=function",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:buildBatch:returns=BuiltBatch",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:createBatchCollector",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:createBatchCollector:arg=expected:type=number:default=None",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:createBatchCollector:arg=run:type=(jobs: BatchJob[]) => Promise<BatchOutcome[]>:default=None",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:createBatchCollector:kind=function",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:createBatchCollector:returns=BatchCollector",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:createSessionReader",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:createSessionReader:arg=token:type=string:default=None",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:createSessionReader:kind=function",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:createSessionReader:returns={ push(chunk: string): SessionFrame[] }",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:parseBatch",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:parseBatch:arg=spec:type=BatchSpec:default=None",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:parseBatch:arg=stdout:type=string:default=None",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:parseBatch:kind=function",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:parseBatch:returns=BatchResult",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:sessionInput",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:sessionInput:arg=id:type=number:default=None",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:sessionInput:arg=sql:type=string:default=None",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:sessionInput:arg=token:type=string:default=None",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:sessionInput:kind=function",
+      "src/__tests__/integration/limiters/psql-batch.ts:function:sessionInput:returns=string",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BatchCollector",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BatchCollector:kind=interface",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BatchGate",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BatchGate:kind=interface",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BatchJob",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BatchJob:kind=interface",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BatchLimits",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BatchLimits:kind=interface",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BatchOutcome",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BatchOutcome:kind=interface",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BatchResult",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BatchResult:kind=interface",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BatchSpec",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BatchSpec:kind=interface",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BuiltBatch",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:BuiltBatch:kind=interface",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:SessionFrame",
+      "src/__tests__/integration/limiters/psql-batch.ts:interface:SessionFrame:kind=interface",
+      "src/__tests__/integration/limiters/psql-batch.ts:method:BatchCollector.add",
+      "src/__tests__/integration/limiters/psql-batch.ts:method:BatchCollector.add:kind=method",
+      "src/__tests__/integration/limiters/psql-batch.ts:method:BatchCollector.add:of=BatchCollector",
+      "src/__tests__/integration/limiters/psql-batch.ts:type:GateState",
+      "src/__tests__/integration/limiters/psql-batch.ts:type:GateState:kind=type",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:ScratchPostgres.name",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:ScratchPostgres.name:kind=attribute",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:attribute:ScratchPostgres.name:of=ScratchPostgres",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:interface:PsqlSession",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:interface:PsqlSession:kind=interface",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:interface:ScratchPostgres",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:interface:ScratchPostgres:kind=interface",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:PsqlSession.close",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:PsqlSession.close:kind=method",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:PsqlSession.close:of=PsqlSession",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:PsqlSession.run",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:PsqlSession.run:kind=method",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:PsqlSession.run:of=PsqlSession",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.openSession",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.openSession:kind=method",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.openSession:of=ScratchPostgres",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.psql",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.psql:kind=method",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.psql:of=ScratchPostgres",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.psqlBatch",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.psqlBatch:kind=method",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.psqlBatch:of=ScratchPostgres",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.stop",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.stop:kind=method",
+      "src/__tests__/integration/limiters/scratch-postgres.ts:method:ScratchPostgres.stop:of=ScratchPostgres",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given N jobs, when the last is added, then the batch runs once with the jobs in order and each caller gets its own lines",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given N jobs, when the last is added, then the batch runs once with the jobs in order and each caller gets its own lines:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a bad gate or a worker that never ran, when the batch result is asserted, then each fails and a clean result passes through",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a bad gate or a worker that never ran, when the batch result is asserted, then each fails and a clean result passes through:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a controller gate, when the workers run, then they start only after the controller holds its lock and the controller waits for all of them",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a controller gate, when the workers run, then they start only after the controller holds its lock and the controller waits for all of them:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a controller that ends before it holds its lock, when the batch runs, then the gate fails, no worker starts and the ready check is stopped",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a controller that ends before it holds its lock, when the batch runs, then the gate fails, no worker starts and the ready check is stopped:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a failed worker, when the batch result is asserted, then the error names the worker, its status and its stderr and keeps the whole result",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a failed worker, when the batch result is asserted, then the error names the worker, its status and its stderr and keeps the whole result:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a failing job, a failing batch or an extra add, when they settle, then each caller is rejected with the real status and stderr",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a failing job, a failing batch or an extra add, when they settle, then each caller is rejected with the real status and stderr:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a frame whose id does not match the pending statement, when it arrives, then the pending call and every later call reject instead of being dropped",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a frame whose id does not match the pending statement, when it arrives, then the pending call and every later call reject instead of being dropped:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a gate that never opens and a poll bound of one, when the batch runs, then it stops by iteration count with the gate marked bound and the hanging jobs are killed before they finish",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a gate that never opens and a poll bound of one, when the batch runs, then it stops by iteration count with the gate marked bound and the hanging jobs are killed before they finish:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a statement without a closing semicolon, when it is run, then it is refused before anything is sent and the session keeps working",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a statement without a closing semicolon, when it is run, then it is refused before anything is sent and the session keeps working:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a worker that fails while the others wait, when the batch runs, then its status and stderr are reported, the gate is aborted and nothing hangs",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a worker that fails while the others wait, when the batch runs, then its status and stderr are reported, the gate is aborted and nothing hangs:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a worker that never ends and a poll bound of one, when the batch runs, then the phase is stopped by iteration count and its worker is killed before it finishes",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given a worker that never ends and a poll bound of one, when the batch runs, then the phase is stopped by iteration count and its worker is killed before it finishes:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given an exec that prints nothing usable, when the batch runs, then it rejects with the exit status and stderr instead of an empty result",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given an exec that prints nothing usable, when the batch runs, then it rejects with the exit status and stderr instead of an empty result:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given an invalid role, variable name, NUL byte or poll bound, when the batch is built, then it throws before anything can run",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given an invalid role, variable name, NUL byte or poll bound, when the batch is built, then it throws before anything can run:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given batches, a session and a stop, when every exec is read, then each targets only the created container, the session ends and a stopped database refuses before any new exec",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given batches, a session and a stop, when every exec is read, then each targets only the created container, the session ends and a stopped database refuses before any new exec:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given calls on one session and a statement that fails, when they run, then one exec serves them, each gets its own lines in order and the failure and every later call reject with the status and stderr",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given calls on one session and a statement that fails, when they run, then one exec serves them, each gets its own lines in order and the failure and every later call reject with the status and stderr:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given five workers that each wait for the other four, when the batch runs, then all five are running at once",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given five workers that each wait for the other four, when the batch runs, then all five are running at once:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given hostile sql and variable values, when the batch runs, then the sql reaches psql byte for byte, the values arrive as single arguments and nothing is executed",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given hostile sql and variable values, when the batch runs, then the sql reaches psql byte for byte, the values arrive as single arguments and nothing is executed:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given jobs with hostile text, when the batch is built, then the script carries no job text and the input is only ids and base64",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given jobs with hostile text, when the batch is built, then the script carries no job text and the input is only ids and base64:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given lines that only look like a sentinel, when they are read, then they stay data and the input carries the sentinel after the statement",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given lines that only look like a sentinel, when they are read, then they stay data and the input carries the sentinel after the statement:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given output split at every byte, when it is read, then each sentinel closes exactly the lines before it",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given output split at every byte, when it is read, then each sentinel closes exactly the lines before it:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given output without the end marker, a missing frame or no gate line, when it is parsed, then it throws instead of guessing",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given output without the end marker, a missing frame or no gate line, when it is parsed, then it throws instead of guessing:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given six workers that finish in reverse order, when the batch runs, then one exec serves them all and the outputs come back in worker order",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given six workers that finish in reverse order, when the batch runs, then one exec serves them all and the outputs come back in worker order:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given success, a failed worker, a failed gate and a bound, when the batches run together, then each ends with the temporary files inside the container gone",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given success, a failed worker, a failed gate and a bound, when the batches run together, then each ends with the temporary files inside the container gone:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given the framed output, when it is parsed, then every worker keeps its own status, lines and stderr in worker order",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given the framed output, when it is parsed, then every worker keeps its own status, lines and stderr in worker order:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given two phases behind one gate, when the batch runs, then the first phase finishes before the second starts and the final job runs last",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given two phases behind one gate, when the batch runs, then the first phase finishes before the second starts and the final job runs last:kind=test_function",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given variables with quotes and shell syntax, when the batch is built, then each is one single-quoted psql argument",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts:given variables with quotes and shell syntax, when the batch is built, then each is one single-quoted psql argument:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/integration/limiters/psql-batch.ts",
+        "src/__tests__/unit/limiters/psql-batch.unit.test.ts"
+      ],
+      "edit": [
+        "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts",
+        "src/__tests__/integration/limiters/scratch-postgres.ts"
+      ],
+      "read": [
+        "manifests/rate-limits-secure.manifest.yaml",
+        "migrations/002_rate_limits_secure.sql",
+        "src/__tests__/unit/limiters/scratch-guard.unit.test.ts",
+        "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts"
+      ],
+      "scope": [
+        ".maid/plan-locks/rate-limits-secure.lock.json",
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/drafts/v1-rag.epic.yaml"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/__tests__/integration/limiters/psql-batch.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "BatchJob"
+            },
+            {
+              "kind": "attribute",
+              "name": "sql",
+              "of": "BatchJob",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "role",
+              "of": "BatchJob",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "vars",
+              "of": "BatchJob",
+              "type": "Record<string, string>"
+            },
+            {
+              "kind": "interface",
+              "name": "BatchGate"
+            },
+            {
+              "kind": "attribute",
+              "name": "controller",
+              "of": "BatchGate",
+              "type": "BatchJob"
+            },
+            {
+              "kind": "attribute",
+              "name": "ready",
+              "of": "BatchGate",
+              "type": "BatchJob"
+            },
+            {
+              "kind": "attribute",
+              "name": "abort",
+              "of": "BatchGate",
+              "type": "BatchJob"
+            },
+            {
+              "kind": "interface",
+              "name": "BatchSpec"
+            },
+            {
+              "kind": "attribute",
+              "name": "gate",
+              "of": "BatchSpec",
+              "type": "BatchGate"
+            },
+            {
+              "kind": "attribute",
+              "name": "phases",
+              "of": "BatchSpec",
+              "type": "BatchJob[][]"
+            },
+            {
+              "kind": "attribute",
+              "name": "after",
+              "of": "BatchSpec",
+              "type": "BatchJob"
+            },
+            {
+              "kind": "interface",
+              "name": "BatchLimits"
+            },
+            {
+              "kind": "attribute",
+              "name": "gatePolls",
+              "of": "BatchLimits",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "phasePolls",
+              "of": "BatchLimits",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "settlePolls",
+              "of": "BatchLimits",
+              "type": "number"
+            },
+            {
+              "kind": "type",
+              "name": "GateState"
+            },
+            {
+              "kind": "interface",
+              "name": "BatchOutcome"
+            },
+            {
+              "kind": "attribute",
+              "name": "status",
+              "of": "BatchOutcome",
+              "type": "number | null"
+            },
+            {
+              "kind": "attribute",
+              "name": "lines",
+              "of": "BatchOutcome",
+              "type": "string[]"
+            },
+            {
+              "kind": "attribute",
+              "name": "stderr",
+              "of": "BatchOutcome",
+              "type": "string"
+            },
+            {
+              "kind": "interface",
+              "name": "BatchResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "gate",
+              "of": "BatchResult",
+              "type": "GateState"
+            },
+            {
+              "kind": "attribute",
+              "name": "controller",
+              "of": "BatchResult",
+              "type": "BatchOutcome | null"
+            },
+            {
+              "kind": "attribute",
+              "name": "ready",
+              "of": "BatchResult",
+              "type": "BatchOutcome | null"
+            },
+            {
+              "kind": "attribute",
+              "name": "abort",
+              "of": "BatchResult",
+              "type": "BatchOutcome | null"
+            },
+            {
+              "kind": "attribute",
+              "name": "phases",
+              "of": "BatchResult",
+              "type": "BatchOutcome[][]"
+            },
+            {
+              "kind": "attribute",
+              "name": "after",
+              "of": "BatchResult",
+              "type": "BatchOutcome | null"
+            },
+            {
+              "kind": "interface",
+              "name": "BuiltBatch"
+            },
+            {
+              "kind": "attribute",
+              "name": "script",
+              "of": "BuiltBatch",
+              "type": "string"
+            },
+            {
+              "kind": "attribute",
+              "name": "input",
+              "of": "BuiltBatch",
+              "type": "string"
+            },
+            {
+              "kind": "class",
+              "name": "BatchJobError"
+            },
+            {
+              "kind": "attribute",
+              "name": "exitCode",
+              "of": "BatchJobError",
+              "type": "number | null"
+            },
+            {
+              "kind": "attribute",
+              "name": "stderr",
+              "of": "BatchJobError",
+              "type": "string"
+            },
+            {
+              "kind": "class",
+              "name": "BatchError"
+            },
+            {
+              "kind": "attribute",
+              "name": "result",
+              "of": "BatchError",
+              "type": "BatchResult"
+            },
+            {
+              "kind": "interface",
+              "name": "BatchCollector"
+            },
+            {
+              "kind": "method",
+              "name": "add",
+              "of": "BatchCollector"
+            },
+            {
+              "kind": "interface",
+              "name": "SessionFrame"
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "SessionFrame",
+              "type": "number"
+            },
+            {
+              "kind": "attribute",
+              "name": "lines",
+              "of": "SessionFrame",
+              "type": "string[]"
+            },
+            {
+              "kind": "function",
+              "name": "buildBatch",
+              "args": [
+                {
+                  "name": "spec",
+                  "type": "BatchSpec"
+                },
+                {
+                  "name": "limits",
+                  "type": "BatchLimits",
+                  "default": "DEFAULT_LIMITS"
+                }
+              ],
+              "returns": "BuiltBatch"
+            },
+            {
+              "kind": "function",
+              "name": "parseBatch",
+              "args": [
+                {
+                  "name": "spec",
+                  "type": "BatchSpec"
+                },
+                {
+                  "name": "stdout",
+                  "type": "string"
+                }
+              ],
+              "returns": "BatchResult"
+            },
+            {
+              "kind": "function",
+              "name": "assertBatchOk",
+              "args": [
+                {
+                  "name": "result",
+                  "type": "BatchResult"
+                }
+              ],
+              "returns": "BatchResult"
+            },
+            {
+              "kind": "function",
+              "name": "createBatchCollector",
+              "args": [
+                {
+                  "name": "expected",
+                  "type": "number"
+                },
+                {
+                  "name": "run",
+                  "type": "(jobs: BatchJob[]) => Promise<BatchOutcome[]>"
+                }
+              ],
+              "returns": "BatchCollector"
+            },
+            {
+              "kind": "function",
+              "name": "sessionInput",
+              "args": [
+                {
+                  "name": "token",
+                  "type": "string"
+                },
+                {
+                  "name": "id",
+                  "type": "number"
+                },
+                {
+                  "name": "sql",
+                  "type": "string"
+                }
+              ],
+              "returns": "string"
+            },
+            {
+              "kind": "function",
+              "name": "createSessionReader",
+              "args": [
+                {
+                  "name": "token",
+                  "type": "string"
+                }
+              ],
+              "returns": "{ push(chunk: string): SessionFrame[] }"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/limiters/psql-batch.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given jobs with hostile text, when the batch is built, then the script carries no job text and the input is only ids and base64"
+            },
+            {
+              "kind": "test_function",
+              "name": "given variables with quotes and shell syntax, when the batch is built, then each is one single-quoted psql argument"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an invalid role, variable name, NUL byte or poll bound, when the batch is built, then it throws before anything can run"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the framed output, when it is parsed, then every worker keeps its own status, lines and stderr in worker order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given output without the end marker, a missing frame or no gate line, when it is parsed, then it throws instead of guessing"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a failed worker, when the batch result is asserted, then the error names the worker, its status and its stderr and keeps the whole result"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a bad gate or a worker that never ran, when the batch result is asserted, then each fails and a clean result passes through"
+            },
+            {
+              "kind": "test_function",
+              "name": "given N jobs, when the last is added, then the batch runs once with the jobs in order and each caller gets its own lines"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a failing job, a failing batch or an extra add, when they settle, then each caller is rejected with the real status and stderr"
+            },
+            {
+              "kind": "test_function",
+              "name": "given output split at every byte, when it is read, then each sentinel closes exactly the lines before it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given lines that only look like a sentinel, when they are read, then they stay data and the input carries the sentinel after the statement"
+            },
+            {
+              "kind": "test_function",
+              "name": "given six workers that finish in reverse order, when the batch runs, then one exec serves them all and the outputs come back in worker order"
+            },
+            {
+              "kind": "test_function",
+              "name": "given five workers that each wait for the other four, when the batch runs, then all five are running at once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a controller gate, when the workers run, then they start only after the controller holds its lock and the controller waits for all of them"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two phases behind one gate, when the batch runs, then the first phase finishes before the second starts and the final job runs last"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a worker that fails while the others wait, when the batch runs, then its status and stderr are reported, the gate is aborted and nothing hangs"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a controller that ends before it holds its lock, when the batch runs, then the gate fails, no worker starts and the ready check is stopped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a gate that never opens and a poll bound of one, when the batch runs, then it stops by iteration count with the gate marked bound and the hanging jobs are killed before they finish"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a worker that never ends and a poll bound of one, when the batch runs, then the phase is stopped by iteration count and its worker is killed before it finishes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given hostile sql and variable values, when the batch runs, then the sql reaches psql byte for byte, the values arrive as single arguments and nothing is executed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given success, a failed worker, a failed gate and a bound, when the batches run together, then each ends with the temporary files inside the container gone"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an exec that prints nothing usable, when the batch runs, then it rejects with the exit status and stderr instead of an empty result"
+            },
+            {
+              "kind": "test_function",
+              "name": "given calls on one session and a statement that fails, when they run, then one exec serves them, each gets its own lines in order and the failure and every later call reject with the status and stderr"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a statement without a closing semicolon, when it is run, then it is refused before anything is sent and the session keeps working"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a frame whose id does not match the pending statement, when it arrives, then the pending call and every later call reject instead of being dropped"
+            },
+            {
+              "kind": "test_function",
+              "name": "given batches, a session and a stop, when every exec is read, then each targets only the created container, the session ends and a stopped database refuses before any new exec"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "src/__tests__/integration/limiters/scratch-postgres.ts",
+          "artifacts": [
+            {
+              "kind": "interface",
+              "name": "PsqlSession"
+            },
+            {
+              "kind": "method",
+              "name": "run",
+              "of": "PsqlSession"
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "of": "PsqlSession"
+            },
+            {
+              "kind": "interface",
+              "name": "ScratchPostgres"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "ScratchPostgres"
+            },
+            {
+              "kind": "method",
+              "name": "psql",
+              "of": "ScratchPostgres"
+            },
+            {
+              "kind": "method",
+              "name": "stop",
+              "of": "ScratchPostgres"
+            },
+            {
+              "kind": "method",
+              "name": "psqlBatch",
+              "of": "ScratchPostgres"
+            },
+            {
+              "kind": "method",
+              "name": "openSession",
+              "of": "ScratchPostgres"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given eight sessions all blocked on one locked row, when the lock is released, then exactly the limit passes and each remaining value is handed out once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a deliberately non-atomic reference function, when it runs through the same gate, then more calls than the limit are allowed, so the harness can see a lost update"
+            },
+            {
+              "kind": "test_function",
+              "name": "given sessions on several keys and several limiter names released together, when they consume, then every limiter and key pair gets exactly its own limit"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an expired row locked by another transaction and six racing sessions, when the lock is released, then the window resets once and exactly the limit passes"
+            },
+            {
+              "kind": "test_function",
+              "name": "given twelve first calls blocked behind an uncommitted insert of the same key, when it rolls back, then they race the insert, one row exists and the limit holds"
+            },
+            {
+              "kind": "test_function",
+              "name": "given cleanup sessions and consuming sessions on one expired locked row, when the lock is released, then the cleanups delete nothing and the refreshed row survives with every consume counted"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a row locked by another transaction, when cleanup runs, then it skips the locked expired row at once and deletes it only after the lock is gone"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a limit of 2, when one user consumes three times through the limiter, then two pass, the third is denied with the window end and the stored key is only a hash"
+            },
+            {
+              "kind": "test_function",
+              "name": "given twelve consumes released together through one limiter with a limit of 3, when they settle, then exactly three are allowed"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a per-limiter key and the chat pipeline, when a client sends three messages, then the third is RATE_LIMITED naming the limiter with a retry hint"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the limiter cleanup, when expired rows exist, then it deletes them through the real function and returns the count"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts",
+        "src/__tests__/unit/limiters/scratch-guard.unit.test.ts",
+        "manifests/rate-limits-secure.manifest.yaml",
+        "migrations/002_rate_limits_secure.sql"
+      ],
+      "scope": [
+        {
+          "path": ".maid/plan-locks/rate-limits-secure.lock.json",
+          "reason": "Owner lock of postgres-limiter.integration.test.ts, refreshed once with plan revise --preserve-red-evidence after the final test bytes."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the C7b decisions at closeout."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "C7b tracker line at closeout."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts",
+      "src/__tests__/unit/limiters/psql-batch.unit.test.ts",
+      "src/__tests__/unit/limiters/scratch-guard.unit.test.ts",
+      "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/limiters/psql-batch.unit.test.ts src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts src/__tests__/unit/limiters/scratch-guard.unit.test.ts",
+      "npx vitest run src/__tests__/integration/limiters/postgres-limiter.integration.test.ts",
+      "pnpm lint",
+      "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/limiters/psql-batch.unit.test.ts src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts src/__tests__/unit/limiters/scratch-guard.unit.test.ts",
+      "npx vitest run src/__tests__/integration/limiters/postgres-limiter.integration.test.ts"
+    ]
+  }
+}

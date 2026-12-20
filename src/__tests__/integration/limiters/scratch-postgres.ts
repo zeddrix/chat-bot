@@ -1,5 +1,14 @@
-import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
+import {
+	buildBatch,
+	createSessionReader,
+	parseBatch,
+	sessionInput,
+	type BatchLimits,
+	type BatchResult,
+	type BatchSpec
+} from './psql-batch.js';
 
 const NAME_PATTERN = /^cbpg-[0-9a-f]{16}$/;
 const IMAGE_PATTERN = /^[a-z0-9][a-z0-9._/:@-]*$/;
@@ -16,9 +25,16 @@ export interface PsqlOptions {
 	vars?: Record<string, string>;
 }
 
+export interface PsqlSession {
+	run(sql: string): Promise<string[]>;
+	close(): Promise<void>;
+}
+
 export interface ScratchPostgres {
 	readonly name: string;
 	psql(sql: string, options?: PsqlOptions): Promise<string[]>;
+	psqlBatch(spec: BatchSpec, limits?: BatchLimits): Promise<BatchResult>;
+	openSession(options?: { role?: string }): PsqlSession;
 	stop(): Promise<void>;
 }
 
@@ -241,13 +257,111 @@ export async function startScratchPostgres(
 		});
 	}
 
+	async function psqlBatch(spec: BatchSpec, limits?: BatchLimits): Promise<BatchResult> {
+		guard(name);
+		const built = limits ? buildBatch(spec, limits) : buildBatch(spec);
+		return await new Promise<BatchResult>((resolveRun, rejectRun) => {
+			const child = spawn('docker', ['exec', '-i', name, 'sh', '-c', built.script], {
+				stdio: ['pipe', 'pipe', 'pipe']
+			});
+			let out = '';
+			let err = '';
+			child.stdout.on('data', (chunk: Buffer) => (out += chunk.toString('utf8')));
+			child.stderr.on('data', (chunk: Buffer) => (err += chunk.toString('utf8')));
+			child.stdin.on('error', () => undefined);
+			child.on('error', (error) => rejectRun(error));
+			child.on('close', (code) => {
+				try {
+					resolveRun(parseBatch(spec, out));
+				} catch {
+					rejectRun(new PsqlError(code, err));
+				}
+			});
+			child.stdin.end(built.input);
+		});
+	}
+
+	const sessions = new Set<ChildProcess>();
+
+	function openSession(options: { role?: string } = {}): PsqlSession {
+		guard(name);
+		if (options.role !== undefined && !/^[a-z_][a-z0-9_]*$/.test(options.role)) {
+			throw new Error('invalid psql role name');
+		}
+		const args = ['exec', '-i', name, 'psql', '-X', '-q', '-A', '-t', '-v', 'ON_ERROR_STOP=1'];
+		args.push('-U', 'postgres', '-d', 'postgres');
+		const token = `cbpg-${randomBytes(8).toString('hex')}`;
+		const reader = createSessionReader(token);
+		const child = spawn('docker', args, { stdio: ['pipe', 'pipe', 'pipe'] });
+		sessions.add(child);
+		const pending: Array<{
+			id: number;
+			resolve(lines: string[]): void;
+			reject(error: unknown): void;
+		}> = [];
+		let err = '';
+		let nextId = 1;
+		let ended: PsqlError | null = null;
+		const closed = new Promise<void>((resolveClose) => {
+			child.on('close', (code) => {
+				sessions.delete(child);
+				ended = new PsqlError(code, err);
+				for (const entry of pending.splice(0)) entry.reject(ended);
+				resolveClose();
+			});
+		});
+		child.on('error', (error) => {
+			ended = new PsqlError(null, String(error));
+			for (const entry of pending.splice(0)) entry.reject(ended);
+		});
+		child.stdout.on('data', (chunk: Buffer) => {
+			for (const frame of reader.push(chunk.toString('utf8'))) {
+				const entry = pending.shift();
+				if (entry && entry.id === frame.id) {
+					entry.resolve(frame.lines);
+					continue;
+				}
+				ended = new PsqlError(
+					null,
+					`session frame ${frame.id} does not match the pending statement`
+				);
+				if (entry) entry.reject(ended);
+				for (const other of pending.splice(0)) other.reject(ended);
+				child.kill('SIGTERM');
+			}
+		});
+		child.stderr.on('data', (chunk: Buffer) => (err += chunk.toString('utf8')));
+		child.stdin.on('error', () => undefined);
+		if (options.role) child.stdin.write(`set role ${options.role};\n`);
+
+		async function run(sql: string): Promise<string[]> {
+			guard(name);
+			if (ended) throw ended;
+			if (!/;\s*$/.test(sql)) throw new Error('a session statement must end with a semicolon');
+			const id = nextId;
+			nextId += 1;
+			return await new Promise<string[]>((resolveRun, rejectRun) => {
+				pending.push({ id, resolve: resolveRun, reject: rejectRun });
+				child.stdin.write(sessionInput(token, id, sql));
+			});
+		}
+
+		async function close(): Promise<void> {
+			child.stdin.end();
+			await closed;
+		}
+
+		return { run, close };
+	}
+
 	async function stop(): Promise<void> {
 		if (stopped) return;
 		stopped = true;
 		release();
 		removeSync(name);
 		live.delete(name);
+		for (const child of sessions) child.kill('SIGTERM');
 	}
 
-	return { name, psql, stop };
+	return { name, psql, psqlBatch, openSession, stop };
 }

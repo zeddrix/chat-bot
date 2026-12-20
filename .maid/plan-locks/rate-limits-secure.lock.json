@@ -9,7 +9,7 @@
     "src/__tests__/unit/limiters/scratch-guard.unit.test.ts": "sha256:24c013453094187c7c12c5439c8f2ccff5bcc2c429fee96ce2e7c56867cc4d19",
     "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts": "sha256:fcf6a618270ce1bbcc3e633fc1e296337651279b1c90dde8b0a49b6dafc398b6",
     "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts": "sha256:6dec36d87da7dc03319f32b00dd877455e6c2d45c4d88e65b8087154748c6b1c",
-    "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts": "sha256:9fb6a6cb900ed5ba1ce5a012b7b4735ce96ff61826f6d7714c58cb6f4d408567",
+    "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts": "sha256:4297b63ac6c58506d66cb894d1d4d76b13638fc5272e289c8eaaa45d0411d4c5",
     "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
     "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
     "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
@@ -24,7 +24,7 @@
     "src/__tests__/unit/headless/components.unit.test.ts": "sha256:1f4fe564c81b61750116325f5b689996005b6d0d75591bcf6958e7504ff5e7cb"
   },
   "created_at": "2026-12-19T19:28:32.895787+00:00",
-  "revision": 6,
+  "revision": 8,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:50b18a2af2c32cdd9e073a92c258ba2d893f8e38137d6f23ff97a819982f0811",
@@ -206,6 +206,78 @@
       },
       "revised_at": "2026-12-19T21:18:01.829357+00:00",
       "reason": "C5b tools-loop-deflake: loop.unit.test.ts and tools-pipeline.unit.test.ts interleave tests now use the shared promise gates helper (owner approved 2026-12-20, second mechanical round after the E705 correction)",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:39a5d7ef4d576943530035d3defc78cc501072e43368bbcdbd9efdb6f3ae2fe4",
+      "prior_test_hashes": {
+        "src/__tests__/unit/limiters/key.unit.test.ts": "sha256:5772f6b2955a9db27c10c4cbb1177af622510d569be2404581235b24b130c662",
+        "src/__tests__/unit/limiters/memory.unit.test.ts": "sha256:80ed0898fbde2a382ce98521e5b5114353b3f82726ee69b5a0c9c92e5b877f00",
+        "src/__tests__/unit/limiters/supabase.unit.test.ts": "sha256:80c7ef70fb79e92b730f429b458bb5a86777d0beb9cd6dce68d94ffd37e85b4c",
+        "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts": "sha256:a4e601bb46328ef66cfcde0a1493e8e31d0d80c24ff35e1059d4e1af6ead2361",
+        "src/__tests__/unit/limiters/scratch-guard.unit.test.ts": "sha256:24c013453094187c7c12c5439c8f2ccff5bcc2c429fee96ce2e7c56867cc4d19",
+        "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts": "sha256:fcf6a618270ce1bbcc3e633fc1e296337651279b1c90dde8b0a49b6dafc398b6",
+        "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts": "sha256:6dec36d87da7dc03319f32b00dd877455e6c2d45c4d88e65b8087154748c6b1c",
+        "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts": "sha256:9fb6a6cb900ed5ba1ce5a012b7b4735ce96ff61826f6d7714c58cb6f4d408567",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:31e3beb59c851203188395116f86f6cd5524761b8168917a938bcf51577ebf19",
+        "src/__tests__/unit/headless/components.unit.test.ts": "sha256:1f4fe564c81b61750116325f5b689996005b6d0d75591bcf6958e7504ff5e7cb"
+      },
+      "revised_at": "2026-12-20T02:34:40.957856+00:00",
+      "reason": "C7b concurrency-batching: postgres-limiter.integration.test.ts races batched into one docker exec (owner approved mechanical refresh); acceptance tests green first",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:39a5d7ef4d576943530035d3defc78cc501072e43368bbcdbd9efdb6f3ae2fe4",
+      "prior_test_hashes": {
+        "src/__tests__/unit/limiters/key.unit.test.ts": "sha256:5772f6b2955a9db27c10c4cbb1177af622510d569be2404581235b24b130c662",
+        "src/__tests__/unit/limiters/memory.unit.test.ts": "sha256:80ed0898fbde2a382ce98521e5b5114353b3f82726ee69b5a0c9c92e5b877f00",
+        "src/__tests__/unit/limiters/supabase.unit.test.ts": "sha256:80c7ef70fb79e92b730f429b458bb5a86777d0beb9cd6dce68d94ffd37e85b4c",
+        "src/__tests__/unit/limiters/limiters-pipeline.unit.test.ts": "sha256:a4e601bb46328ef66cfcde0a1493e8e31d0d80c24ff35e1059d4e1af6ead2361",
+        "src/__tests__/unit/limiters/scratch-guard.unit.test.ts": "sha256:24c013453094187c7c12c5439c8f2ccff5bcc2c429fee96ce2e7c56867cc4d19",
+        "src/__tests__/unit/limiters/scratch-lifecycle.unit.test.ts": "sha256:fcf6a618270ce1bbcc3e633fc1e296337651279b1c90dde8b0a49b6dafc398b6",
+        "src/__tests__/unit/server/legacy-limiter-remaining.unit.test.ts": "sha256:6dec36d87da7dc03319f32b00dd877455e6c2d45c4d88e65b8087154748c6b1c",
+        "src/__tests__/integration/limiters/postgres-limiter.integration.test.ts": "sha256:0ab7be726e9912b4cc8bd7a4bc0cca0243c86767761baccdaa341162ece8b4cb",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/retrieval/retrieval-pipeline.unit.test.ts": "sha256:397eb066ef198d8012b9c3917443baf89f4ff4f4acded22dd0b752704219d2a0",
+        "src/__tests__/unit/grounding/grounding-pipeline.unit.test.ts": "sha256:3ba545df1280c254a2732b667b3d45b961316de6d1f9fa86b4fb14b6acfac971",
+        "src/__tests__/unit/tools/tools-pipeline.unit.test.ts": "sha256:31e3beb59c851203188395116f86f6cd5524761b8168917a938bcf51577ebf19",
+        "src/__tests__/unit/headless/components.unit.test.ts": "sha256:1f4fe564c81b61750116325f5b689996005b6d0d75591bcf6958e7504ff5e7cb"
+      },
+      "revised_at": "2026-12-20T02:41:26.385978+00:00",
+      "reason": "C7b concurrency-batching: postgres-limiter.integration.test.ts reset hook moved to a session (second mechanical refresh, acceptance tests green first)",
       "agent": null,
       "contract_delta": {
         "artifacts_added": [],

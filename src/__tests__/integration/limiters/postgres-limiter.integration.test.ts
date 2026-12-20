@@ -9,10 +9,19 @@ import {
 	type RpcResponse
 } from '$lib/limiters/index.js';
 import {
+	BatchJobError,
+	assertBatchOk,
+	createBatchCollector,
+	type BatchGate,
+	type BatchJob,
+	type BatchResult
+} from './psql-batch.js';
+import {
 	PsqlError,
 	type PsqlOptions,
 	dockerAvailable,
 	startScratchPostgres,
+	type PsqlSession,
 	type ScratchPostgres
 } from './scratch-postgres.js';
 
@@ -75,6 +84,7 @@ describe('postgres limiter prerequisites', () => {
 
 describe('postgres limiter (scratch database)', { skip: !available }, () => {
 	let db: ScratchPostgres;
+	let resetSession: PsqlSession | undefined;
 	const asService = (sql: string, vars?: Record<string, string>) =>
 		db.psql(sql, { role: 'service_role', ...(vars ? { vars } : {}) });
 	const asOwner = (sql: string) => db.psql(sql);
@@ -84,7 +94,8 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 	}
 
 	async function reset(): Promise<void> {
-		await asOwner('truncate public.chat_rate_limits;');
+		if (!resetSession) throw new Error('the reset session is not open');
+		await resetSession.run('truncate public.chat_rate_limits;');
 	}
 
 	let nextGate = 1000;
@@ -102,85 +113,80 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 		waitUntil(
 			`exists (select 1 from pg_locks where locktype = 'advisory' and granted and objid = ${key})`
 		);
+	const service = (sql: string): BatchJob => ({ sql, role: 'service_role' });
+	const terminate = (name: string) =>
+		`select pg_terminate_backend(pid) from pg_stat_activity where application_name = '${name}';`;
 
-	type Gate = { kind: 'start' } | { kind: 'row'; lockSql: string; finish: 'commit' | 'rollback' };
+	type Gate =
+		| { kind: 'start' }
+		| { kind: 'row'; lockSql: string; finish: 'commit' | 'rollback' }
+		| { kind: 'hold'; lockSql: string };
 
-	async function started(controller: Promise<unknown>, key: number): Promise<void> {
-		const ended = controller.then(
-			() => {
-				throw new Error('gate controller ended before it held its lock');
-			},
-			(error: unknown) => {
-				throw error;
-			}
-		);
-		ended.catch(() => undefined);
-		await Promise.race([asOwner(heldBy(key)), ended]);
+	interface Gated {
+		gate: BatchGate;
+		prefix: string;
+		key: number;
 	}
 
-	async function gated<T>(
-		gate: Gate,
-		waiters: number,
-		launch: (prefix: string) => Promise<T>,
-		prep = ''
-	): Promise<T> {
+	function gateOf(gate: Gate, waiters: number, prep = ''): Gated {
 		const key = nextGate;
 		nextGate += 2;
 		const name = `gate-${key}`;
 		const head = `set application_name = '${name}';\n${prep}\n`;
-		const script =
-			gate.kind === 'start'
-				? `${head}select pg_advisory_lock(${key});\n${waitUntil(advisoryWaiters(key, waiters))}\nselect pg_advisory_unlock(${key});`
-				: `${head}begin;\n${gate.lockSql};\nselect pg_advisory_xact_lock(${key});\n${waitUntil(rowWaiters(waiters))}\n${gate.finish};`;
-		const controller = asOwner(script);
-		controller.catch(() => undefined);
+		let script: string;
+		if (gate.kind === 'start') {
+			script = `${head}select pg_advisory_lock(${key});\n${waitUntil(advisoryWaiters(key, waiters))}\nselect pg_advisory_unlock(${key});`;
+		} else if (gate.kind === 'row') {
+			script = `${head}begin;\n${gate.lockSql};\nselect pg_advisory_xact_lock(${key});\n${waitUntil(rowWaiters(waiters))}\n${gate.finish};`;
+		} else {
+			script = `${head}begin;\n${gate.lockSql};\nselect pg_advisory_xact_lock(${key});\nselect pg_advisory_xact_lock(${key + 1});\n${waitUntil(advisoryWaiters(key + 1, 1))}\ncommit;`;
+		}
+		return {
+			gate: {
+				controller: { sql: script },
+				ready: { sql: heldBy(key) },
+				abort: { sql: terminate(name) }
+			},
+			prefix: gate.kind === 'start' ? `select pg_advisory_lock_shared(${key});\n` : '',
+			key
+		};
+	}
+
+	async function runBatch(
+		gated: Gated,
+		phases: BatchJob[][],
+		after?: string
+	): Promise<BatchResult> {
 		try {
-			await started(controller, key);
-			const prefix = gate.kind === 'start' ? `select pg_advisory_lock_shared(${key});\n` : '';
-			const out = await launch(prefix);
-			await controller;
-			return out;
+			return assertBatchOk(
+				await db.psqlBatch({
+					gate: gated.gate,
+					phases,
+					...(after ? { after: { sql: after } } : {})
+				})
+			);
 		} catch (error) {
-			await asOwner(
-				`select pg_terminate_backend(pid) from pg_stat_activity where application_name = '${name}';`
-			).catch(() => undefined);
+			await asOwner(gated.gate.abort?.sql ?? 'select 1;').catch(() => undefined);
 			throw error;
 		}
 	}
 
-	function race(
+	async function race(
 		gate: Gate,
 		workers: string[],
 		waiters = workers.length,
-		prep = ''
-	): Promise<string[][]> {
-		return gated(
-			gate,
-			waiters,
-			(prefix) => Promise.all(workers.map((worker) => asService(prefix + worker))),
-			prep
+		prep = '',
+		after?: string
+	): Promise<{ outs: string[][]; rows: string[] }> {
+		const gated = gateOf(gate, waiters, prep);
+		const result = await runBatch(
+			gated,
+			[workers.map((worker) => service(gated.prefix + worker))],
+			after
 		);
-	}
-
-	async function holdRowLock(lockSql: string, prep = '') {
-		const key = nextGate;
-		nextGate += 2;
-		const name = `gate-${key}`;
-		const controller = asOwner(
-			`set application_name = '${name}';\n${prep}\nbegin;\n${lockSql};\nselect pg_advisory_xact_lock(${key});\nselect pg_advisory_xact_lock(${key + 1});\n${waitUntil(advisoryWaiters(key + 1, 1))}\ncommit;`
-		);
-		controller.catch(() => undefined);
-		await started(controller, key);
 		return {
-			async release(): Promise<void> {
-				await asService(`select pg_advisory_lock_shared(${key + 1});`);
-				await controller;
-			},
-			async abort(): Promise<void> {
-				await asOwner(
-					`select pg_terminate_backend(pid) from pg_stat_activity where application_name = '${name}';`
-				).catch(() => undefined);
-			}
+			outs: result.phases[0].map((outcome) => outcome.lines),
+			rows: result.after?.lines ?? []
 		};
 	}
 
@@ -205,6 +211,7 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 		db = await startScratchPostgres();
 		await asOwner(ROLES_SETUP);
 		await asOwner(MIGRATION);
+		resetSession = db.openSession();
 	}, 180_000);
 
 	beforeEach(async () => {
@@ -212,6 +219,7 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 	});
 
 	afterAll(async () => {
+		if (resetSession) await resetSession.close();
 		if (db) await db.stop();
 	}, 60_000);
 
@@ -568,18 +576,19 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 		it('given eight sessions all blocked on one locked row, when the lock is released, then exactly the limit passes and each remaining value is handed out once', async () => {
 			const k = hash(30);
 
-			const outs = await race(
+			const { outs, rows: after } = await race(
 				{ kind: 'row', lockSql: lockRow('chat', k), finish: 'commit' },
 				Array.from({ length: 8 }, () => worker(k, 3, 3)),
 				8,
-				asServiceSql(consumeSql('chat', k, 3600000, 3))
+				asServiceSql(consumeSql('chat', k, 3600000, 3)),
+				ROWS_SQL
 			);
 			const all = outs.flatMap(parse);
 
 			expect(all).toHaveLength(24);
 			expect(sortedRemaining(all)).toEqual([0, 1]);
 			expect(all.filter((r) => !r.allowed).every((r) => r.remaining === 0)).toBe(true);
-			expect(await rows()).toEqual([`chat|${k}|4`]);
+			expect(after).toEqual([`chat|${k}|4`]);
 		});
 
 		it('given a deliberately non-atomic reference function, when it runs through the same gate, then more calls than the limit are allowed, so the harness can see a lost update', async () => {
@@ -604,7 +613,7 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 			try {
 				const call = "select probe.consume('k', 3);";
 
-				const outs = await race(
+				const { outs, rows: after } = await race(
 					{
 						kind: 'row',
 						lockSql: "select 1 from probe.counter where key = 'k' for update",
@@ -612,14 +621,12 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 					},
 					Array.from({ length: 8 }, () => call),
 					8,
-					probe
+					probe,
+					"select count from probe.counter where key = 'k';\ndrop schema if exists probe cascade;"
 				);
 				const allowed = outs
 					.flat()
 					.filter((line) => (JSON.parse(line) as { allowed: boolean }).allowed);
-				const after = await asOwner(
-					"select count from probe.counter where key = 'k';\ndrop schema if exists probe cascade;"
-				);
 				cleaned = true;
 
 				expect(allowed.length).toBeGreaterThan(3);
@@ -642,89 +649,103 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 				worker(k, 7, 6, limiter)
 			]);
 
-			const outs = await race({ kind: 'start' }, workers);
+			const { outs, rows: after } = await race(
+				{ kind: 'start' },
+				workers,
+				workers.length,
+				'',
+				ROWS_SQL
+			);
 
 			pairs.forEach((_pair, index) => {
 				const mine = [outs[index * 2], outs[index * 2 + 1]].flatMap(parse);
 				expect(mine.filter((r) => r.allowed)).toHaveLength(7);
 				expect(sortedRemaining(mine)).toEqual([0, 1, 2, 3, 4, 5, 6]);
 			});
-			expect(await rows()).toEqual(pairs.map(([limiter, k]) => `${limiter}|${k}|8`).sort());
+			expect(after).toEqual(pairs.map(([limiter, k]) => `${limiter}|${k}|8`).sort());
 		});
 
 		it('given an expired row locked by another transaction and six racing sessions, when the lock is released, then the window resets once and exactly the limit passes', async () => {
 			const k = hash(34);
 
-			const outs = await race(
+			const { outs, rows: after } = await race(
 				{ kind: 'row', lockSql: lockRow('chat', k), finish: 'commit' },
 				Array.from({ length: 6 }, () => worker(k, 10, 5)),
 				6,
-				asServiceSql(consumeSql('chat', k, 1000, 2, '2020-01-01T00:00:00Z'))
+				asServiceSql(consumeSql('chat', k, 1000, 2, '2020-01-01T00:00:00Z')),
+				ROWS_SQL
 			);
 			const all = outs.flatMap(parse);
 
 			expect(all.filter((r) => r.allowed)).toHaveLength(10);
 			expect(sortedRemaining(all)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
-			expect(await rows()).toEqual([`chat|${k}|11`]);
+			expect(after).toEqual([`chat|${k}|11`]);
 		});
 
 		it('given twelve first calls blocked behind an uncommitted insert of the same key, when it rolls back, then they race the insert, one row exists and the limit holds', async () => {
 			const k = hash(35);
 
-			const outs = await race(
+			const { outs, rows: after } = await race(
 				{
 					kind: 'row',
 					lockSql: `insert into public.chat_rate_limits values ('chat', '${k}', now(), now() + interval '1 hour', 1)`,
 					finish: 'rollback'
 				},
-				Array.from({ length: 12 }, () => worker(k, 4, 1))
+				Array.from({ length: 12 }, () => worker(k, 4, 1)),
+				12,
+				'',
+				ROWS_SQL
 			);
 			const all = outs.flatMap(parse);
 
 			expect(all.filter((r) => r.allowed)).toHaveLength(4);
 			expect(sortedRemaining(all)).toEqual([0, 1, 2, 3]);
-			expect(await rows()).toEqual([`chat|${k}|5`]);
+			expect(after).toEqual([`chat|${k}|5`]);
 		});
 
 		it('given cleanup sessions and consuming sessions on one expired locked row, when the lock is released, then the cleanups delete nothing and the refreshed row survives with every consume counted', async () => {
 			const k = hash(36);
 			const cleanup = 'select public.cleanup_rate_limits();';
 
-			const { cleanups, outs } = await gated(
+			const gated = gateOf(
 				{ kind: 'row', lockSql: lockRow('chat', k), finish: 'commit' },
 				4,
-				async () => {
-					const skipped = await Promise.all([asService(cleanup), asService(cleanup)]);
-					const consumers = await Promise.all(
-						Array.from({ length: 4 }, () => asService(worker(k, 100, 5)))
-					);
-					return { cleanups: skipped, outs: consumers };
-				},
 				asServiceSql(consumeSql('chat', k, 1000, 100, '2020-01-01T00:00:00Z'))
+			);
+			const result = await runBatch(
+				gated,
+				[
+					[service(cleanup), service(cleanup)],
+					Array.from({ length: 4 }, () => service(worker(k, 100, 5)))
+				],
+				ROWS_SQL
+			);
+			const [cleanups, consumers] = result.phases.map((phase) =>
+				phase.map((outcome) => outcome.lines)
 			);
 
 			expect(cleanups).toEqual([['0'], ['0']]);
-			expect(outs.flatMap(parse).filter((r) => r.allowed)).toHaveLength(20);
-			expect(await rows()).toEqual([`chat|${k}|20`]);
+			expect(consumers.flatMap(parse).filter((r) => r.allowed)).toHaveLength(20);
+			expect(result.after?.lines).toEqual([`chat|${k}|20`]);
 		});
 
 		it('given a row locked by another transaction, when cleanup runs, then it skips the locked expired row at once and deletes it only after the lock is gone', async () => {
 			const k = hash(37);
 			const sweep = `set role service_role;\nselect public.cleanup_rate_limits();\nreset role;\n${ROWS_SQL}`;
-			const hold = await holdRowLock(
-				lockRow('chat', k),
+			const gated = gateOf(
+				{ kind: 'hold', lockSql: lockRow('chat', k) },
+				1,
 				asServiceSql(consumeSql('chat', k, 1000, 5, '2020-01-01T00:00:00Z'))
 			);
 
-			try {
-				expect(await asOwner(sweep)).toEqual(['0', `chat|${k}|1`]);
-			} catch (error) {
-				await hold.abort();
-				throw error;
-			}
-			await hold.release();
+			const result = await runBatch(
+				gated,
+				[[{ sql: sweep }], [service(`select pg_advisory_lock_shared(${gated.key + 1});`)]],
+				sweep
+			);
 
-			expect(await asOwner(sweep)).toEqual(['1']);
+			expect(result.phases[0][0].lines).toEqual(['0', `chat|${k}|1`]);
+			expect(result.after?.lines).toEqual(['1']);
 		});
 	});
 
@@ -767,26 +788,29 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 	});
 
 	describe('supabase limiter against the real function', () => {
-		function client(prefix = ''): RpcClient {
+		const literal = (value: unknown) => `'${String(value).replace(/'/g, "''")}'`;
+
+		function client(run: (sql: string) => Promise<string[]>): RpcClient {
 			return {
 				async rpc(fn: string, args: Record<string, unknown>): Promise<RpcResponse> {
 					if (fn !== 'consume_rate_limit' && fn !== 'cleanup_rate_limits') {
 						throw new Error('unexpected rpc');
 					}
 					const names = Object.keys(args);
-					const vars: Record<string, string> = {};
 					for (const name of names) {
 						if (!/^p_[a-z_]+$/.test(name)) throw new Error('unexpected argument');
-						vars[name] = String(args[name]);
 					}
-					const list = names.map((name) => `${name} => :'${name}'`).join(', ');
+					const list = names.map((name) => `${name} => ${literal(args[name])}`).join(', ');
 					try {
-						const lines = await asService(`${prefix}select public.${fn}(${list});`, vars);
+						const lines = await run(`select public.${fn}(${list});`);
 						return { data: JSON.parse(lines[0]) as unknown, error: null };
 					} catch (error) {
 						return {
 							data: null,
-							error: error instanceof PsqlError ? { message: error.stderr } : error
+							error:
+								error instanceof PsqlError || error instanceof BatchJobError
+									? { message: error.stderr }
+									: error
 						};
 					}
 				}
@@ -794,11 +818,12 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 		}
 
 		it('given a limit of 2, when one user consumes three times through the limiter, then two pass, the third is denied with the window end and the stored key is only a hash', async () => {
+			const session = db.openSession({ role: 'service_role' });
 			const limiter = createSupabaseLimiter({
 				name: 'chat-hour',
 				limit: 2,
 				windowMs: 60000,
-				client: client(),
+				client: client((sql) => session.run(sql)),
 				secret: SECRET,
 				timeoutMs: MAX_LIMITER_TIMEOUT_MS,
 				now: () => T0_MS
@@ -806,8 +831,12 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 			const ctx = { userId: 'user-123@example.com' };
 
 			const results = [];
-			for (let i = 0; i < 3; i += 1)
-				results.push(await limiter.consume('user-123@example.com', ctx));
+			try {
+				for (let i = 0; i < 3; i += 1)
+					results.push(await limiter.consume('user-123@example.com', ctx));
+			} finally {
+				await session.close();
+			}
 
 			expect(results).toEqual([
 				{ allowed: true, remaining: 1, resetAt: T0_MS + 60000 },
@@ -822,18 +851,29 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 		});
 
 		it('given twelve consumes released together through one limiter with a limit of 3, when they settle, then exactly three are allowed', async () => {
-			const results = await gated({ kind: 'start' }, 12, (prefix) => {
-				const limiter = createSupabaseLimiter({
-					name: 'chat-hour',
-					limit: 3,
-					windowMs: 3600000,
-					client: client(prefix),
-					secret: SECRET,
-					timeoutMs: MAX_LIMITER_TIMEOUT_MS
-				});
-				return Promise.all(
-					Array.from({ length: 12 }, () => limiter.consume('shared', { userId: null }))
-				);
+			const gated = gateOf({ kind: 'start' }, 12);
+			let batchError: unknown;
+			const collector = createBatchCollector(12, async (jobs) => {
+				try {
+					return (await runBatch(gated, [jobs])).phases[0];
+				} catch (error) {
+					batchError = error;
+					throw error;
+				}
+			});
+			const limiter = createSupabaseLimiter({
+				name: 'chat-hour',
+				limit: 3,
+				windowMs: 3600000,
+				client: client((sql) => collector.add(service(gated.prefix + sql))),
+				secret: SECRET,
+				timeoutMs: MAX_LIMITER_TIMEOUT_MS
+			});
+
+			const results = await Promise.all(
+				Array.from({ length: 12 }, () => limiter.consume('shared', { userId: null }))
+			).catch((error: unknown) => {
+				throw batchError ?? error;
 			});
 
 			expect(results.filter((r) => r.allowed)).toHaveLength(3);
@@ -847,11 +887,12 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 
 		it('given a per-limiter key and the chat pipeline, when a client sends three messages, then the third is RATE_LIMITED naming the limiter with a retry hint', async () => {
 			const clock = T0_MS;
+			const session = db.openSession({ role: 'service_role' });
 			const limiter = createSupabaseLimiter({
 				name: 'chat-ip',
 				limit: 2,
 				windowMs: 60000,
-				client: client(),
+				client: client((sql) => session.run(sql)),
 				secret: SECRET,
 				timeoutMs: MAX_LIMITER_TIMEOUT_MS,
 				now: () => clock,
@@ -864,15 +905,23 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 			});
 			const ctx = { userId: 'someone', clientId: '203.0.113.9' };
 
-			const first = await pipeline.handle({ body: { message: 'hi' } }, ctx);
-			const second = await pipeline.handle({ body: { message: 'hi' } }, ctx);
-			const [third, other] = await Promise.all([
-				pipeline.handle({ body: { message: 'hi' } }, ctx),
-				pipeline.handle(
-					{ body: { message: 'hi' } },
-					{ userId: 'someone', clientId: '203.0.113.10' }
-				)
-			]);
+			let first;
+			let second;
+			let third;
+			let other;
+			try {
+				first = await pipeline.handle({ body: { message: 'hi' } }, ctx);
+				second = await pipeline.handle({ body: { message: 'hi' } }, ctx);
+				[third, other] = await Promise.all([
+					pipeline.handle({ body: { message: 'hi' } }, ctx),
+					pipeline.handle(
+						{ body: { message: 'hi' } },
+						{ userId: 'someone', clientId: '203.0.113.10' }
+					)
+				]);
+			} finally {
+				await session.close();
+			}
 
 			expect([first.ok, second.ok, third.ok]).toEqual([true, true, false]);
 			expect(third).toMatchObject({
@@ -889,22 +938,28 @@ describe('postgres limiter (scratch database)', { skip: !available }, () => {
 		});
 
 		it('given the limiter cleanup, when expired rows exist, then it deletes them through the real function and returns the count', async () => {
-			await asService(
-				Array.from({ length: 3 }, (_, i) =>
-					consumeSql('chat', hash(300 + i), 1000, 5, '2020-01-01T00:00:00Z')
-				).join('\n')
-			);
+			const session = db.openSession({ role: 'service_role' });
 			const limiter = createSupabaseLimiter({
 				name: 'chat-hour',
 				limit: 3,
 				windowMs: 60000,
-				client: client(),
+				client: client((sql) => session.run(sql)),
 				secret: SECRET,
 				timeoutMs: MAX_LIMITER_TIMEOUT_MS
 			});
-
-			const first = await limiter.cleanup(2);
-			const second = await limiter.cleanup(2);
+			let first;
+			let second;
+			try {
+				await session.run(
+					Array.from({ length: 3 }, (_, i) =>
+						consumeSql('chat', hash(300 + i), 1000, 5, '2020-01-01T00:00:00Z')
+					).join('\n')
+				);
+				first = await limiter.cleanup(2);
+				second = await limiter.cleanup(2);
+			} finally {
+				await session.close();
+			}
 
 			expect([first, second]).toEqual([2, 1]);
 		});
