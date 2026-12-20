@@ -4,7 +4,7 @@
 # Nothing here is needed to build or run this project; safe to ignore.
 # What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
-goal: 'A local OpenAI-compatible server such as the Zorin vLLM box can lead a provider chain: a cached /metrics busy check skips it when busy, unreachable or slow, a first-byte timeout hands a stalled attempt to the next provider, keyring cooldowns and stored TTLs are capped at one hour, and a Cloudflare Tunnel runbook is drafted'
+goal: 'A local OpenAI-compatible server such as the Zorin vLLM box can lead a provider chain: a cached /metrics busy check skips it when busy, unreachable or slow, a first-byte timeout hands a stalled attempt to the next provider, keyring cooldowns and stored TTLs are capped at one hour, and the app-side operations runbook is kept outside this repository'
 type: feature
 metadata:
   epic: manifests/drafts/v1-rag.epic.yaml
@@ -43,12 +43,7 @@ description: |
     min(max(stateTtlMs, furthest - now), cap); parsing drops non-finite values. requireGroups (default false): store plus
     ungrouped key throws; not default-on because C2 tests/consumers use ungrouped keys. Stored state is not clamped on load (C2 unreleased).
   - Untouched: C2 tests, signed-history wire format, legacy handler. ProviderErrorCode gains SKIPPED, ProviderEventKind skipped.
-  RUNBOOK CONTRACT docs/runbooks/zorin-tunnel.md (draft, owner-facing, plain language): numbered steps in order naming the exact
-  Cloudflare dashboard places (Zero Trust, Networks, Tunnels; Access, Service Auth; Access applications and policy) and the
-  exact app files/settings where a secret is pasted (never the secret itself); states what stays OFF until the owner says go
-  (decision 7), that nothing needs a production change now, that vLLM must not log request bodies (no request-logging flags),
-  that firstByteTimeoutMs means time to headers today, an extraBody example, the chain example (box first, Groq second),
-  the privacy-policy line owed before go, and a rollback (remove the provider from the chain, revoke the token, stop cloudflared).
+  RUNBOOK: the app-side operations runbook is kept outside this repository (C9b repo scrub); nothing in it is part of this contract.
   INTERLEAVING (each has a test): stale vs fresh, TTL boundaries and read longer than TTL, single-flight, abort on a shared read,
   late answer, onEvent re-entry, retry idempotency, first-byte then fallback, lease freed, abort with timer pending, chain abort.
   RED: health.unit.test.ts feature absent (chain.ts, health.ts missing); keyring-caps, first-byte-timeout, extra-body genuine red
@@ -62,8 +57,8 @@ temptations:
     instead: Per-caller abort race and a settled flag on each read.
   - risk: Let extraBody override model, messages, stream, temperature or max_tokens, or echo it into events.
     instead: Reject reserved keys at creation; events carry counts and codes only.
-  - risk: Put CF-Access secrets, keys or message text in events, errors or the runbook.
-    instead: Counts, reasons and durations only; the runbook names where to paste secrets and shows none.
+  - risk: Put CF-Access secrets, keys or message text in events or errors.
+    instead: Counts, reasons and durations only.
 files:
   create:
     - path: src/lib/providers/health.ts
@@ -399,8 +394,6 @@ files:
       reason: 'C2-owned test pinned by two locks: its two exact-union type assertions (ProviderEventKind, ProviderError code) widen by skipped and SKIPPED; no assertion removed or weakened.'
     - path: .maid/plan-locks/providers-keyring.lock.json
       reason: 'C2 owner lock refreshed with plan revise --preserve-red-evidence after the shared test change above.'
-    - path: docs/runbooks/zorin-tunnel.md
-      reason: 'Owner runbook draft (Cloudflare Tunnel + Access service token); markdown, no behavior; reviewed by the plan and implementation reviewers.'
     - path: docs/plans/v1-rag/decisions-log.md
       reason: 'Logs the C2b decisions (fail open, chain stop codes, requireGroups opt-in, first-byte semantics).'
     - path: manifests/drafts/v1-rag.epic.yaml
@@ -489,8 +482,8 @@ outcome:
     response headers, event phase first_byte or total) and extraBody (validated deep copy, reserved keys model, messages,
     stream, temperature and max_tokens rejected, applied on every attempt, never in events or errors). Keyring gains
     maxCooldownMs (1 h cap on cooldowns, resets and store TTLs), non-finite header values dropped, and opt-in requireGroups.
-    Fail open decided: a busy, unreachable, slow or invalid box is skipped and the chain continues. Runbook draft
-    docs/runbooks/zorin-tunnel.md (Cloudflare Tunnel + Access service token; activation waits for the owner's go). dist regenerated.
+    Fail open decided: a busy, unreachable, slow or invalid box is skipped and the chain continues. The app-side
+    operations runbook is kept outside this repository. dist regenerated.
   agent: { model: claude-sonnet-5-5, client: claude-code, skills: [maid-implement-draft] }
   review_notes:
     - {
@@ -516,7 +509,7 @@ outcome:
     - {
         source: implementer,
         severity: advisory,
-        summary: 'Two post-lock plan revises (budget used): revision 3 for a mechanical test defect (ungrouped keys use async crypto.subtle, which fake timers cannot advance; grouped keys used), revision 4 for a health test type error and the shared C2 provider-pipeline test union widening (providers-keyring lock revised with --preserve-red-evidence, revision 4). Runbook review items fixed after the implementation review: cloudflared install as the dashboard shows it with a system-service stop, unsourced safety-tuning claim removed, service token menu wording, Queue only if its support chat is added later.'
+        summary: 'Two post-lock plan revises (budget used): revision 3 for a mechanical test defect (ungrouped keys use async crypto.subtle, which fake timers cannot advance; grouped keys used), revision 4 for a health test type error and the shared C2 provider-pipeline test union widening (providers-keyring lock revised with --preserve-red-evidence, revision 4). Runbook review items were fixed after the implementation review (the runbook is kept outside this repository).'
       }
     - {
         source: implementer,

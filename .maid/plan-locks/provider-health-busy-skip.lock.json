@@ -1,6 +1,6 @@
 {
   "manifest_path": "manifests/provider-health-busy-skip.manifest.yaml",
-  "manifest_hash": "sha256-contract:a6076faaa41634cfb5b1c6f0015bdcb17c8e38dac12a4d4aefbabbd882e41add",
+  "manifest_hash": "sha256-contract:68efb9d254b54edbcf3d781f85aef310f24be817b40a0653481217bd68fe37a3",
   "test_hashes": {
     "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
     "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
@@ -25,7 +25,7 @@
     "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
   },
   "created_at": "2026-12-18T23:02:24.544684+00:00",
-  "revision": 4,
+  "revision": 5,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:d592d89eb99861601e0615cffd5f442a81d53896407d8b502aec77229d1908a3",
@@ -137,6 +137,45 @@
           "scope:src/__tests__/unit/providers/provider-pipeline.unit.test.ts"
         ],
         "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:a6076faaa41634cfb5b1c6f0015bdcb17c8e38dac12a4d4aefbabbd882e41add",
+      "prior_test_hashes": {
+        "src/__tests__/unit/providers/health.unit.test.ts": "sha256:7845b6288783e1b779273f2e31a2bfcd5421f53cd6841db4ef91377383809659",
+        "src/__tests__/unit/providers/keyring-caps.unit.test.ts": "sha256:f118bb67aa9abf9ca4b4e123b3d914db5671e45f6d3e9f09b50f89ee6718a71c",
+        "src/__tests__/unit/providers/first-byte-timeout.unit.test.ts": "sha256:ad74cbef080fca617fa62e22e2fd05d36878acf58c00885490a777040ff51a42",
+        "src/__tests__/unit/providers/extra-body.unit.test.ts": "sha256:de9bd526580f5b1b9d8a51d4c40c699c9a012a35bde862d14488a3ac7849195b",
+        "src/__tests__/unit/providers/provider-pipeline.unit.test.ts": "sha256:606bd69b4d378d0935ae2c9aba5e6e38beff1c0f0872e7bdd89acbf3fc5b66f1",
+        "src/__tests__/unit/providers/keyring.unit.test.ts": "sha256:320cc3c517c2ce1a408713ef789f5557c2c271671d5928ebad83b52e48c9ffb5",
+        "src/__tests__/unit/providers/openai-compatible.unit.test.ts": "sha256:1f85a9f869b4459da3f2f12906bb33a4b55cbd65d564a56ca5bea0c0b02ab82f",
+        "src/__tests__/unit/providers/anthropic.unit.test.ts": "sha256:d4df1995542f10949fd261bcf1be5c6aec0416456bb456af107d9ac0df5fb919",
+        "src/__tests__/unit/core/history-caps.unit.test.ts": "sha256:c489dcf6debc589c0a9cc7434f790323c8311f9c946873d31a80de1056665979",
+        "src/__tests__/unit/core/hmac.unit.test.ts": "sha256:a56b166c020c82e37b1f37a29f09e0dcea8771b4678aad775f5086cc5213eb1d",
+        "src/__tests__/unit/core/signed-history.unit.test.ts": "sha256:7c8db67a72356f5afd85da4e1c0cd0dda488a033ace71a45883c4cad430b576f",
+        "src/__tests__/unit/core/client-history.unit.test.ts": "sha256:c3517d6b144f4a22feeb3d7c2a967fd71a9954556cfcb68d640d677911f862d0",
+        "src/__tests__/unit/core/chat-pipeline.unit.test.ts": "sha256:0577e2f097c1da2a567d50cf78acbfea3b1bbc6e9a1a863ae79a03d02e6c35a8",
+        "src/__tests__/unit/core/public-exports.unit.test.ts": "sha256:7d2518e561d7e232e3349daaa2a0b57bed4ec6b416a448ecb8e8f24241762830",
+        "src/__tests__/unit/sveltekit/chat-handler.unit.test.ts": "sha256:50a8a43f2262a4f6c4f3f252201c590d168fb2ccaf1712808e68813553fa39e5",
+        "src/__tests__/unit/server/legacy-handler-security.unit.test.ts": "sha256:83c0e6df8066dddd66db741b702522811557d2b7d07d2020464554c98a97b037",
+        "src/__tests__/unit/characterization/client.unit.test.ts": "sha256:a66240eb5b9dc9b409123bd2f2e21902e4d5139be19aacf0467119d8314349b1",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347",
+        "src/__tests__/unit/characterization/handler.unit.test.ts": "sha256:d99141cbcd7df5bc27b5c0b130239775a7b0da742dbb1ff46d5440d2016caebe",
+        "src/__tests__/unit/characterization/prompt-builder.unit.test.ts": "sha256:65f984b078f47a28c410ffcff7c6e3494ba6ff3dacf12673f0294cf971b693a1",
+        "src/__tests__/unit/characterization/security.unit.test.ts": "sha256:454eb641a43d919bc07a08bb87e78ea5c8ce6f5c3bfc80e942bcad73637a9036"
+      },
+      "revised_at": "2026-12-20T01:33:58.652829+00:00",
+      "reason": "C9b repo scrub: remove the private zorin runbook from the public repository",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [
+          "scope:docs/runbooks/zorin-tunnel.md"
+        ],
         "validate_commands_added": [],
         "validate_commands_removed": []
       }
@@ -497,7 +536,6 @@
         "dist/providers/openai-compatible.js",
         "dist/providers/types.d.ts",
         "docs/plans/v1-rag/decisions-log.md",
-        "docs/runbooks/zorin-tunnel.md",
         "manifests/drafts/v1-rag.epic.yaml",
         "src/__tests__/unit/providers/provider-pipeline.unit.test.ts",
         "src/lib/providers/index.ts"
@@ -1145,10 +1183,6 @@
         {
           "path": ".maid/plan-locks/providers-keyring.lock.json",
           "reason": "C2 owner lock refreshed with plan revise --preserve-red-evidence after the shared test change above."
-        },
-        {
-          "path": "docs/runbooks/zorin-tunnel.md",
-          "reason": "Owner runbook draft (Cloudflare Tunnel + Access service token); markdown, no behavior; reviewed by the plan and implementation reviewers."
         },
         {
           "path": "docs/plans/v1-rag/decisions-log.md",
