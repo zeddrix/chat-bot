@@ -25,11 +25,16 @@ The first stable release. The package grows from a Groq-only chat handler into a
 
 - The package version is `1.0.0`; the package now ships its documentation, migrations, the eval thresholds and the two eval scripts.
 - The legacy `createChatHandler` reports a remaining-message count only when the limiter returns a finite number, so an allowed request is no longer answered with a 503 because the count is unknown.
+- `@sveltejs/kit` `^2.0.0` is now declared as an optional peer dependency: the legacy server handler imports `json` from it at runtime.
+- The legacy `ChatMessage` (and so `ChatWidget`) renders links through `safeHref`, like `StreamChatMessage`: a protocol-relative link (`//host`), a backslash link and a link with a space in its address now appear as plain text. A link whose address has a space is a visible change from earlier builds.
+- The shipped message components parse markdown only in the first 8000 characters of an answer; links and bold after that point are shown as raw markdown text. Answers up to the default 4000 character cap are unaffected.
+- CI fails when the committed `dist/` differs from a fresh build or holds untracked files.
 
 ### Security
 
 - History validation and the dual-form injection check apply to the legacy handler too.
 - Error messages, events and streaming error frames are content-free: codes, categories and counts only. A `ProviderError` may hold the underlying SDK error as `.cause` for your own server logs; do not forward it to clients.
+- Model output can no longer turn a `//host` link into a clickable external link in the legacy message component, and a flood of brackets can no longer stall rendering of a streamed answer.
 - The new pipeline reads no environment variables, stores no message content and logs none; the legacy handler still logs provider errors to the console.
 
 [1.0.0]: https://github.com/zeddrix/chat-bot/releases/tag/v1.0.0

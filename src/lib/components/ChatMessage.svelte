@@ -1,13 +1,14 @@
 <script lang="ts">
 	import type { ChatMessage } from '../types/index.js';
-	import { parseMarkdown } from '../utils/markdown.js';
+	import { parseMarkdownBounded } from '../utils/bounded-markdown.js';
+	import { safeHref } from '../utils/safe-url.js';
 
 	export let message: ChatMessage;
 	let className: string = '';
 	export { className as class };
 
 	$: isUser = message.role === 'user';
-	$: contentSegments = isUser ? [] : parseMarkdown(message.content);
+	$: contentSegments = isUser ? [] : parseMarkdownBounded(message.content);
 </script>
 
 <!--
@@ -21,8 +22,8 @@
 			<p class="chat-message-content">{message.content}</p>
 		{:else}
 			<p class="chat-message-content">
-				{#each contentSegments as segment, index (index)}{#if segment.type === 'link'}<a
-							href={segment.url}
+				{#each contentSegments as segment, index (index)}{#if segment.type === 'link' && safeHref(segment.url) !== undefined}<a
+							href={safeHref(segment.url)}
 							class="chat-message-link">{segment.text}</a
 						>{:else if segment.type === 'bold'}<strong class="chat-message-bold"
 							>{segment.text}</strong

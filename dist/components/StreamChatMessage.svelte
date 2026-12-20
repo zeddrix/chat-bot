@@ -1,5 +1,5 @@
 <script>import { resolveLabels } from "../stream/labels.js";
-import { parseMarkdown } from "../utils/markdown.js";
+import { parseMarkdownBounded } from "../utils/bounded-markdown.js";
 import { safeHref } from "../utils/safe-url.js";
 import StreamChatSources from "./StreamChatSources.svelte";
 import StreamChatToolCards from "./StreamChatToolCards.svelte";
@@ -9,7 +9,7 @@ let className = "";
 export { className as class };
 $: text = resolveLabels(labels);
 $: isUser = message.role === "user";
-$: segments = isUser ? [] : parseMarkdown(message.content);
+$: segments = isUser ? [] : parseMarkdownBounded(message.content);
 $: sources = message.sources ?? [];
 $: tools = message.tools ?? [];
 $: streaming = message.streaming === true;

@@ -27,4 +27,6 @@ jobs:
         env:
           CHAT_BOT_REQUIRE_POSTGRES: '1'
       - run: pnpm package
+      - run: git diff --exit-code -- dist
+      - run: test -z "$(git status --porcelain -- dist)"
       - run: pnpm eval:retrieval

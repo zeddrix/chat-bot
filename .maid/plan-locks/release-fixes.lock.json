@@ -1,0 +1,524 @@
+{
+  "manifest_path": "manifests/release-fixes.manifest.yaml",
+  "manifest_hash": "sha256-contract:e6ad978073cdca29ead50b60d49fda9679e0312cea26e096b82dbd5e09e78a7d",
+  "test_hashes": {
+    "src/__tests__/unit/headless/bounded-markdown.unit.test.ts": "sha256:e30a37bf4fffb17b9d2382deb15386db4aeb569ff1bf242fe2f3a33ed358b1f6",
+    "src/__tests__/unit/headless/legacy-message-links.unit.test.ts": "sha256:4b1642651b23c4e5a2c2c9af61ea8b4af5699103741b12ad77e1afef53330a46",
+    "src/__tests__/unit/headless/message-bounds.dom.test.ts": "sha256:5ffd1822f454583326c30966adbfa57d617da09b1a122cf0da3ed24cce8be624",
+    "src/__tests__/unit/docs/release-fixes.unit.test.ts": "sha256:968d485e6f5486e1e2ca642acdf2ac6b957441eb917d5ec4b53a41113ddc1a19",
+    "src/__tests__/unit/headless/legacy-components.unit.test.ts": "sha256:6d7808afa99ebdc04de8725fef3ab7fc706181aea2e1eb337d7ec1841a33014d",
+    "src/__tests__/unit/headless/components.unit.test.ts": "sha256:1f4fe564c81b61750116325f5b689996005b6d0d75591bcf6958e7504ff5e7cb",
+    "src/__tests__/unit/headless/legacy-widget.dom.test.ts": "sha256:64bc5e122c27129f3012fa0e07ca4d6a2ab9c1a53927c418d827e1f47301d4bd",
+    "src/__tests__/unit/headless/widget.dom.test.ts": "sha256:20c51da281fb2cda01de511d6a4548821fc0fff841c481b86bd9c254f02c5870",
+    "src/__tests__/unit/headless/lint-and-format.unit.test.ts": "sha256:b9f6229f76d6ff92f25638a142b2978ec091b2e58a11dc61926e5b359702b4f7",
+    "src/__tests__/unit/docs/docs-honesty.unit.test.ts": "sha256:bddae5e68a06452c5bb4f39fef6e6824eb45e3ddc3f7357d38edc24c2eb1de04",
+    "src/__tests__/unit/docs/examples-compile.unit.test.ts": "sha256:b04fa7f456673ebe2bbbb52300a9ab45779de57b582a98c1f2ceda627d6a9a2b",
+    "src/__tests__/unit/evals/evals-package.unit.test.ts": "sha256:b96f40bca74f1ab289ace97a5af57a96b31f7035d3017544ea80e3edd59898dd",
+    "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65",
+    "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347"
+  },
+  "created_at": "2026-12-20T03:25:03.157212+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:8f700af8293cc8f129d01fc4dc3f5c3d1fd0935eb346dc198b99efbf622e7007",
+      "prior_test_hashes": {
+        "src/__tests__/unit/headless/bounded-markdown.unit.test.ts": "sha256:e30a37bf4fffb17b9d2382deb15386db4aeb569ff1bf242fe2f3a33ed358b1f6",
+        "src/__tests__/unit/headless/legacy-message-links.unit.test.ts": "sha256:4b1642651b23c4e5a2c2c9af61ea8b4af5699103741b12ad77e1afef53330a46",
+        "src/__tests__/unit/headless/message-bounds.dom.test.ts": "sha256:5ffd1822f454583326c30966adbfa57d617da09b1a122cf0da3ed24cce8be624",
+        "src/__tests__/unit/docs/release-fixes.unit.test.ts": "sha256:968d485e6f5486e1e2ca642acdf2ac6b957441eb917d5ec4b53a41113ddc1a19",
+        "src/__tests__/unit/headless/legacy-components.unit.test.ts": "sha256:6d7808afa99ebdc04de8725fef3ab7fc706181aea2e1eb337d7ec1841a33014d",
+        "src/__tests__/unit/headless/components.unit.test.ts": "sha256:1f4fe564c81b61750116325f5b689996005b6d0d75591bcf6958e7504ff5e7cb",
+        "src/__tests__/unit/headless/legacy-widget.dom.test.ts": "sha256:64bc5e122c27129f3012fa0e07ca4d6a2ab9c1a53927c418d827e1f47301d4bd",
+        "src/__tests__/unit/headless/widget.dom.test.ts": "sha256:20c51da281fb2cda01de511d6a4548821fc0fff841c481b86bd9c254f02c5870",
+        "src/__tests__/unit/headless/lint-and-format.unit.test.ts": "sha256:b9f6229f76d6ff92f25638a142b2978ec091b2e58a11dc61926e5b359702b4f7",
+        "src/__tests__/unit/docs/docs-honesty.unit.test.ts": "sha256:bddae5e68a06452c5bb4f39fef6e6824eb45e3ddc3f7357d38edc24c2eb1de04",
+        "src/__tests__/unit/docs/examples-compile.unit.test.ts": "sha256:b04fa7f456673ebe2bbbb52300a9ab45779de57b582a98c1f2ceda627d6a9a2b",
+        "src/__tests__/unit/evals/evals-package.unit.test.ts": "sha256:b96f40bca74f1ab289ace97a5af57a96b31f7035d3017544ea80e3edd59898dd",
+        "src/__tests__/unit/config/maid-bootstrap.unit.test.ts": "sha256:85b314ec96864b56bfdcedef33a85d2301dd4b5309aa6019af2293c62e751f65",
+        "src/__tests__/unit/characterization/exports.unit.test.ts": "sha256:576e15415502d8008bd0d2ca31738a54a18a8db4313004ae2faf1c0db7e37347"
+      },
+      "revised_at": "2026-12-20T03:25:46.153573+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/release-fixes.manifest.yaml -> manifests/release-fixes.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-20T03:25:39.618303+00:00",
+    "commands": [
+      {
+        "command": "npx vitest run src/__tests__/unit/headless/bounded-markdown.unit.test.ts src/__tests__/unit/headless/legacy-message-links.unit.test.ts src/__tests__/unit/headless/message-bounds.dom.test.ts src/__tests__/unit/docs/release-fixes.unit.test.ts src/__tests__/unit/headless/legacy-components.unit.test.ts src/__tests__/unit/headless/components.unit.test.ts src/__tests__/unit/headless/legacy-widget.dom.test.ts src/__tests__/unit/headless/widget.dom.test.ts src/__tests__/unit/headless/lint-and-format.unit.test.ts src/__tests__/unit/docs/docs-honesty.unit.test.ts src/__tests__/unit/docs/examples-compile.unit.test.ts src/__tests__/unit/evals/evals-package.unit.test.ts src/__tests__/unit/config/maid-bootstrap.unit.test.ts src/__tests__/unit/characterization/exports.unit.test.ts",
+        "exit_code": 1,
+        "output_tail": "\n FAIL  |dom| src/__tests__/unit/headless/message-bounds.dom.test.ts > ChatMessage with unsafe link targets > given a space in an https link, when it is rendered, then there is no link with an href and the text stays visible\nAssertionError: expected <a \u2026(2)></a> to have a length of +0 but got 1\n\n\u001b[32m- Expected\u001b[39m\n\u001b[31m+ Received\u001b[39m\n\n\u001b[32m- 0\u001b[39m\n\u001b[31m+ 1\u001b[39m\n\n \u276f src/__tests__/unit/headless/message-bounds.dom.test.ts:148:39\n    146|    const { root, paragraph } = render(component, `go [click](${url}) n\u2026\n    147| \n    148|    expect(root.querySelectorAll('a')).toHaveLength(0);\n       |                                       ^\n    149|    expect(root.querySelectorAll('[href]')).toHaveLength(0);\n    150|    expect(paragraph.textContent).toBe('go click now');\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[24/35]\u23af\n",
+        "classification": "red"
+      },
+      {
+        "command": "pnpm lint",
+        "exit_code": 0,
+        "output_tail": "\n> @zeddrix/chat-bot@1.0.0 lint /Users/zeddrix/Documents/chat-bot-worktrees/v1-rag-v0b\n> eslint .\n",
+        "classification": "not_red"
+      },
+      {
+        "command": "pnpm install --frozen-lockfile --offline",
+        "exit_code": 1,
+        "output_tail": "\u2009ERR_PNPM_OUTDATED_LOCKFILE\u2009 Cannot install with \"frozen-lockfile\" because pnpm-lock.yaml is not up to date with <ROOT>/package.json\n\nNote that in CI environments this setting is true by default. If you still need to run install in such cases, use \"pnpm install --no-frozen-lockfile\"\n\n  Failure reason:\n  specifiers in the lockfile don't match specifiers in package.json:\n* 1 dependencies were added: @anthropic-ai/sdk@*\n",
+        "classification": "red"
+      },
+      {
+        "command": "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given a finished stream, when the pipeline completes, then the budget is charged once",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given a finished stream, when the pipeline completes, then the budget is charged once:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given a loader that fails or returns no client class, when the provider generates, then it fails with SDK_MISSING",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given a loader that fails or returns no client class, when the provider generates, then it fails with SDK_MISSING:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given a session ttl that is not a positive finite number, when a request needs a new session, then it fails with CHAT_UNAVAILABLE",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given a session ttl that is not a positive finite number, when a request needs a new session, then it fails with CHAT_UNAVAILABLE:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given a stream that the consumer abandons before done, when the pipeline is stopped, then the limiter counted the request and the budget was not charged",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given a stream that the consumer abandons before done, when the pipeline is stopped, then the limiter counted the request and the budget was not charged:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given a user turn in the history with fake document markup, when the grounded prompt is built, then the turn reaches the provider unchanged",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given a user turn in the history with fake document markup, when the grounded prompt is built, then the turn reaches the provider unchanged:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given an injection phrase in full-width letters, when it is checked, then it is not detected while the plain phrase is",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given an injection phrase in full-width letters, when it is checked, then it is not detected while the plain phrase is:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given no user id and no client address, when a limiter runs, then it gets the shared anonymous key and a client address changes it",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given no user id and no client address, when a limiter runs, then it gets the shared anonymous key and a client address changes it:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given package.json, when the peers are read, then SvelteKit is an optional peer at ^2.0.0 next to the other optional peers",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given package.json, when the peers are read, then SvelteKit is an optional peer at ^2.0.0 next to the other optional peers:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the README development section, when it is read, then it names the dist check",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the README development section, when it is read, then it names the dist check:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the README install section and the changelog, when they are read, then both name the optional SvelteKit peer and what needs it",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the README install section and the changelog, when they are read, then both name the optional SvelteKit peer and what needs it:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the README providers section, when it is read, then it explains SDK_MISSING in bundled builds and Workers and the client and loadSdk options",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the README providers section, when it is read, then it explains SDK_MISSING in bundled builds and Workers and the client and loadSdk options:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the README, when the paragraph about the legacy migration is read, then it marks it deprecated, says why and points at the secure file",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the README, when the paragraph about the legacy migration is read, then it marks it deprecated, says why and points at the secure file:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the built files, when their bare imports are read, then every package is a declared dependency or peer",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the built files, when their bare imports are read, then every package is a declared dependency or peer:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the changelog, when the 1.0.0 notes are read, then they state the link filter, the space case and the 8000 character parse cap",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the changelog, when the 1.0.0 notes are read, then they state the link filter, the space case and the 8000 character parse cap:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the known limits, when they are read, then every release note is there",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the known limits, when they are read, then every release note is there:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the same question twice through the answer cache, when the budget is read, then the cache hit is charged as one request with no tokens",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the same question twice through the answer cache, when the budget is read, then the cache hit is charged as one request with no tokens:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the steps, when they are read in order, then the dist drift checks follow the package step and come before the retrieval eval",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the steps, when they are read in order, then the dist drift checks follow the package step and come before the retrieval eval:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the two SQL files, when they are read, then only the secure file pins search_path and enables row level security",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given the two SQL files, when they are read, then only the secure file pins search_path and enables row level security:kind=test_function",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given two FAQ questions that differ by one word, when the default matcher runs, then the near-opposite scores exactly the threshold and answers",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts:given two FAQ questions that differ by one word, when the default matcher runs, then the near-opposite scores exactly the threshold and answers:kind=test_function",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given a 64000 character flood of open brackets, when it is parsed, then parseMarkdown is called once with at most the cap and every character is kept",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given a 64000 character flood of open brackets, when it is parsed, then parseMarkdown is called once with at most the cap and every character is kept:kind=test_function",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given a link that ends exactly at the cap and one more character, when it is parsed, then the link survives and the remainder is its own text segment",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given a link that ends exactly at the cap and one more character, when it is parsed, then the link survives and the remainder is its own text segment:kind=test_function",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given a link that ends one character past the cap, when it is parsed, then only the first 8000 characters are parsed and the whole message stays one plain text segment",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given a link that ends one character past the cap, when it is parsed, then only the first 8000 characters are parsed and the whole message stays one plain text segment:kind=test_function",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given a message of exactly the cap that ends in a link, when it is parsed, then parseMarkdown gets the whole text once and the link survives",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given a message of exactly the cap that ends in a link, when it is parsed, then parseMarkdown gets the whole text once and the link survives:kind=test_function",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given a normal answer under the cap, when it is parsed, then the result is exactly what parseMarkdown returns for the whole text",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given a normal answer under the cap, when it is parsed, then the result is exactly what parseMarkdown returns for the whole text:kind=test_function",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given a surrogate pair that straddles the cap, when it is parsed, then the characters are joined again in one text segment",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given a surrogate pair that straddles the cap, when it is parsed, then the characters are joined again in one text segment:kind=test_function",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given an empty string, when it is parsed, then there are no segments",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given an empty string, when it is parsed, then there are no segments:kind=test_function",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given an explicit limit, when a text is parsed, then that limit is the boundary",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given an explicit limit, when a text is parsed, then that limit is the boundary:kind=test_function",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given bold text before the cap and plain text over it, when it is parsed, then the bold is kept and the remainder joins the last text segment",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given bold text before the cap and plain text over it, when it is parsed, then the bold is kept and the remainder joins the last text segment:kind=test_function",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given the module, when the cap is read, then it is 8000 characters",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given the module, when the cap is read, then it is 8000 characters:kind=test_function",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given two text segments in the capped head and the cap inside the second, when it is parsed, then the remainder joins the last text segment and the first is kept",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts:given two text segments in the capped head and the cap inside the second, when it is parsed, then the remainder joins the last text segment and the first is kept:kind=test_function",
+      "src/__tests__/unit/headless/legacy-message-links.unit.test.ts:given %s, when ChatMessage is rendered, then no link is rendered and the link text stays visible",
+      "src/__tests__/unit/headless/legacy-message-links.unit.test.ts:given %s, when ChatMessage is rendered, then no link is rendered and the link text stays visible:kind=test_function",
+      "src/__tests__/unit/headless/legacy-message-links.unit.test.ts:given %s, when ChatMessage is rendered, then the markup is exactly what it always was",
+      "src/__tests__/unit/headless/legacy-message-links.unit.test.ts:given %s, when ChatMessage is rendered, then the markup is exactly what it always was:kind=test_function",
+      "src/__tests__/unit/headless/legacy-message-links.unit.test.ts:given the link target %j, when ChatMessage and StreamChatMessage render it, then the content paragraphs are identical",
+      "src/__tests__/unit/headless/legacy-message-links.unit.test.ts:given the link target %j, when ChatMessage and StreamChatMessage render it, then the content paragraphs are identical:kind=test_function",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given %s, when it is rendered, then there is no link with an href and the text stays visible",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given %s, when it is rendered, then there is no link with an href and the text stays visible:kind=test_function",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given a 64000 character flood of open brackets, when it is rendered, then no parse call is longer than 8000 characters and the whole flood is visible as plain text",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given a 64000 character flood of open brackets, when it is rendered, then no parse call is longer than 8000 characters and the whole flood is visible as plain text:kind=test_function",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given a link and bold text after the cap, when it is rendered, then they stay visible as the raw characters and are not elements",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given a link and bold text after the cap, when it is rendered, then they stay visible as the raw characters and are not elements:kind=test_function",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given a link that ends exactly at the 8000th character, when it is rendered, then it is a link",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given a link that ends exactly at the 8000th character, when it is rendered, then it is a link:kind=test_function",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given a link that ends one character past the cap, when it is rendered, then it stays plain text and every character is visible",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given a link that ends one character past the cap, when it is rendered, then it stays plain text and every character is visible:kind=test_function",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given a normal answer under the cap, when it is rendered, then the whole text is parsed and links and bold are elements",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given a normal answer under the cap, when it is rendered, then the whole text is parsed and links and bold are elements:kind=test_function",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given an https link and a site path, when it is rendered, then both are links with exactly those hrefs",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given an https link and a site path, when it is rendered, then both are links with exactly those hrefs:kind=test_function",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given bold text that ends exactly at the cap, when it is rendered, then it is bold",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given bold text that ends exactly at the cap, when it is rendered, then it is bold:kind=test_function",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given bold text that ends one character past the cap, when it is rendered, then it stays plain text",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts:given bold text that ends one character past the cap, when it is rendered, then it stays plain text:kind=test_function",
+      "src/lib/utils/bounded-markdown.ts:attribute:MAX_PARSE_CHARS",
+      "src/lib/utils/bounded-markdown.ts:attribute:MAX_PARSE_CHARS:kind=attribute",
+      "src/lib/utils/bounded-markdown.ts:attribute:MAX_PARSE_CHARS:type=number",
+      "src/lib/utils/bounded-markdown.ts:function:parseMarkdownBounded",
+      "src/lib/utils/bounded-markdown.ts:function:parseMarkdownBounded:arg=limit:type=number:default=MAX_PARSE_CHARS",
+      "src/lib/utils/bounded-markdown.ts:function:parseMarkdownBounded:arg=text:type=string:default=None",
+      "src/lib/utils/bounded-markdown.ts:function:parseMarkdownBounded:kind=function",
+      "src/lib/utils/bounded-markdown.ts:function:parseMarkdownBounded:returns=ContentSegment[]"
+    ],
+    "files": {
+      "create": [
+        "src/__tests__/unit/docs/release-fixes.unit.test.ts",
+        "src/__tests__/unit/headless/bounded-markdown.unit.test.ts",
+        "src/__tests__/unit/headless/legacy-message-links.unit.test.ts",
+        "src/__tests__/unit/headless/message-bounds.dom.test.ts",
+        "src/lib/utils/bounded-markdown.ts"
+      ],
+      "edit": [],
+      "read": [
+        "manifests/docs-release.manifest.yaml",
+        "manifests/headless-ui.manifest.yaml",
+        "src/lib/core/run.ts",
+        "src/lib/providers/anthropic.ts",
+        "src/lib/retrieval/faq.ts",
+        "src/lib/utils/markdown.ts",
+        "src/lib/utils/safe-url.ts"
+      ],
+      "scope": [
+        ".github/workflows/ci.yml",
+        "CHANGELOG.md",
+        "README.md",
+        "dist/components/ChatMessage.svelte",
+        "dist/components/StreamChatMessage.svelte",
+        "dist/utils/bounded-markdown.d.ts",
+        "dist/utils/bounded-markdown.js",
+        "docs/plans/v1-rag/decisions-log.md",
+        "manifests/drafts/v1-rag.epic.yaml",
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/lib/components/ChatMessage.svelte",
+        "src/lib/components/StreamChatMessage.svelte"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "src/lib/utils/bounded-markdown.ts",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "MAX_PARSE_CHARS",
+              "type": "number"
+            },
+            {
+              "kind": "function",
+              "name": "parseMarkdownBounded",
+              "args": [
+                {
+                  "name": "text",
+                  "type": "string"
+                },
+                {
+                  "name": "limit",
+                  "type": "number",
+                  "default": "MAX_PARSE_CHARS"
+                }
+              ],
+              "returns": "ContentSegment[]"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/headless/bounded-markdown.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the module, when the cap is read, then it is 8000 characters"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an empty string, when it is parsed, then there are no segments"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a message of exactly the cap that ends in a link, when it is parsed, then parseMarkdown gets the whole text once and the link survives"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a link that ends one character past the cap, when it is parsed, then only the first 8000 characters are parsed and the whole message stays one plain text segment"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a link that ends exactly at the cap and one more character, when it is parsed, then the link survives and the remainder is its own text segment"
+            },
+            {
+              "kind": "test_function",
+              "name": "given bold text before the cap and plain text over it, when it is parsed, then the bold is kept and the remainder joins the last text segment"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two text segments in the capped head and the cap inside the second, when it is parsed, then the remainder joins the last text segment and the first is kept"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a surrogate pair that straddles the cap, when it is parsed, then the characters are joined again in one text segment"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a 64000 character flood of open brackets, when it is parsed, then parseMarkdown is called once with at most the cap and every character is kept"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an explicit limit, when a text is parsed, then that limit is the boundary"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a normal answer under the cap, when it is parsed, then the result is exactly what parseMarkdown returns for the whole text"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/headless/legacy-message-links.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given %s, when ChatMessage is rendered, then the markup is exactly what it always was"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s, when ChatMessage is rendered, then no link is rendered and the link text stays visible"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the link target %j, when ChatMessage and StreamChatMessage render it, then the content paragraphs are identical"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/headless/message-bounds.dom.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given a 64000 character flood of open brackets, when it is rendered, then no parse call is longer than 8000 characters and the whole flood is visible as plain text"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a normal answer under the cap, when it is rendered, then the whole text is parsed and links and bold are elements"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a link that ends exactly at the 8000th character, when it is rendered, then it is a link"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a link that ends one character past the cap, when it is rendered, then it stays plain text and every character is visible"
+            },
+            {
+              "kind": "test_function",
+              "name": "given bold text that ends exactly at the cap, when it is rendered, then it is bold"
+            },
+            {
+              "kind": "test_function",
+              "name": "given bold text that ends one character past the cap, when it is rendered, then it stays plain text"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a link and bold text after the cap, when it is rendered, then they stay visible as the raw characters and are not elements"
+            },
+            {
+              "kind": "test_function",
+              "name": "given %s, when it is rendered, then there is no link with an href and the text stays visible"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an https link and a site path, when it is rendered, then both are links with exactly those hrefs"
+            }
+          ]
+        },
+        {
+          "path": "src/__tests__/unit/docs/release-fixes.unit.test.ts",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "given the changelog, when the 1.0.0 notes are read, then they state the link filter, the space case and the 8000 character parse cap"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the built files, when their bare imports are read, then every package is a declared dependency or peer"
+            },
+            {
+              "kind": "test_function",
+              "name": "given package.json, when the peers are read, then SvelteKit is an optional peer at ^2.0.0 next to the other optional peers"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the README install section and the changelog, when they are read, then both name the optional SvelteKit peer and what needs it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the steps, when they are read in order, then the dist drift checks follow the package step and come before the retrieval eval"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the README development section, when it is read, then it names the dist check"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a loader that fails or returns no client class, when the provider generates, then it fails with SDK_MISSING"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the README providers section, when it is read, then it explains SDK_MISSING in bundled builds and Workers and the client and loadSdk options"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the two SQL files, when they are read, then only the secure file pins search_path and enables row level security"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the README, when the paragraph about the legacy migration is read, then it marks it deprecated, says why and points at the secure file"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the known limits, when they are read, then every release note is there"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a stream that the consumer abandons before done, when the pipeline is stopped, then the limiter counted the request and the budget was not charged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a finished stream, when the pipeline completes, then the budget is charged once"
+            },
+            {
+              "kind": "test_function",
+              "name": "given the same question twice through the answer cache, when the budget is read, then the cache hit is charged as one request with no tokens"
+            },
+            {
+              "kind": "test_function",
+              "name": "given no user id and no client address, when a limiter runs, then it gets the shared anonymous key and a client address changes it"
+            },
+            {
+              "kind": "test_function",
+              "name": "given two FAQ questions that differ by one word, when the default matcher runs, then the near-opposite scores exactly the threshold and answers"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a user turn in the history with fake document markup, when the grounded prompt is built, then the turn reaches the provider unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "given an injection phrase in full-width letters, when it is checked, then it is not detected while the plain phrase is"
+            },
+            {
+              "kind": "test_function",
+              "name": "given a session ttl that is not a positive finite number, when a request needs a new session, then it fails with CHAT_UNAVAILABLE"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "src/lib/utils/markdown.ts",
+        "src/lib/utils/safe-url.ts",
+        "src/lib/providers/anthropic.ts",
+        "src/lib/core/run.ts",
+        "src/lib/retrieval/faq.ts",
+        "manifests/headless-ui.manifest.yaml",
+        "manifests/docs-release.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "src/lib/components/ChatMessage.svelte",
+          "reason": "Legacy message component: link rendering goes through safeHref (render an anchor only when safeHref returns a value, use that value as the href) and the parsed text is bounded by parseMarkdownBounded; markup for safe links is unchanged and pinned by legacy-components.unit.test.ts and legacy-message-links.unit.test.ts."
+        },
+        {
+          "path": "src/lib/components/StreamChatMessage.svelte",
+          "reason": "Headless message component: the parsed text is bounded by parseMarkdownBounded; link handling already uses safeHref; covered by components.unit.test.ts and message-bounds.dom.test.ts."
+        },
+        {
+          "path": "package.json",
+          "reason": "Adds @sveltejs/kit ^2.0.0 as an optional peer (peerDependencies and peerDependenciesMeta) because dist/server/handler.js imports json from it; pinned by release-fixes.unit.test.ts."
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "reason": "Regenerated with pnpm install --lockfile-only; at the start sha the lockfile already fails pnpm install --frozen-lockfile because the optional @anthropic-ai/sdk peer was never recorded (CI step 5 would fail)."
+        },
+        {
+          "path": "README.md",
+          "reason": "Install peers text, anthropic SDK note, Known limits notes, legacy migration deprecation and the CI dist check sentence; pinned by release-fixes.unit.test.ts and the unchanged docs-honesty tests."
+        },
+        {
+          "path": "CHANGELOG.md",
+          "reason": "Notes the legacy link filter, the parse cap, the optional SvelteKit peer and the dist drift check in the 1.0.0 section (the release is not tagged yet); keeps the docs-honesty heading rules."
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "reason": "Two steps after pnpm package: git diff --exit-code -- dist and a porcelain status check for untracked dist files; pinned by release-fixes.unit.test.ts, and evals-package and maid-bootstrap tests read the same step list (order only)."
+        },
+        {
+          "path": "dist/components/ChatMessage.svelte",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/components/StreamChatMessage.svelte",
+          "reason": "Regenerated by pnpm package; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/utils/bounded-markdown.js",
+          "reason": "New file from pnpm package for the new util; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "dist/utils/bounded-markdown.d.ts",
+          "reason": "New file from pnpm package for the new util; committed because GitHub installs use committed dist."
+        },
+        {
+          "path": "docs/plans/v1-rag/decisions-log.md",
+          "reason": "Logs the V0b decisions at closeout (rows from 133)."
+        },
+        {
+          "path": "manifests/drafts/v1-rag.epic.yaml",
+          "reason": "V0b tracker line at closeout."
+        }
+      ]
+    },
+    "test_files": [
+      "src/__tests__/unit/characterization/exports.unit.test.ts",
+      "src/__tests__/unit/config/maid-bootstrap.unit.test.ts",
+      "src/__tests__/unit/docs/docs-honesty.unit.test.ts",
+      "src/__tests__/unit/docs/examples-compile.unit.test.ts",
+      "src/__tests__/unit/docs/release-fixes.unit.test.ts",
+      "src/__tests__/unit/evals/evals-package.unit.test.ts",
+      "src/__tests__/unit/headless/bounded-markdown.unit.test.ts",
+      "src/__tests__/unit/headless/components.unit.test.ts",
+      "src/__tests__/unit/headless/legacy-components.unit.test.ts",
+      "src/__tests__/unit/headless/legacy-message-links.unit.test.ts",
+      "src/__tests__/unit/headless/legacy-widget.dom.test.ts",
+      "src/__tests__/unit/headless/lint-and-format.unit.test.ts",
+      "src/__tests__/unit/headless/message-bounds.dom.test.ts",
+      "src/__tests__/unit/headless/widget.dom.test.ts"
+    ],
+    "validate_commands": [
+      "npx vitest run src/__tests__/unit/headless/bounded-markdown.unit.test.ts src/__tests__/unit/headless/legacy-message-links.unit.test.ts src/__tests__/unit/headless/message-bounds.dom.test.ts src/__tests__/unit/docs/release-fixes.unit.test.ts src/__tests__/unit/headless/legacy-components.unit.test.ts src/__tests__/unit/headless/components.unit.test.ts src/__tests__/unit/headless/legacy-widget.dom.test.ts src/__tests__/unit/headless/widget.dom.test.ts src/__tests__/unit/headless/lint-and-format.unit.test.ts src/__tests__/unit/docs/docs-honesty.unit.test.ts src/__tests__/unit/docs/examples-compile.unit.test.ts src/__tests__/unit/evals/evals-package.unit.test.ts src/__tests__/unit/config/maid-bootstrap.unit.test.ts src/__tests__/unit/characterization/exports.unit.test.ts",
+      "pnpm lint",
+      "pnpm install --frozen-lockfile --offline",
+      "./scripts/maid validate manifests/drafts/v1-rag.epic.yaml --mode schema --quiet"
+    ],
+    "acceptance_commands": [
+      "npx vitest run src/__tests__/unit/headless/bounded-markdown.unit.test.ts src/__tests__/unit/headless/legacy-message-links.unit.test.ts src/__tests__/unit/headless/message-bounds.dom.test.ts src/__tests__/unit/docs/release-fixes.unit.test.ts"
+    ]
+  }
+}

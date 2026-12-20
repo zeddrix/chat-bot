@@ -87,6 +87,7 @@
 	"peerDependencies": {
 		"@anthropic-ai/sdk": "*",
 		"@supabase/supabase-js": "^2.0.0",
+		"@sveltejs/kit": "^2.0.0",
 		"svelte": "^4.0.0 || ^5.0.0"
 	},
 	"peerDependenciesMeta": {
@@ -94,6 +95,9 @@
 			"optional": true
 		},
 		"@supabase/supabase-js": {
+			"optional": true
+		},
+		"@sveltejs/kit": {
 			"optional": true
 		}
 	},

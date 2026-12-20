@@ -18,7 +18,7 @@ pnpm add github:zeddrix/chat-bot#v1.0.0
 
 The package name is `@zeddrix/chat-bot`; import it by that name. The tag is the version: pin `#v1.0.0` (or a later tag) and upgrade by changing the tag. The `dist/` folder is committed, so a Git install needs no build step.
 
-Peer dependencies: `svelte` `^4.0.0 || ^5.0.0` (the components use Svelte 4 syntax and no runes), `@supabase/supabase-js` `^2.0.0` (optional, only for the legacy rate limiter and to create the client the Supabase limiter calls; the limiter itself takes any object with an `rpc` method) and `@anthropic-ai/sdk` (optional, only for the `anthropic()` provider; loaded on first use). The library needs the standard Web Crypto API and `fetch`, so it runs on the current Node LTS release (CI runs on it) and on Cloudflare Workers.
+Peer dependencies: `svelte` `^4.0.0 || ^5.0.0` (the components use Svelte 4 syntax and no runes), `@supabase/supabase-js` `^2.0.0` (optional, only for the legacy rate limiter and to create the client the Supabase limiter calls; the limiter itself takes any object with an `rpc` method), `@sveltejs/kit` `^2.0.0` (optional; the legacy `createChatHandler` imports `json` from it at runtime and the SvelteKit adapter types name its `RequestHandler`, and every SvelteKit app has it) and `@anthropic-ai/sdk` (optional, only for the `anthropic()` provider; loaded on first use). The library needs the standard Web Crypto API and `fetch`, so it runs on the current Node LTS release (CI runs on it) and on Cloudflare Workers.
 
 ## Entries
 
@@ -181,6 +181,8 @@ This stops forged assistant turns and edited history. It does not hide anything 
 
 `openAICompatible` and `anthropic` return a `ChatProvider` with `generate` and an optional `stream`. `chainProviders` tries them in order and falls through on any failure except a bad request, a refusal or an abort (a refused question is never shopped to another provider). A skipped provider (busy, unreachable, slow or invalid health reading) throws a `SKIPPED` error that the chain treats as a fall-through. After the first streamed event nothing restarts: a stream that fails midway ends in an error, never in a second answer. Every provider failure is a `ProviderError` with a code and a content-free category; events report attempts, headroom and cooldowns without any message text.
 
+`anthropic()` loads `@anthropic-ai/sdk` on first use with a dynamic `import()` whose specifier is not a string literal, so a bundler cannot see it. In a bundled build or on Cloudflare Workers that import usually fails and the provider reports `SDK_MISSING`. Pass the `client` option (an already created SDK client, used as it is) or the `loadSdk` option (an async function that returns the SDK module, for example `() => import('@anthropic-ai/sdk')` written in your own code, which your bundler can follow). A loader that throws or returns a module without a client class also reports `SDK_MISSING`.
+
 ### Retrieval, answer cache and FAQ short-circuit
 
 `markdownFilesSource`, `markdownSource` and `memorySource` load documents (pass a map of path to markdown, for example from `import.meta.glob(..., { as: 'raw' })`), `chunkMarkdown` splits them along headings, and `createBm25Retriever` or `createKnowledgeRetriever` ranks the chunks with synonyms, stopwords and field boosts. When nothing matches, the retriever returns an empty list; what to show then is your policy. `createRetrieveHook` turns a retriever into the pipeline's `retrieve` hook and fits the hits into a character budget.
@@ -322,6 +324,14 @@ The answer eval (`scripts/eval-answers.mjs`, `runAnswerEval`) calls a real model
 - Prompt-level controls reduce prompt injection; they cannot remove it. The grounded prompt, the escaping and the filter are layers, not a proof.
 - The filter's non-goals are listed under "Output filter and hold-back". The 512 code point hold-back is a heuristic unless you use `createGroundedStreamHoldBack`.
 - The memory limiter is per process; the signed history proves authenticity and order, not completeness.
+- Spend: `budget.consume` runs only after a generation finished successfully, so a request that is aborted or fails before that (including a stream the client abandons before `done`) does not charge the budget; the limiters have already counted the request. An answer from the answer cache or the FAQ short-circuit counts as one request with no token counts.
+- There is no overall request deadline beyond the abort signal you pass. A provider tries up to keys x models attempts, each with its own timeout (12 seconds by default for `openAICompatible`), and a tool loop adds up to three steps with their tool timeouts. Pass a request signal with your own deadline.
+- The limiter key is the user id, else the client address, else the shared key `anonymous`. When your adapter cannot report an address (no `getClientAddress`, a prerender, some Workers setups) every such visitor shares one bucket: supply `getContext` with a `clientId`.
+- Question matching is loose on purpose. The FAQ short-circuit and the answer cache key normalise case, Unicode compatibility forms (NFKC) and punctuation, and the FAQ matcher accepts a Jaccard word overlap of 0.8, so near-opposite questions can match ('how do I cancel' and 'how do I not cancel' score exactly 0.8). Raise `threshold` or leave the short-circuit off for domains where a wrong canned answer is costly.
+- History turns are not escaped in the grounded prompt: a user's own earlier turns can contain fake document markup. It only changes that user's own answer and citations.
+- `detectPromptInjection` lowercases and trims the message; it is not Unicode-normalised, so full-width or look-alike letters evade it. This is a known non-goal, not a guarantee.
+- `session.ttlMs` must be a positive finite number. Any other value makes every request that issues a new session fail with `CHAT_UNAVAILABLE`.
+- The shipped message components parse markdown only in the first 8000 characters of an answer (the default answer cap is 4000). In a longer answer, links and bold after that point are shown as raw markdown text, not as links, which keeps a flood of brackets from freezing the page. The legacy `ChatMessage` renders links through `safeHref` like `StreamChatMessage`, so a link with a space in its address, a `//host` link and a `/\host` link appear as plain text.
 - The new pipeline does not log or store message content and does not host anything, send email, push or payments. The legacy handler (`createChatHandler`) writes provider and rate-limit errors, including provider response bodies, to the console.
 
 Report a vulnerability as described in [SECURITY.md](SECURITY.md).
@@ -349,13 +359,13 @@ Existing apps using `createChatHandler`, `ChatWidget`, `createChatStore` and `pa
 3. Add `retrieve` and `createGroundedGenerate` to answer from your documents, then `resolveSources`.
 4. Switch the widget to `StreamChatWidget` from `@zeddrix/chat-bot/stream`.
 
-The legacy limiter uses `migrations/rate_limits.sql`; the new limiters use `migrations/002_rate_limits_secure.sql`. Both can exist side by side. The legacy `createSupabaseRateLimiter` still fails open and its SQL functions are unchanged.
+The legacy limiter uses `migrations/rate_limits.sql`, which is deprecated and kept only for compatibility; its SQL is unchanged. Its `SECURITY DEFINER` functions have no `set search_path`, the table has no row level security and no revokes, and on a default Supabase project the functions are callable by `anon`. Use `migrations/002_rate_limits_secure.sql` for new installs and move existing apps to it. Both files can exist side by side. The legacy `createSupabaseRateLimiter` still fails open.
 
 The demo route in this repository (`src/routes/api/demo-chat`) hard-codes a signing secret and a human proof. It is a demo for development only and is not part of the package.
 
 ## Development and CI
 
-In this repository `pnpm test` runs the unit tests and a Postgres integration test for the Supabase limiter. That test starts a throwaway `postgres:17` Docker container (set `CHAT_BOT_PG_IMAGE` to use another image) with no network; locally it is skipped when Docker is not available. CI sets `CHAT_BOT_REQUIRE_POSTGRES=1`, so there a missing Docker fails the run instead of skipping, and anonymous Docker Hub pull limits can fail a CI run. CI also runs `pnpm lint`, `pnpm check`, `pnpm package` and `pnpm eval:retrieval`.
+In this repository `pnpm test` runs the unit tests and a Postgres integration test for the Supabase limiter. That test starts a throwaway `postgres:17` Docker container (set `CHAT_BOT_PG_IMAGE` to use another image) with no network; locally it is skipped when Docker is not available. CI sets `CHAT_BOT_REQUIRE_POSTGRES=1`, so there a missing Docker fails the run instead of skipping, and anonymous Docker Hub pull limits can fail a CI run. CI also runs `pnpm lint`, `pnpm check`, `pnpm package` and `pnpm eval:retrieval`; after `pnpm package` it fails when the committed `dist/` differs from the build or holds untracked files.
 
 ## Examples
 
