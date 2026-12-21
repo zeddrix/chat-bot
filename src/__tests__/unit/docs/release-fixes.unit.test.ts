@@ -21,7 +21,7 @@ import { readDoc, sectionOf } from './docs-harness.js';
 vi.setConfig({ testTimeout: 60_000 });
 
 const ROOT = new URL('../../../../', import.meta.url);
-const README = readDoc('README.md');
+const README = `${readDoc('README.md')}\n${readDoc('TECHNICAL.md')}`;
 const CHANGELOG = readDoc('CHANGELOG.md');
 
 interface PackageShape {
@@ -85,7 +85,7 @@ describe('declared peer dependencies', () => {
 	});
 
 	it('given the README install section and the changelog, when they are read, then both name the optional SvelteKit peer and what needs it', () => {
-		const install = sectionOf(README, '## Install');
+		const install = sectionOf(README, '### Install');
 
 		expect(install).toContain('`@sveltejs/kit` `^2.0.0` (optional');
 		expect(install).toContain('createChatHandler');
@@ -123,7 +123,7 @@ describe('the CI workflow', () => {
 	});
 
 	it('given the README development section, when it is read, then it names the dist check', () => {
-		expect(sectionOf(README, '## Development and CI')).toContain('committed `dist/`');
+		expect(sectionOf(README, '### Development and CI')).toContain('committed `dist/`');
 	});
 });
 

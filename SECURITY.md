@@ -20,7 +20,7 @@ The library sits between an untrusted browser and a paid model provider. It defe
 - **Prompt injection and leaks.** Known injection phrasings are flagged, documents, questions and tool results are escaped and delimited and treated as data, and an output filter removes leaked rules, delimiter tags and unknown citations.
 - **Information leaks through errors.** Error messages, events and streaming error frames are content-free (codes, categories, counts). A `ProviderError` may hold the underlying SDK error as `.cause` for your own server logs: never forward it to clients and never log it together with message content. The legacy handler also writes provider errors to the console.
 
-It does not defend against a determined prompt-injection attacker beyond these layers, a client that replays an older valid prefix of its own history, or a compromised server or provider account. The filter's non-goals and the hold-back heuristic are described in the README.
+It does not defend against a determined prompt-injection attacker beyond these layers, a client that replays an older valid prefix of its own history, or a compromised server or provider account. The filter's non-goals and the hold-back heuristic are described in [TECHNICAL.md](TECHNICAL.md).
 
 ## Responsibilities of the application
 

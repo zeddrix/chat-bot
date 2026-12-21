@@ -9,7 +9,7 @@ Apps install the package from the tag (`pnpm add github:zeddrix/chat-bot#v1.0.0`
 1. The release branch holds the final commit, the working tree is clean and the full verification of the branch is green: `pnpm install --frozen-lockfile`, `pnpm quality`, `pnpm test` (it needs Docker for the Postgres integration test, see the README section "Development and CI"), `pnpm package` and `pnpm eval:retrieval`.
 2. `package.json` says `1.0.0` and the top entry of `CHANGELOG.md` is `[1.0.0]`. If the tag day is not the date in that entry, change the date and commit it.
 3. `pnpm package` leaves `dist/` unchanged: `git diff --exit-code -- dist` prints nothing.
-4. The package contents are the intended ones: `npm pack --dry-run --json` lists `dist`, `migrations`, `evals/retrieval-thresholds.json`, `scripts/eval-retrieval.mjs`, `scripts/eval-answers.mjs`, `README.md`, `CHANGELOG.md`, `SECURITY.md`, `LICENSE` and `package.json`, and nothing from `src`, `manifests`, `.maid`, `docs`, `examples` or the tests.
+4. The package contents are the intended ones: `npm pack --dry-run --json` lists `dist`, `migrations`, `evals/retrieval-thresholds.json`, `scripts/eval-retrieval.mjs`, `scripts/eval-answers.mjs`, `README.md`, `TECHNICAL.md`, `CHANGELOG.md`, `SECURITY.md`, `LICENSE` and `package.json`, and nothing from `src`, `manifests`, `.maid`, `docs`, `examples` or the tests.
 
 ## Steps
 
@@ -30,7 +30,7 @@ If the fast-forward merge is refused, `main` moved: stop and rebase or merge the
 1. In a scratch SvelteKit project run `pnpm add github:zeddrix/chat-bot#v1.0.0` and import one name from each entry in the README.
 2. Create the GitHub release for `v1.0.0` and paste the `[1.0.0]` section of the changelog.
 3. In the repository settings enable private vulnerability reporting, because `SECURITY.md` points reporters to it.
-4. Apps change their dependency to the tag and follow the "Upgrading and the legacy API" section of the README.
+4. Apps change their dependency to the tag and follow the "Upgrading and the legacy API" section of TECHNICAL.md.
 
 ## Decisions to confirm before the tag
 

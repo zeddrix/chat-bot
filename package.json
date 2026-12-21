@@ -58,6 +58,7 @@
 		"scripts/eval-retrieval.mjs",
 		"scripts/eval-answers.mjs",
 		"README.md",
+		"TECHNICAL.md",
 		"CHANGELOG.md",
 		"SECURITY.md",
 		"LICENSE"

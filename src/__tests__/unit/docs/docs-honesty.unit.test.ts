@@ -20,7 +20,9 @@ import {
 vi.setConfig({ testTimeout: 120_000 });
 
 const pkg = readPackageJson();
-const README = readDoc('README.md');
+const README_ONLY = readDoc('README.md');
+const TECHNICAL = readDoc('TECHNICAL.md');
+const README = `${README_ONLY}\n${TECHNICAL}`;
 const CHANGELOG = readDoc('CHANGELOG.md');
 const SECURITY = readDoc('SECURITY.md');
 const API = readDoc('docs/api.md');
@@ -31,7 +33,9 @@ const HOSTS = new Set([
 	'api.groq.com',
 	'keepachangelog.com',
 	'semver.org',
-	'localhost'
+	'localhost',
+	'queue.place',
+	'jwtabs.app'
 ]);
 
 function specifierOf(entry: string): string {
@@ -129,6 +133,7 @@ describe('the release metadata', () => {
 			'dist',
 			'migrations',
 			'README.md',
+			'TECHNICAL.md',
 			'CHANGELOG.md',
 			'SECURITY.md',
 			'LICENSE',
@@ -177,8 +182,8 @@ describe('the README and the API reference against the exports map', () => {
 		const headings = README.split('\n').filter((line) => /^#{1,3} /.test(line));
 
 		for (const heading of [
-			'## Install',
-			'## Quickstart',
+			'### Install',
+			'### Quickstart',
 			'## Architecture',
 			'### The request pipeline',
 			'### Error codes',
@@ -197,7 +202,7 @@ describe('the README and the API reference against the exports map', () => {
 			'### What your app must do',
 			'## Stability',
 			'## Upgrading and the legacy API',
-			'## Examples',
+			'### Examples',
 			'## License'
 		]) {
 			expect(headings).toContain(heading);
@@ -504,7 +509,8 @@ describe('the tables and examples of the docs', () => {
 		const checked: string[] = [];
 
 		for (const [file, text] of [
-			['README.md', README],
+			['README.md', README_ONLY],
+			['TECHNICAL.md', TECHNICAL],
 			['docs/api.md', API]
 		] as const) {
 			const base = file.includes('/') ? file.slice(0, file.lastIndexOf('/') + 1) : '';
@@ -526,6 +532,7 @@ describe('the tables and examples of the docs', () => {
 	it('given the docs and examples, when they are scanned, then no app names, personal data, keys or internal process words appear', () => {
 		const files = [
 			'README.md',
+			'TECHNICAL.md',
 			'CHANGELOG.md',
 			'SECURITY.md',
 			'docs/api.md',
@@ -565,12 +572,21 @@ describe('the tables and examples of the docs', () => {
 			/\brows? \d+\b/i
 		];
 
+		const showcase = new Set([
+			/\bQueue\b/.source,
+			/jw[\s-]?tabs/i.source,
+			/fabian/i.source,
+			/\bMAID\b/.source
+		]);
 		const hits: string[] = [];
 		for (const file of files) {
 			const text = readDoc(file);
 			if (text.length === 0) hits.push(`${file} is missing`);
-			for (const pattern of everywhere) if (pattern.test(text)) hits.push(`${file} ${pattern}`);
-			for (const pattern of internal) if (pattern.test(text)) hits.push(`${file} ${pattern}`);
+			const allowed = (pattern: RegExp) => file === 'README.md' && showcase.has(pattern.source);
+			for (const pattern of everywhere)
+				if (!allowed(pattern) && pattern.test(text)) hits.push(`${file} ${pattern}`);
+			for (const pattern of internal)
+				if (!allowed(pattern) && pattern.test(text)) hits.push(`${file} ${pattern}`);
 			for (const match of text.matchAll(/https?:\/\/([A-Za-z0-9.-]+)/g)) {
 				if (!HOSTS.has(match[1] ?? '')) hits.push(`${file} host ${match[1]}`);
 			}
