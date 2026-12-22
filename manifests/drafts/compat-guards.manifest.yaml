@@ -1,0 +1,77 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'Characterization tests pin every chat-bot default that Queue and JW Tabs rely on, using only invented fixtures, so any later child that changes a default fails before review'
+type: refactor
+metadata:
+  epic: manifests/drafts/v1-1.epic.yaml
+  child: C0
+  model: sonnet
+  release:
+    none: 'tests only; no production or dist change'
+description: |
+  INVENTORY DRAFT. Child C0 of manifests/drafts/v1-1.epic.yaml (decision D4). Start: epic/v1-1 at 51a05e8.
+  EVIDENCE (2026-12-23): Queue pins BM25 scores and ranked order (177 cases), k1/b, default boosts, buildSystemPrompt
+  sha256, the cache key format, normalizeQuestion, validateClientHistory, createSseParser, safeHref, the SSE frames and
+  the entry points plus 8 legacy dist files; JW Tabs pins the grounded prompt wire text, citation stripping and empty
+  retrieval. chat-bot's own tests cover behaviour but not every byte (e.g. no default grounded system prompt hash).
+  LOCKED DESIGN
+  - One new test file src/__tests__/unit/characterization/compat-guards.unit.test.ts with invented fixtures only
+    (a 12-document fictional corpus inline in the test, invented questions). No Queue or JW Tabs text, prompts or hashes.
+  - Pins: DEFAULT_BM25_K1 1.2 and DEFAULT_BM25_B 0.75; default field boosts by comparing scores with explicit
+    {title 2, headings 2, body 1}; the exact ranked ids and scores (rounded to 1e-9) for 15 invented queries including
+    ties (tie order) and a zero-score query returning []; the sha256 of buildSystemPrompt for a fixed invented config;
+    the sha256 of buildGroundedSystemPrompt with default options and with tools on; the grounded user content for zero
+    documents ('<documents>\n</documents>') and for two documents; buildAnswerCacheKey output for a fixed input;
+    normalizeQuestion on 10 inputs; validateClientHistory limits (10 turns, code-point cut); createSseParser frames;
+    safeHref table; the SSE frame names meta, delta, sources, done, error from the SvelteKit adapter; package.json
+    exports keys and the existence of dist/index.js, dist/server.js and the legacy dist files they re-export.
+  - Characterization of shipped behaviour: the tests pass on the current tree by design (red run not applicable;
+    recorded as test_only_green per decisions log row 11 practice, with mutation checks: flipping k1 to 1.3 and a
+    boost to 3 must turn the relevant tests red).
+  PLANNED TESTS: see the test_function artifacts.
+  DOCS: none.
+temptations:
+  - risk: Copy Queue's ranking snapshot or JW Tabs' prompt hash into the repo to be extra sure.
+    instead: Invented fixtures only; consumer tests run in throwaway worktrees at R1 and V1.
+  - risk: Snapshot whole objects with toMatchSnapshot so future changes just update the snapshot.
+    instead: Inline literal expectations and hashes; a change must edit this file under plan revise.
+  - risk: Skip the mutation checks because the tests are green.
+    instead: Record the two mutation runs (k1 and a boost) in the lock evidence.
+files:
+  create:
+    - path: src/__tests__/unit/characterization/compat-guards.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given the retrieval entry, when the BM25 defaults are read, then k1 is 1.2, b is 0.75 and default scores equal explicit boosts title 2 headings 2 body 1'
+        - kind: test_function
+          name: 'given the invented corpus, when 15 fixed queries run, then the ranked ids and scores equal the pinned list including tie order'
+        - kind: test_function
+          name: 'given a query with no matching token, when retrieved, then the result is an empty list'
+        - kind: test_function
+          name: 'given a fixed config, when buildSystemPrompt runs, then its sha256 equals the pinned hash'
+        - kind: test_function
+          name: 'given default grounding options with and without tools, when the system prompt is built, then each sha256 equals the pinned hash'
+        - kind: test_function
+          name: 'given zero and two documents, when the grounded user content is built, then it equals the pinned text exactly'
+        - kind: test_function
+          name: 'given fixed inputs, when the answer cache key and normalizeQuestion run, then the outputs equal the pinned strings'
+        - kind: test_function
+          name: 'given eleven turns and an over-long turn, when validateClientHistory runs, then ten turns remain and the cut counts code points'
+        - kind: test_function
+          name: 'given SSE text and link tables, when createSseParser and safeHref run, then the frames and verdicts equal the pinned tables'
+        - kind: test_function
+          name: 'given the SvelteKit adapter streaming a reply, when frames are collected, then only meta, delta, sources, done and error names appear in the pinned order'
+        - kind: test_function
+          name: 'given package.json and dist, when the exports are listed, then the entry keys and the legacy dist files are unchanged'
+  read:
+    - src/__tests__/unit/characterization/exports.unit.test.ts
+    - src/__tests__/unit/characterization/prompt-builder.unit.test.ts
+    - manifests/drafts/v1-1.epic.yaml
+validate:
+  - [npx, vitest, run, src/__tests__/unit/characterization/compat-guards.unit.test.ts]
+  - [git, diff, --exit-code, 51a05e8, --, src/lib, dist]
+created: '2026-12-23T00:00:00Z'

@@ -1,0 +1,144 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: '@zeddrix/chat-bot ships v1.0.1 (default-behaviour provider fixes Queue recorded) and v1.1.0 (optional metadata-aware retrieval, a frontmatter source, a serialized BM25 index, pinned documents, grounding extensions, caller-fixture evals, a testing entry and a key-cooldown option) without changing any default behaviour that Queue or JW Tabs pin'
+type: feature
+metadata:
+  status_date: '2026-12-23'
+  status: planning
+  session_branch: epic/v1-1
+  session_worktree: /Users/zeddrix/Documents/chat-bot-worktrees/v1-1
+  base: origin/main 51a05e8 (v1.0.0 61fe6d8 plus the owner's README showcase commit)
+  baseline: maid-baseline-2026-12
+  restrictions: 'Owner approved planning 2026-12-23 (Iaso RAG planning session). No push to main, no tag and no publish without separate owner approval; no paid eval runs. Nothing merges to main or gets tagged until the SEQUENCING gate below is met.'
+description: |
+  ORIGIN
+  - 2026-12-23: the owner asked to extend chat-bot so a medical app (Iaso: about 625 markdown files, about 12 MB, YAML
+    frontmatter with review_status, regions, specialties, severity_floor, prescription_required, Tagalog keyword lists)
+    can use it, while Queue and JW Tabs keep working exactly as now. Surveys of Queue (dev 6bd703b0e and the adoption
+    worktree queue-chat-bot-adoption, epic/chat-bot-v1-adoption 36036c95e) and JW Tabs (dev 7ac26649) were done the same
+    day; the queue-chatbot-adoption session confirmed the constraints below by message.
+
+  EVIDENCE (2026-12-23)
+  - Provider defects recorded by Queue's Q1e plan (queue-chat-bot-adoption manifests/drafts/chat-bot-v1-adoption.epic.yaml
+    OWNER MANUAL STEPS): a 5xx, network error or timeout moves to the next model, not the next key
+    (src/lib/providers/openai-compatible.ts:358, :425, :550); a key with no rate-limit headers counts as unlimited
+    (src/lib/providers/keyring.ts:276-287 returns POSITIVE_INFINITY); a 400/413/422 is fatal and never cools the key
+    (openai-compatible.ts:350-354); onEvent attempt events carry no failure category although ProviderEvent.category
+    exists (src/lib/providers/types.ts:104).
+  - Retrieval has no metadata: KnowledgeDocument, Chunk and RetrievalHit carry id, title, headings, text, url only
+    (src/lib/retrieval/types.ts:14-46); RetrieveOptions is { limit, signal } (types.ts:9-12). Queue filters by audience
+    and flags before indexing in its own code; Iaso needs verified-only dosing, region and specialty filters.
+  - No serialized index: createBm25Retriever builds in memory at startup (src/lib/retrieval/bm25.ts:202). Iaso's 12 MB
+    corpus is too large to index per Worker cold start.
+  - createRetrieveHook takes { limit, budget, minScore, query } (types.ts:213-218): no pinned documents, no per-request filter.
+  - The grounded system prompt has fixed rules (src/lib/grounding/rules.ts) and slots appDescription, toneLines,
+    languagePolicy (src/lib/grounding/system.ts:38-40); no app rules, no non-citable context block, no document labels.
+  - The retrieval eval CLI reads only the package fixtures (src/lib/evals/cli.ts:72-80, flags --thresholds --baseline
+    --json); JW Tabs runs it through vitest instead (JW Tabs decisions log row 39). RetrievalThresholds has no per-category
+    minimum (src/lib/evals/types.ts:61-66).
+  - JW Tabs regex-parses the grounded prompt in its tests (jw-tabs src/__tests__/helpers/support-chat-groq-stub.ts:78-96).
+
+  CONSUMER CONSTRAINTS (keep byte-identical in 1.x; confirmed by the queue-chatbot-adoption session 2026-12-23)
+  - Retrieval: DEFAULT_BM25_K1 1.2, DEFAULT_BM25_B 0.75, default fieldBoosts {title 2, headings 2, body 1}, score values,
+    tie order, async retrieve, the error on multi-word synonym keys, maxLimit and maxQueryChars semantics, zero-score
+    and no-match returning [] (Queue ranking-snapshot of 177 cases; JW Tabs hit@1 0.953 against a 0.95 threshold).
+  - Prompt: buildSystemPrompt output bytes (Queue pins its sha256); grounded prompt wire: <question>\n...\n</question>,
+    <documents>...</documents> (empty set exactly '<documents>\n</documents>'), the 'Tools: you may call' text and the
+    tool_result escaping (JW Tabs).
+  - Cache and input: buildAnswerCacheKey format, normalizeQuestion, validateClientHistory rules (10 turns, code points).
+  - Client: createSseParser, safeHref, parseMarkdown, sanitizeMessage, detectPromptInjection tables, createChatStore.
+  - SSE frames meta, delta, sources, done, error; the package entry points and the 8 legacy dist files Queue imports.
+  - Providers: one counted request per real HTTP attempt, none for a skipped key (Queue counts groq_api_usage rows);
+    onEvent stays content-free.
+
+  LOCKED DECISIONS (2026-12-23, source: owner via the Iaso RAG planning session)
+  - D1 Two releases from this one branch. v1.0.1 holds only default-behaviour provider bug fixes; v1.0.1 is cut at the
+    R1 commit (main fast-forwarded to it), v1.1.0 at V1. Semver: anything that adds an option or export is v1.1.0.
+  - D2 v1.0.1 scope, decided per item:
+    - P1 (5xx, network error, timeout -> next key before next model): v1.0.1. A bug fix with no new option. JW Tabs has
+      one key and one model, so its attempt sequence is identical (one attempt, then failure); Queue does not use
+      openAICompatible (it keeps its own groq-chat.server.ts).
+    - P2 (no rate-limit headers = unknown headroom, not unlimited): v1.0.1. A ranking bug fix with no new option; with
+      one key (JW Tabs) the choice is identical.
+    - P3 (content-free failure category on attempt events): v1.0.1. The optional ProviderEvent.category field already
+      exists in v1.0.0 types; filling it adds no option or export. Values are a closed enum, never text.
+    - The 400/413/422 key cooldown is a NEW OPTION (which statuses cool a key), so it is v1.1.0 child M8 with default
+      empty (v1.0.0 behaviour: fatal BAD_REQUEST).
+    - "A request with no keys is sent without Authorization" is NOT a defect: it is how a keyless local vLLM server is
+      used (README Providers). Excluded.
+  - D3 v1.1.0 is all optional: every new field, option and export defaults to v1.0.0 behaviour, and C0's guards prove
+    the defaults byte-identical on every child.
+  - D4 Guards first: C0 pins chat-bot's own defaults with its own invented fixtures before any behaviour change. No Queue
+    or JW Tabs data (corpus, cases, prompts, hashes of their prompts) is copied into this public repository.
+  - D5 Consumer compatibility is proven at each release child (R1, V1) by installing the candidate tarball into FRESH
+    throwaway worktrees of Queue dev and JW Tabs dev created only for the check (never another session's checkout) and
+    running their chat-bot-pinned tests; the worktrees are removed afterwards.
+  - D6 The frontmatter source takes the app's YAML parse function (no new runtime dependency). Keyword fields become a
+    BM25 field 'keywords' whose boost defaults to 0, so default scores are unchanged.
+  - D7 Model routing per CLAUDE.md: Opus 5.5 medium for planning, every review and the children marked opus; Sonnet 5.5
+    for the rest.
+
+  SEQUENCING (hard gate for merging to main and tagging)
+  - Queue's chat-bot-v1-adoption epic has merged into Queue dev with the #v1.0.0 pin (Queue dev 6bd703b0e still pins the
+    untagged github:zeddrix/chat-bot, which follows main; the adoption session will message when merged).
+  - The JW Tabs worktrees that pin the untagged URL have re-pinned by merging dev: design-mockups,
+    fingerstyle-submission-removal, maid-verify-cache-early, tabspage-current-small-upgrade.
+  - origin/main already holds 51a05e8 (docs only) after v1.0.0; untagged pins pick it up on their next install.
+  - The owner approves each tag (v1.0.1, v1.1.0) separately.
+
+  EXCLUSIONS
+  - Hybrid or embedding retriever and reranker: an optional future upgrade documented in Iaso's
+    docs/ops/zorin-embeddings.md (owner 2026-12-23). The Retriever interface already lets an app plug one in.
+  - MCP (C11 of v1-rag stays deferred). Any app wording, prices or medical policy.
+  - Consumer follow-ups live in their repos: a Queue child to bump the pin to #v1.0.1 (and later #v1.1.0); a JW Tabs child
+    to bump the pin; Iaso adopts v1.1.0 in its knowledge-rag-v2 epic. Queue and JW Tabs stay on Groq (owner 2026-12-23).
+
+  CHILDREN (promotion order; one line per child; all INVENTORY DRAFTS)
+  - C0 | compat-guards | model sonnet | pins k1/b, boosts, tie order, buildSystemPrompt bytes, grounded prompt default bytes, cache key, normalizeQuestion, validateClientHistory, SSE frames, entry points and legacy dist files | prerequisites: none
+  - P1 | provider-key-failover | model sonnet | 5xx, network error and timeout try the next key before the next model | prerequisites: C0
+  - P2 | provider-unknown-headroom | model sonnet | a key with no observed headroom ranks as the best known headroom, ties least recently used | prerequisites: C0
+  - P3 | provider-failure-category | model sonnet | attempt events carry a closed, content-free failure category | prerequisites: P1
+  - R1 | release-v1-0-1 | model sonnet | version 1.0.1, CHANGELOG, docs, dist, full quality, consumer compatibility check; tag on owner approval | prerequisites: C0, P1, P2, P3, SEQUENCING
+  - M1 | chunk-metadata | model opus | optional metadata on documents, chunks and hits; RetrieveOptions.filter before limit | prerequisites: R1
+  - M2 | frontmatter-source | model sonnet | markdownFrontmatterSource with an app-supplied parser; keywords field boost default 0 | prerequisites: M1
+  - M3 | bm25-index-serialize | model opus | serializeBm25Index and loadBm25Index with format and corpus version checks | prerequisites: M1, M2
+  - M4 | retrieve-hook-pin-filter | model sonnet | createRetrieveHook pin and filter options; pinned first, deduplicated, never trimmed | prerequisites: M1
+  - M5 | grounding-extensions | model opus | extraRules, a per-request non-citable context block, documentLabel | prerequisites: M1
+  - M6 | evals-caller-fixtures | model sonnet | CLI --cases, --corpus or --index; per-category minimums | prerequisites: M3
+  - M7 | testing-entry | model sonnet | @zeddrix/chat-bot/testing fake OpenAI-compatible fetch that parses the grounded prompt | prerequisites: M5
+  - M8 | provider-key-cooldown-statuses | model sonnet | keyCooldownStatuses option, default empty | prerequisites: R1
+  - V1 | release-v1-1-0 | model sonnet | version 1.1.0, docs, dist, full quality, consumer compatibility check; tag on owner approval | prerequisites: M1-M8
+
+  TRACKER (2026-12-23)
+  - All 14 children: inventory draft, not promoted. Next: harden C0 (write and run its tests), plan review, lock, promote.
+
+  OPERATOR STAGES
+  - Owner approves the v1.0.1 tag after R1 and the v1.1.0 tag after V1; nothing else needs the owner.
+
+  TRACEABILITY
+  - "support Iaso-like projects" -> M1-M7; "Queue's recorded provider defects" -> P1-P3, M8; "keep Queue and JW Tabs
+    working" -> C0, R1, V1, D3-D5; "embeddings later" -> EXCLUSIONS.
+temptations:
+  - risk: Change a default (boosts, k1/b, tokenizer, prompt text, tie order) because it helps Iaso.
+    instead: Add an option whose default is the v1.0.0 behaviour; C0 proves the bytes.
+  - risk: Copy Queue or JW Tabs fixtures, prompts or corpora into this public repository for compatibility tests.
+    instead: Pin chat-bot's own defaults with invented fixtures; run the consumers' tests in throwaway worktrees at R1 and V1.
+  - risk: Merge to main or tag as soon as the children are green.
+    instead: Wait for the SEQUENCING gate and the owner's approval of each tag.
+  - risk: Put medical, region or audience policy into the package.
+    instead: Expose metadata, filters and hooks; the app writes the policy.
+files:
+  scope:
+    - path: manifests/drafts/v1-1.epic.yaml
+      reason: Planning inventory only; production scope belongs in child manifests.
+  read:
+    - docs/agent/maid-workflow.md
+    - manifests/drafts/v1-rag.epic.yaml
+validate:
+  - [./scripts/maid, validate, manifests/drafts/v1-1.epic.yaml, --mode, schema, --quiet]
+created: '2026-12-23T00:00:00Z'

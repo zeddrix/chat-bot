@@ -1,0 +1,64 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'chat-bot 1.1.0 is release-ready: version, CHANGELOG, README, TECHNICAL.md and docs/api.md describe M1-M8, dist is current, full quality is green and the Queue and JW Tabs chat-bot-pinned tests pass against the candidate tarball; the tag waits for the owner'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-1.epic.yaml
+  child: V1
+  model: sonnet
+  release:
+    none: 'release child; tag v1.1.0 only with owner approval after the SEQUENCING gate'
+description: |
+  INVENTORY DRAFT. Child V1 of manifests/drafts/v1-1.epic.yaml (decisions D1, D3, D5, SEQUENCING).
+  LOCKED DESIGN
+  - package.json version 1.1.0; CHANGELOG '## 1.1.0' Added lines for M1-M8; README feature list and Entries table
+    (./testing); TECHNICAL.md sections for metadata and filters, frontmatter source, serialized index (with a
+    build-time script example), pinned documents, grounding extensions, caller-fixture evals, testing entry and
+    keyCooldownStatuses; docs/api.md every new name; Stability section lists the new names as stable (not frozen).
+  - pnpm package; full pnpm quality; ./scripts/maid verify --profile handoff for the epic.
+  - Consumer check exactly as R1 (fresh throwaway Queue dev and JW Tabs dev worktrees, candidate tarball, their
+    chat-bot-pinned tests, no live provider calls, worktrees removed afterwards), plus one check that a v1.0.0-style
+    configuration produces byte-identical prompts and rankings (C0 green).
+  - Stop before merging main or tagging: report to the owner and wait for approval of v1.1.0.
+  RED RUN: not applicable (docs and packaging); docs truth test release-v1-1-0.unit.test.ts is red before the edits.
+temptations:
+  - risk: Mark the new names frozen in the Stability section.
+    instead: Stable under semver, not frozen; freezing is a separate owner decision.
+  - risk: Skip the consumer check because C0 is green.
+    instead: Run both consumers' pinned tests; C0 cannot see their fixtures.
+  - risk: Tag or push main because everything is green.
+    instead: Stop and ask the owner; check the SEQUENCING gate first.
+files:
+  create:
+    - path: src/__tests__/unit/docs/release-v1-1-0.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given package.json and CHANGELOG, when read, then the version is 1.1.0 and the 1.1.0 section lists every v1.1.0 child'
+        - kind: test_function
+          name: 'given README, TECHNICAL.md and docs/api.md, when read, then every new export and option is documented'
+  scope:
+    - path: package.json
+      reason: 'Version 1.1.0.'
+    - path: CHANGELOG.md
+      reason: '1.1.0 section.'
+    - path: README.md
+      reason: 'Feature list and entries table.'
+    - path: TECHNICAL.md
+      reason: 'Reference sections for the new features.'
+    - path: docs/api.md
+      reason: 'Every new name.'
+    - path: manifests/drafts/v1-1.epic.yaml
+      reason: 'TRACKER and closeout.'
+  read:
+    - docs/runbooks/release.md
+    - manifests/docs-release.manifest.yaml
+validate:
+  - [npx, vitest, run, src/__tests__/unit/docs/release-v1-1-0.unit.test.ts]
+  - [pnpm, package]
+  - [pnpm, lint]
+  - [pnpm, check]
+created: '2026-12-23T00:00:00Z'

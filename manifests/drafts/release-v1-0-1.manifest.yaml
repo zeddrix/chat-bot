@@ -1,0 +1,68 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'chat-bot 1.0.1 is release-ready: version, CHANGELOG and docs describe P1-P3, dist is current, full quality is green and the Queue and JW Tabs chat-bot-pinned tests pass against the candidate tarball; the tag waits for the owner'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-1.epic.yaml
+  child: R1
+  model: sonnet
+  release:
+    none: 'release child; tag v1.0.1 only with owner approval after the SEQUENCING gate'
+description: |
+  INVENTORY DRAFT. Child R1 of manifests/drafts/v1-1.epic.yaml (decisions D1, D5, SEQUENCING).
+  LOCKED DESIGN
+  - package.json version 1.0.1; CHANGELOG '## 1.0.1' with three Fixed lines (P1, P2, P3); README and TECHNICAL.md
+    provider paragraphs; docs/api.md ProviderFailureCategory; pnpm package; full pnpm quality.
+  - Consumer check (D5): pnpm pack to a tarball outside the repo; git worktree add of Queue dev and JW Tabs dev into
+    fresh throwaway folders (../chat-bot-compat-queue, ../chat-bot-compat-jwtabs) created only for this check; install
+    the tarball there; run Queue tests/unit/services/chat-bot-package-surface.unit.test.ts,
+    support-chat-retrieval-eval-gate, support-chat-dead-code-removal (ranking snapshot),
+    support-chat-library-package-exports, support-chat-answer-cache-package, support-chat-retrieval-swap; run JW Tabs
+    src/__tests__/unit/evals/support-chat-retrieval-eval.unit.test.ts, chat-bot-adapter*.unit.test.ts,
+    support-chat-golden-answers, support-chat-money-synonym, signing-keys-usage. No live provider calls (empty GROQ_*
+    keys). Record pass counts and elapsed time in the Outcome, then remove both worktrees and their branches.
+    Queue's adoption files exist only after the adoption epic merges into Queue dev (SEQUENCING).
+  - Stop before merging main or tagging: report to the owner and wait for approval of v1.0.1.
+  RED RUN: not applicable (docs and packaging); docs truth test release-v1-0-1.unit.test.ts asserts the version,
+  CHANGELOG section and README sentences (red before the edits).
+temptations:
+  - risk: Run the consumer tests in the owner's or another session's Queue or JW Tabs checkout.
+    instead: Fresh throwaway worktrees only, removed afterwards.
+  - risk: Tag or push main because everything is green.
+    instead: Stop and ask the owner; check the SEQUENCING gate first.
+  - risk: Edit a consumer test to make it pass.
+    instead: A consumer failure is a chat-bot bug; fix chat-bot under a new draft.
+files:
+  create:
+    - path: src/__tests__/unit/docs/release-v1-0-1.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given package.json and CHANGELOG, when read, then the version is 1.0.1 and the 1.0.1 section lists the three provider fixes'
+        - kind: test_function
+          name: 'given README and docs/api.md, when read, then the failover order, unknown headroom and ProviderFailureCategory are documented'
+  scope:
+    - path: package.json
+      reason: 'Version 1.0.1.'
+    - path: CHANGELOG.md
+      reason: '1.0.1 section.'
+    - path: README.md
+      reason: 'Provider paragraph sentences.'
+    - path: TECHNICAL.md
+      reason: 'Provider reference sentences.'
+    - path: docs/api.md
+      reason: 'ProviderFailureCategory entry.'
+    - path: manifests/drafts/v1-1.epic.yaml
+      reason: 'TRACKER line at closeout.'
+  read:
+    - docs/runbooks/release.md
+    - manifests/release-fixes.manifest.yaml
+validate:
+  - [npx, vitest, run, src/__tests__/unit/docs/release-v1-0-1.unit.test.ts]
+  - [pnpm, package]
+  - [pnpm, lint]
+  - [pnpm, check]
+created: '2026-12-23T00:00:00Z'
