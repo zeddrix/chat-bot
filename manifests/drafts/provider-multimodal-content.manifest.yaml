@@ -1,0 +1,132 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: 'Providers accept optional images on the latest user message: openAICompatible sends OpenAI content parts (text and image_url) only when the new opt-in multimodal option is set, anthropic maps them to image blocks, grounded generators pass them through, and every request without images keeps a byte-identical body'
+type: feature
+metadata:
+  epic: manifests/drafts/v1-1.epic.yaml
+  child: M9
+  model: opus
+  release:
+    none: 'v1.1.0 feature (new optional request field and provider option); dist regenerated and committed; CHANGELOG in V1'
+description: |
+  INVENTORY DRAFT. Child M9 of manifests/drafts/v1-1.epic.yaml (decisions D3, D8). red run skipped: feature absent.
+  EVIDENCE (2026-12-23): ProviderRequest.messages carries content as a plain string only
+  (src/lib/providers/types.ts:29-37); openAICompatible writes { role, content: string }
+  (src/lib/providers/openai-compatible.ts:484). Iaso's chat accepts image attachments today and its
+  local-llm-switch epic sends them to the vision-capable local model on the Zorin box (vLLM, OpenAI content parts).
+  LOCKED DESIGN
+  - ProviderRequest.images?: ReadonlyArray<ProviderImage>, ProviderImage = { url: string; detail?: 'low' | 'high' | 'auto' }.
+    Images belong to the LATEST user message only; history turns stay text (signed history never carries images).
+  - GenerateInput.images?: ReadonlyArray<ProviderImage>; createGroundedGenerate and createGroundedGenerateStream pass
+    input.images to the provider unchanged. The pipeline and the SvelteKit adapter do NOT parse images from the request
+    body in this child (apps that need it call the generator with images; documented as a known limit).
+  - openAICompatible option multimodal?: { maxImages?: number (default 4, 1..16); maxImageBytes?: number (default
+    5_242_880, decoded size of a data URL); allowRemoteUrls?: boolean (default false) }. Without the option, a request
+    with images throws ProviderError BAD_REQUEST with details.category 'unsupported_content' before any HTTP attempt
+    (no count, no key used). With it, the last user message becomes content: [{ type: 'text', text }, ...images as
+    { type: 'image_url', image_url: { url, detail? } }].
+  - Accepted URLs: data:image/(png|jpeg|webp|gif);base64,... within maxImageBytes, and https URLs only when
+    allowRemoteUrls is true (never http, never other schemes). Anything else throws BAD_REQUEST 'unsupported_content'
+    before any attempt. Validation is in one pure function validateProviderImages (exported from ./providers).
+  - anthropic(): maps images to image blocks (data URLs -> source base64 with media_type; https -> source url), because
+    the Anthropic Messages API supports both and rejecting would make the provider chain fall back inconsistently
+    between providers. The same caps apply (options.multimodal on anthropic(), same defaults and opt-in rule).
+  - Privacy: image bytes and URLs never appear in onEvent events, errors (message or details) or logs; events add only
+    imageCount. Chain: a BAD_REQUEST for unsupported content stops the chain (existing chain rule for BAD_REQUEST).
+  - Default bytes: a request without images produces exactly the v1.0.0 body for both providers (C0 guard plus a
+    snapshot test in this child).
+  PLANNED TESTS: see artifacts. DOCS: TECHNICAL.md provider section (multimodal option, caps, privacy) and docs/api.md
+  in V1.
+temptations:
+  - risk: Turn every message into content parts so the code has one path.
+    instead: Only the latest user message, and only when images are present; text-only bodies stay byte-identical.
+  - risk: Fetch remote image URLs server-side to inline them.
+    instead: Pass the URL through when allowRemoteUrls is true; the package never fetches images.
+  - risk: Include the image URL in an error message for debugging.
+    instead: Errors and events carry only a category and imageCount.
+files:
+  create:
+    - path: src/lib/providers/images.ts
+      artifacts:
+        - kind: function
+          name: validateProviderImages
+          args:
+            - name: images
+              type: 'ReadonlyArray<ProviderImage>'
+            - name: options
+              type: 'ProviderMultimodalOptions | undefined'
+          returns: 'ReadonlyArray<ProviderImage>'
+    - path: src/__tests__/unit/providers/multimodal-content.unit.test.ts
+      artifacts:
+        - kind: test_function
+          name: 'given multimodal enabled and one data URL image, when openAICompatible generates, then the last user message is a text part followed by one image_url part'
+        - kind: test_function
+          name: 'given no images, when openAICompatible and anthropic generate with or without the multimodal option, then the request bodies equal the v1.0.0 bodies byte for byte'
+        - kind: test_function
+          name: 'given images but no multimodal option, when generate runs, then BAD_REQUEST unsupported_content is thrown before any HTTP attempt and no key is counted'
+        - kind: test_function
+          name: 'given five images and the default cap of four, when generate runs, then BAD_REQUEST unsupported_content is thrown before any attempt'
+        - kind: test_function
+          name: 'given a data URL larger than maxImageBytes, an http URL or a non-image media type, when validated, then each is rejected'
+        - kind: test_function
+          name: 'given an https URL, when allowRemoteUrls is false then it is rejected and when true it is sent unchanged'
+        - kind: test_function
+          name: 'given anthropic with multimodal enabled, when a data URL and an https URL are sent, then they map to base64 and url image blocks'
+        - kind: test_function
+          name: 'given images and an attempt that fails, when events and the error are inspected, then no URL or image byte appears and imageCount is reported'
+        - kind: test_function
+          name: 'given a grounded generator called with images, when it runs, then the provider receives the same images on the latest user message only'
+  edit:
+    - path: src/lib/providers/types.ts
+      artifacts:
+        - kind: interface
+          name: ProviderImage
+        - kind: interface
+          name: ProviderMultimodalOptions
+        - kind: attribute
+          name: images
+          of: ProviderRequest
+        - kind: attribute
+          name: multimodal
+          of: OpenAICompatibleOptions
+    - path: src/lib/core/types.ts
+      artifacts:
+        - kind: attribute
+          name: images
+          of: GenerateInput
+  scope:
+    - path: src/lib/providers/openai-compatible.ts
+      reason: 'Builds content parts for the latest user message when images are present; proven by multimodal-content.unit.test.ts.'
+    - path: src/lib/providers/openai-stream.ts
+      reason: 'The streaming body uses the same message builder.'
+    - path: src/lib/providers/anthropic.ts
+      reason: 'Maps images to image blocks; anthropic options gain multimodal.'
+    - path: src/lib/providers/anthropic-stream.ts
+      reason: 'The streaming body uses the same mapping.'
+    - path: src/lib/providers/index.ts
+      reason: 'Exports validateProviderImages and the new types.'
+    - path: src/lib/grounding/generate.ts
+      reason: 'Passes input.images to the provider request.'
+    - path: src/lib/grounding/generate-stream.ts
+      reason: 'Passes input.images to the provider stream request.'
+    - path: src/lib/server.ts
+      reason: 'Re-exports the new names from the server entry.'
+    - path: dist/providers
+      reason: 'Regenerated by pnpm package; committed because GitHub installs use committed dist.'
+    - path: dist/grounding
+      reason: 'Regenerated by pnpm package.'
+    - path: dist/core
+      reason: 'Regenerated by pnpm package.'
+  read:
+    - src/__tests__/unit/providers/extra-body.unit.test.ts
+    - src/__tests__/unit/providers/stream-harness.ts
+    - manifests/drafts/v1-1.epic.yaml
+validate:
+  - [npx, vitest, run, src/__tests__/unit/providers/multimodal-content.unit.test.ts, src/__tests__/unit/providers, src/__tests__/unit/characterization/compat-guards.unit.test.ts]
+  - [pnpm, package]
+  - [pnpm, check]
+created: '2026-12-23T00:00:00Z'

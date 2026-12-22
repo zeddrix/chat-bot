@@ -80,6 +80,11 @@ description: |
     running their chat-bot-pinned tests; the worktrees are removed afterwards.
   - D6 The frontmatter source takes the app's YAML parse function (no new runtime dependency). Keyword fields become a
     BM25 field 'keywords' whose boost defaults to 0, so default scores are unchanged.
+  - D8 Multimodal content (M9) is opt-in per provider (multimodal option); images ride only on the latest user message;
+    without the option a request with images fails BAD_REQUEST before any attempt; anthropic maps images to image
+    blocks rather than rejecting, so a chain behaves the same on both providers. Text-only bodies stay byte-identical.
+  - D9 The testing fake (M7) is scriptable (answer, busy, offline, slow) and serves vLLM-style /metrics, so apps test busy
+    vs offline handling without a live model; busy is a 429 plus busy metrics, offline is a rejected fetch.
   - D7 Model routing per CLAUDE.md: Opus 5.5 medium for planning, every review and the children marked opus; Sonnet 5.5
     for the rest.
 
@@ -110,18 +115,20 @@ description: |
   - M4 | retrieve-hook-pin-filter | model sonnet | createRetrieveHook pin and filter options; pinned first, deduplicated, never trimmed | prerequisites: M1
   - M5 | grounding-extensions | model opus | extraRules, a per-request non-citable context block, documentLabel | prerequisites: M1
   - M6 | evals-caller-fixtures | model sonnet | CLI --cases, --corpus or --index; per-category minimums | prerequisites: M3
-  - M7 | testing-entry | model sonnet | @zeddrix/chat-bot/testing fake OpenAI-compatible fetch that parses the grounded prompt | prerequisites: M5
   - M8 | provider-key-cooldown-statuses | model sonnet | keyCooldownStatuses option, default empty | prerequisites: R1
-  - V1 | release-v1-1-0 | model sonnet | version 1.1.0, docs, dist, full quality, consumer compatibility check; tag on owner approval | prerequisites: M1-M8
+  - M9 | provider-multimodal-content | model opus | opt-in images on the latest user message for openAICompatible and anthropic; grounded generators pass them through | prerequisites: R1, M5
+  - M7 | testing-entry | model sonnet | @zeddrix/chat-bot/testing scriptable fake OpenAI-compatible fetch (answer/busy/offline/slow, /metrics) that parses the grounded prompt and images | prerequisites: M5, M9
+  - V1 | release-v1-1-0 | model sonnet | version 1.1.0, docs, dist, full quality, consumer compatibility check; tag on owner approval | prerequisites: M1-M9
 
   TRACKER (2026-12-23)
-  - All 14 children: inventory draft, not promoted. Next: harden C0 (write and run its tests), plan review, lock, promote.
+  - All 15 children: inventory draft, not promoted. Next: harden C0 (write and run its tests), plan review, lock, promote.
 
   OPERATOR STAGES
   - Owner approves the v1.0.1 tag after R1 and the v1.1.0 tag after V1; nothing else needs the owner.
 
   TRACEABILITY
-  - "support Iaso-like projects" -> M1-M7; "Queue's recorded provider defects" -> P1-P3, M8; "keep Queue and JW Tabs
+  - "support Iaso-like projects" -> M1-M7, M9; "Iaso chat images to the local vision model" -> M9; "test busy and
+    offline without a live model" -> M7; "Queue's recorded provider defects" -> P1-P3, M8; "keep Queue and JW Tabs
     working" -> C0, R1, V1, D3-D5; "embeddings later" -> EXCLUSIONS.
 temptations:
   - risk: Change a default (boosts, k1/b, tokenizer, prompt text, tie order) because it helps Iaso.

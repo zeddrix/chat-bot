@@ -4,7 +4,7 @@
 # Nothing here is needed to build or run this project; safe to ignore.
 # What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
-goal: 'A new @zeddrix/chat-bot/testing entry gives apps a fake OpenAI-compatible fetch that records each request as parsed parts (system, documents, question, context, history, tools) and answers with scripted replies or streams, so app tests stop parsing prompts with regular expressions'
+goal: 'A new @zeddrix/chat-bot/testing entry gives apps a scriptable fake OpenAI-compatible fetch that records each request as parsed parts (system, documents, question, context, history, images, tools), answers with scripted replies or streams, can switch mid-test between answer, busy, offline and slow modes, and serves a vLLM-style /metrics endpoint for createMetricsHealth, so app tests stop parsing prompts with regular expressions and can test busy and offline handling without a live model'
 type: feature
 metadata:
   epic: manifests/drafts/v1-1.epic.yaml
@@ -20,8 +20,18 @@ description: |
   LOCKED DESIGN
   - createFakeOpenAIFetch(script: FakeReplyScript): FakeOpenAIFetch, where FakeOpenAIFetch is a fetch function plus
     requests: ReadonlyArray<FakeRecordedRequest>. FakeRecordedRequest = { url, model, stream, system, question,
-    documents: Array<{ number, title, label?, text }>, context?, history: ChatTurn[], tools?: string[], body }. Parsing
-    uses the package's own render and escape rules (shared module), so it tracks prompt changes.
+    documents: Array<{ number, title, label?, text }>, context?, history: ChatTurn[], images?: ProviderImage[] (M9),
+    tools?: string[], body }. Parsing uses the package's own render and escape rules (shared module), so it tracks
+    prompt changes.
+  - Modes (FakeServerMode): 'answer' (use the script), 'busy' (completions answer 429 with retry-after 1 and /metrics
+    reports num_requests_running at the configured max and num_requests_waiting >= 1), 'offline' (fetch rejects with a
+    TypeError like a refused connection, for every path), 'slow' (completions wait delayMs before the scripted reply,
+    abortable through the request signal). Default mode 'answer'.
+  - Control: the returned FakeOpenAIFetch has setMode(mode, options?) and mode(); switching mid-test applies to the next
+    request; a stream already started finishes in its original mode.
+  - /metrics: GET <baseUrl>/metrics returns Prometheus text with vllm:num_requests_running, vllm:num_requests_waiting
+    and vllm:kv_cache_usage_perc in the shape createMetricsHealth reads (src/lib/providers/health.ts), driven by the
+    mode (answer: 0 running, 0 waiting; busy: at max, waiting 2). maxRunning option, default 2.
   - FakeReplyScript: a list of { text } | { stream: string[] } | { status, headers? } | { toolCalls } entries used in
     order; running out is an Error naming the request number. Responses follow the OpenAI chat completions shapes the
     package reads (usage included).
@@ -32,6 +42,8 @@ description: |
 temptations:
   - risk: Parse prompts with regexes again inside the fake.
     instead: Reuse the package's render and escape module so the parser tracks the real prompt.
+  - risk: Fake busy mode by throwing an Error from fetch.
+    instead: Busy answers 429 and reports busy metrics; only offline rejects fetch, so apps can tell the two apart.
   - risk: Import vitest's vi in the entry.
     instead: Plain functions and arrays; apps wrap them with their own framework.
 files:
@@ -52,6 +64,8 @@ files:
           name: FakeRecordedRequest
         - kind: interface
           name: FakeOpenAIFetch
+        - kind: type
+          name: FakeServerMode
     - path: src/__tests__/unit/testing/fake-openai.unit.test.ts
       artifacts:
         - kind: test_function
@@ -62,6 +76,16 @@ files:
           name: 'given a scripted 429 then a text reply, when generate runs with two keys, then two requests are recorded and the reply is returned'
         - kind: test_function
           name: 'given the script runs out, when another request arrives, then an Error names the request number'
+        - kind: test_function
+          name: 'given busy mode, when createMetricsHealth checks the fake, then the provider is skipped as busy, and a completion answers 429 with retry-after'
+        - kind: test_function
+          name: 'given offline mode, when the provider or the health check calls the fake, then fetch rejects like a refused connection and the chain reports unreachable'
+        - kind: test_function
+          name: 'given slow mode with delayMs and an aborted signal, when generate runs, then the request aborts before the reply'
+        - kind: test_function
+          name: 'given answer mode then setMode busy mid-test, when two requests run, then the first is answered and the second sees busy'
+        - kind: test_function
+          name: 'given a request with images (M9), when recorded, then images are parsed from the latest user message content parts'
         - kind: test_function
           name: 'given the testing entry, when its imports are listed, then it imports no test framework and no node built-in'
   scope:
@@ -74,6 +98,7 @@ files:
   read:
     - src/lib/grounding/prompt.ts
     - src/__tests__/unit/providers/stream-harness.ts
+    - src/lib/providers/health.ts
     - manifests/drafts/v1-1.epic.yaml
 validate:
   - [npx, vitest, run, src/__tests__/unit/testing/fake-openai.unit.test.ts, src/__tests__/unit/characterization/compat-guards.unit.test.ts]

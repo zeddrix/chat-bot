@@ -4,7 +4,7 @@
 # Nothing here is needed to build or run this project; safe to ignore.
 # What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
-goal: 'chat-bot 1.1.0 is release-ready: version, CHANGELOG, README, TECHNICAL.md and docs/api.md describe M1-M8, dist is current, full quality is green and the Queue and JW Tabs chat-bot-pinned tests pass against the candidate tarball; the tag waits for the owner'
+goal: 'chat-bot 1.1.0 is release-ready: version, CHANGELOG, README, TECHNICAL.md and docs/api.md describe M1-M9, dist is current, full quality is green and the Queue and JW Tabs chat-bot-pinned tests pass against the candidate tarball; the tag waits for the owner'
 type: feature
 metadata:
   epic: manifests/drafts/v1-1.epic.yaml
@@ -15,10 +15,10 @@ metadata:
 description: |
   INVENTORY DRAFT. Child V1 of manifests/drafts/v1-1.epic.yaml (decisions D1, D3, D5, SEQUENCING).
   LOCKED DESIGN
-  - package.json version 1.1.0; CHANGELOG '## 1.1.0' Added lines for M1-M8; README feature list and Entries table
+  - package.json version 1.1.0; CHANGELOG '## 1.1.0' Added lines for M1-M9; README feature list and Entries table
     (./testing); TECHNICAL.md sections for metadata and filters, frontmatter source, serialized index (with a
     build-time script example), pinned documents, grounding extensions, caller-fixture evals, testing entry and
-    keyCooldownStatuses; docs/api.md every new name; Stability section lists the new names as stable (not frozen).
+    keyCooldownStatuses, multimodal images (opt-in, caps, privacy), the testing fake modes and /metrics; docs/api.md every new name; Stability section lists the new names as stable (not frozen).
   - pnpm package; full pnpm quality; ./scripts/maid verify --profile handoff for the epic.
   - Consumer check exactly as R1 (fresh throwaway Queue dev and JW Tabs dev worktrees, candidate tarball, their
     chat-bot-pinned tests, no live provider calls, worktrees removed afterwards), plus one check that a v1.0.0-style
