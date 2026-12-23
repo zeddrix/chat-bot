@@ -85,6 +85,11 @@ description: |
     blocks rather than rejecting, so a chain behaves the same on both providers. Text-only bodies stay byte-identical.
   - D9 The testing fake (M7) is scriptable (answer, busy, offline, slow) and serves vLLM-style /metrics, so apps test busy
     vs offline handling without a live model; busy is a 429 plus busy metrics, offline is a rejected fetch.
+  - D10 Groq retired llama-3.3-70b-versatile and llama-3.1-8b-instant on 2026-08-16 (console.groq.com/docs/deprecations,
+    checked 2026-12-23; reported by Queue's support-chat-model-ids review). P4 (v1.0.1, a fix): defaults become
+    openai/gpt-oss-120b, reasoning fields are never surfaced, and blank content is a failed attempt (category empty).
+    M10 (v1.1.0, an option): tokenLimitField max_completion_tokens and reasoningBudget, default body unchanged.
+    JW Tabs passes the retired model itself, so its own config must change (follow-up in JW Tabs).
   - D7 Model routing per CLAUDE.md: Opus 5.5 medium for planning, every review and the children marked opus; Sonnet 5.5
     for the rest.
 
@@ -108,7 +113,8 @@ description: |
   - P1 | provider-key-failover | model sonnet | 5xx, network error and timeout try the next key before the next model | prerequisites: C0
   - P2 | provider-unknown-headroom | model sonnet | a key with no observed headroom ranks as the best known headroom, ties least recently used | prerequisites: C0
   - P3 | provider-failure-category | model sonnet | attempt events carry a closed, content-free failure category | prerequisites: P1
-  - R1 | release-v1-0-1 | model sonnet | version 1.0.1, CHANGELOG, docs, dist, full quality, consumer compatibility check; tag on owner approval | prerequisites: C0, P1, P2, P3, SEQUENCING
+  - P4 | provider-groq-current-models | model sonnet | default model openai/gpt-oss-120b; reasoning never surfaced; blank content is a failed attempt | prerequisites: P3
+  - R1 | release-v1-0-1 | model sonnet | version 1.0.1, CHANGELOG, docs, dist, full quality, consumer compatibility check; tag on owner approval | prerequisites: C0, P1, P2, P3, P4, SEQUENCING
   - M1 | chunk-metadata | model opus | optional metadata on documents, chunks and hits; RetrieveOptions.filter before limit | prerequisites: R1
   - M2 | frontmatter-source | model sonnet | markdownFrontmatterSource with an app-supplied parser; keywords field boost default 0 | prerequisites: M1
   - M3 | bm25-index-serialize | model opus | serializeBm25Index and loadBm25Index with format and corpus version checks | prerequisites: M1, M2
@@ -118,10 +124,11 @@ description: |
   - M8 | provider-key-cooldown-statuses | model sonnet | keyCooldownStatuses option, default empty | prerequisites: R1
   - M9 | provider-multimodal-content | model opus | opt-in images on the latest user message for openAICompatible and anthropic; grounded generators pass them through | prerequisites: R1, M5
   - M7 | testing-entry | model sonnet | @zeddrix/chat-bot/testing scriptable fake OpenAI-compatible fetch (answer/busy/offline/slow, /metrics) that parses the grounded prompt and images | prerequisites: M5, M9
-  - V1 | release-v1-1-0 | model sonnet | version 1.1.0, docs, dist, full quality, consumer compatibility check; tag on owner approval | prerequisites: M1-M9
+  - M10 | provider-token-limit-field | model sonnet | opt-in tokenLimitField max_completion_tokens and reasoningBudget for reasoning models | prerequisites: R1
+  - V1 | release-v1-1-0 | model sonnet | version 1.1.0, docs, dist, full quality, consumer compatibility check; tag on owner approval | prerequisites: M1-M10
 
   TRACKER (2026-12-23)
-  - All 15 children: inventory draft, not promoted. Next: harden C0 (write and run its tests), plan review, lock, promote.
+  - All 17 children: inventory draft, not promoted. Next: harden C0 (write and run its tests), plan review, lock, promote.
 
   OPERATOR STAGES
   - Owner approves the v1.0.1 tag after R1 and the v1.1.0 tag after V1; nothing else needs the owner.
